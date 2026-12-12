@@ -32,7 +32,8 @@ header{flex:none;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset
 .hrow{display:flex;align-items:center;gap:8px}
 h1{font-size:19px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dot{display:none}
-.dot.off{display:inline-block;padding:3px 10px;border-radius:999px;background:#b71c1c;color:#fff;font-size:13px;font-weight:700;flex:none}
+.dot.off{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;background:transparent;color:#c9a46a;opacity:.85;flex:none}
+.dot svg{width:22px;height:22px}
 .xbtn.sm{width:30px;height:30px;font-size:13px}
 .xbtn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--sub);color:var(--ink);font-size:16px;line-height:1;flex:none}
 .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px;margin-top:8px}
@@ -152,6 +153,7 @@ input[type=text],input[type=search],input[type=url],select,textarea{width:100%;p
 .phf{display:flex;align-items:center;gap:12px}
 .phb{flex:none;width:72px;height:72px;border-radius:14px;border:0;padding:0;background:transparent;overflow:hidden;font-size:30px;color:var(--sub);display:flex;align-items:center;justify-content:center}
 .phb img{width:100%;height:100%;object-fit:cover;display:block}
+#ph_sheet .phb{width:128px;height:128px;border-radius:18px}#ph_sheet .phf{align-items:center}
 .f label{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
 .line{display:flex;gap:8px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
@@ -403,7 +405,7 @@ input[type=text]:focus{padding-right:42px}
 <div id="onb" class="hide"></div>
 <div id="app" class="hide">
   <header>
-    <div class="hrow"><h1 id="title" data-act="lists" role="button" aria-label="Switch group">BuyMemoZ</h1><span id="scr" aria-live="polite">List</span><span id="dot" class="dot" role="status">Offline</span><button id="gear" class="xbtn gear" data-act="tab" data-t="set" aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M9.84 5.03L10.38 2.54L13.62 2.54L14.16 5.03L15.41 5.54L17.54 4.16L19.84 6.46L18.46 8.59L18.97 9.84L21.46 10.38L21.46 13.62L18.97 14.16L18.46 15.41L19.84 17.54L17.54 19.84L15.41 18.46L14.16 18.97L13.62 21.46L10.38 21.46L9.84 18.97L8.59 18.46L6.46 19.84L4.16 17.54L5.54 15.41L5.03 14.16L2.54 13.62L2.54 10.38L5.03 9.84L5.54 8.59L4.16 6.46L6.46 4.16L8.59 5.54Z"/><circle cx="12" cy="12" r="3.1"/></svg></button><button id="xbtn" class="xbtn hide" data-act="tab" data-t="list" aria-label="Close settings">✕</button></div>
+    <div class="hrow"><h1 id="title" data-act="lists" role="button" aria-label="Switch group">BuyMemoZ</h1><span id="scr" aria-live="polite">List</span><button id="dot" class="dot" data-act="off_tip" role="status" aria-label="Offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 18.500h9.200a3.800 3.800 0 0 0 1.600-7.250A5.800 5.800 0 0 0 8.300 8.100"/><path d="M6.100 10.300A4.300 4.300 0 0 0 7.500 18.500"/><path d="M4 4l16 16"/></svg></button><button id="gear" class="xbtn gear" data-act="tab" data-t="set" aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M9.84 5.03L10.38 2.54L13.62 2.54L14.16 5.03L15.41 5.54L17.54 4.16L19.84 6.46L18.46 8.59L18.97 9.84L21.46 10.38L21.46 13.62L18.97 14.16L18.46 15.41L19.84 17.54L17.54 19.84L15.41 18.46L14.16 18.97L13.62 21.46L10.38 21.46L9.84 18.97L8.59 18.46L6.46 19.84L4.16 17.54L5.54 15.41L5.03 14.16L2.54 13.62L2.54 10.38L5.03 9.84L5.54 8.59L4.16 6.46L6.46 4.16L8.59 5.54Z"/><circle cx="12" cy="12" r="3.1"/></svg></button><button id="xbtn" class="xbtn hide" data-act="tab" data-t="list" aria-label="Close settings">✕</button></div>
     <div class="seg" id="viewseg">
       <button data-act="view" data-v="cat">Category</button>
       <button data-act="view" data-v="pri">Priority</button>
@@ -434,7 +436,7 @@ input[type=text]:focus{padding-right:42px}
 const SUPABASE_URL = 'https://mrzjixrrgiwpqgqjnlkz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const APP_NAME = 'BuyMemoZ';
-const BUILD = '2026-12-13.132'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.133'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const GROUPED = false; // true にするとカテゴリ見出し・優先度切替が戻る
@@ -545,6 +547,9 @@ function errMsg(e){
   if (m.includes('too_many_photos')) return 'Max 300 photos';
   if (m.includes('group_blocked')) return 'This group is paused. Please contact us';
   if (m.includes('list_full')) return 'This list is full. Clear some items first';
+  if (m.includes('msg_fast')) return 'Too many messages. Please wait a few minutes';
+  if (m.includes('msg_day')) return 'Message limit for today reached';
+  if (m.includes('fb_day')) return 'You can send twice a day. Thank you';
   if (m.includes('too_soon')) return 'Please try again in a few minutes';
   if (m.includes('too_many') && !m.includes('too_many_photos')) return 'Too busy right now. Try again later';
   if (m.includes('check constraint')) return 'Too long or empty';
@@ -565,8 +570,8 @@ function rememberList(t, name){
   if (x) { if (name && x.name !== name) { x.name = name; saveLists(a); } }
   else { a.push({t:t, name:name||''}); saveLists(a); }
 }
-const MAX_GROUPS = 3;   // 1台（1人）が持てるグループの数。無料の上限。変えるときはここ
-function groupFull(t){ const a = getLists(); return a.length >= MAX_GROUPS && !(t && a.some(l => l.t === t)); }
+const MAX_GROUPS = 2;   // 1台（1人）が持てるグループの数。無料の上限。変えるときはここ
+function groupFull(t){ const a = getLists(); return a.length >= (window.KL_TEST_MAX || MAX_GROUPS) && !(t && a.some(l => l.t === t)); }
 function forgetList(t){ saveLists(getLists().filter(l=>l.t!==t)); }
 /* ---------- 複数のリストをまとめて表示 ----------
    kl_show = List 画面に並べるリスト（2つ以上で「まとめ表示」）。
@@ -828,12 +833,12 @@ function adminPage(){
       <h3>要望・感想（新しい順、100件まで）</h3>${table(['日時', '内容', '環境'], (d.feedback || []).map(x => [dt(x.at), `<span style="white-space:pre-wrap;display:block;min-width:240px;max-width:560px">${esc(x.body)}</span>`, esc(x.meta)]))}
       <h3>合言葉を変える</h3><div class="bar" style="position:static"><input type="password" id="adm_o" placeholder="今の合言葉" autocomplete="current-password"><input type="password" id="adm_n1" placeholder="新しい合言葉（10文字以上）" autocomplete="new-password"><input type="password" id="adm_n2" placeholder="もう一度" autocomplete="new-password"><button id="adm_chg">変える</button></div><p class="sub" id="adm_cmsg"></p>`;
   };
-  const LIMN = {items: '1グループのリストの品物', stock: '1グループのストックの品物', msgs_day: '1グループの1日のメッセージ', burst: '10分間の書き込み（超えたら自動で停止）'};
+  const LIMN = {items: '1グループのリストの品物', stock: '1グループのストックの品物', msgs_10m: '1グループの10分間のメッセージ', msgs_day: '1グループの1日のメッセージ', burst: '10分間の書き込みぜんぶ（品物・ストックの＋−・購入・写真・メッセージ。超えたら自動で停止）'};
   const watch = async () => { const el = $('adm_watch'); if (!el) return;
     try{ const w = await rpc('admin_watch', {p_key: key}); if (!w || w.denied || w.locked) { el.innerHTML = '<p class="sub">見張りを読み込めませんでした。</p>'; return; }
       const btn = (id, on) => `<button data-blk="${esc(id)}" data-on="${on ? 1 : 0}" style="padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12px">${on ? '止める' : '戻す'}</button>`;
       el.innerHTML = `<h3>上限（変えられます。10〜5000）</h3>${table(['何の上限', '今の数', ''], Object.keys(LIMN).map(k => [LIMN[k], `<input type="number" min="10" max="5000" value="${+(w.limits || {})[k] || ''}" data-lim="${k}" style="width:90px;padding:5px 8px">`, `<button data-limset="${k}" style="padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12px">保存</button>`]))}
-        <p class="sub">ほかの決まった上限：グループは1人3つまで／新しいグループは全体で1時間300まで／写真は1グループ300枚／要望は150文字・グループごと1日10件・全体で1日50件。<span id="adm_wmsg"></span></p>
+        <p class="sub">ほかの決まった上限：グループは1人2つまで／新しいグループは全員合わせて1時間300まで／写真は1グループ300枚／要望は500文字・グループごと1日2件・全員合わせて1日50件。<span id="adm_wmsg"></span></p>
         <h3>止めているグループ</h3>${table(['グループ名', '止めた日時', '理由', '品物', 'ストック', ''], (w.blocked || []).map(x => [esc(x.name), dt(x.blocked_at), esc(x.blocked_why || ''), x.items, x.stock, btn(x.id, false)]))}
         <h3>書き込みが多かったグループ（この24時間、10分あたり）</h3>${table(['グループ名', '時刻', '書き込み', '状態', ''], (w.busy || []).map(x => [esc(x.name), dt(x.bucket), x.n, x.blocked ? '停止中' : '', x.blocked ? '' : btn(x.id, true)]))}
         <h3>品物が多いグループ</h3>${table(['グループ名', '品物', '状態', ''], (w.big || []).map(x => [esc(x.name), x.items, x.blocked ? '停止中' : '', x.blocked ? '' : btn(x.id, true)]))}`;
@@ -1049,7 +1054,8 @@ function shrinkPhoto(file){
 function drawEditPhoto(){
   const b = $('e_phb'); if (!b) return;
   const u = photos[editName];
-  b.innerHTML = u ? `<img src="${u}" alt="">` : NOEMO; b.classList.toggle('has', !!u);
+  const f = PHOTO[editName] || PHOTO[kana(editName)];      // 自分の写真が無ければ、もともと入っている絵を見せる（押せば自分の写真に変えられる）
+  b.innerHTML = u ? `<img src="${u}" alt="">` : f ? `<img src="img/${f}.jpg" alt="">` : NOEMO; b.classList.toggle('has', !!(u || f));
   $('e_phdel').classList.toggle('hide', !u);
 }
 document.addEventListener('change', async ev => {
@@ -1066,7 +1072,7 @@ document.addEventListener('change', async ev => {
 });
 
 /* ---------- 同期 ---------- */
-let inflight = null, again = false;
+let inflight = null, again = false, netFail = 0;
 function refresh(){
   if (!token) return Promise.resolve();
   if (inflight) { again = true; return inflight; }
@@ -1077,10 +1083,13 @@ function refresh(){
       if (tk !== token) return; // 切り替え中に届いた古い結果は捨てる
       state = s; store.set('kl_cache_'+tk, JSON.stringify(s)); rememberList(tk, s.household && s.household.name); chatBase(tk); countUse();
       if (s.photos_at !== photosAt) { photosAt = s.photos_at; loadPhotos(); }
-      $('dot').classList.remove('off'); render();
+      netFail = 0; $('dot').classList.remove('off'); render();
     }catch(e){
       if (String(e.message||'').includes('invalid_token')) { tokenGone(); return; }
-      $('dot').classList.add('off');
+      // 1回の失敗では出さない（アプリに戻った直後は、最初の通信がよく失敗する）。すぐにもう一度試して、続けて失敗したら出す
+      netFail++;
+      if (navigator.onLine === false || netFail >= 2) $('dot').classList.add('off');
+      else setTimeout(() => { if (netFail && !document.hidden) refresh(); }, 2500);
     }finally{
       inflight = null;
       if (again) { again = false; refresh(); }
@@ -1088,7 +1097,12 @@ function refresh(){
   })();
   return inflight;
 }
+// 書き込みが続きすぎたら、止まる前に知らせる（この端末の分だけを数える。サーバーの上限 300／10分 の半分で1回）
+const myWrites = []; let warnedAt = 0;
+function noteWrite(){ const now = Date.now(); myWrites.push(now); while (myWrites.length && now - myWrites[0] > 600000) myWrites.shift();
+  if (myWrites.length >= 150 && now - warnedAt > 600000) { warnedAt = now; setTimeout(() => toast('Too many changes in a short time. If this goes on, the group will be paused'), 1200); } }
 async function act(fn, args, okMsg){
+  noteWrite();
   try{
     const r = await rpc(fn, Object.assign({p_token: token}, args));
     ping(); if (okMsg) toast(okMsg);
@@ -1197,7 +1211,7 @@ function rowHtml(i){
   const stk = stock.find(x=>x.name===i.name);
   const darm = armed === 'del:' + i.id;
   return `<div class="row${i.done?' done':''}" data-act="toggle" data-id="${i.id}"${rowList?` data-l="${rowList}"`:''} role="button" aria-pressed="${i.done?'true':'false'}">
-    ${(p => p === NOEMO ? `<button class="emo addpic" data-act="pic_add" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: add a picture">${p}</button>` : `<span class="emo">${p}</span>`)(picHtml(i.name, emoOf(i)))}
+    ${(p => `<button class="emo${p === NOEMO ? ' addpic' : ''}" data-act="pic_add" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${p === NOEMO ? 'add a picture' : 'change the picture'}">${p}</button>`)(picHtml(i.name, emoOf(i)))}
     <span class="body"><span class="nm">${!i.done && i.priority===1?'<span class="pri" title="High priority">!</span>':''}${esc(i.name)}${i.qty?`<span class="qty">${esc(i.qty)}</span>`:''}</span>${memo}
     ${meta.length?`<span class="meta"><br>${meta.join(' ・ ')}</span>`:''}</span>
     ${stk && !darm ? `<button class="stk" data-act="stk_open" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${stk.qty} in Stock. Change">📦${stk.qty}</button>` : ''}
@@ -1491,7 +1505,7 @@ function stockRows(q, multi){
   if (!st.length) return multi ? (q ? `<p class="lempty">No match.</p>` : '') : h + `<p style="color:var(--sub);font-size:14px;padding:4px 2px">${q ? 'Not in Stock.' : ''}</p>`;
   h += `<div class="scap"><span>Qty</span></div><div class="sec flat">` + st.map(x => {
     const darm = armed === 'sdel:' + x.id, on = onList.has(x.name);
-    return `<div class="row srow${x.qty===0?' zero':''}" data-id="${x.id}"${rowList?` data-l="${rowList}"`:''}>${(p => p === NOEMO ? `<button class="emo addpic" data-act="pic_add" data-n="${esc(x.name)}" aria-label="${esc(x.name)}: add a picture">${p}</button>` : `<span class="emo">${p}</span>`)(picHtml(x.name, EMO[x.name] || EMO[kana(x.name)] || ((CAT_OF[x.name] || CAT_OF[kana(x.name)]) && CAT_MAP[CAT_OF[x.name] || CAT_OF[kana(x.name)]] ? CAT_MAP[CAT_OF[x.name] || CAT_OF[kana(x.name)]].e : NOEMO)))}
+    return `<div class="row srow${x.qty===0?' zero':''}" data-id="${x.id}"${rowList?` data-l="${rowList}"`:''}>${(p => `<button class="emo${p === NOEMO ? ' addpic' : ''}" data-act="pic_add" data-n="${esc(x.name)}" aria-label="${esc(x.name)}: ${p === NOEMO ? 'add a picture' : 'change the picture'}">${p}</button>`)(picHtml(x.name, EMO[x.name] || EMO[kana(x.name)] || ((CAT_OF[x.name] || CAT_OF[kana(x.name)]) && CAT_MAP[CAT_OF[x.name] || CAT_OF[kana(x.name)]] ? CAT_MAP[CAT_OF[x.name] || CAT_OF[kana(x.name)]].e : NOEMO)))}
       <span class="body"><span class="nm">${esc(x.name)}</span>${x.qty <= 1 && !darm ? `<button class="buyb" data-act="stk_open" data-n="${esc(x.name)}" aria-label="${esc(x.name)}: where to buy">Buy ›</button>` : ''}</span>
       ${darm ? `<button class="xbtn sm" data-act="unarm" aria-label="Cancel delete">✕</button><button class="ed arm" data-act="st_del" data-id="${x.id}">Delete</button>`
         : `<button class="stp" data-act="st_dec" data-id="${x.id}" aria-label="${esc(x.name)}: minus 1"${x.qty===0?' disabled':''}>−</button><span class="sq${x.qty===0?' q0':x.qty===1?' q1':''}" aria-label="${x.qty===0?'Empty':x.qty===1?'Last 1':'Stock '+x.qty}">${x.qty}</span><button class="stp" data-act="st_inc" data-id="${x.id}" aria-label="${esc(x.name)}: plus 1">＋</button>
@@ -1526,9 +1540,9 @@ function setHtml(){
       <p>The little cart that rolls along under your list.</p></div>
     <div class="card"><h2>Feedback</h2>
       <p>Missing an item or a picture? Something hard to use? Tell us.</p>
-      <textarea id="fb_text" rows="3" maxlength="150" placeholder="Write here"></textarea>
+      <textarea id="fb_text" rows="3" maxlength="500" placeholder="Write here"></textarea>
       <div class="line" style="margin-top:8px"><button class="btn" data-act="fb_send">Send</button></div>
-      <p style="margin-top:6px">Up to 150 letters. Only the text is sent. No name, no group. We can't reply, so please don't write personal details.</p>
+      <p style="margin-top:6px">Up to 500 letters, twice a day. Only the text is sent. No name, no group. We can't reply, so please don't write personal details.</p>
     </div>
     <div class="card"><h2>Good to know</h2>
       <ul class="gtk"><li>The invite link is the key to a group. Anyone who has it can read and edit.</li><li>History shows the latest 100 entries.</li><li>Stock counts go up to 99.</li><li>When you add an item that has no picture or is not in the built-in list, only its name is counted, to decide which items and pictures to add next. Your group and your name are not sent with it.</li><li>Once a day, opening the app is counted (totals only: phone or computer, app or browser, language). Nothing that identifies you or your device is sent.</li><li>Feedback you send is stored as text only.</li><li>Up to 300 photos per group. Photos are shrunk before saving.</li><li>Private memos (Chat → Only me) stay on this device only.</li><li>No sign-up. To use your groups on another device, use “My devices”.</li></ul><p><a href="terms.html" target="_blank" rel="noopener" style="color:#5fd0c4">Terms &amp; privacy ›</a></p></div>
@@ -1698,6 +1712,9 @@ function countUse(){
     rpc('count_use', {p_token: token, p_metrics: m}).catch(() => { if (first) store.del('kl_seen'); else store.set('kl_seen', 'retry'); });
   }catch(e){}
 }
+// 上限が近いときに知らせる（無料の上限は 99。9割を超えたら、足すたびに残りを出す）
+const FREE_MAX = 99;
+function nearFull(k){ try{ const n = ((k === 'stock' ? state.stock : state.items) || []).length; if (n >= Math.floor(FREE_MAX * 0.9)) setTimeout(() => toast(`${n} of ${FREE_MAX}. ${k === 'stock' ? 'Stock' : 'The list'} holds up to ${FREE_MAX}`), 1400); }catch(e){} }
 function noteMissing(name){
   try{
     if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && !window.KL_TEST_NOTE) return;   // 手元の試し動かしでは数えない
@@ -1711,7 +1728,7 @@ async function addItem(name, cat){
   name = String(name||'').trim();
   if (!name) { toast('Enter a name'); return; }
   const r = await act('add_item', {p_name:name, p_category:cat||'', p_qty:'', p_actor:me}, `“${name}” added`);
-  if (r) { drawAdd(); noteMissing(name); }
+  if (r) { drawAdd(); noteMissing(name); nearFull('items'); }
 }
 let editId = null, editName = '';
 function editSheet(id){
@@ -1848,7 +1865,7 @@ document.addEventListener('touchcancel', () => swEnd(true));
 document.addEventListener('click', async ev => {
   if (Date.now() - swipedAt < 350) { ev.preventDefault(); return; }   // スワイプ直後のタップ扱いを無視
   // 行の中の「自分で入れた写真」をタップ → 画面に大きく出す。もう一度タップで閉じる
-  if (ev.target.matches && ev.target.matches('#main .row .emo img[src^="data:"]')) { const d = document.createElement('div'); d.id = 'lb'; d.setAttribute('data-act', 'zoom_close'); d.innerHTML = `<img src="${ev.target.src}" alt="">`; document.body.appendChild(d); return; }
+  if (ev.target.matches && ev.target.matches('.zoomable img[src^="data:"]')) { const d = document.createElement('div'); d.id = 'lb'; d.setAttribute('data-act', 'zoom_close'); d.innerHTML = `<img src="${ev.target.src}" alt="">`; document.body.appendChild(d); return; }
   const el = ev.target.closest('[data-act]'); if (!el) { if (ev.target.id === 'back') closeSheet(); return; }
   const a = el.dataset.act;
   if (a === 'link') return;
@@ -1924,7 +1941,7 @@ document.addEventListener('click', async ev => {
   if (a === 'sa_pick' || a === 'sa_add') {
     const inp = $('sa_name'), n = a === 'sa_pick' ? el.dataset.n : canon(inp.value); if (!n) { toast('Enter a name'); return; }
     inp.value = ''; if (a === 'sa_add') inp.focus();
-    await act('stock_change', {p_name:n, p_delta:1}, `“${n}” added to Stock` + (shown().length > 1 ? ' · ' + listName(token) : '')); noteMissing(n); drawStockAdd(); return;
+    await act('stock_change', {p_name:n, p_delta:1}, `“${n}” added to Stock` + (shown().length > 1 ? ' · ' + listName(token) : '')); noteMissing(n); nearFull('stock'); drawStockAdd(); return;
   }
   if (a === 'stk_open') { ev.stopPropagation(); stkSheet(el.dataset.n); return; }
   if (a === 'sk_shop') { const u = shopUrl(el.dataset.s, stkName); if (!u) return;
@@ -2069,10 +2086,11 @@ document.addEventListener('click', async ev => {
   if (a === 'fb_send') {
     const ta = $('fb_text'), v = (ta.value || '').trim(); if (!v) { toast('Write something first'); return; }
     el.disabled = true;
-    try{ const ua = navigator.userAgent || ''; await rpc('send_feedback', {p_token: token, p_body: v.slice(0, 150), p_meta: BUILD + ' ' + (/iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : 'desktop') + ' ' + lang}); ta.value = ''; toast('Thank you. Sent'); }
+    try{ const ua = navigator.userAgent || ''; await rpc('send_feedback', {p_token: token, p_body: v.slice(0, 500), p_meta: BUILD + ' ' + (/iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : 'desktop') + ' ' + lang}); ta.value = ''; toast('Thank you. Sent'); }
     catch(e){ toast(errMsg(e)); }
     el.disabled = false; return;
   }
+  if (a === 'off_tip') { toast('Offline. Check your connection'); refresh(); return; }
   if (a === 'lang') { if (el.dataset.l2 !== lang) setLang(el.dataset.l2); return; }
   if (a === 'g_reset') {                                 // 招待リンクを作り直す（2回押して実行）
     const t = el.dataset.t;
@@ -2161,12 +2179,12 @@ const JA = {
   'Enter a group name':'グループの名前を入れてください','Enter a name first':'先に名前を入れてください','Enter a name':'名前を入れてください','Enter your name':'あなたの名前を入れてください','Link selected. Copy it':'リンクを選びました。コピーしてください','Max 99':'99までです','Max 300 photos':'写真は300枚までです',
   'Microphone is not allowed':'マイクが許可されていません','No microphone found':'マイクが見つかりません','Removed from your devices':'端末から外しました','Saved':'保存しました','This group was removed on another device':'このグループは別の端末で外されました','This link looks wrong':'リンクが正しくないようです','Up to date':'最新です',
   'Cart hidden':'カートを隠しました','Cart is back on the List':'カートを出しました','Open Settings to copy the link':'設定からリンクをコピーできます','Already deleted':'もう消えています','Deleted':'削除しました','Memo saved':'メモを保存しました','Photo added':'写真を入れました','Photo removed':'写真を外しました','Removed from Stock':'ストックから外しました',
-  'List not found':'リストが見つかりません','Offline. Check your connection':'オフラインです。接続を確認してください','Something went wrong':'うまくいきませんでした','Too long or empty':'長すぎるか、空です','Too busy right now. Try again later':'今は混み合っています。あとでもう一度どうぞ','Please try again in a few minutes':'数分してから、もう一度どうぞ','This group is paused. Please contact us':'このグループは止められています。連絡してください','This list is full. Clear some items first':'いっぱいです。先にいくつか消してください','Could not load. Check your connection and reopen.':'読み込めませんでした。接続を確認して開き直してください。','Tap again to delete':'もう一度で削除','To hide this cart, go to Settings.':'カートを隠すには設定へ。',
+  'List not found':'リストが見つかりません','Offline. Check your connection':'オフラインです。接続を確認してください','Something went wrong':'うまくいきませんでした','Too long or empty':'長すぎるか、空です','Too busy right now. Try again later':'今は混み合っています。あとでもう一度どうぞ','Please try again in a few minutes':'数分してから、もう一度どうぞ','You can send twice a day. Thank you':'送れるのは1日2回までです。ありがとうございます','Too many messages. Please wait a few minutes':'メッセージが多すぎます。数分待ってください','Message limit for today reached':'今日のメッセージの上限です','Too many changes in a short time. If this goes on, the group will be paused':'短い時間に書き込みが多すぎます。続くと、このグループは止まります','This group is paused. Please contact us':'このグループは止められています。連絡してください','This list is full. Clear some items first':'いっぱいです。先にいくつか消してください','Could not load. Check your connection and reopen.':'読み込めませんでした。接続を確認して開き直してください。','Tap again to delete':'もう一度で削除','To hide this cart, go to Settings.':'カートを隠すには設定へ。',
   'This link is the key to this group. Send it to family, or let them scan the QR code. Anyone with the link can read and edit. For your own other device, use Settings → My devices.':'このリンクはグループの鍵です。家族に送るか、QRコードを読んでもらいます。リンクを持つ人は誰でも読み書きできます。自分のもう1台には、設定 → 自分の端末 を使います。',
   'Tap a name to open that group. Tap the circles to show several groups together. Drag ≡ to reorder. Invite opens the name, members, link and QR code of that group. 🗑 removes a group from your devices only. It stays for the other members.':'名前を押すとそのグループが開きます。丸を押すと、いくつかのグループを並べて表示します。≡ をドラッグで並び替え。「招待」で、そのグループの名前・メンバー・リンク・QRコードが開きます。🗑 は自分の端末から外すだけで、ほかのメンバーには残ります。',
   'Reset invite link':'招待リンクを作り直す','Tap again. The old link will stop working':'もう一度押すと、古いリンクは使えなくなります','If the link got out, make a new one. People who joined with the old link need the new link.':'リンクが外に出たら作り直せます。古いリンクで入った人には、新しいリンクが必要です。','New invite link is ready':'新しい招待リンクができました','Invite link was reset':'招待リンクが作り直されました','List not found.':'リストが見つかりません。',
   'Once a day, opening the app is counted (totals only: phone or computer, app or browser, language). Nothing that identifies you or your device is sent.':'1日1回、アプリを開いたことを数えます（合計だけ：スマホかパソコンか、アプリかブラウザか、ことば）。あなたや端末を見分ける情報は送りません。',
-  'Feedback':'要望・感想','Missing an item or a picture? Something hard to use? Tell us.':'足りない品物や絵、使いにくい所があれば教えてください。','Write here':'ここに書く','Up to 150 letters. Only the text is sent. No name, no group. We can\'t reply, so please don\'t write personal details.':'150文字まで。送るのは文だけです。名前やグループは送りません。返事はできないので、個人の情報は書かないでください。','Write something first':'先に何か書いてください','Thank you. Sent':'ありがとうございます。送りました',
+  'Feedback':'要望・感想','Missing an item or a picture? Something hard to use? Tell us.':'足りない品物や絵、使いにくい所があれば教えてください。','Write here':'ここに書く','Up to 500 letters, twice a day. Only the text is sent. No name, no group. We can\'t reply, so please don\'t write personal details.':'500文字まで、1日2回まで。送るのは文だけです。名前やグループは送りません。返事はできないので、個人の情報は書かないでください。','Write something first':'先に何か書いてください','Thank you. Sent':'ありがとうございます。送りました',
   'Feedback you send is stored as text only.':'送った要望は、文だけを保存します。',
   'Close':'閉じる','Close settings':'設定を閉じる','Voice input':'声で入力','Switch group':'グループを切り替え','Clear bought items':'買った物を消す','Add photo':'写真を入れる','Choose a photo':'写真を選ぶ','Send to':'送り先','Back to my groups':'グループへ戻る','Cancel delete':'削除をやめる','Minus 1':'1つ減らす','Plus 1':'1つ増やす','Stock minus 1':'ストックを1つ減らす','Stock plus 1':'ストックを1つ増やす','Last 1':'残り1','Empty':'なし','Stock box':'ストックの箱'
 };
@@ -2174,9 +2192,9 @@ const JA_RE = [
   [/^“(.+)” added$/, '「$1」を追加しました'], [/^“(.+)” added to Stock( · .+)?$/, '「$1」をストックに追加しました$2'], [/^“(.+)” added to list$/, '「$1」をリストに入れました'], [/^“(.+)” off the list$/, '「$1」をリストから外しました'],
   [/^“(.+)” is out\. Added to list$/, '「$1」が切れました。リストに入れました'], [/^“(.+)” created$/, '「$1」を作りました'], [/^(.+) bought this$/, '$1 が買いました'], [/^(.+) \(you\)$/, '$1（自分）'],
   [/^Photo · (.+)$/, '写真 · $1'], [/^Stock( · .+)$/, 'ストック$1'], [/^Add to Stock( · .+)$/, 'ストックに追加$1'], [/^Updates automatically when opened\. Version: (.+)$/, '開いたときに自動で更新します。バージョン：$1'],
-  [/^(.+): add a picture$/, '$1：絵を入れる'], [/^(.+): delete$/, '$1：削除'], [/^(.+): memo and edit$/, '$1：メモと編集'], [/^(.+): add to list$/, '$1：リストに入れる'], [/^(.+): minus 1$/, '$1：1つ減らす'], [/^(.+): plus 1$/, '$1：1つ増やす'],
+  [/^(.+): add a picture$/, '$1：絵を入れる'], [/^(.+): change the picture$/, '$1：絵を変える'], [/^(.+): delete$/, '$1：削除'], [/^(.+): memo and edit$/, '$1：メモと編集'], [/^(.+): add to list$/, '$1：リストに入れる'], [/^(.+): minus 1$/, '$1：1つ減らす'], [/^(.+): plus 1$/, '$1：1つ増やす'],
   [/^(.+): remove from Stock$/, '$1：ストックから外す'], [/^(.+): where to buy$/, '$1：買う場所'], [/^(.+): (\d+) in Stock\. Change$/, '$1：ストック $2。変える'], [/^(.+) is on the list\. Tap to take it off$/, '$1 はリストにあります。押すと外します'],
-  [/^Leave (.+)$/, '$1 を抜ける'], [/^Show (.+) on the List screen$/, '$1 をリストに表示'], [/^Invite to (.+): name, members, link and QR code$/, '$1 に招待：名前・メンバー・リンク・QRコード'], [/^Stock (\d+)$/, 'ストック $1'], [/^Chat, (\d+) new$/, 'チャット、新着 $1'], [/^Stock, (\d+) out$/, 'ストック、切れている物 $1'], [/^Up to (\d+) groups\. Remove one first$/, 'グループは$1つまでです。先に1つ外してください']
+  [/^Leave (.+)$/, '$1 を抜ける'], [/^Show (.+) on the List screen$/, '$1 をリストに表示'], [/^Invite to (.+): name, members, link and QR code$/, '$1 に招待：名前・メンバー・リンク・QRコード'], [/^Stock (\d+)$/, 'ストック $1'], [/^Chat, (\d+) new$/, 'チャット、新着 $1'], [/^Stock, (\d+) out$/, 'ストック、切れている物 $1'], [/^(\d+) of (\d+)\. The list holds up to \d+$/, '$1／$2。リストは$2個までです'], [/^(\d+) of (\d+)\. Stock holds up to \d+$/, '$1／$2。ストックは$2個までです'], [/^Up to (\d+) groups\. Remove one first$/, 'グループは$1つまでです。先に1つ外してください']
 ];
 let lang = store.get('kl_lang') === 'ja' ? 'ja' : 'en';
 function tr(s){
