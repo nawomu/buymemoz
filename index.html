@@ -108,6 +108,9 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);bord
 nav .in{max-width:640px;height:56px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:center}
 nav button.tab{width:100%;padding:6px 0;font-size:12px;color:var(--sub)}
 nav button.tab .ic{display:block;font-size:22px}
+nav button.tab .ic{position:relative;width:max-content;margin:0 auto}
+.nbadge{position:absolute;top:-3px;right:-11px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff3b30;color:#fff;font:700 11px/17px -apple-system,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--nav,#1a1e24)}
+.cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-left:6px;vertical-align:middle}
 nav button.tab.on{color:var(--accent);font-weight:700;background:var(--bg);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;margin-top:-7px;padding-top:12px;position:relative}
 nav button.tab.on{font-size:14px;box-sizing:border-box;height:63px;padding:8px 0 0;align-self:start}
 nav button.tab.on .ic{font-size:27px;line-height:1.05}
@@ -430,7 +433,7 @@ input[type=text]:focus{padding-right:42px}
 const SUPABASE_URL = 'https://mrzjixrrgiwpqgqjnlkz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const APP_NAME = 'BuyMemoZ';
-const BUILD = '2026-12-13.129'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.130'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const GROUPED = false; // true にするとカテゴリ見出し・優先度切替が戻る
@@ -539,6 +542,7 @@ function errMsg(e){
   if (m.includes('invalid_token')) return 'List not found';
   if (m.includes('item_not_found')) return 'Already deleted';
   if (m.includes('too_many_photos')) return 'Max 300 photos';
+  if (m.includes('too_soon')) return 'Please try again in a few minutes';
   if (m.includes('too_many') && !m.includes('too_many_photos')) return 'Too busy right now. Try again later';
   if (m.includes('check constraint')) return 'Too long or empty';
   if (m.includes('Failed to fetch') || m.includes('NetworkError') || m.includes('Load failed')) return 'Offline. Check your connection';
@@ -609,6 +613,7 @@ async function refreshOthers(){
         if (t === token) continue;                      // 待っている間に、このリストに入れ替わった
         const j = JSON.stringify(st);
         if (j !== JSON.stringify(others[t] || null)) { others[t] = st; store.set('kl_cache_' + t, j); rememberList(t, st.household && st.household.name); changed = true; }
+        chatBase(t);
       }catch(e){
         if (String(e && e.message).includes('invalid_token')) { forgetList(t); delete others[t]; changed = true; }
       }
@@ -810,12 +815,18 @@ function adminPage(){
       <h3>どこから来たか（初めての端末、この30日）</h3>${table(['来た元', '数'], Object.entries(refs).sort((a, b) => b[1] - a[1]).map(([k, v]) => [esc(k === 'direct' ? '直接・アプリ内・不明' : k), v]))}
       <h3>一覧に無かった品物（多い順）— 足すかどうかの判断</h3>${table(['品名', '回数', '最後', '今の状態'], (d.missing_item || []).map(x => [esc(x.name), x.n, dt(x.last_at), known(x.name) ? '一覧に追加済み' : (x.n >= 3 ? '<b style="color:var(--accent)">足す候補</b>' : '様子見')]))}
       <h3>絵の無かった品物（多い順）— 絵を作る順番</h3>${table(['品名', '回数', '最後', '今の状態'], (d.missing_photo || []).map(x => [esc(x.name), x.n, dt(x.last_at), hasP(x.name) ? '絵あり' : '絵なし']))}
-      <h3>要望・感想（新しい順、100件まで）</h3>${table(['日時', '内容', '環境'], (d.feedback || []).map(x => [dt(x.at), `<span style="white-space:pre-wrap;display:block;min-width:240px;max-width:560px">${esc(x.body)}</span>`, esc(x.meta)]))}`;
+      <h3>要望・感想（新しい順、100件まで）</h3>${table(['日時', '内容', '環境'], (d.feedback || []).map(x => [dt(x.at), `<span style="white-space:pre-wrap;display:block;min-width:240px;max-width:560px">${esc(x.body)}</span>`, esc(x.meta)]))}
+      <h3>合言葉を変える</h3><div class="bar" style="position:static"><input type="password" id="adm_o" placeholder="今の合言葉" autocomplete="current-password"><input type="password" id="adm_n1" placeholder="新しい合言葉（10文字以上）" autocomplete="new-password"><input type="password" id="adm_n2" placeholder="もう一度" autocomplete="new-password"><button id="adm_chg">変える</button></div><p class="sub" id="adm_cmsg"></p>`;
   };
   let key = '';
   const load = async () => { try{ const d = await rpc('admin_stats', {p_key: key}); if (!d || d.denied) throw new Error('admin_denied'); if (d.locked) throw new Error('admin_locked'); show(d); }catch(e){ key = ''; form(false, msg(e)); } };
   num.addEventListener('click', async ev => {
     const id = ev.target.id; if (id === 'adm_re') { ev.preventDefault(); load(); return; }
+    if (id === 'adm_chg') { const o = $('adm_o').value, n1 = $('adm_n1').value, cm = $('adm_cmsg');
+      if (n1.length < 10) { cm.textContent = '新しい合言葉は10文字以上にしてください。'; return; } if (n1 !== $('adm_n2').value) { cm.textContent = '新しい合言葉の2つが同じではありません。'; return; }
+      try{ const r = await rpc('admin_change', {p_old: o, p_new: n1}); if (r && r.ok) { key = n1; for (const i of ['adm_o', 'adm_n1', 'adm_n2']) $(i).value = ''; cm.textContent = '変えました。次からは新しい合言葉で入ります。'; } else cm.textContent = r && r.locked ? '間違いが続いたので、1時間ほど止めています。' : r && r.short ? '新しい合言葉は10文字以上にしてください。' : '今の合言葉が違います。'; }
+      catch(e){ cm.textContent = '変えられませんでした。'; }
+      return; }
     if (id !== 'adm_go' && id !== 'adm_set') return;
     const k = $('adm_k1').value; if (id === 'adm_set') { if (k.length < 10) { $('adm_msg').textContent = '合言葉は10文字以上にしてください。'; return; } if (k !== $('adm_k2').value) { $('adm_msg').textContent = '2つが同じではありません。'; return; }
       try{ if (!(await rpc('admin_setup', {p_key: k}))) { form(false, 'もう合言葉は決まっています。'); return; } }catch(e){ $('adm_msg').textContent = msg(e); return; } }
@@ -1038,7 +1049,7 @@ function refresh(){
       const tk = token;
       const s = await rpc('get_state', {p_token: tk});
       if (tk !== token) return; // 切り替え中に届いた古い結果は捨てる
-      state = s; store.set('kl_cache_'+tk, JSON.stringify(s)); rememberList(tk, s.household && s.household.name); countUse();
+      state = s; store.set('kl_cache_'+tk, JSON.stringify(s)); rememberList(tk, s.household && s.household.name); chatBase(tk); countUse();
       if (s.photos_at !== photosAt) { photosAt = s.photos_at; loadPhotos(); }
       $('dot').classList.remove('off'); render();
     }catch(e){
@@ -1063,7 +1074,7 @@ async function act(fn, args, okMsg){
 function swapToken(old, nu){
   const a = getLists(); const x = a.find(l => l.t === old); if (x) { x.t = nu; saveLists(a.filter((l, i) => l.t !== nu || a.indexOf(l) === i)); }
   try{ const sh = JSON.parse(store.get('kl_show') || '[]'); if (Array.isArray(sh)) setShown(sh.map(t => t === old ? nu : t)); }catch(e){}
-  for (const k of ['kl_cache_', 'kl_ph_']) { const v = store.get(k + old); if (v != null) { store.set(k + nu, v); store.del(k + old); } }
+  for (const k of ['kl_cache_', 'kl_ph_', 'kl_chat_']) { const v = store.get(k + old); if (v != null) { store.set(k + nu, v); store.del(k + old); } }
   const kn = jset('kl_synced'); if (kn.has(old)) { kn.delete(old); kn.add(nu); store.set('kl_synced', JSON.stringify([...kn])); }
   if (others[old]) { others[nu] = others[old]; delete others[old]; }
   if (invTo === old) invTo = nu;
@@ -1124,6 +1135,7 @@ const fmtTime = d => new Date(d).toLocaleTimeString('ja-JP', {hour:'2-digit', mi
 const fmtDay = d => new Date(d).toLocaleDateString('ja-JP', {month:'long', day:'numeric', weekday:'short'});
 
 function render(force){
+  drawBadge();
   const j = JSON.stringify(state) + '|' + Object.keys(photos).length + '|' + chatTo + '|' + (tab==='talk' ? store.get('kl_memos') + store.get('kl_lists') : '') + '|' + tab + '|' + view + '|' + [...collapsed].join(',') + '|' + me + '|' + (armed||'') + '|' + (store.get('kl_show')||'') + '|' + token + '|' + (shown().length > 1 ? JSON.stringify(others) : '');
   if (!force && j === lastJson) return;
   lastJson = j;
@@ -1250,12 +1262,39 @@ function listBody(){
 // Chat の書き込み先：今のリストのメンバー / 自分だけ（この端末に保存するメモ）
 let chatTo = 'list';
 function getMemos(){ try{ const a = JSON.parse(store.get('kl_memos') || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+/* ---------- チャットの未読（赤い丸）----------
+   ほかの人のメッセージで、まだチャットを開いて見ていない分を数える。チャットを開けば既読（ボタンは無い）。
+   端末ごとに覚える（kl_chat_<グループ> = 最後に見たメッセージの番号）。初めてのときは、今ある分を既読として始める。 */
+function chatMax(t){ const st = stateOf(t); let m = 0; if (st && st.events) for (const e of st.events) if (e.kind === 'message' && +e.id > m) m = +e.id; return m; }
+function chatUnread(t){
+  const st = stateOf(t); if (!st || !st.events) return 0;
+  const k = 'kl_chat_' + t; let seen = store.get(k);
+  if (seen == null) return 0;                    // まだ一度も読み込んでいない（初めの印は chatBase が付ける）
+  seen = +seen || 0; let n = 0;
+  for (const e of st.events) if (e.kind === 'message' && +e.id > seen && e.actor !== me) n++;
+  return n;
+}
+function chatBase(t){ if (store.get('kl_chat_' + t) == null) store.set('kl_chat_' + t, String(chatMax(t))); }   // サーバーから初めて読めたとき、今ある分を既読として始める
+function drawBadge(){
+  try{
+    if (tab === 'talk' && chatTo === 'list' && token && document.visibilityState !== 'hidden') { const m = chatMax(token); if (store.get('kl_chat_' + token) != null && m > (+store.get('kl_chat_' + token) || 0)) store.set('kl_chat_' + token, String(m)); }
+    let n = 0; const ts = getLists().map(l => l.t); if (token && !ts.includes(token)) ts.push(token);
+    for (const t of ts) n += chatUnread(t);
+    const b = document.querySelector('nav .tab[data-t="talk"]'); if (!b) return;
+    let d = b.querySelector('.nbadge');
+    if (!n) { if (d) d.remove(); b.removeAttribute('aria-label'); return; }
+    if (!d) { d = document.createElement('span'); d.className = 'nbadge'; b.querySelector('.ic').appendChild(d); }
+    const tx = n > 9 ? '9+' : String(n); if (d.textContent !== tx) d.textContent = tx;
+    b.setAttribute('aria-label', 'Chat, ' + n + ' new');
+  }catch(e){}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') drawBadge(); });
 function drawChatTo(){
   // 並びは My lists の順のまま動かさない（選んだものが先頭に来ると、場所が入れ替わって分かりにくい）
   const ls = getLists(); if (!ls.some(l => l.t === token)) ls.unshift({t: token, name: (state.household && state.household.name) || 'List'});
   let h = ls.map(l => l.t === token
     ? `<button class="${chatTo==='list'?'on':''}" data-act="c_to" data-v="list">${esc(l.name || (state.household && state.household.name) || 'List')}</button>`
-    : `<button data-act="c_list" data-t="${l.t}">${esc(l.name||'(no name)')}</button>`).join('');
+    : `<button data-act="c_list" data-t="${l.t}">${esc(l.name||'(no name)')}${chatUnread(l.t) ? '<i class="cdot"></i>' : ''}</button>`).join('');
   h += `<button class="${chatTo==='me'?'on':''}" data-act="c_to" data-v="me">Only me</button>`;
   $('cto').innerHTML = h;
   $('msg').placeholder = chatTo==='me' ? 'Private memo (this device only)' : 'Message to members';
@@ -2084,7 +2123,7 @@ const JA = {
   'Enter a group name':'グループの名前を入れてください','Enter a name first':'先に名前を入れてください','Enter a name':'名前を入れてください','Enter your name':'あなたの名前を入れてください','Link selected. Copy it':'リンクを選びました。コピーしてください','Max 99':'99までです','Max 300 photos':'写真は300枚までです',
   'Microphone is not allowed':'マイクが許可されていません','No microphone found':'マイクが見つかりません','Removed from your devices':'端末から外しました','Saved':'保存しました','This group was removed on another device':'このグループは別の端末で外されました','This link looks wrong':'リンクが正しくないようです','Up to date':'最新です',
   'Cart hidden':'カートを隠しました','Cart is back on the List':'カートを出しました','Open Settings to copy the link':'設定からリンクをコピーできます','Already deleted':'もう消えています','Deleted':'削除しました','Memo saved':'メモを保存しました','Photo added':'写真を入れました','Photo removed':'写真を外しました','Removed from Stock':'ストックから外しました',
-  'List not found':'リストが見つかりません','Offline. Check your connection':'オフラインです。接続を確認してください','Something went wrong':'うまくいきませんでした','Too long or empty':'長すぎるか、空です','Too busy right now. Try again later':'今は混み合っています。あとでもう一度どうぞ','Could not load. Check your connection and reopen.':'読み込めませんでした。接続を確認して開き直してください。','Tap again to delete':'もう一度で削除','To hide this cart, go to Settings.':'カートを隠すには設定へ。',
+  'List not found':'リストが見つかりません','Offline. Check your connection':'オフラインです。接続を確認してください','Something went wrong':'うまくいきませんでした','Too long or empty':'長すぎるか、空です','Too busy right now. Try again later':'今は混み合っています。あとでもう一度どうぞ','Please try again in a few minutes':'数分してから、もう一度どうぞ','Could not load. Check your connection and reopen.':'読み込めませんでした。接続を確認して開き直してください。','Tap again to delete':'もう一度で削除','To hide this cart, go to Settings.':'カートを隠すには設定へ。',
   'This link is the key to this group. Send it to family, or let them scan the QR code. Anyone with the link can read and edit. For your own other device, use Settings → My devices.':'このリンクはグループの鍵です。家族に送るか、QRコードを読んでもらいます。リンクを持つ人は誰でも読み書きできます。自分のもう1台には、設定 → 自分の端末 を使います。',
   'Tap a name to open that group. Tap the circles to show several groups together. Drag ≡ to reorder. Invite opens the name, members, link and QR code of that group. 🗑 removes a group from your devices only. It stays for the other members.':'名前を押すとそのグループが開きます。丸を押すと、いくつかのグループを並べて表示します。≡ をドラッグで並び替え。「招待」で、そのグループの名前・メンバー・リンク・QRコードが開きます。🗑 は自分の端末から外すだけで、ほかのメンバーには残ります。',
   'Reset invite link':'招待リンクを作り直す','Tap again. The old link will stop working':'もう一度押すと、古いリンクは使えなくなります','If the link got out, make a new one. People who joined with the old link need the new link.':'リンクが外に出たら作り直せます。古いリンクで入った人には、新しいリンクが必要です。','New invite link is ready':'新しい招待リンクができました','Invite link was reset':'招待リンクが作り直されました','List not found.':'リストが見つかりません。',
@@ -2099,7 +2138,7 @@ const JA_RE = [
   [/^Photo · (.+)$/, '写真 · $1'], [/^Stock( · .+)$/, 'ストック$1'], [/^Add to Stock( · .+)$/, 'ストックに追加$1'], [/^Updates automatically when opened\. Version: (.+)$/, '開いたときに自動で更新します。バージョン：$1'],
   [/^(.+): add a picture$/, '$1：絵を入れる'], [/^(.+): delete$/, '$1：削除'], [/^(.+): memo and edit$/, '$1：メモと編集'], [/^(.+): add to list$/, '$1：リストに入れる'], [/^(.+): minus 1$/, '$1：1つ減らす'], [/^(.+): plus 1$/, '$1：1つ増やす'],
   [/^(.+): remove from Stock$/, '$1：ストックから外す'], [/^(.+): where to buy$/, '$1：買う場所'], [/^(.+): (\d+) in Stock\. Change$/, '$1：ストック $2。変える'], [/^(.+) is on the list\. Tap to take it off$/, '$1 はリストにあります。押すと外します'],
-  [/^Leave (.+)$/, '$1 を抜ける'], [/^Show (.+) on the List screen$/, '$1 をリストに表示'], [/^Invite to (.+): name, members, link and QR code$/, '$1 に招待：名前・メンバー・リンク・QRコード'], [/^Stock (\d+)$/, 'ストック $1']
+  [/^Leave (.+)$/, '$1 を抜ける'], [/^Show (.+) on the List screen$/, '$1 をリストに表示'], [/^Invite to (.+): name, members, link and QR code$/, '$1 に招待：名前・メンバー・リンク・QRコード'], [/^Stock (\d+)$/, 'ストック $1'], [/^Chat, (\d+) new$/, 'チャット、新着 $1']
 ];
 let lang = store.get('kl_lang') === 'ja' ? 'ja' : 'en';
 function tr(s){
