@@ -436,7 +436,7 @@ input[type=text]:focus{padding-right:42px}
 const SUPABASE_URL = 'https://mrzjixrrgiwpqgqjnlkz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const APP_NAME = 'BuyMemoZ';
-const BUILD = '2026-12-13.133'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.134'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const GROUPED = false; // true にするとカテゴリ見出し・優先度切替が戻る
@@ -837,7 +837,11 @@ function adminPage(){
   const watch = async () => { const el = $('adm_watch'); if (!el) return;
     try{ const w = await rpc('admin_watch', {p_key: key}); if (!w || w.denied || w.locked) { el.innerHTML = '<p class="sub">見張りを読み込めませんでした。</p>'; return; }
       const btn = (id, on) => `<button data-blk="${esc(id)}" data-on="${on ? 1 : 0}" style="padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12px">${on ? '止める' : '戻す'}</button>`;
-      el.innerHTML = `<h3>上限（変えられます。10〜5000）</h3>${table(['何の上限', '今の数', ''], Object.keys(LIMN).map(k => [LIMN[k], `<input type="number" min="10" max="5000" value="${+(w.limits || {})[k] || ''}" data-lim="${k}" style="width:90px;padding:5px 8px">`, `<button data-limset="${k}" style="padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12px">保存</button>`]))}
+      const DN = {items: 'リストの品物（買った物も含む）', items_open: 'リストの品物（まだ買っていない物）', stock: 'ストックの品物', photos: '自分で入れた写真', msgs_day: 'メッセージ（1日あたり、この30日）', bought_week: '購入（1週間あたり、この4週）', writes_10m: '書き込みぜんぶ（10分あたり、この2日）', members: 'メンバー（書き込んだ名前の数）', groups_per_account: '1人が持つグループ'};
+      const nz = v => v == null ? '-' : esc(String(Math.round(v * 10) / 10));
+      el.innerHTML = `<h3>使われ方の分布（1グループあたり）— 上限が合っているかの判断</h3>${table(['何', '使っているグループ', '平均', '真ん中', '上位1割', '最大', '上限', '上限の9割以上', '上限いっぱい'], (w.dist || []).map(x => [DN[x.k] || esc(x.k), x.groups, nz(x.avg), nz(x.med), nz(x.p90), nz(x.max), x.lim == null ? '-' : x.lim, x.lim == null ? '-' : (x.near ? `<b style="color:var(--accent)">${x.near}</b>` : 0), x.lim == null ? '-' : (x.full ? `<b style="color:#ff6b61">${x.full}</b>` : 0)]))}
+        <p class="sub">「真ん中」＝少ない順に並べたときの中央のグループ。「上位1割」＝よく使う1割のグループが、少なくともこの数。上限いっぱいのグループが出てきたら、上限を上げるか、有料版を考える合図。</p>
+        <h3>上限（変えられます。10〜5000）</h3>${table(['何の上限', '今の数', ''], Object.keys(LIMN).map(k => [LIMN[k], `<input type="number" min="10" max="5000" value="${+(w.limits || {})[k] || ''}" data-lim="${k}" style="width:90px;padding:5px 8px">`, `<button data-limset="${k}" style="padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12px">保存</button>`]))}
         <p class="sub">ほかの決まった上限：グループは1人2つまで／新しいグループは全員合わせて1時間300まで／写真は1グループ300枚／要望は500文字・グループごと1日2件・全員合わせて1日50件。<span id="adm_wmsg"></span></p>
         <h3>止めているグループ</h3>${table(['グループ名', '止めた日時', '理由', '品物', 'ストック', ''], (w.blocked || []).map(x => [esc(x.name), dt(x.blocked_at), esc(x.blocked_why || ''), x.items, x.stock, btn(x.id, false)]))}
         <h3>書き込みが多かったグループ（この24時間、10分あたり）</h3>${table(['グループ名', '時刻', '書き込み', '状態', ''], (w.busy || []).map(x => [esc(x.name), dt(x.bucket), x.n, x.blocked ? '停止中' : '', x.blocked ? '' : btn(x.id, true)]))}
