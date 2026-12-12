@@ -425,7 +425,7 @@ input[type=text]:focus{padding-right:42px}
   <button id="bought" class="hide" data-act="clear_now" aria-label="Clear bought items"></button>
   <nav><div class="in">
     <button class="tab" data-act="tab" data-t="list"><span class="ic">📝</span>List</button>
-    <button class="tab" data-act="tab" data-t="stock"><span class="ic"><svg class="zbox" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 18 32 30 6 18z" fill="#e0b073"/><path d="M6 18 32 30v28L6 46z" fill="#c98f4c"/><path d="M58 18 32 30v28l26-12z" fill="#a8733b"/><path d="M27.500 8.100 53.500 20.100 49 22.200 23 10.200z" fill="#f0d9ae"/><path d="M49 22.200v9l4.500-2.100v-9z" fill="#e6c992"/><g transform="matrix(1,0.4615,0,1,0,0)"><text x="19" y="37" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="19" fill="#1d1a17">Z</text></g></svg></span>Stock</button>
+    <button class="tab" data-act="tab" data-t="stock"><span class="ic"><svg class="zbox" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 18 32 30 6 18z" fill="#e0b073"/><path d="M6 18 32 30v28L6 46z" fill="#c98f4c"/><path d="M58 18 32 30v28l26-12z" fill="#a8733b"/><path d="M27.500 8.100 53.500 20.100 49 22.200 23 10.200z" fill="#f0d9ae"/><path d="M49 22.200v9l4.500-2.100v-9z" fill="#e6c992"/><g transform="matrix(1,0.4615,0,1,0,0) translate(19 29.23) scale(0.47) translate(-0.9 4.55)" fill="#1d1a17"><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8"/></g></svg></span>Stock</button>
     <button class="add" data-act="add" aria-label="Add item">＋</button>
     <button class="tab" data-act="tab" data-t="hist"><span class="ic">🕘</span>History</button>
     <button class="tab" data-act="tab" data-t="talk"><span class="ic">💬</span>Chat</button>
@@ -442,7 +442,7 @@ input[type=text]:focus{padding-right:42px}
 const SUPABASE_URL = 'https://mrzjixrrgiwpqgqjnlkz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const APP_NAME = 'BuyMemoZ';
-const BUILD = '2026-12-13.136'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.137'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const GROUPED = false; // true にするとカテゴリ見出し・優先度切替が戻る
@@ -1168,7 +1168,7 @@ let photos = {}, photosAt;
 const picHtml = (name, emoji) => { const u = (picPhotos || photos)[name]; if (u && u.startsWith('data:image/jpeg;base64,')) return `<img src="${u}" alt="">`; const f = PHOTO[name] || PHOTO[kana(name)]; return f ? `<img src="img/${f}.jpg" alt="" loading="lazy">` : emoji; };
 // 絵が決まっていない品物のしるし：カゴの線画（📦 は Stock のしるしなので使わない）
 // Stock のしるし：段ボール。左の側面に黒い Z（絵文字の 📦 をやめて自前の絵にした。端末で絵が変わらない）
-const BOX_SVG = '<svg class="zbox" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 18 32 30 6 18z" fill="#e0b073"/><path d="M6 18 32 30v28L6 46z" fill="#c98f4c"/><path d="M58 18 32 30v28l26-12z" fill="#a8733b"/><path d="M27.500 8.100 53.500 20.100 49 22.200 23 10.200z" fill="#f0d9ae"/><path d="M49 22.200v9l4.500-2.100v-9z" fill="#e6c992"/><g transform="matrix(1,0.4615,0,1,0,0)"><text x="19" y="37" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="19" fill="#1d1a17">Z</text></g></svg>';
+const BOX_SVG = '<svg class="zbox" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 18 32 30 6 18z" fill="#e0b073"/><path d="M6 18 32 30v28L6 46z" fill="#c98f4c"/><path d="M58 18 32 30v28l26-12z" fill="#a8733b"/><path d="M27.500 8.100 53.500 20.100 49 22.200 23 10.200z" fill="#f0d9ae"/><path d="M49 22.200v9l4.500-2.100v-9z" fill="#e6c992"/><g transform="matrix(1,0.4615,0,1,0,0) translate(19 29.23) scale(0.47) translate(-0.9 4.55)" fill="#1d1a17"><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8"/></g></svg>';
 const NOEMO_PLUS = true, NOEMO_Z = false;
 const NOEMO = (() => {   // ホーム画面のアイコン（LOGO_SVG）と同じ形・同じ大きさを、そのまま線だけにしたもの
   const G = '#9d978f', B = '#f3f1ee', W = 6;
