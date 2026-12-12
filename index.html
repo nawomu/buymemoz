@@ -433,7 +433,7 @@ input[type=text]:focus{padding-right:42px}
 const SUPABASE_URL = 'https://mrzjixrrgiwpqgqjnlkz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const APP_NAME = 'BuyMemoZ';
-const BUILD = '2026-12-13.130'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.131'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const GROUPED = false; // true にするとカテゴリ見出し・優先度切替が戻る
@@ -1274,18 +1274,28 @@ function chatUnread(t){
   for (const e of st.events) if (e.kind === 'message' && +e.id > seen && e.actor !== me) n++;
   return n;
 }
+// Stock の赤い丸：残り 0 の品物の数（切れている物）。買って数が増えると消える。残り 1 は数えない（行の赤い数字と Buy で分かる）
+function stockLow(t){
+  const st = stateOf(t); if (!st || !st.stock) return 0;
+  let n = 0; for (const x of st.stock) if (x.qty <= 0) n++;
+  return n;
+}
 function chatBase(t){ if (store.get('kl_chat_' + t) == null) store.set('kl_chat_' + t, String(chatMax(t))); }   // サーバーから初めて読めたとき、今ある分を既読として始める
 function drawBadge(){
   try{
     if (tab === 'talk' && chatTo === 'list' && token && document.visibilityState !== 'hidden') { const m = chatMax(token); if (store.get('kl_chat_' + token) != null && m > (+store.get('kl_chat_' + token) || 0)) store.set('kl_chat_' + token, String(m)); }
-    let n = 0; const ts = getLists().map(l => l.t); if (token && !ts.includes(token)) ts.push(token);
-    for (const t of ts) n += chatUnread(t);
-    const b = document.querySelector('nav .tab[data-t="talk"]'); if (!b) return;
-    let d = b.querySelector('.nbadge');
-    if (!n) { if (d) d.remove(); b.removeAttribute('aria-label'); return; }
-    if (!d) { d = document.createElement('span'); d.className = 'nbadge'; b.querySelector('.ic').appendChild(d); }
-    const tx = n > 9 ? '9+' : String(n); if (d.textContent !== tx) d.textContent = tx;
-    b.setAttribute('aria-label', 'Chat, ' + n + ' new');
+    let n = 0, low = 0; const ts = getLists().map(l => l.t); if (token && !ts.includes(token)) ts.push(token);
+    for (const t of ts) { n += chatUnread(t); low += stockLow(t); }
+    const put = (tabName, k, label) => {
+      const b = document.querySelector('nav .tab[data-t="' + tabName + '"]'); if (!b) return;
+      let d = b.querySelector('.nbadge');
+      if (!k) { if (d) d.remove(); b.removeAttribute('aria-label'); return; }
+      if (!d) { d = document.createElement('span'); d.className = 'nbadge'; b.querySelector('.ic').appendChild(d); }
+      const tx = k > 9 ? '9+' : String(k); if (d.textContent !== tx) d.textContent = tx;
+      b.setAttribute('aria-label', label);
+    };
+    put('talk', n, 'Chat, ' + n + ' new');
+    put('stock', low, 'Stock, ' + low + ' out');
   }catch(e){}
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') drawBadge(); });
@@ -1489,9 +1499,9 @@ function setHtml(){
       <p>The little cart that rolls along under your list.</p></div>
     <div class="card"><h2>Feedback</h2>
       <p>Missing an item or a picture? Something hard to use? Tell us.</p>
-      <textarea id="fb_text" rows="3" maxlength="600" placeholder="Write here"></textarea>
+      <textarea id="fb_text" rows="3" maxlength="150" placeholder="Write here"></textarea>
       <div class="line" style="margin-top:8px"><button class="btn" data-act="fb_send">Send</button></div>
-      <p style="margin-top:6px">Only the text is sent. No name, no group. We can't reply, so please don't write personal details.</p>
+      <p style="margin-top:6px">Up to 150 letters. Only the text is sent. No name, no group. We can't reply, so please don't write personal details.</p>
     </div>
     <div class="card"><h2>Good to know</h2>
       <ul class="gtk"><li>The invite link is the key to a group. Anyone who has it can read and edit.</li><li>History shows the latest 100 entries.</li><li>Stock counts go up to 99.</li><li>When you add an item that has no picture or is not in the built-in list, only its name is counted, to decide which items and pictures to add next. Your group and your name are not sent with it.</li><li>Once a day, opening the app is counted (totals only: phone or computer, app or browser, language). Nothing that identifies you or your device is sent.</li><li>Feedback you send is stored as text only.</li><li>Up to 300 photos per group. Photos are shrunk before saving.</li><li>Private memos (Chat → Only me) stay on this device only.</li><li>No sign-up. To use your groups on another device, use “My devices”.</li></ul><p><a href="terms.html" target="_blank" rel="noopener" style="color:#5fd0c4">Terms &amp; privacy ›</a></p></div>
@@ -2031,7 +2041,7 @@ document.addEventListener('click', async ev => {
   if (a === 'fb_send') {
     const ta = $('fb_text'), v = (ta.value || '').trim(); if (!v) { toast('Write something first'); return; }
     el.disabled = true;
-    try{ const ua = navigator.userAgent || ''; await rpc('send_feedback', {p_token: token, p_body: v.slice(0, 600), p_meta: BUILD + ' ' + (/iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : 'desktop') + ' ' + lang}); ta.value = ''; toast('Thank you. Sent'); }
+    try{ const ua = navigator.userAgent || ''; await rpc('send_feedback', {p_token: token, p_body: v.slice(0, 150), p_meta: BUILD + ' ' + (/iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : 'desktop') + ' ' + lang}); ta.value = ''; toast('Thank you. Sent'); }
     catch(e){ toast(errMsg(e)); }
     el.disabled = false; return;
   }
@@ -2128,7 +2138,7 @@ const JA = {
   'Tap a name to open that group. Tap the circles to show several groups together. Drag ≡ to reorder. Invite opens the name, members, link and QR code of that group. 🗑 removes a group from your devices only. It stays for the other members.':'名前を押すとそのグループが開きます。丸を押すと、いくつかのグループを並べて表示します。≡ をドラッグで並び替え。「招待」で、そのグループの名前・メンバー・リンク・QRコードが開きます。🗑 は自分の端末から外すだけで、ほかのメンバーには残ります。',
   'Reset invite link':'招待リンクを作り直す','Tap again. The old link will stop working':'もう一度押すと、古いリンクは使えなくなります','If the link got out, make a new one. People who joined with the old link need the new link.':'リンクが外に出たら作り直せます。古いリンクで入った人には、新しいリンクが必要です。','New invite link is ready':'新しい招待リンクができました','Invite link was reset':'招待リンクが作り直されました','List not found.':'リストが見つかりません。',
   'Once a day, opening the app is counted (totals only: phone or computer, app or browser, language). Nothing that identifies you or your device is sent.':'1日1回、アプリを開いたことを数えます（合計だけ：スマホかパソコンか、アプリかブラウザか、ことば）。あなたや端末を見分ける情報は送りません。',
-  'Feedback':'要望・感想','Missing an item or a picture? Something hard to use? Tell us.':'足りない品物や絵、使いにくい所があれば教えてください。','Write here':'ここに書く','Only the text is sent. No name, no group. We can\'t reply, so please don\'t write personal details.':'送るのは文だけです。名前やグループは送りません。返事はできないので、個人の情報は書かないでください。','Write something first':'先に何か書いてください','Thank you. Sent':'ありがとうございます。送りました',
+  'Feedback':'要望・感想','Missing an item or a picture? Something hard to use? Tell us.':'足りない品物や絵、使いにくい所があれば教えてください。','Write here':'ここに書く','Up to 150 letters. Only the text is sent. No name, no group. We can\'t reply, so please don\'t write personal details.':'150文字まで。送るのは文だけです。名前やグループは送りません。返事はできないので、個人の情報は書かないでください。','Write something first':'先に何か書いてください','Thank you. Sent':'ありがとうございます。送りました',
   'Feedback you send is stored as text only.':'送った要望は、文だけを保存します。',
   'Close':'閉じる','Close settings':'設定を閉じる','Voice input':'声で入力','Switch group':'グループを切り替え','Clear bought items':'買った物を消す','Add photo':'写真を入れる','Choose a photo':'写真を選ぶ','Send to':'送り先','Back to my groups':'グループへ戻る','Cancel delete':'削除をやめる','Minus 1':'1つ減らす','Plus 1':'1つ増やす','Stock minus 1':'ストックを1つ減らす','Stock plus 1':'ストックを1つ増やす','Last 1':'残り1','Empty':'なし','Stock box':'ストックの箱'
 };
@@ -2138,7 +2148,7 @@ const JA_RE = [
   [/^Photo · (.+)$/, '写真 · $1'], [/^Stock( · .+)$/, 'ストック$1'], [/^Add to Stock( · .+)$/, 'ストックに追加$1'], [/^Updates automatically when opened\. Version: (.+)$/, '開いたときに自動で更新します。バージョン：$1'],
   [/^(.+): add a picture$/, '$1：絵を入れる'], [/^(.+): delete$/, '$1：削除'], [/^(.+): memo and edit$/, '$1：メモと編集'], [/^(.+): add to list$/, '$1：リストに入れる'], [/^(.+): minus 1$/, '$1：1つ減らす'], [/^(.+): plus 1$/, '$1：1つ増やす'],
   [/^(.+): remove from Stock$/, '$1：ストックから外す'], [/^(.+): where to buy$/, '$1：買う場所'], [/^(.+): (\d+) in Stock\. Change$/, '$1：ストック $2。変える'], [/^(.+) is on the list\. Tap to take it off$/, '$1 はリストにあります。押すと外します'],
-  [/^Leave (.+)$/, '$1 を抜ける'], [/^Show (.+) on the List screen$/, '$1 をリストに表示'], [/^Invite to (.+): name, members, link and QR code$/, '$1 に招待：名前・メンバー・リンク・QRコード'], [/^Stock (\d+)$/, 'ストック $1'], [/^Chat, (\d+) new$/, 'チャット、新着 $1']
+  [/^Leave (.+)$/, '$1 を抜ける'], [/^Show (.+) on the List screen$/, '$1 をリストに表示'], [/^Invite to (.+): name, members, link and QR code$/, '$1 に招待：名前・メンバー・リンク・QRコード'], [/^Stock (\d+)$/, 'ストック $1'], [/^Chat, (\d+) new$/, 'チャット、新着 $1'], [/^Stock, (\d+) out$/, 'ストック、切れている物 $1']
 ];
 let lang = store.get('kl_lang') === 'ja' ? 'ja' : 'en';
 function tr(s){
