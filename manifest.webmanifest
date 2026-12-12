@@ -1,11 +1,30 @@
 {
   "name": "BuyMemoZ",
   "short_name": "BuyMemoZ",
+  "description": "A shared shopping memo with simple stock counts for your family or group.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "lang": "en",
+  "categories": [
+    "shopping",
+    "lifestyle",
+    "productivity"
+  ],
   "background_color": "#171615",
   "theme_color": "#171615",
   "icons": [
-    { "src": "icon-180.png?v=8", "sizes": "180x180", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "icon-180.png?v=8",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

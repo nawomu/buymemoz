@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#171615">
 <meta name="application-name" content="BuyMemoZ">
 <link rel="manifest" href="manifest.webmanifest">
+<script>if(new URLSearchParams(location.search).has("solo")){document.querySelector("link[rel=manifest]").href="manifest-solo.webmanifest";document.querySelector("meta[name=apple-mobile-web-app-title]").content="BuyMemoZ Solo";document.documentElement.classList.add("solo");}</script>
 <link rel="apple-touch-icon" href="icon-180.png?v=8">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=8">
 <link rel="alternate icon" type="image/png" sizes="64x64" href="favicon-64.png?v=8">
@@ -108,6 +109,7 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:c
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 10px calc(env(safe-area-inset-bottom) + 6px)}
 nav .in{max-width:640px;height:56px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:center}
 nav button.tab{width:100%;padding:6px 0;font-size:12px;color:var(--sub)}
+html.solo #title{visibility:hidden;pointer-events:none}html.solo .ev.buy .who > span:first-child{visibility:hidden}html.solo .olang{display:none}
 nav button.tab .ic{display:block;font-size:22px}
 .zbox{width:1.15em;height:1.15em;vertical-align:-0.22em;display:inline-block}nav .ic .zbox{width:27px;height:27px;display:block;vertical-align:0}.sbox .bx .zbox{width:1.2em;height:1.2em;display:block}
 nav button.tab .ic{position:relative;width:max-content;margin:0 auto}
@@ -441,8 +443,11 @@ input[type=text]:focus{padding-right:42px}
 'use strict';
 const SUPABASE_URL = 'https://mrzjixrrgiwpqgqjnlkz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
-const APP_NAME = 'BuyMemoZ';
-const BUILD = '2026-12-13.138'; // 更新のたびに変える（自動更新の判定に使う）
+// 一人用（Solo）：同じ中身のまま、見せ方だけ変える。?solo=1 で開く。チャット・グループ・招待・名前を隠す。データの作りは同じなので、あとで家族と共有する版に切り替えられる
+const SOLO = new URLSearchParams(location.search).has('solo');
+const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
+if (SOLO) { document.title = APP_NAME; }
+const BUILD = '2026-12-13.139'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const GROUPED = false; // true にするとカテゴリ見出し・優先度切替が戻る
@@ -674,7 +679,8 @@ const PCODE_RE = /^[2-9A-HJ-NP-Z]{16}$/;
 function pid(){ const c = store.get('kl_pid') || ''; return PCODE_RE.test(c) ? c : null; }
 function jset(k){ try{ const a = JSON.parse(store.get(k) || '[]'); return new Set(Array.isArray(a) ? a : []); }catch(e){ return new Set(); } }
 function readPcode(v){ const m = String(v||'').match(/[?&#]p=([0-9A-Za-z-]{16,24})/); const c = (m ? m[1] : '').toUpperCase().replace(/[^0-9A-Z]/g,''); return PCODE_RE.test(c) ? c : null; }
-function deviceUrl(){ const u = new URL(location.href); u.search=''; u.hash=''; u.searchParams.set('p', pid()||''); return u.toString(); }
+function deviceUrl(){ const u = new URL(location.href); u.search=''; u.hash=''; if (SOLO) u.searchParams.set('solo', '1'); u.searchParams.set('p', pid()||''); return u.toString(); }
+function sharedUrl(){ const u = new URL(location.href); u.search=''; u.hash=''; if (token) u.searchParams.set('t', token); return u.toString(); }   // 同じリストを、家族と共有する版で開く
 let syncing = false, syncedAt = 0;
 async function syncProfile(force){
   if (syncing || !sb) return null;
@@ -789,7 +795,7 @@ function inviteBtns(t){
   const mail = 'mailto:?subject=' + encodeURIComponent(APP_NAME + ': join my shopping group') + '&body=' + encodeURIComponent('Open this link to join our shopping group:\n' + inviteUrl(t));
   return `<div class="line"><button class="btn" data-act="s_copy" data-t="${t||token}" style="flex:1">Copy link</button>${navigator.share?`<button class="btn ghost" data-act="s_share" data-t="${t||token}" style="flex:1">Share</button>`:''}<a class="btn ghost" href="${esc(mail)}" style="flex:1;text-align:center;text-decoration:none">Email</a></div>`;
 }
-function appUrl(){ const u = new URL(location.href); u.search=''; u.hash=''; return u.toString(); }   // アプリそのもののリンク（リストの鍵は入れない）
+function appUrl(){ const u = new URL(location.href); u.search=''; u.hash=''; if (SOLO) u.searchParams.set('solo', '1'); return u.toString(); }   // アプリそのもののリンク（リストの鍵は入れない）
 function inviteUrl(t){ const u = new URL(location.href); u.search=''; u.hash=''; u.searchParams.set('t', t || token); return u.toString(); }
 
 /* ---------- 管理用：品物と絵の一覧（?admin=1）。読むだけで、何も書き換えない。秘密の情報は出さない ---------- */
@@ -840,7 +846,7 @@ function adminPage(){
       <h3>要望・感想（新しい順、100件まで）</h3>${table(['日時', '内容', '環境'], (d.feedback || []).map(x => [dt(x.at), `<span style="white-space:pre-wrap;display:block;min-width:240px;max-width:560px">${esc(x.body)}</span>`, esc(x.meta)]))}
       <h3>合言葉を変える</h3><div class="bar" style="position:static"><input type="password" id="adm_o" placeholder="今の合言葉" autocomplete="current-password"><input type="password" id="adm_n1" placeholder="新しい合言葉（10文字以上）" autocomplete="new-password"><input type="password" id="adm_n2" placeholder="もう一度" autocomplete="new-password"><button id="adm_chg">変える</button></div><p class="sub" id="adm_cmsg"></p>`;
   };
-  const LIMN = {items: '1グループのリストの品物', stock: '1グループのストックの品物', msgs_10m: '1グループの10分間のメッセージ', msgs_day: '1グループの1日のメッセージ', burst: '10分間の書き込みぜんぶ（品物・ストックの＋−・購入・写真・メッセージ。超えたら自動で停止）'};
+  const LIMN = {items: '1グループのリストの品物', stock: '1グループのストックの品物', items_plus: 'plus のグループのリストの品物', stock_plus: 'plus のグループのストックの品物', msgs_10m: '1グループの10分間のメッセージ', msgs_day: '1グループの1日のメッセージ', burst: '10分間の書き込みぜんぶ（品物・ストックの＋−・購入・写真・メッセージ。超えたら自動で停止）'};
   const watch = async () => { const el = $('adm_watch'); if (!el) return;
     try{ const w = await rpc('admin_watch', {p_key: key}); if (!w || w.denied || w.locked) { el.innerHTML = '<p class="sub">見張りを読み込めませんでした。</p>'; return; }
       const btn = (id, on) => `<button data-blk="${esc(id)}" data-on="${on ? 1 : 0}" style="padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12px">${on ? '止める' : '戻す'}</button>`;
@@ -853,11 +859,13 @@ function adminPage(){
         <h3>止めているグループ</h3>${table(['グループ名', '止めた日時', '理由', '品物', 'ストック', ''], (w.blocked || []).map(x => [esc(x.name), dt(x.blocked_at), esc(x.blocked_why || ''), x.items, x.stock, btn(x.id, false)]))}
         <h3>書き込みが多かったグループ（この24時間、10分あたり）</h3>${table(['グループ名', '時刻', '書き込み', '状態', ''], (w.busy || []).map(x => [esc(x.name), dt(x.bucket), x.n, x.blocked ? '停止中' : '', x.blocked ? '' : btn(x.id, true)]))}
         <h3>品物が多いグループ</h3>${table(['グループ名', '品物', '状態', ''], (w.big || []).map(x => [esc(x.name), x.items, x.blocked ? '停止中' : '', x.blocked ? '' : btn(x.id, true)]))}`;
+      try{ const pl = await rpc('admin_plans', {p_key: key}); if (pl && pl.rows) el.insertAdjacentHTML('beforeend', `<h3>プラン（有料版の下ごしらえ。支払いの仕組みはまだ無く、ここで手で切り替えるだけ）</h3>${table(['グループ名', 'プラン', '品物', 'ストック', ''], pl.rows.map(x => [esc(x.name), x.plan === 'plus' ? '<b style="color:var(--accent)">plus</b>' : 'free', x.items, x.stock, `<button data-plan="${esc(x.id)}" data-to="${x.plan === 'plus' ? 'free' : 'plus'}" style="padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12px">${x.plan === 'plus' ? 'free に戻す' : 'plus にする'}</button>`]))}<p class="sub">plus は品物・ストックの上限が大きい（上の「上限」の表の plus の行）。</p>`); }catch(e){}
     }catch(e){ el.innerHTML = '<p class="sub">見張りを読み込めませんでした。</p>'; } };
   let key = '';
   const load = async () => { try{ const d = await rpc('admin_stats', {p_key: key}); if (!d || d.denied) throw new Error('admin_denied'); if (d.locked) throw new Error('admin_locked'); show(d); watch(); }catch(e){ key = ''; form(false, msg(e)); } };
   num.addEventListener('click', async ev => {
-    const bt = ev.target.closest('[data-blk],[data-limset]');
+    const bt = ev.target.closest('[data-blk],[data-limset],[data-plan]');
+    if (bt && bt.dataset.plan) { bt.disabled = true; try{ await rpc('admin_set_plan', {p_key: key, p_id: bt.dataset.plan, p_plan: bt.dataset.to}); }catch(e){} watch(); return; }
     if (bt && bt.dataset.blk) { bt.disabled = true; try{ await rpc('admin_block', {p_key: key, p_id: bt.dataset.blk, p_on: bt.dataset.on === '1'}); }catch(e){} watch(); return; }
     if (bt && bt.dataset.limset) { const k = bt.dataset.limset, v = parseInt((document.querySelector('[data-lim="' + k + '"]') || {}).value, 10);
       let r = null; try{ r = await rpc('admin_set_limit', {p_key: key, p_k: k, p_v: v}); }catch(e){}
@@ -893,6 +901,7 @@ function adminPage(){
 }
 function boot(){
   if (new URLSearchParams(location.search).has('admin')) { adminPage(); return; }
+  if (SOLO) { const b = document.querySelector('nav .tab[data-t="talk"]'); if (b) { b.dataset.t = 'set'; b.innerHTML = '<span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:1px auto 2px"><circle cx="12" cy="12" r="3.200"/><path d="M19.400 13.500a7.600 7.600 0 0 0 0-3l2-1.500-2-3.500-2.400 1a7.600 7.600 0 0 0-2.600-1.500L14 2.500h-4l-.400 2.500a7.600 7.600 0 0 0-2.600 1.500l-2.400-1-2 3.500 2 1.500a7.600 7.600 0 0 0 0 3l-2 1.500 2 3.500 2.400-1a7.600 7.600 0 0 0 2.600 1.500l.400 2.500h4l.400-2.500a7.600 7.600 0 0 0 2.600-1.500l2.400 1 2-3.500z"/></svg></span>Settings'; } const g = $('gear'); if (g) g.style.display = 'none'; }
   if (!window.supabase) { document.body.innerHTML = '<p style="padding:24px">Could not load. Check your connection and reopen.</p>'; return; }
   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}});
   me = (store.get('kl_name') || '').slice(0,20);
@@ -912,7 +921,24 @@ function boot(){
   if (token && me) start(); else onboard();
 }
 
+// 一人用の始まり：何も聞かずに、自分用のリストを1つ作って始める
+let soloBusy = false;
+async function soloStart(){
+  if (soloBusy) return; soloBusy = true;
+  $('app').classList.add('hide'); const o = $('onb'); o.classList.remove('hide');
+  o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1><p class="lead">Getting your list ready…</p>`;
+  try{
+    if (!me) { me = 'Me'; store.set('kl_name', me); }
+    if (!token) { const ls = getLists(); if (ls.length) token = ls[0].t; else { token = await rpc('create_household', {p_name: 'My list'}); rememberList(token, 'My list'); } }
+    else await rpc('get_state', {p_token: token});
+    start();
+  }catch(e){
+    if (String(e.message||'').includes('invalid_token')) { token = null; store.del('kl_token'); putTokenInUrl(); soloBusy = false; return soloStart(); }
+    o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1><p class="lead">${esc(errMsg(e))}</p><button class="btn" data-act="o_solo" style="width:100%">Try again</button>`;
+  }finally{ soloBusy = false; }
+}
 function onboard(msg){
+  if (SOLO) { soloStart(); return; }
   $('app').classList.add('hide');
   const o = $('onb'); o.classList.remove('hide');
   const nameField = `<div class="f"><label for="o_me">Your name (e.g. Dad, Mom)</label><input type="text" id="o_me" maxlength="20" value="${esc(me)}" autocomplete="off"></div>`;
@@ -961,6 +987,7 @@ async function knownNames(t){
   }catch(e){}
 }
 async function onbAct(a, btn){
+  if (a==='o_solo'){ soloStart(); return; }
   if (a==='o_lang'){ setLang(btn.dataset.l2); return; }
   if (a==='o_pick'){ $('o_me').value = btn.dataset.n; a = 'o_join'; }
   const nm = ($('o_me') ? $('o_me').value : '').trim().slice(0,20);
@@ -1527,11 +1554,13 @@ function stockRows(q, multi){
   return h;
 }
 function setHtml(){
-  return `<h3 class="grp">Groups</h3>
+  return `${SOLO ? `<h3 class="grp">Share</h3>
+    <div class="card"><h2>Share with family</h2><a class="btn ghost" href="${esc(sharedUrl())}" style="display:block;text-align:center;text-decoration:none">Open the shared version</a>
+      <p>This is the simple version for one person. The shared version adds groups, invites and chat. Your list and stock stay as they are.</p></div>` : `<h3 class="grp">Groups</h3>
     <div class="card"><h2>My groups</h2><button class="btn ghost" data-act="lists">Open my groups</button>
-      <p>Rename, invite, see members, reorder, add or remove groups.</p></div>
+      <p>Rename, invite, see members, reorder, add or remove groups.</p></div>`}
     <h3 class="grp">You</h3>
-    <div class="card"><h2>Your name</h2><div class="line"><input type="text" id="s_me" maxlength="20" value="${esc(me)}" autocomplete="off"><button class="btn" data-act="s_name">Save</button></div>
+    <div class="card${SOLO ? ' hide' : ''}"><h2>Your name</h2><div class="line"><input type="text" id="s_me" maxlength="20" value="${esc(me)}" autocomplete="off"><button class="btn" data-act="s_name">Save</button></div>
       <p>Shown on purchases and messages.</p></div>
     <div class="card" id="s_dev"><h2>My devices</h2>
       <p style="margin-top:0">Use all your groups on your phone and computer. Scan this with your other device, or open the link there.</p>
@@ -2202,6 +2231,7 @@ const JA = {
   'Feedback':'要望・感想','Missing an item or a picture? Something hard to use? Tell us.':'足りない品物や絵、使いにくい所があれば教えてください。','Write here':'ここに書く','Up to 500 letters, twice a day. Only the text is sent. No name, no group. We can\'t reply, so please don\'t write personal details.':'500文字まで、1日2回まで。送るのは文だけです。名前やグループは送りません。返事はできないので、個人の情報は書かないでください。','Write something first':'先に何か書いてください','Thank you. Sent':'ありがとうございます。送りました',
   'Feedback you send is stored as text only.':'送った要望は、文だけを保存します。',
   'Edit':'編集','Tap a name to rename it and see its members. Drag ≡ to reorder. 🗑 removes a group from your devices only. It stays for the other members.':'名前を押すと、名前の変更とメンバーが開きます。≡ をドラッグで並び替え。🗑 は自分の端末から外すだけで、ほかのメンバーには残ります。','Tap a name to rename it and see its members. 🗑 removes a group from your devices only. It stays for the other members.':'名前を押すと、名前の変更とメンバーが開きます。🗑 は自分の端末から外すだけで、ほかのメンバーには残ります。','Tap a name to open that group. Tap the circles to show several groups together. Invite shows the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前を押すとそのグループが開きます。丸を押すと、いくつかのグループを並べて表示します。「招待」で、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Invite shows the link and QR code of that group. Edit is for renaming, reordering and removing.':'「招待」で、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。',
+  'Share with family':'家族と共有する','Open the shared version':'共有する版を開く','This is the simple version for one person. The shared version adds groups, invites and chat. Your list and stock stay as they are.':'これは一人用のシンプル版です。共有する版では、グループ・招待・チャットが使えます。リストとストックはそのまま引き継がれます。','Getting your list ready…':'リストを用意しています…','Try again':'もう一度','Share':'共有',
   'Close':'閉じる','Close settings':'設定を閉じる','Voice input':'声で入力','Switch group':'グループを切り替え','Clear bought items':'買った物を消す','Add photo':'写真を入れる','Choose a photo':'写真を選ぶ','Send to':'送り先','Back to my groups':'グループへ戻る','Cancel delete':'削除をやめる','Minus 1':'1つ減らす','Plus 1':'1つ増やす','Stock minus 1':'ストックを1つ減らす','Stock plus 1':'ストックを1つ増やす','Last 1':'残り1','Empty':'なし','Stock box':'ストックの箱'
 };
 const JA_RE = [
