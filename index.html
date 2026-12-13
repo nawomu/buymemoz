@@ -479,7 +479,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.145'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.146'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -855,7 +855,7 @@ function adminPage(){
     .admc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:14px 0}.admc button{display:block;text-align:left;vertical-align:top;height:100%;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;color:var(--ink)}.admc b{display:block;font-size:16px;margin-bottom:4px}.admc span{display:block;font-size:12.5px;line-height:1.5;color:var(--sub)}
     .admbox{background:var(--card);border:1px solid var(--accent);border-radius:14px;padding:12px 14px;margin:10px 0}
   </style><div class="adm">
-    <header class="admh"><b>${APP_NAME} 管理</b><div id="adm_nav" role="navigation">${[['home','ホーム'],['num','分析（数字）'],['watch','管理（上限・停止）'],['cat','品物と絵'],['docs','資料（仕様・構想・競合）']].map(([k, t]) => `<button data-pg="${k}">${t}</button>`).join('')}</div><a href="./" target="_blank" rel="noopener">アプリを開く ↗</a><a href="./?solo=1" target="_blank" rel="noopener">Solo ↗</a></header>
+    <header class="admh"><b>${APP_NAME} 管理</b><div id="adm_nav" role="navigation">${[['home','ホーム'],['num','分析（数字）'],['watch','管理（上限・停止）'],['cat','品物と絵'],['docs','資料（仕様・構想・競合）']].map(([k, t]) => `<button data-pg="${k}">${t}</button>`).join('')}</div><a href="./" target="_blank" rel="noopener">アプリを開く ↗</a><a href="./?solo=1" target="_blank" rel="noopener">Solo ↗</a><a href="./?colors=1" target="_blank" rel="noopener">色を試す ↗</a></header>
     <section data-pg="home"><h1>ホーム</h1><p class="sub">ビルド ${BUILD} ・ 品物 ${all.length} ・ 絵あり ${withP} ・ 絵なし ${all.length - withP} ・ 画像ファイル ${files.size} 枚</p>
       <div id="adm_login"><p class="sub">読み込み中…</p></div><div id="adm_home"></div>
       <div class="admc">${[['num','分析（数字）','グループとアカウントの数、日ごとの動き、どこから来たか、一覧に無かった品物、要望。合言葉が要ります。'],['watch','管理（上限・停止）','使われ方の分布、上限の変更、グループの停止、プラン、合言葉の変更。合言葉が要ります。'],['cat','品物と絵','組み込みの品物 ' + all.length + ' 品と、絵のある・なしの一覧。合言葉なしで見られます。'],['docs','資料（仕様・構想・競合）','今の仕様と構造、これからの構想と予定、競合の分析、記録。合言葉が要ります。']].map(([k, t, d]) => `<button data-pg="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div></section>
@@ -2359,7 +2359,7 @@ function tr(s){
   for (const [re, to] of JA_RE) if (re.test(k)) return s.replace(k, k.replace(re, (...m) => to.replace(/\$(\d)/g, (_, d) => m[+d] || '')));
   return s;
 }
-const TR_SKIP = '.nm,.lnm,.sknm,.memo,.bub,.ltag,#toastUser,script,style,input,textarea';   // 利用者が入れた文字の場所
+const TR_SKIP = '.nm,.lnm,.sknm,.memo,.bub,.ltag,#toastUser,#trybox,script,style,input,textarea';   // 利用者が入れた文字の場所
 function trEl(root){
   if (lang !== 'ja' || !root) return;
   if (root.nodeType === 3) { const p = root.parentElement; if (p && !p.closest(TR_SKIP)) { const v = tr(root.nodeValue); if (v !== root.nodeValue) root.nodeValue = v; } return; }
@@ -2376,6 +2376,51 @@ function applyTheme(){ const t = themeMode(), l = t === 'light' || (t === 'auto'
   document.documentElement.classList.toggle('light', !!l); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = l ? '#f5f3f0' : '#171615'; }
 function setTheme(t){ store.set('kl_theme', t === 'light' || t === 'dark' ? t : 'auto'); applyTheme(); }
 try{ matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme); }catch(e){}
+
+/* ---------- 色を試すページ（?colors=1）：見本から選ぶと、本物の画面の色がその場で変わる。保存はしない（この画面を閉じると元に戻る） ---------- */
+(function(){
+  if (!new URLSearchParams(location.search).has('colors')) return;
+  const PAL = [   // [名前, 黒い画面での色, 白い画面での色]
+    ['オレンジ（今の共有版）', '#ee6c35', '#e25a20'], ['コーラル', '#ff9a85', '#e0604a'], ['パステルピンク', '#f4a6b8', '#d9708a'], ['ローズベージュ', '#e6b8a2', '#b97a5c'], ['クリーム', '#f0d48a', '#b98a1e'],
+    ['若草', '#b9dd8a', '#6f9a2e'], ['ミント', '#8ed9c0', '#2a9d78'], ['淡い青緑', '#7fd3d0', '#1f8f88'], ['水色', '#8fd0f5', '#2f93cf'], ['水色とブルーグレーの間・明るめ', '#a6c8e4', '#5e98c2'], ['水色とブルーグレーの間', '#8fbfe0', '#4a8fbf'],
+    ['ブルーグレー（今の Solo）', '#9fb4c8', '#5b7791'], ['ラベンダー', '#b9aef0', '#7a68d6'], ['ライラック', '#d7a9e3', '#a35fb8'], ['グレー', '#b8b4ae', '#6d665f']];
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), hex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+  const mix = (a, b, t) => hex(rgb(a).map((v, i) => v * t + rgb(b)[i] * (1 - t))), lum = h => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+  const S = {i: -1, c: '', all: true}; try{ Object.assign(S, JSON.parse(sessionStorage.getItem('kl_try') || '{}')); }catch(e){}
+  const st = document.head.appendChild(document.createElement('style'));
+  const isL = () => document.documentElement.classList.contains('light');
+  const cur = () => S.i >= 0 && PAL[S.i] ? PAL[S.i][isL() ? 2 : 1] : S.c;
+  const apply = () => { const c = cur(); try{ sessionStorage.setItem('kl_try', JSON.stringify(S)); }catch(e){}
+    if (!/^#[0-9a-f]{6}$/i.test(c || '')) { st.textContent = ''; draw(); return; }
+    const L = isL(), ink = lum(c) > .42 ? '#1f1c19' : '#ffffff', soft = mix(c, L ? '#ffffff' : '#171615', L ? .16 : .22), v = `--accent:${c}!important;--accent-ink:${ink}!important;--soft:${soft}!important`;
+    st.textContent = `html{${v}}${S.all ? `#app,#sheet,#app nav{${v}}` : `#app nav{${v}}`}
+      #bought{background:${c}!important;border-color:${mix(c, '#ffffff', .6)}!important;color:${ink}!important;box-shadow:0 5px 16px ${c}66,0 2px 6px rgba(0,0,0,.3)!important}#bought b{color:${ink}!important}
+      #main .card h2{border-left-color:${c}!important}svg.cart [fill="#EE6C35"],svg.cart [fill="#7F97AD"]{fill:${c}}svg.cart [stroke="#EE6C35"],svg.cart [stroke="#7F97AD"]{stroke:${c}}`;
+    draw(); };
+  const box = document.createElement('div'); box.id = 'trybox';
+  const css = document.head.appendChild(document.createElement('style'));
+  css.textContent = `#trybox{position:fixed;z-index:95;left:10px;top:10px;width:262px;max-height:calc(100vh - 20px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+    #trybox b.tt{display:block;font-size:15px;margin-bottom:6px}#trybox .sws{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}#trybox .sw{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:11.5px;line-height:1.25;text-align:left}
+    #trybox .sw i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(128,128,128,.4)}#trybox .sw.on{border:2px solid var(--ink);padding:4px 5px}#trybox .rw{display:flex;gap:6px;margin:6px 0;align-items:center;flex-wrap:wrap}
+    #trybox .rw button,#trybox .rw a{flex:1;padding:6px 8px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12px;text-align:center;text-decoration:none;white-space:nowrap}#trybox .rw button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+    #trybox code{user-select:all;-webkit-user-select:all;font-size:12px}#trybox p{margin:6px 0 0;color:var(--sub);font-size:11.5px;line-height:1.5}#trytg{display:none}
+    @media (max-width:1220px){#trybox{left:8px;right:8px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 86px);width:auto;max-height:52vh}#trybox.shut{display:none}#trytg{display:block;position:fixed;z-index:96;left:12px;bottom:calc(env(safe-area-inset-bottom) + 96px);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.35)}#trybox:not(.shut) ~ #trytg{bottom:calc(env(safe-area-inset-bottom) + 86px + 52vh + 8px)}}`;
+  const solo = new URLSearchParams(location.search).has('solo');
+  function draw(){ const L = isL(), c = cur(), u = s => { const x = new URL(location.href); if (s) x.searchParams.set('solo', '1'); else x.searchParams.delete('solo'); return x.toString(); };
+    box.innerHTML = `<b class="tt">🎨 色を試す</b><div class="rw"><button data-tm="dark" class="${L ? '' : 'on'}">黒い画面</button><button data-tm="light" class="${L ? 'on' : ''}">白い画面</button></div>
+      <div class="rw"><a href="${esc(u(false))}" style="${solo ? '' : 'background:var(--ink);color:var(--bg)'}">共有版</a><a href="${esc(u(true))}" style="${solo ? 'background:var(--ink);color:var(--bg)' : ''}">Solo</a></div>
+      <div class="sws">${PAL.map((p, i) => `<button class="sw${S.i === i ? ' on' : ''}" data-sw="${i}"><i style="background:${p[L ? 2 : 1]}"></i>${p[0]}</button>`).join('')}</div>
+      <div class="rw"><label style="display:flex;align-items:center;gap:6px;flex:1">好きな色 <input type="color" id="try_c" value="${/^#[0-9a-f]{6}$/i.test(c || '') ? c : '#8fbfe0'}" style="width:44px;height:30px;padding:0;border:0;background:none"></label><button data-sw="-2">元に戻す</button></div>
+      <label style="display:flex;align-items:center;gap:6px;margin:4px 0"><input type="checkbox" id="try_all" ${S.all ? 'checked' : ''} style="width:auto"> Stock・History・Chat も同じ色にする</label>
+      <p>今の色：<code>${c ? esc((S.i >= 0 ? PAL[S.i][0] + ' ' : '') + c) : '元のまま'}</code><br>ここで選んだ色は保存されません。気に入った色の名前か記号を Claude に伝えてください。下のメニューで他の画面も見られます。</p>`; }
+  box.addEventListener('click', ev => { const b = ev.target.closest('[data-sw],[data-tm]'); if (!b) return;
+    if (b.dataset.tm) { document.documentElement.classList.toggle('light', b.dataset.tm === 'light'); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = b.dataset.tm === 'light' ? '#f5f3f0' : '#171615'; apply(); return; }
+    const i = +b.dataset.sw; if (i === -2) { S.i = -1; S.c = ''; } else { S.i = i; S.c = ''; } apply(); });
+  box.addEventListener('input', ev => { if (ev.target.id === 'try_c') { S.i = -1; S.c = ev.target.value; const c = S.c; apply(); const el = document.getElementById('try_c'); if (el) el.value = c; } if (ev.target.id === 'try_all') { S.all = ev.target.checked; apply(); } });
+  const tg = document.createElement('button'); tg.id = 'trytg'; tg.textContent = '🎨'; tg.setAttribute('aria-label', '色を試す'); tg.onclick = () => box.classList.toggle('shut');
+  const mount = () => { document.body.appendChild(box); document.body.appendChild(tg); apply(); };
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+})();
 function setLang(l){ store.set('kl_lang', l === 'ja' ? 'ja' : 'en'); location.reload(); }   // 英語に戻すときは元の文が要るので、読み込み直す
 if (lang === 'ja') {
   document.documentElement.lang = 'ja';
