@@ -390,15 +390,18 @@ html.solo #main .card h2{border-left-color:#9fb4c8}html.light.solo #main .card h
 @keyframes m-puff{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:.96}60%{opacity:.9;transform:translate(calc(var(--x)*.85),calc(var(--y)*.85)) scale(calc(var(--s)*.9))}100%{opacity:0;transform:translate(var(--x),calc(var(--y) - 10px)) scale(var(--s))}}
 @keyframes wspin{to{transform:rotate(360deg)}}
 #party{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
-#party svg{position:absolute;width:220px;height:220px;margin:-110px 0 0 -110px;overflow:visible;animation:ck-out 3.5s ease-in forwards}
-#party .ck-g{animation:ck-grow 1.6s ease-in-out both}
+#party svg{position:absolute;width:220px;height:220px;margin:-110px 0 0 -110px;overflow:visible}
+#party .ck-g{animation:ck-grow 2s ease-in-out both}
+#party .ck-w{animation:ck-bye .34s 3.3s ease-in forwards}
+#party .ck-t{position:absolute;transform:translate(-50%,-50%);padding:13px 26px;border-radius:999px;background:#fff;color:var(--pc);font-size:22px;font-weight:800;white-space:nowrap;box-shadow:0 6px 22px rgba(0,0,0,.22);opacity:0;animation:ck-txt 1.5s 3.45s both}
 #party .ck-d{fill:#fff}
-#party .ck-b{transform-box:fill-box;transform-origin:50% 50%;animation:ck-pin .4s 2.3s cubic-bezier(.3,1.6,.5,1) both}
-#party .ck-z{transform-box:fill-box;transform-origin:50% 50%;animation:ck-zout .28s 1.5s ease-in forwards}
-#party .ck-c{fill:none;stroke:#fff;stroke-width:9.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:56;stroke-dashoffset:56;animation:ck-draw .55s 1.75s cubic-bezier(.45,0,.3,1) forwards}
+#party .ck-b{transform-box:fill-box;transform-origin:50% 50%;animation:ck-pin .4s 2.8s cubic-bezier(.3,1.6,.5,1) both}
+#party .ck-z{transform-box:fill-box;transform-origin:50% 50%;animation:ck-zout .28s 2s ease-in forwards}
+#party .ck-c{fill:none;stroke:#fff;stroke-width:9.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:56;stroke-dashoffset:56;animation:ck-draw .55s 2.25s cubic-bezier(.45,0,.3,1) forwards}
 #party .ck-s{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:ck-star .7s var(--d) ease-out both}
-@keyframes ck-out{0%,88%{opacity:1}100%{opacity:0}}
-@keyframes ck-grow{0%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - 0px)) rotate(0deg) scale(calc(var(--s0)*1))}3%{transform:translate(calc(var(--sx)*1 + -1.5px),calc(var(--sy)*1 - 0px)) rotate(-7deg) scale(calc(var(--s0)*1.04))}6%{transform:translate(calc(var(--sx)*1 + 1.5px),calc(var(--sy)*1 - 0px)) rotate(7deg) scale(calc(var(--s0)*1.04))}9%{transform:translate(calc(var(--sx)*1 + -1.5px),calc(var(--sy)*1 - 0px)) rotate(-7deg) scale(calc(var(--s0)*1.04))}12%{transform:translate(calc(var(--sx)*1 + 1.5px),calc(var(--sy)*1 - 0px)) rotate(7deg) scale(calc(var(--s0)*1.04))}15%{transform:translate(calc(var(--sx)*1 + -1px),calc(var(--sy)*1 - 0px)) rotate(-5deg) scale(calc(var(--s0)*1.04))}18%{transform:translate(calc(var(--sx)*1 + 1px),calc(var(--sy)*1 - 0px)) rotate(5deg) scale(calc(var(--s0)*1.04))}21%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - 0px)) rotate(0deg) scale(calc(var(--s0)*1))}26%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - -2px)) rotate(0deg) scale(calc(var(--s0)*0.84))}35%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - 30px)) rotate(0deg) scale(calc(var(--s0)*1.12))}44%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - 0px)) rotate(0deg) scale(calc(var(--s0)*1))}47%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - -1.5px)) rotate(0deg) scale(calc(var(--s0)*0.9))}51%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - 0px)) rotate(0deg) scale(calc(var(--s0)*1))}56%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - 0px)) rotate(0deg) scale(calc(var(--s0)*1))}80%{transform:translate(calc(var(--sx)*0 + 0px),calc(var(--sy)*0 - 0px)) rotate(0deg) scale(1.14)}89%{transform:translate(calc(var(--sx)*0 + 0px),calc(var(--sy)*0 - 0px)) rotate(0deg) scale(0.95)}95%{transform:translate(calc(var(--sx)*0 + 0px),calc(var(--sy)*0 - 0px)) rotate(0deg) scale(1.02)}100%{transform:translate(calc(var(--sx)*0 + 0px),calc(var(--sy)*0 - 0px)) rotate(0deg) scale(1)}}
+@keyframes ck-bye{0%{transform:scale(1);opacity:1}35%{transform:scale(1.07);opacity:1}100%{transform:scale(.2);opacity:0}}
+@keyframes ck-txt{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}24%{transform:translate(-50%,-50%) scale(.97)}32%,80%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,calc(-50% - 10px)) scale(1)}}
+@keyframes ck-grow{0%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - 0px)) rotate(0deg) scale(calc(var(--s0)*1))}3%{transform:translate(calc(var(--sx)*1 + -1.5px),calc(var(--sy)*1 - 0px)) rotate(-7deg) scale(calc(var(--s0)*1.04))}5%{transform:translate(calc(var(--sx)*1 + 1.5px),calc(var(--sy)*1 - 0px)) rotate(7deg) scale(calc(var(--s0)*1.04))}7%{transform:translate(calc(var(--sx)*1 + -1.5px),calc(var(--sy)*1 - 0px)) rotate(-7deg) scale(calc(var(--s0)*1.04))}9%{transform:translate(calc(var(--sx)*1 + 1.5px),calc(var(--sy)*1 - 0px)) rotate(7deg) scale(calc(var(--s0)*1.04))}11%{transform:translate(calc(var(--sx)*1 + -1px),calc(var(--sy)*1 - 0px)) rotate(-5deg) scale(calc(var(--s0)*1.04))}13%{transform:translate(calc(var(--sx)*1 + 1px),calc(var(--sy)*1 - 0px)) rotate(5deg) scale(calc(var(--s0)*1.04))}15%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - 0px)) rotate(0deg) scale(calc(var(--s0)*1))}19%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - -2px)) rotate(0deg) scale(calc(var(--s0)*0.84))}26%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - 30px)) rotate(0deg) scale(calc(var(--s0)*1.12))}33%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - 0px)) rotate(0deg) scale(calc(var(--s0)*1))}36%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - -1.5px)) rotate(0deg) scale(calc(var(--s0)*0.9))}39%{transform:translate(calc(var(--sx)*1 + 0px),calc(var(--sy)*1 - 0px)) rotate(0deg) scale(calc(var(--s0)*1))}43%{transform:translate(calc(var(--sx)*0.963 + 0px),calc(var(--sy)*0.963 - 21.3px)) rotate(-2.8deg) scale(calc(var(--s0)*1.18))}46%{transform:translate(calc(var(--sx)*0.865 + 0px),calc(var(--sy)*0.865 - 39.8px)) rotate(-5.3deg) scale(calc(var(--s0)*1.37))}49%{transform:translate(calc(var(--sx)*0.723 + 0px),calc(var(--sy)*0.723 - 53.1px)) rotate(-7.1deg) scale(calc(var(--s0)*1.55))}52%{transform:translate(calc(var(--sx)*0.558 + 0px),calc(var(--sy)*0.558 - 59.6px)) rotate(-7.9deg) scale(calc(var(--s0)*1.74))}55%{transform:translate(calc(var(--sx)*0.386 + 0px),calc(var(--sy)*0.386 - 58.3px)) rotate(-7.8deg) scale(calc(var(--s0)*1.92))}58%{transform:translate(calc(var(--sx)*0.226 + 0px),calc(var(--sy)*0.226 - 49.4px)) rotate(-6.6deg) scale(calc(var(--s0)*2.11))}61%{transform:translate(calc(var(--sx)*0.097 + 0px),calc(var(--sy)*0.097 - 34.1px)) rotate(-4.5deg) scale(calc(var(--s0)*2.29))}64%{transform:translate(calc(var(--sx)*0.017 + 0px),calc(var(--sy)*0.017 - 14.4px)) rotate(-1.9deg) scale(calc(var(--s0)*2.48))}68%{transform:translate(calc(var(--sx)*0 + 0px),calc(var(--sy)*0 - 0px)) rotate(0deg) scale(calc(var(--s0)*2.6))}71%{transform:translate(calc(var(--sx)*0 + 0px),calc(var(--sy)*0 - 0px)) rotate(0deg) scale(calc(var(--s0)*2.3))}84%{transform:translate(calc(var(--sx)*0 + 0px),calc(var(--sy)*0 - 0px)) rotate(0deg) scale(1.15)}91%{transform:translate(calc(var(--sx)*0 + 0px),calc(var(--sy)*0 - 0px)) rotate(0deg) scale(0.94)}96%{transform:translate(calc(var(--sx)*0 + 0px),calc(var(--sy)*0 - 0px)) rotate(0deg) scale(1.02)}100%{transform:translate(calc(var(--sx)*0 + 0px),calc(var(--sy)*0 - 0px)) rotate(0deg) scale(1)}}
 @keyframes ck-pin{0%{transform:scale(1)}45%{transform:scale(1.1)}100%{transform:scale(1)}}
 @keyframes ck-zout{to{opacity:0;transform:scale(.6)}}
 @keyframes ck-draw{to{stroke-dashoffset:0}}
@@ -493,7 +496,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.173'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.174'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1390,16 +1393,16 @@ function mascotHtml(idle){
 }
 function listHtml(){ const b = listBody(); return b + mascotHtml(b.includes('class="empty')); }   // 空のときのカートは、たまにだけ動く
 // Bought を押したときのクラッカー：紙ふぶきが押した所からはじけて、ひらひら落ちる（1.6秒で消える。操作のじゃまはしない）
-function party(x, y, col, d0){   // 買った物を片づけたとき（.159）：ボタンの中のカートの白い丸そのものが、その場からゆっくり大きくなる → Z が消えて、チェックがゆっくり入る → きらん、で終わり
+function party(x, y, col, d0, msg){   // 購入を押したとき（.174）：ボタンの中のカートの白い丸が、その場で震えて跳ね → 画面の真ん中へ飛んでいき → ぱーんと大きくなる → Z が消えてチェック・きらん → 丸が消えて「購入しました」
   const old = $('party'); if (old) old.remove();
   const box = document.createElement('div'); box.id = 'party'; box.setAttribute('aria-hidden', 'true');
-  const R = 84, tx = Math.min(Math.max(x, R + 22), innerWidth - R - 22), ty = Math.min(Math.max(y - 96, R + 22), innerHeight - R - 22);   // 大きくなった丸の中心：ボタンの少し上。画面からはみ出さない
+  const R = 84, tx = innerWidth / 2, ty = Math.round(innerHeight * .44);   // 大きくなった丸の中心：画面の真ん中（少し上）
   const g = LOGO_SVG.match(/<g transform="[^"]*">(.*)<\/g>/)[1].match(/<(?:path|polygon|circle)[^>]*\/>/g).map(e => e.replace(/ class="[^"]*"/, '')), isZ = e => /fill="#fff"/i.test(e);
   const ink = e => e.replace(/(fill|stroke)="#(?!fff)[0-9a-f]{6}"/gi, '$1="var(--pc)"'), star = 'M0 -10Q1.7 -1.7 10 0Q1.7 1.7 0 10Q-1.7 1.7 -10 0Q-1.7 -1.7 0 -10Z';
-  const sp = [[-52, 1.5, 0], [-18, .8, .14], [-92, .75, .22], [14, 1.05, .3], [-128, 1, .1]].map(([deg, k, d]) => { const an = deg * Math.PI / 180; return `<g transform="translate(${(Math.cos(an) * (R + 20)).toFixed(1)} ${(Math.sin(an) * (R + 20)).toFixed(1)})"><path class="ck-s" d="${star}" fill="#ffc83d" style="--k:${k};--d:${(2.3 + d).toFixed(2)}s"/></g>`; }).join('');
-  box.innerHTML = `<svg viewBox="-110 -110 220 220" style="left:${tx}px;top:${ty}px;--pc:${col || '#EE6C35'};--sx:${(x - tx).toFixed(1)}px;--sy:${(y - ty).toFixed(1)}px;--s0:${((d0 || 36) / (R * 2)).toFixed(3)}"><g class="ck-g"><circle class="ck-d" r="${R}"/>
-    <g transform="scale(${(R * 2 * 30 / 36 / 180).toFixed(3)})"><g transform="scale(1.02) translate(0 -3.5)"><g class="ck-b">${g.filter(e => !isZ(e)).map(ink).join('')}<g class="ck-z">${g.filter(isZ).join('')}</g><path class="ck-c" d="M-19 -7L-6 7L19 -19"/></g></g></g></g>${sp}</svg>`;
-  document.body.appendChild(box); setTimeout(() => box.remove(), 3650);
+  const sp = [[-52, 1.5, 0], [-18, .8, .14], [-92, .75, .22], [14, 1.05, .3], [-128, 1, .1]].map(([deg, k, d]) => { const an = deg * Math.PI / 180; return `<g transform="translate(${(Math.cos(an) * (R + 20)).toFixed(1)} ${(Math.sin(an) * (R + 20)).toFixed(1)})"><path class="ck-s" d="${star}" fill="#ffc83d" style="--k:${k};--d:${(2.8 + d).toFixed(2)}s"/></g>`; }).join('');
+  box.innerHTML = `<svg viewBox="-110 -110 220 220" style="left:${tx}px;top:${ty}px;--pc:${col || '#EE6C35'};--sx:${(x - tx).toFixed(1)}px;--sy:${(y - ty).toFixed(1)}px;--s0:${((d0 || 36) / (R * 2)).toFixed(3)}"><g class="ck-w"><g class="ck-g"><circle class="ck-d" r="${R}"/>
+    <g transform="scale(${(R * 2 * 30 / 36 / 180).toFixed(3)})"><g transform="scale(1.02) translate(0 -3.5)"><g class="ck-b">${g.filter(e => !isZ(e)).map(ink).join('')}<g class="ck-z">${g.filter(isZ).join('')}</g><path class="ck-c" d="M-19 -7L-6 7L19 -19"/></g></g></g></g></g>${sp}</svg>${msg ? `<div class="ck-t" style="left:${tx}px;top:${ty}px;--pc:${col || '#EE6C35'}">${esc(msg)}</div>` : ''}`;
+  document.body.appendChild(box); setTimeout(() => box.remove(), 5050);
 }
 // Stock の下の段ボール：5秒に1回ガタガタ。押すと、びっくり箱・爆発・走り去る、のどれか（Settings でカートと一緒に隠せる）
 let boxBusy = false, boxLast = -1;
@@ -2161,14 +2164,13 @@ document.addEventListener('click', async ev => {
   if (a === 'memo') { ev.stopPropagation(); editSheet(el.dataset.id); return; }
   if (a === 'm_save') { const id = el.closest('.sb').dataset.id; el.disabled = true; const r = await act('update_item', {p_id:id, p_note:$('m_note').value.trim()}, 'Memo saved'); el.disabled = false; if (r) closeSheet(); return; }
   if (a === 'clear_now') {
-    { const k = el.querySelector('.cart') || el, r = k.getBoundingClientRect(), pa = k.querySelector('path'); party(r.left + r.width / 2, r.top + r.height / 2, pa ? getComputedStyle(pa).fill : '', r.width); }   // 買った、のチェック
+    { const k = el.querySelector('.cart') || el, r = k.getBoundingClientRect(), pa = k.querySelector('path'); party(r.left + r.width / 2, r.top + r.height / 2, pa ? getComputedStyle(pa).fill : '', r.width, tr('Bought!')); }   // 購入の演出（最後に「購入しました」）
     armed = null; el.disabled = true;
     try{
       const back = token, targets = shown().filter(t => { const st = stateOf(t); return !lfold.has(t) && st && st.items.some(i=>i.done); });
       for (const t of targets) { activate(t); await act('clear_done', {}); }
       if (token !== back && shown().includes(back)) activate(back);
-      toast('Cleared');
-    } finally { el.disabled = false; }
+    } finally { el.disabled = false; }   // 「消しました」の知らせは出さない（演出の「購入しました」があるので）
     return;
   }
   if (a === 'clear') { if (armed !== 'clear') { arm('clear'); return; } armed = null; await act('clear_done', {}, 'Cleared'); return; }
@@ -2359,7 +2361,7 @@ const JA = {
   'Join the shared group':'共有のグループに参加','Use another group':'別のグループを使う','Tap a name you used before to start':'前に使った名前を押すと始められます','Getting ready… open Settings again in a moment.':'準備中です。少ししてから設定を開き直してください。','Loading…':'読み込み中…',
   'Group name (e.g. Home, Family)':'グループの名前（例：うち、家族）','Your name (e.g. Dad, Mom)':'あなたの名前（例：パパ、ママ）',
   'Item name':'品物の名前','Item name (e.g. Shampoo)':'品物の名前（例：シャンプー）','Message or memo':'メッセージやメモ','Message to members':'メンバーへのメッセージ','Search Stock':'ストックを探す','e.g. 500g, 2 packs, a link':'例：500g、2パック、リンク','e.g. 500g, 2 packs, brand':'例：500g、2パック、銘柄','Paste a link (My devices link or invite link)':'リンクを貼る（自分の端末のリンク、または招待リンク）','e.g. Private, Parents':'例：自分用、実家','Listening… say item names':'聞いています… 品物の名前をどうぞ',
-  'Cleared':'消しました','Copied':'コピーしました','Could not copy':'コピーできませんでした','Could not check. Are you offline?':'確認できませんでした。オフラインですか？','Could not start the microphone':'マイクを始められませんでした','Could not use this image':'この画像は使えません',
+  'Cleared':'消しました','Bought!':'購入しました','Copied':'コピーしました','Could not copy':'コピーできませんでした','Could not check. Are you offline?':'確認できませんでした。オフラインですか？','Could not start the microphone':'マイクを始められませんでした','Could not use this image':'この画像は使えません',
   'Enter a group name':'グループの名前を入れてください','Enter a name first':'先に名前を入れてください','Enter a name':'名前を入れてください','Enter your name':'あなたの名前を入れてください','Link selected. Copy it':'リンクを選びました。コピーしてください','Max 99':'99までです','Max 300 photos':'写真は300枚までです',
   'Microphone is not allowed':'マイクが許可されていません','No microphone found':'マイクが見つかりません','Removed from your devices':'端末から外しました','Saved':'保存しました','This group was removed on another device':'このグループは別の端末で外されました','This link looks wrong':'リンクが正しくないようです','Up to date':'最新です',
   'Cart hidden':'カートを隠しました','Cart is back on the List':'カートを出しました','Open Settings to copy the link':'設定からリンクをコピーできます','Already deleted':'もう消えています','Deleted':'削除しました','Memo saved':'メモを保存しました','Photo added':'写真を入れました','Photo removed':'写真を外しました','Removed from Stock':'ストックから外しました',
