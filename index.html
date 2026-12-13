@@ -465,7 +465,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.141'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.142'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#6FBDF0') : LOGO_SVG0;   // 一人用は水色
@@ -881,7 +881,43 @@ function adminPage(){
       try{ const pl = await rpc('admin_plans', {p_key: key}); if (pl && pl.rows) el.insertAdjacentHTML('beforeend', `<h3>プラン（有料版の下ごしらえ。支払いの仕組みはまだ無く、ここで手で切り替えるだけ）</h3>${table(['グループ名', 'プラン', '品物', 'ストック', ''], pl.rows.map(x => [esc(x.name), x.plan === 'plus' ? '<b style="color:var(--accent)">plus</b>' : 'free', x.items, x.stock, `<button data-plan="${esc(x.id)}" data-to="${x.plan === 'plus' ? 'free' : 'plus'}" style="padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12px">${x.plan === 'plus' ? 'free に戻す' : 'plus にする'}</button>`]))}<p class="sub">plus は品物・ストックの上限が大きい（上の「上限」の表の plus の行）。</p>`); }catch(e){}
     }catch(e){ el.innerHTML = '<p class="sub">見張りを読み込めませんでした。</p>'; } };
   let key = '';
-  const load = async () => { try{ const d = await rpc('admin_stats', {p_key: key}); if (!d || d.denied) throw new Error('admin_denied'); if (d.locked) throw new Error('admin_locked'); show(d); watch(); }catch(e){ key = ''; form(false, msg(e)); } };
+  // 資料（設計メモ・引き継ぎ・調査など）。本文はデータベースにあり、合言葉が合ったときだけ読める（リポジトリは公開なので、そこには置かない）
+  const mdHtml = src => {
+    const inl = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[\s（(])(https?:\/\/[^\s<）)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+    const L = String(src || '').replace(/\r/g, '').split('\n'), out = []; let i = 0, hn = 0;
+    const cells = l => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+    while (i < L.length) { const l = L[i];
+      if (/^```/.test(l)) { const b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]); i++; out.push('<pre>' + esc(b.join('\n')) + '</pre>'); continue; }
+      const h = l.match(/^(#{1,4})\s+(.*)$/); if (h) { const n = h[1].length; out.push(`<h${n + 1} id="mdh${hn++}" data-lv="${n}">${inl(h[2])}</h${n + 1}>`); i++; continue; }
+      if (/^\s*\|/.test(l) && i + 1 < L.length && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(L[i + 1])) { const hd = cells(l), rows = []; i += 2; while (i < L.length && /^\s*\|/.test(L[i])) rows.push(cells(L[i++]));
+        out.push('<div class="mdt"><table><tr>' + hd.map(c => '<th>' + inl(c) + '</th>').join('') + '</tr>' + rows.map(r => '<tr>' + r.map(c => '<td>' + inl(c) + '</td>').join('') + '</tr>').join('') + '</table></div>'); continue; }
+      if (/^\s*([-*]|\d+[.)])\s+/.test(l)) { const it = []; while (i < L.length && (/^\s*([-*]|\d+[.)])\s+/.test(L[i]) || (/^\s{2,}\S/.test(L[i]) && it.length))) { const m = L[i].match(/^(\s*)([-*]|\d+[.)])\s+(.*)$/); if (m) it.push({d: Math.min(3, Math.floor(m[1].length / 2)), t: m[3]}); else it[it.length - 1].t += ' ' + L[i].trim(); i++; }
+        out.push('<ul>' + it.map(x => `<li style="margin-left:${x.d * 18}px">${inl(x.t)}</li>`).join('') + '</ul>'); continue; }
+      if (/^\s*(---+|\*\*\*+)\s*$/.test(l)) { out.push('<hr>'); i++; continue; }
+      if (!l.trim()) { i++; continue; }
+      const p = []; while (i < L.length && L[i].trim() && !/^(#{1,4}\s|```|\s*\||\s*([-*]|\d+[.)])\s)/.test(L[i])) p.push(L[i++]);
+      if (!p.length) p.push(L[i++]);
+      out.push('<p>' + p.map(inl).join('<br>') + '</p>'); }
+    return out.join('\n'); };
+  const LINKS = [['公開中のアプリ', './'], ['一人用（Solo）', './?solo=1'], ['Terms', './terms.html'], ['GitHub', 'https://github.com/nawomu'], ['Supabase', 'https://supabase.com/dashboard/project/mrzjixrrgiwpqgqjnlkz'], ['仕様書（Claude Docs）', 'https://claude.ai/artifact/YLxuLW5VexboDu2VJU2CMy']];
+  const docs = async () => { let r = null; try{ r = await rpc('admin_docs', {p_key: key}); }catch(e){} if (!r || !r.rows) return;
+    const old = $('adm_docs'); if (old) old.remove();
+    num.insertAdjacentHTML('afterbegin', `<div id="adm_docs"><style>.admd{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.admd button{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:var(--ink)}.admd small{display:block;color:var(--sub);font-size:11px;margin-top:3px}.adml a{display:inline-block;margin:0 12px 6px 0;color:var(--accent);font-size:13px}
+      #adm_rd{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}#adm_rd .rdh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}#adm_rd .rdh b{flex:1;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#adm_rd .rdh select{width:auto;max-width:46%;padding:7px 8px;font-size:13px}
+      .md{max-width:860px;margin:0 auto;padding:6px 16px 80px;font-size:15px;line-height:1.75}.md h2{font-size:22px;margin:22px 0 8px}.md h3{font-size:18px;margin:26px 0 8px;padding-top:10px;border-top:1px solid var(--line)}.md h4{font-size:15px;margin:16px 0 4px;color:var(--accent)}.md h5{font-size:14px;margin:12px 0 4px}.md p{margin:6px 0}.md ul{margin:4px 0;padding-left:20px}.md li{margin:3px 0}.md code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 4px;font-size:.9em;word-break:break-all}.md pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;font-size:12px}.md a{color:var(--accent);word-break:break-all}.md hr{border:0;border-top:1px solid var(--line);margin:16px 0}.mdt{overflow:auto;margin:8px 0}.mdt table{border-collapse:collapse;font-size:13px}.mdt th,.mdt td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top;min-width:70px}.mdt th{background:var(--card);white-space:nowrap}</style>
+      <h3 style="margin-top:4px">資料</h3><div class="admd">${r.rows.map(x => `<button data-doc="${esc(x.name)}">${esc(x.title || x.name)}<small>${esc(x.name)}.md ・ ${Math.round(x.size / 1000)}千字 ・ ${dt(x.updated_at)}</small></button>`).join('') || '<p class="sub">まだありません</p>'}</div>
+      <p class="adml" style="margin-top:10px">${LINKS.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</p></div>`); };
+  const openDoc = async name => { let d = null; try{ d = await rpc('admin_doc', {p_key: key, p_name: name}); }catch(e){} if (!d || d.body == null) { toast('読めませんでした'); return; }
+    const old = $('adm_rd'); if (old) old.remove();
+    const w = document.createElement('div'); w.id = 'adm_rd'; w.innerHTML = `<div class="rdh"><b>${esc(d.title || d.name)}</b><select id="adm_toc" aria-label="目次"><option value="">目次</option></select><button class="xbtn" id="adm_rdx" aria-label="閉じる">✕</button></div><div class="md">${mdHtml(d.body)}</div>`;
+    document.body.appendChild(w);
+    const toc = w.querySelector('#adm_toc'); w.querySelectorAll('.md [data-lv="2"]').forEach(h => { const o = document.createElement('option'); o.value = h.id; o.textContent = h.textContent.slice(0, 40); toc.appendChild(o); });
+    toc.onchange = () => { const h = toc.value && w.querySelector('#' + toc.value); if (h) w.scrollTo({top: h.offsetTop - 56}); toc.value = ''; };
+    w.querySelector('#adm_rdx').onclick = () => w.remove(); };
+  num.addEventListener('click', ev => { const b = ev.target.closest('[data-doc]'); if (b) openDoc(b.dataset.doc); });
+  const load = async () => { try{ const d = await rpc('admin_stats', {p_key: key}); if (!d || d.denied) throw new Error('admin_denied'); if (d.locked) throw new Error('admin_locked'); show(d); watch(); docs(); }catch(e){ key = ''; form(false, msg(e)); } };
   num.addEventListener('click', async ev => {
     const bt = ev.target.closest('[data-blk],[data-limset],[data-plan]');
     if (bt && bt.dataset.plan) { bt.disabled = true; try{ await rpc('admin_set_plan', {p_key: key, p_id: bt.dataset.plan, p_plan: bt.dataset.to}); }catch(e){} watch(); return; }
