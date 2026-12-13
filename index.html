@@ -496,7 +496,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.177'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.178'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1612,7 +1612,7 @@ function stockAddSheet(){
 }
 function drawStockAdd(){                                 // 打った文字に合う品物の候補（まだ Stock にないもの）。押すとそのまま Stock に入る
   const el = $('sa_body'); if (!el) return;
-  const q = kana($('sa_name').value), have = new Set((state.stock||[]).map(x=>x.name)), seen = new Set(), hits = [];
+  const q = kana(qOf('sa_name')), have = new Set((state.stock||[]).map(x=>x.name)), seen = new Set(), hits = [];
   if (!q) { el.innerHTML = `<p style="color:var(--sub);font-size:14px;margin:4px 2px">Type a name. Matching items appear here.</p>`; return; }
   const push = (e,n) => {
     if (seen.has(n) || have.has(n)) return;
@@ -1624,7 +1624,7 @@ function drawStockAdd(){                                 // 打った文字に�
   for (const i of state.items) push(emoOf(i), i.name);
   const yk = n => YOMI[n] || kana(n);
   hits.sort((x,y)=> (x[0]-y[0]) || yk(x[2]).localeCompare(yk(y[2]), 'ja'));
-  const raw = canon($('sa_name').value), list = hits.slice(0,12).map(([r,e,n]) => [e,n]);
+  const raw = canon(qOf('sa_name')), list = hits.slice(0,12).map(([r,e,n]) => [e,n]);
   if (raw && !have.has(raw) && !list.some(x => x[1] === raw)) list.push(['＋', raw]);   // 打ったままの名前も押せる
   el.innerHTML = list.length ? `<div class="chips" id="st_cands" style="flex-wrap:wrap;overflow:visible">${list.map(([e,n])=>`<button data-act="sa_pick" data-n="${esc(n)}">${e} ${esc(n)}</button>`).join('')}</div>`
     : `<p style="color:var(--sub);font-size:14px;margin:4px 2px">Already in Stock. Tap Add to add one more.</p>`;
@@ -1766,7 +1766,7 @@ function drawAddTo(){
 const ADD_BROWSE = false;   // true にすると、開いた直後にカテゴリごとの一覧が並ぶ（前の動き）
 function drawAdd(){
   if (!$('a_chips')) return;
-  const q = kana($('a_name').value);
+  const q = kana(qOf('a_name'));
   const onList = new Set(state.items.filter(i=>!i.done).map(i=>i.name));
   let all;
   $('a_chips').classList.add('hide');   // 開いた直後は何も並べない。打った文字に合うものだけを、読みの順で出す
@@ -1784,7 +1784,7 @@ function drawAdd(){
     hits.sort((x,y)=> (x[0]-y[0]) || yk(x[2]).localeCompare(yk(y[2]), 'ja'));
     all = hits.slice(0,24).map(h=>[h[1],h[2],h[3]]);
     // 打ったままの名前も、押せる札として最後に並べる（一覧に無い品物でも「これを押せば入る」と分かる）
-    const raw = canon($('a_name').value);
+    const raw = canon(qOf('a_name'));
     if (raw && !all.some(x => x[1] === raw)) all.push([NOEMO, raw, CAT_OF[raw] || CAT_OF[kana(raw)] || 'other', 1]);
   } else if (!ADD_BROWSE) {
     all = [];
@@ -2058,14 +2058,18 @@ document.addEventListener('touchend', ev => {   // 指を離したところで�
   ev.preventDefault();
   // .176：変換中（下線の出ている字）のまま欄を空にすると、iPhone の日本語入力が止まり、そのあと何を打っても入らなくなった（.172〜.175）。
   // 変換中なら、いったん欄から外して変換を確定させ、すぐ戻してから押したことにする（指を離した操作の中なので、キーボードは出たまま）
-  const ae = document.activeElement; if (composing && ae) { dbg('keep: commit ' + ae.id); ae.blur(); composing = false; ae.focus(); }
-  dbg('keep: click ' + el.dataset.act); el.click(); }, {capture: true, passive: false});
+  dbg('keep: click ' + el.dataset.act + (composing ? ' (composing)' : '')); el.click(); }, {capture: true, passive: false});
 let composing = false;   // 入力欄で変換中か（日本語入力の下線が出ている間）
 document.addEventListener('compositionstart', ev => { if (ev.target.id === 'a_name' || ev.target.id === 'sa_name') composing = true; }, true);
 document.addEventListener('compositionend', () => { composing = false; }, true);
 document.addEventListener('focusout', ev => { if (ev.target.id === 'a_name' || ev.target.id === 'sa_name') composing = false; }, true);
 document.addEventListener('mousedown', ev => { if (keepEl(ev)) ev.preventDefault(); }, true);   // マウスでも欄から外さない
-const clearIn = (inp, had) => { if (document.activeElement === inp) { inp.value = ''; placeClr(); return inp; } return resetInput(inp, had); };   // 欄にいたら値だけ空に。いなければ前のやり方
+// .178：欄にいたら、字は消さずに全部選んだ状態にする（次に打った字で上書きされる）。
+// 変換中の字を JS で消すと iPhone の日本語入力が止まり（.172〜.176）、欄を作り直すとキーボードの行き先が古い欄に残る（.168〜.171）。選び直すだけなら、変換は確定して、入力の仕組みはそのまま続く
+const clearIn = (inp, had) => { if (document.activeElement === inp) { selAll(inp); return inp; } return resetInput(inp, had); };
+function selAll(inp){ try{ inp.setSelectionRange(0, inp.value.length); }catch(e){} inp.dataset.done = '1'; dbg('select all "' + inp.value + '"'); placeClr(); }   // done：入れ終わった字。候補は出さず、Add でもう一度入れない
+const qOf = id => { const i = $(id); return !i || i.dataset.done ? '' : i.value; };   // 候補を探す字（入れ終わった字は空とみなす）
+document.addEventListener('input', ev => { if (ev.target.dataset && ev.target.dataset.done) delete ev.target.dataset.done; }, true);   // 次の字を打ったら、ふつうに戻る
 function justTyping(id){ const i = $(id); return !!i && (document.activeElement === i || Date.now() - (blurAt[id] || 0) < 1500); }
 document.addEventListener('click', async ev => {
   if (Date.now() - swipedAt < 350) { ev.preventDefault(); return; }   // スワイプ直後のタップ扱いを無視
@@ -2147,7 +2151,7 @@ document.addEventListener('click', async ev => {
   if (a === 'to_stock') { ev.stopPropagation(); const i = state.items.find(x=>x.id===el.dataset.id); if (!i) return; await act('stock_change', {p_name:i.name, p_delta:1}, `“${i.name}” added to Stock`); return; }
   if (a === 'st_addrow') { const t = el.dataset.t; if (t && t !== token) activate(t); stockAddSheet(); return; }
   if (a === 'sa_pick' || a === 'sa_add') {
-    const inp = $('sa_name'), n = a === 'sa_pick' ? el.dataset.n : canon(inp.value); if (!n) { toast('Enter a name'); return; }
+    const inp = $('sa_name'), n = a === 'sa_pick' ? el.dataset.n : canon(qOf('sa_name')); if (!n) { toast('Enter a name'); return; }
     const had = a === 'sa_add' || !!inp.value || justTyping('sa_name'); clearIn(inp, had);
     await act('stock_change', {p_name:n, p_delta:1}, `“${n}” added to Stock` + (shown().length > 1 ? ' · ' + listName(token) : '')); noteMissing(n); nearFull('stock'); drawStockAdd(); return;
   }
@@ -2199,7 +2203,7 @@ document.addEventListener('click', async ev => {
   if (a === 'clear') { if (armed !== 'clear') { arm('clear'); return; } armed = null; await act('clear_done', {}, 'Cleared'); return; }
   if (a === 'a_cat') { addCat = el.dataset.k; drawAdd(); return; }
   if (a === 'a_pick') { const n = el.dataset.n, k = el.dataset.k || addCat; el.classList.add('on'); const inp = $('a_name'); const had = !!inp.value || justTyping('a_name'); clearIn(inp, had); await addItem(n, k); return; }   // 打っている途中で絵を押したら、すぐ次を打てるよう入力欄に戻す
-  if (a === 'a_add') { const inp = $('a_name'); const n = canon(inp.value); inp.value = ''; placeClr(); if (document.activeElement !== inp) inp.focus(); await addItem(n, CAT_OF[n] || CAT_OF[kana(n)] || 'other'); return; }
+  if (a === 'a_add') { const inp = $('a_name'); const n = canon(qOf('a_name')); if (document.activeElement === inp) selAll(inp); else { inp.value = ''; inp.focus(); } await addItem(n, CAT_OF[n] || CAT_OF[kana(n)] || 'other'); return; }
   if (a === 'zoom_close') { const d = $('lb'); if (d) d.remove(); return; }
   if (a === 'm_tap') {
     // タップ → 煙を出して右へ走り去る → 煙が消えたら案内の文 → 左から戻ってきて真ん中で止まり、またガタゴト。消すのは Settings から
