@@ -496,7 +496,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.178'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.179'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -2067,9 +2067,22 @@ document.addEventListener('mousedown', ev => { if (keepEl(ev)) ev.preventDefault
 // .178：欄にいたら、字は消さずに全部選んだ状態にする（次に打った字で上書きされる）。
 // 変換中の字を JS で消すと iPhone の日本語入力が止まり（.172〜.176）、欄を作り直すとキーボードの行き先が古い欄に残る（.168〜.171）。選び直すだけなら、変換は確定して、入力の仕組みはそのまま続く
 const clearIn = (inp, had) => { if (document.activeElement === inp) { selAll(inp); return inp; } return resetInput(inp, had); };
-function selAll(inp){ try{ inp.setSelectionRange(0, inp.value.length); }catch(e){} inp.dataset.done = '1'; dbg('select all "' + inp.value + '"'); placeClr(); }   // done：入れ終わった字。候補は出さず、Add でもう一度入れない
-const qOf = id => { const i = $(id); return !i || i.dataset.done ? '' : i.value; };   // 候補を探す字（入れ終わった字は空とみなす）
-document.addEventListener('input', ev => { if (ev.target.dataset && ev.target.dataset.done) delete ev.target.dataset.done; }, true);   // 次の字を打ったら、ふつうに戻る
+// done：入れ終わった字。候補は出さず、Add でもう一度入れない。
+// .179：iPhone では選んだ字が上書きされず後ろに足された（「ああ」）。変換が終わってから、前の字だけを消す（変換中は欄の字を JS で触らない）
+function selAll(inp){
+  const v = inp.value; if (!v) return;
+  inp.dataset.done = v; try{ inp.setSelectionRange(0, v.length); }catch(e){} dbg('select all "' + v + '"' + (composing ? ' (composing)' : '')); placeClr();
+  if (!composing) setTimeout(() => dropDone(inp), 60);   // 変換中でなければすぐ消す。変換中なら compositionend のあとで消す
+}
+function dropDone(inp){   // 前の字を消す。変換中は待つ
+  if (!inp || !('done' in inp.dataset) || composing || !inp.isConnected) return;
+  const d = inp.dataset.done, v = inp.value; delete inp.dataset.done;
+  if (v === d) inp.value = ''; else if (v.startsWith(d)) inp.value = v.slice(d.length); else return;
+  dbg('drop "' + d + '" -> "' + inp.value + '"'); inp.dispatchEvent(new Event('input', {bubbles: true}));
+}
+const qOf = id => { const i = $(id); if (!i) return ''; const v = i.value; if (!('done' in i.dataset)) return v; const d = i.dataset.done; return v === d ? '' : v.startsWith(d) ? v.slice(d.length) : v; };   // 候補を探す字（前の字を除く）
+document.addEventListener('input', ev => { const t = ev.target; if (!t.dataset || !('done' in t.dataset)) return; if (!t.value.startsWith(t.dataset.done)) { delete t.dataset.done; return; } if (!ev.isComposing && !composing) dropDone(t); }, true);   // 変換なしで打ったら、すぐ前の字を消す
+document.addEventListener('compositionend', ev => { const t = ev.target; if (t.dataset && 'done' in t.dataset) setTimeout(() => dropDone(t), 60); }, true);   // 変換が終わったら前の字を消す
 function justTyping(id){ const i = $(id); return !!i && (document.activeElement === i || Date.now() - (blurAt[id] || 0) < 1500); }
 document.addEventListener('click', async ev => {
   if (Date.now() - swipedAt < 350) { ev.preventDefault(); return; }   // スワイプ直後のタップ扱いを無視
