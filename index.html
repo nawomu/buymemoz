@@ -229,7 +229,7 @@ main::-webkit-scrollbar,.sb::-webkit-scrollbar{display:none}
 #lb img{width:min(86vw,420px);height:auto;border-radius:22px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 #main .row .emo img[src^="data:"]{cursor:zoom-in}
 .shint{display:flex;align-items:center;gap:8px;margin:0 2px 10px;color:var(--sub);font-size:13px}
-.stl{display:flex;align-items:center;gap:10px}.stl input{flex:1;min-width:0}.stl .sedit{margin-left:0;padding:8px 4px}.stl.ed{justify-content:flex-end;min-height:0}.stl.ed input{display:none}   /* .202：編集はリストのすぐ上（探す欄の右）。編集中は探す欄を隠し、完了だけ同じ場所に */
+#st_body{position:relative}#st_body .sedit.stop{position:absolute;right:2px;top:0;z-index:2;height:36px;padding:0 6px}#st_body:not(:has(.sgrp)) > .scap{height:36px;line-height:36px;margin:0 0 2px}#st_body > .sgrp:first-of-type .lhead{padding-right:64px}.stl.ed{display:none}   /* .206：編集はカードのすぐ上の行の右端。編集中は探す欄を隠す */
 .shint span{font-size:22px;line-height:1}
 /* 画面ごとの差し色：List＝オレンジ、Stock＝青緑、History＝茶、Chat＝ベージュ。背景は変えない。下の＋はいつもオレンジ */
 #app[data-tab=stock]{--accent:#2fa7a0;--soft:#1c3533}
@@ -512,7 +512,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.205'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.206'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1578,13 +1578,18 @@ function chatHtml(){
 // 入力欄は作り直さない（作り直すと、日本語入力の変換中の文字が切れて濁点が打てなくなる）。下の #st_body だけ書き換える
 let stEdit = false;   // Stock の Edit（並び替え・外す）を開いているか
 function stockHtml(){
-  return `<p class="shint"><span>${BOX_SVG}</span><span class="shtx">${stEdit ? 'Drag ≡ to reorder. 🗑 removes an item.' : 'What you have at home. Linked with your List.'}</span></p><div class="line f stl${stEdit ? ' ed' : ''}"><input type="search" id="st_name" placeholder="Search Stock" maxlength="80" enterkeyhint="search" autocomplete="off"><button class="sedit" data-act="st_edit" aria-pressed="${stEdit}">${stEdit ? 'Done' : 'Edit'}</button></div><div id="st_body" class="${stEdit ? 'smode' : ''}">${stockBody()}</div>${boxHtml()}`;
+  return `<p class="shint"><span>${BOX_SVG}</span><span class="shtx">${stEdit ? 'Drag ≡ to reorder. 🗑 removes an item.' : 'What you have at home. Linked with your List.'}</span></p><div class="line f stl${stEdit ? ' ed' : ''}"><input type="search" id="st_name" placeholder="Search Stock" maxlength="80" enterkeyhint="search" autocomplete="off"></div><div id="st_body" class="${stEdit ? 'smode' : ''}">${stockBody()}</div>${boxHtml()}`;
 }
 // 足すのは、グループごとの「＋ Add」から（押すと入力の画面が開く）。上の欄は探すだけ
 const saddHtml = t => `<button class="sadd" data-act="st_addrow" data-t="${t}"><span class="pl">＋</span>Add</button>`;
+// .206：編集は、カードのすぐ上の行（グループ名・「数」の行）の右端。品物が1つもないときは出さない
 function stockBody(){
   const q = kana(($('st_name') || {}).value || '');
-  const sh = shown();
+  const sh = shown(), any = sh.some(t => ((stateOf(t)||{}).stock||[]).length);
+  const eb = any || stEdit ? `<button class="sedit stop" data-act="st_edit" aria-pressed="${stEdit}">${stEdit ? 'Done' : 'Edit'}</button>` : '';
+  return eb + stockBody0(q, sh);
+}
+function stockBody0(q, sh){
   if (sh.length > 1) return sh.map(t => `<div class="sgrp">` + lheadHtml(t, ((stateOf(t)||{}).stock||[]).length) + (lfold.has(t) ? '' : (withList(t, () => stockRows(q, true)) ?? `<p class="lempty">Loading…</p>`) + (q ? '' : saddHtml(t))) + `</div>`).join('');
   return stockRows(q, false) + (q ? '' : saddHtml(token));
 }
