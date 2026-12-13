@@ -403,7 +403,6 @@ html.solo #main .card h2{border-left-color:#9fb4c8}html.light.solo #main .card h
 @keyframes ck-draw{to{stroke-dashoffset:0}}
 @keyframes ck-star{0%{opacity:0;transform:scale(.1) rotate(0)}40%{opacity:1;transform:scale(var(--k)) rotate(45deg)}100%{opacity:0;transform:scale(.1) rotate(90deg)}}
 .sbox{text-align:center;margin:30px 0 0}
-.empty .mascot,.empty .sbox{margin:0 0 6px}#st_body:has(.empty .sbox)~.sbox{display:none}   /* 空のときは「空です」の上に。下のは出さない */
 .mascot.idle:not(.go):not(.back) .cart{animation:m-rock-i 7s ease-in-out infinite}   /* 空のときのカート：ふだんは止まっていて、たまにガタゴト */
 .mascot.idle:not(.go):not(.back) .wh{animation:wspin-i 7s linear infinite}
 @keyframes m-rock-i{0%,80%,100%{transform:rotate(0)}83%{transform:rotate(-2.2deg)}86%{transform:rotate(2.2deg)}89%{transform:rotate(-2.2deg)}92%{transform:rotate(2.2deg)}95%{transform:rotate(-1deg)}}
@@ -493,7 +492,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.166'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.167'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1388,7 +1387,7 @@ function mascotHtml(idle){
   if (!mascotOn()) return '';
   return `<div class="mascot${idle ? ' idle' : ''}"><button data-act="m_tap" aria-label="BuyMemoZ cart">${LOGO_SVG}</button></div>`;
 }
-function listHtml(){ const b = listBody(); return b + (b.includes('class="mascot') ? '' : mascotHtml()); }   // 空のときはカートが「空です」の上に来る（下には出さない）
+function listHtml(){ const b = listBody(); return b + mascotHtml(b.includes('class="empty')); }   // 空のときのカートは、たまにだけ動く
 // Bought を押したときのクラッカー：紙ふぶきが押した所からはじけて、ひらひら落ちる（1.6秒で消える。操作のじゃまはしない）
 function party(x, y, col, d0){   // 買った物を片づけたとき（.159）：ボタンの中のカートの白い丸そのものが、その場からゆっくり大きくなる → Z が消えて、チェックがゆっくり入る → きらん、で終わり
   const old = $('party'); if (old) old.remove();
@@ -1426,7 +1425,7 @@ function listBody(){
     } finally { rowStock = null; rowList = ''; picPhotos = null; }
     return h;
   }
-  if (GROUPED ? !todo.length : !state.items.length) h += `<div class="empty">${mascotOn() ? mascotHtml(true) : '<div class="big">🧺</div>'}<p>Nothing to buy.<br>Tap + to add.</p></div>`;
+  if (GROUPED ? !todo.length : !state.items.length) h += `<div class="empty">${mascotOn() ? '' : '<div class="big">🧺</div>'}<p>${SOLO ? 'Your list is empty.<br>Jot things down as they come to mind.' : 'Your list is empty.<br>What you add shows up for everyone in the group.'}</p></div>` + (sh.length > 1 ? '' : `<button class="sadd" data-act="l_addrow" data-t="${token}"><span class="pl">＋</span>Add</button>`);   // ストックと同じ並び：説明 → ＋追加 → 動くカート
   if (!GROUPED) {
     // 買ったものも場所は動かさない。その場で小さく・線つきになる（消すのは右下の Bought ボタン）
     const ci = k => CATS.findIndex(c=>c.k===k);
@@ -1647,7 +1646,7 @@ function stockRows(q, multi){
                 .sort((a,b) => ((a.pos == null ? 1e9 : a.pos) - (b.pos == null ? 1e9 : b.pos)) || yk(a).localeCompare(yk(b), 'ja') || a.name.localeCompare(b.name, 'ja'));   // 自分で並べた順 → まだ並べていない物は読みの順
   const onList = new Set(state.items.filter(i=>!i.done).map(i=>i.name));
   let h = '';
-  if (!all.length && !q) return multi ? '' : h + `<div class="empty">${mascotOn() ? boxHtml() : `<div class="big">${BOX_SVG}</div>`}<p>Keep count of what you have at home.<br>Tap − when you use one. Buying adds one.</p></div>`;
+  if (!all.length && !q) return multi ? '' : h + `<div class="empty">${mascotOn() ? '' : `<div class="big">${BOX_SVG}</div>`}<p>Keep track of what you have left at home.<br>Use one up, take one off. Buy one, it goes up by one.</p></div>`;
   if (!st.length) return multi ? (q ? `<p class="lempty">No match.</p>` : '') : h + `<p style="color:var(--sub);font-size:14px;padding:4px 2px">${q ? 'Not in Stock.' : ''}</p>`;
   h += `<div class="scap"><span>Qty</span></div><div class="sec flat">` + st.map(x => {
     const darm = armed === 'sdel:' + x.id, on = onList.has(x.name);
@@ -2305,7 +2304,7 @@ window.addEventListener('online', () => { if (token && me) refresh(); });
 const JA = {
   'List':'リスト','Stock':'ストック','History':'りれき','Chat':'チャット','Settings':'設定','Offline':'オフライン',
   'Category':'分類','Priority':'優先','High':'高','Mid':'中','Low':'低','Add':'追加','Add item':'品物を追加','Bought':'買った','Clear':'消す','Tap again to clear':'もう一度で消す',
-  'Nothing to buy.':'買う物はありません。','Tap + to add.':'＋ で追加できます。','Save':'保存','Send':'送信','Create':'作る','Reset':'戻す','Remove':'外す','Choose':'選ぶ','Delete':'削除','Cancel':'やめる','Done':'完了','Start':'始める','Join':'参加','Leave':'抜ける','Share':'共有','Show':'表示','Enter':'決定',
+  'Nothing to buy.':'買う物はありません。','Tap + to add.':'＋ で追加できます。','Your list is empty.':'買う物はまだありません。','Jot things down as they come to mind.':'思いついた時に、すぐメモ。','What you add shows up for everyone in the group.':'追加すると、グループのみんなにすぐ届きます。','Keep track of what you have left at home.':'シャンプーなど、家にある物の残りをメモ。','Use one up, take one off. Buy one, it goes up by one.':'使い切ったら減らす。買うと増えます。','Save':'保存','Send':'送信','Create':'作る','Reset':'戻す','Remove':'外す','Choose':'選ぶ','Delete':'削除','Cancel':'やめる','Done':'完了','Start':'始める','Join':'参加','Leave':'抜ける','Share':'共有','Show':'表示','Enter':'決定',
   'Memo':'メモ','Photo':'写真','Name':'名前','Qty':'数','Buy':'買う','Buy ›':'買う ›','+ List':'＋ リスト','✓ List':'✓ リスト','+Stock':'＋ストック','🔗 My link':'🔗 自分のリンク','at home':'家にある数',
   '📷 Take':'📷 撮る','📷 Take photo':'📷 写真を撮る','Search web':'ネットで探す','🗑 Remove from Stock':'🗑 ストックから外す','Add to Stock':'ストックに追加','Add to':'追加先',
   'Search web: save a picture to Photos, come back, then tap Choose.':'ネットで探す：画像を写真に保存して戻り、「選ぶ」を押します。',
