@@ -142,6 +142,7 @@ input[type=text],input[type=search],input[type=url],select,textarea{width:100%;p
 #sheet{background:var(--bg);width:100%;max-width:640px;max-height:92%;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
 #sheet.tall{height:88%}
 #back.top{align-items:flex-start;background:rgba(0,0,0,.38)}
+#back.kb #sheet.top{max-height:calc(100% - 14px)}
 #sheet.top{height:auto;max-height:72%;border-radius:0 0 18px 18px;padding-top:calc(env(safe-area-inset-top) + 14px);padding-bottom:4px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #sheet.full{height:100%;max-height:100%;border-radius:0;padding-top:env(safe-area-inset-top)}
 .sh.acts{gap:8px}
@@ -492,7 +493,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.168'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.169'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1733,6 +1734,7 @@ function fitSheet(){
   if (typing && fitSheet._h && vv.height < fitSheet._h && fitSheet._h - vv.height < 90 && Math.abs(vv.offsetTop - fitSheet._t) < 2) return;
   fitSheet._h = vv.height; fitSheet._t = vv.offsetTop;
   b.style.top = vv.offsetTop + 'px'; b.style.height = vv.height + 'px'; b.style.bottom = 'auto';
+  b.classList.toggle('kb', vv.height < window.innerHeight * 0.8);   // キーボードが出ている間は、上の入力画面をキーボードのすぐ上まで伸ばす（候補を下までスクロールで選べる）
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitSheet); visualViewport.addEventListener('scroll', fitSheet); }
 function openSheet(html, full){ $('sheet').removeAttribute('data-tab'); $('sheet').classList.remove('tall', 'top'); $('back').classList.remove('top'); $('sheet').classList.toggle('full', !!full); $('sheet').innerHTML = html; $('back').classList.add('on'); $('main').style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; fitSheet(); setTimeout(fitSheet, 350); }
