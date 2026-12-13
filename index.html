@@ -375,6 +375,8 @@ html.solo #main .card h2{border-left-color:#9fb4c8}html.light.solo #main .card h
 #toast.on{opacity:.95}
 #onb{position:relative;max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 36px) 18px 40px}
 #onb .logo{text-align:center}
+.dupt{margin-left:6px;font-size:12px;font-weight:400;color:var(--sub);font-family:ui-monospace,Menlo,monospace}   /* .214 */
+.steps{margin:0 0 12px;padding-left:1.3em;font-size:14px;line-height:1.6}.steps li{margin-bottom:4px}
 .idbox{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.idl{font-size:13px;color:var(--sub)}.idv{font-size:17px;font-weight:700;word-break:break-all}.idc{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--accent)}   /* .213：あなたのID と表示名 */
 #onb .logo .cart{display:inline-block;overflow:visible;animation:poko 1.1s ease-in-out infinite;transform-origin:50% 90%;will-change:transform}
 #onb .logo .wh{transform-box:fill-box;transform-origin:calc(50% - 1.5px) 50%;animation:wspin .7s linear infinite}
@@ -550,7 +552,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.213'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.214'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -825,8 +827,9 @@ function listName(t){   // 今読み込んである分の名前 → この端末
   const live = t === token ? state : others[t], c = live ? null : cachedState(t);
   return (live && live.household && live.household.name) || (getLists().find(l=>l.t===t)||{}).name || (c && c.household && c.household.name) || tr('(no name)');
 }
+function dupTag(t, nm){ const ls = getLists(), n = nm || listName(t); return ls.filter(l => (l.name || listName(l.t)) === n).length > 1 ? `<span class="dupt">#${String(t).slice(0,4).toUpperCase()}</span>` : ''; }   // .214：同じ名前のグループを見分ける
 const lfold = new Set();   // まとめ表示で、一時的にたたんでいるリスト（この端末・開いている間だけ）
-function lheadHtml(t, n){ const f = lfold.has(t); return `<button class="lhead${t===token?' on':''}${f?' shut':''}" data-act="l_fold" data-t="${t}" aria-expanded="${!f}"><span class="lhx"></span><span class="lhn">${esc(listName(t))}</span>${f && n ? `<span class="lcnt">${n}</span>` : ''}</button>`; }
+function lheadHtml(t, n){ const f = lfold.has(t); return `<button class="lhead${t===token?' on':''}${f?' shut':''}" data-act="l_fold" data-t="${t}" aria-expanded="${!f}"><span class="lhx"></span><span class="lhn">${esc(listName(t))}${dupTag(t)}</span>${f && n ? `<span class="lcnt">${n}</span>` : ''}</button>`; }
 let othersBusy = false;
 async function refreshOthers(){
   if (othersBusy) return; othersBusy = true; lastOthers = Date.now();   // .210
@@ -860,7 +863,7 @@ function listsSheet(){
   openSheet(`<div class="sh big"><b>My groups</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
     <div class="sb${lEdit ? ' lmode' : ''}">
       ${fullJoin && !groupFull(fullJoin) ? `<button class="btn" data-act="f_join" style="width:100%;margin-bottom:14px">Join the group from the invite link</button>` : ''}
-      <div class="lcap"><span>${ls.length > 1 && !lEdit ? 'Show' : ''}</span><button class="ledit" data-act="l_edit" aria-pressed="${lEdit}">${lEdit ? 'Done' : 'Edit'}</button></div><div class="sec" style="margin-bottom:16px">${ls.map(l=>{ const la = armed === 'lleave:' + l.t; return `<div class="lrow" data-t="${l.t}"><button class="ckb${sh.includes(l.t)?' on':''}" data-act="l_show" data-t="${l.t}" role="checkbox" aria-checked="${sh.includes(l.t)}" aria-label="Show ${esc(l.name||'group')} on the List screen"></button><button class="lnm" data-act="l_pick" data-t="${l.t}">${esc(l.name||tr('(no name)'))}</button>${la ? `<button class="xbtn sm" data-act="l_unarm" aria-label="Cancel">✕</button><button class="ed arm" data-act="l_leave" data-t="${l.t}" style="flex:none;height:36px;padding:0 14px;margin:0 8px 0 6px;border-radius:999px;background:#b71c1c;color:#fff;font-size:13px;font-weight:700">Leave</button>` : `<button class="linv${l.t===invTo?' on':''}" data-act="l_invite" data-t="${l.t}" aria-expanded="${l.t===invTo}" aria-label="Invite to ${esc(l.name||'group')}: name, members, link and QR code">Invite<i></i></button><button class="ltr" data-act="l_leave" data-t="${l.t}" aria-label="Leave ${esc(l.name||'group')}">🗑</button>${ls.length > 1 ? `<span class="drag" aria-label="Drag to reorder" role="button">≡</span>` : ''}`}</div>${l.t === invTo ? `<div class="linvp" id="inv_card">${invCardHtml()}</div>` : ''}`; }).join('')}<button class="laddrow" data-act="l_add"><span class="pl">＋</span>New group</button></div>
+      <div class="lcap"><span>${ls.length > 1 && !lEdit ? 'Show' : ''}</span><button class="ledit" data-act="l_edit" aria-pressed="${lEdit}">${lEdit ? 'Done' : 'Edit'}</button></div><div class="sec" style="margin-bottom:16px">${ls.map(l=>{ const la = armed === 'lleave:' + l.t; return `<div class="lrow" data-t="${l.t}"><button class="ckb${sh.includes(l.t)?' on':''}" data-act="l_show" data-t="${l.t}" role="checkbox" aria-checked="${sh.includes(l.t)}" aria-label="Show ${esc(l.name||'group')} on the List screen"></button><button class="lnm" data-act="l_pick" data-t="${l.t}">${esc(l.name||tr('(no name)'))}${dupTag(l.t, l.name)}</button>${la ? `<button class="xbtn sm" data-act="l_unarm" aria-label="Cancel">✕</button><button class="ed arm" data-act="l_leave" data-t="${l.t}" style="flex:none;height:36px;padding:0 14px;margin:0 8px 0 6px;border-radius:999px;background:#b71c1c;color:#fff;font-size:13px;font-weight:700">Leave</button>` : `<button class="linv${l.t===invTo?' on':''}" data-act="l_invite" data-t="${l.t}" aria-expanded="${l.t===invTo}" aria-label="Invite to ${esc(l.name||'group')}: name, members, link and QR code">Invite<i></i></button><button class="ltr" data-act="l_leave" data-t="${l.t}" aria-label="Leave ${esc(l.name||'group')}">🗑</button>${ls.length > 1 ? `<span class="drag" aria-label="Drag to reorder" role="button">≡</span>` : ''}`}</div>${l.t === invTo ? `<div class="linvp" id="inv_card">${invCardHtml()}</div>` : ''}`; }).join('')}<button class="laddrow" data-act="l_add"><span class="pl">＋</span>New group</button></div>
       <p style="margin:-8px 4px 14px;color:var(--sub);font-size:13px">${lEdit ? `Tap a name to rename it and see its members. ${ls.length > 1 ? 'Drag ≡ to reorder. ' : ''}🗑 removes a group from your devices only. It stays for the other members.` : `${ls.length > 1 ? 'Tap the circles to choose which groups to show. ' : ''}Edit is for renaming, reordering and removing.`}</p>
     </div>`);
   $('sheet').classList.add('tall');
@@ -959,7 +962,7 @@ function holdSheet(held){
   const canKeep = ls.length <= (window.KL_TEST_MAX || MAX_GROUPS);
   openSheet(`<div class="sh"><b>Groups on this device</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
     <div class="sb" id="hold_sheet"><div class="card"><p>This device also has groups that are not in the link you opened:</p>
-      <p>${hs.map(l => `<b class="lnm" style="display:inline">${esc(l.name || listName(l.t))}</b>`).join(', ')}</p>
+      <p>${hs.map(l => `<b class="lnm" style="display:inline">${esc(l.name || listName(l.t))}${dupTag(l.t, l.name)}</b>`).join(', ')}</p>
       <p>Remove them from this device? They stay for the other members.</p>
       <button class="btn" data-act="h_drop" style="width:100%;margin-top:6px">Remove from this device</button>
       ${canKeep ? `<button class="btn ghost" data-act="h_keep" style="width:100%;margin-top:10px">Keep them too</button>` : `<p style="margin-top:10px;color:var(--sub)">Up to ${MAX_GROUPS} groups. Remove one first</p>`}</div></div>`);
@@ -1275,15 +1278,34 @@ function onboard(msg){
     o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1><div class="card" id="o_langpick"><h2>言語 / Language</h2><p style="margin:0 0 12px;color:var(--sub);font-size:14px">あとから設定で変えられます。<br>You can change this later in Settings.</p>${ja ? bj + be : be + bj}</div>`;
     return;
   }
-  if (!pid() && !getLists().length && store.get('kl_idok') !== '1') {   // .213：はじめての人は、グループの前に「あなたのID」と表示名を作る（どの端末でも同じ自分だと分かるように）
+  const idst = store.get('kl_idok');
+  if (!pid() && !getLists().length && idst == null) {   // .214：名前を決める前に、はじめてか、ほかの端末で使っているかを聞く
+    o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1>
+      <div class="card" id="o_q"><h2>Is this your first time?</h2>
+        <button class="btn" data-act="o_first" style="width:100%;margin-bottom:10px">First time</button>
+        <button class="btn ghost" data-act="o_have" style="width:100%">I already use it on another device</button>
+        <p style="margin:12px 0 0;color:var(--sub);font-size:13px">Got a new phone, or using a computer too? Choose the second one. Making a new ID gives you a different you.</p></div>`;
+    return;
+  }
+  if (!pid() && !getLists().length && idst === 'have') {   // .214：ほかの端末で使っている人：前の端末からIDを送ってもらう
+    o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1>
+      <div class="card" id="o_idhave"><h2>Sign in with your ID</h2>
+        <ol class="steps"><li>On the device you already use, open Settings → Your ID.</li><li>Scan its QR code with this device. Or tap Email to me there and open the email here.</li><li>Or type your ID below.</li></ol>
+        <div class="f"><label for="o_link">Your ID or link</label><input type="text" id="o_link" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX"></div>
+        <button class="btn" data-act="o_paste" style="width:100%">Sign in with my ID</button></div>
+      <div class="card"><h2>Lost your old device?</h2>
+        <p style="margin:0;color:var(--sub);font-size:14px">If you saved your ID (screenshot or email), type it above. If not, start as new and ask your family to send the group's invite link again. Your lists are still there.</p>
+        <button class="btn ghost" data-act="o_first" style="width:100%;margin-top:10px">Start as new</button></div>
+      <p class="lead"><button data-act="o_back" style="text-decoration:underline;color:var(--sub)">Back</button></p>`;
+    return;
+  }
+  if (!pid() && !getLists().length && idst !== '1') {   // .213：はじめての人は、グループの前に「あなたのID」と表示名を作る（どの端末でも同じ自分だと分かるように）
     o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1>
       <div class="card" id="o_idnew"><h2>Make your ID</h2>
         <p style="margin:0 0 10px;color:var(--sub);font-size:14px">Your ID is you. Use it to sign in on your other phones and computers.</p>
         <div class="f"><label for="o_dname">Display name (e.g. Dad, Mom)</label><input type="text" id="o_dname" maxlength="20" value="${esc(me)}" autocomplete="off"></div>
         <button class="btn" data-act="o_mkid" style="width:100%">Make my ID</button></div>
-      <div class="card"><h2>Already have an ID?</h2>
-        <div class="f"><label for="o_link">Your ID or link</label><input type="text" id="o_link" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX"></div>
-        <button class="btn ghost" data-act="o_paste" style="width:100%">Sign in with my ID</button></div>`;
+      <p class="lead"><button data-act="o_have" style="text-decoration:underline;color:var(--sub)">I already have an ID</button></p>`;
     return;
   }
   if (pid() && store.get('kl_idok') === 'show') {   // .213：作ったIDを見せて、保存してもらう
@@ -1356,6 +1378,9 @@ async function onbAct(a, btn){
     catch(e){ toast(errMsg(e)); }finally{ btn.disabled = false; }
     return;
   }
+  if (a==='o_first'){ store.set('kl_idok', 'new'); onboard(); return; }   // .214
+  if (a==='o_have'){ store.set('kl_idok', 'have'); onboard(); return; }
+  if (a==='o_back'){ store.del('kl_idok'); onboard(); return; }
   if (a==='o_idnext'){ store.set('kl_idok', '1'); onboard(); return; }
   if (a==='o_idshare'){ try{ await navigator.share({title: APP_NAME, text: tr('My ID:') + ' ' + fmtId(pid()), url: deviceUrl()}); }catch(e){} return; }
   const nm = ($('o_me') ? $('o_me').value : '').trim().slice(0,20);
@@ -1374,6 +1399,7 @@ async function onbAct(a, btn){
     if (a==='o_create'){
       const hn = ($('o_house').value||'').trim();
       if (!hn) { toast('Enter a group name'); return; }
+      if (getLists().some(l => (l.name || listName(l.t)) === hn)) { toast('You already have a group with this name'); return; }   // .214
       token = await rpc('create_household', {p_name: hn}); rememberList(token, hn);   // 名前をすぐ覚える（最初の読み込み前に My lists を開いても名前が出る）
     } else {
       await rpc('get_state', {p_token: token});
@@ -2502,6 +2528,7 @@ document.addEventListener('click', async ev => {
   if (a === 'a_to') { activate(el.dataset.t); drawAddTo(); drawAdd(); return; }
   if (a === 'l_create') {
     const nm = ($('l_new').value||'').trim(); if (!nm) { toast('Enter a group name'); return; }
+    if (getLists().some(l => (l.name || listName(l.t)) === nm)) { toast('You already have a group with this name'); return; }   // .214
     if (groupFull()) { toast(`Up to ${MAX_GROUPS} groups. Remove one first`); return; }
     el.disabled = true;
     try{ const t = await rpc('create_household', {p_name: nm}); rememberList(t, nm);
@@ -2802,7 +2829,7 @@ const JA = {
   'Tap the circles to choose which groups to show. Edit is for renaming, reordering and removing.':'丸で、表示するグループを選びます。名前の変更・並び替え・外すは「編集」から。','Edit is for renaming, reordering and removing.':'名前の変更・並び替え・外すは「編集」から。','Tap a name or Invite to show the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前か「招待」を押すと、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Drag ≡ to reorder. 🗑 removes an item.':'≡ をドラッグで並び替え。🗑 で外します。',
   'join my shopping group':'買い物グループへの招待','Open this link to join our shopping group:':'このリンクを開くと、買い物グループに入れます：','my devices link':'自分の端末のリンク','Open this on my other device:':'もう1台の端末で開く：','a simple shopping memo':'シンプルな買い物メモ','Try this simple shopping memo app. Free, no sign-up:':'シンプルな買い物メモのアプリです。無料・登録なし：','Try this simple shopping memo app. Free, no sign-up.':'シンプルな買い物メモのアプリです。無料・登録なし。','Shopping list invite':'買い物リストへの招待',
   'Offline. Saved on this device. It will be sent when you are back online':'オフラインです。この端末に控えました。つながったら送ります','Not sent yet.':'まだ送れていません。',
-  'Groups on this device':'この端末のグループ',"Join your family's group":'家族のグループに入る','Paste the invite link you got from your family. Or scan their invite QR code with this device.':'家族から届いた招待リンクを貼ります。または、家族の招待のQRコードをこの端末で読みます。','Invite link':'招待リンク','Join with the link':'リンクで入る','Make your ID':'あなたのIDを作る','Your ID is you. Use it to sign in on your other phones and computers.':'IDは「あなた」です。ほかのスマホやパソコンでも、このIDで入れます。','Display name (e.g. Dad, Mom)':'表示名（例：パパ、ママ）','Make my ID':'IDを作る','Already have an ID?':'IDを持っている方','Your ID or link':'あなたのID、またはリンク','Sign in with my ID':'IDで入る','This is your ID':'これがあなたのIDです','Display name':'表示名','Your ID':'あなたのID','Save it now: take a screenshot, or email it to yourself. On another device, scan this code or enter your ID. Keep it to yourself.':'いま保存しておきましょう。スクリーンショットを撮るか、自分にメールで送ります。別の端末では、このQRコードを読むか、IDを入れます。人には教えないでください。','Copy':'コピー','Next':'次へ','my ID':'わたしのID','My ID:':'わたしのID：','This ID was not found':'このIDは見つかりません','Use all your groups on your phone and computer. Scan this with your other device, or enter your ID there.':'スマホとパソコンで同じグループを使えます。もう1台でこのQRコードを読むか、IDを入れます。','Your ID is your key. Keep it to yourself. To share with family, open My groups and use Invite.':'IDはあなた専用の鍵です。人に教えないでください。家族と共有するときは、グループの「招待」を使います。','This device also has groups that are not in the link you opened:':'この端末には、開いたリンクに入っていないグループもあります：','Remove them from this device? They stay for the other members.':'この端末から外しますか？ ほかのメンバーには残ります。','Remove from this device':'この端末から外す','Keep them too':'残す',
+  'Groups on this device':'この端末のグループ','Is this your first time?':'はじめてですか？','First time':'はじめて使う','I already use it on another device':'ほかの端末で使っている','Got a new phone, or using a computer too? Choose the second one. Making a new ID gives you a different you.':'スマホを買い替えた・パソコンでも使うときは、下を選んでください。新しくIDを作ると、別の人として始まります。','Sign in with your ID':'あなたのIDで入る','On the device you already use, open Settings → Your ID.':'いま使っている端末で、設定 →「あなたのID」を開きます。','Scan its QR code with this device. Or tap Email to me there and open the email here.':'そのQRコードをこの端末で読みます。または、そこで「自分にメール」を押し、届いたメールをこの端末で開きます。','Or type your ID below.':'または、下にIDを入れます。','Lost your old device?':'前の端末が無いとき','If you saved your ID (screenshot or email), type it above. If not, start as new and ask your family to send the group\'s invite link again. Your lists are still there.':'IDを保存していれば（スクリーンショットやメール）、上に入れます。無ければ、新しく始めて、家族にグループの招待リンクをもう一度送ってもらいます。リストはそのまま残っています。','Start as new':'新しく始める','Back':'戻る','I already have an ID':'IDを持っている方','You already have a group with this name':'同じ名前のグループがもうあります',"Join your family's group":'家族のグループに入る','Paste the invite link you got from your family. Or scan their invite QR code with this device.':'家族から届いた招待リンクを貼ります。または、家族の招待のQRコードをこの端末で読みます。','Invite link':'招待リンク','Join with the link':'リンクで入る','Make your ID':'あなたのIDを作る','Your ID is you. Use it to sign in on your other phones and computers.':'IDは「あなた」です。ほかのスマホやパソコンでも、このIDで入れます。','Display name (e.g. Dad, Mom)':'表示名（例：パパ、ママ）','Make my ID':'IDを作る','Already have an ID?':'IDを持っている方','Your ID or link':'あなたのID、またはリンク','Sign in with my ID':'IDで入る','This is your ID':'これがあなたのIDです','Display name':'表示名','Your ID':'あなたのID','Save it now: take a screenshot, or email it to yourself. On another device, scan this code or enter your ID. Keep it to yourself.':'いま保存しておきましょう。スクリーンショットを撮るか、自分にメールで送ります。別の端末では、このQRコードを読むか、IDを入れます。人には教えないでください。','Copy':'コピー','Next':'次へ','my ID':'わたしのID','My ID:':'わたしのID：','This ID was not found':'このIDは見つかりません','Use all your groups on your phone and computer. Scan this with your other device, or enter your ID there.':'スマホとパソコンで同じグループを使えます。もう1台でこのQRコードを読むか、IDを入れます。','Your ID is your key. Keep it to yourself. To share with family, open My groups and use Invite.':'IDはあなた専用の鍵です。人に教えないでください。家族と共有するときは、グループの「招待」を使います。','This device also has groups that are not in the link you opened:':'この端末には、開いたリンクに入っていないグループもあります：','Remove them from this device? They stay for the other members.':'この端末から外しますか？ ほかのメンバーには残ります。','Remove from this device':'この端末から外す','Keep them too':'残す',
   'You opened an invite to a new group, but this device already has 2 groups.':'新しいグループの招待を開きましたが、この端末にはもうグループが2つあります。','To join it, remove a group you no longer use in My groups (it stays for the other members), then tap Join.':'入るには、使っていないグループを「グループ」から外してから（ほかのメンバーには残ります）、「参加」を押します。','Join the group from the invite link':'招待リンクのグループに参加',
   'Close':'閉じる','Close settings':'設定を閉じる','Voice input':'声で入力','Switch group':'グループを切り替え','Clear bought items':'買った物を消す','Add photo':'写真を入れる','Choose a photo':'写真を選ぶ','Send to':'送り先','Back to my groups':'グループへ戻る','Cancel delete':'削除をやめる','Minus 1':'1つ減らす','Plus 1':'1つ増やす','Stock minus 1':'ストックを1つ減らす','Stock plus 1':'ストックを1つ増やす','Last 1':'残り1','Empty':'なし','Stock box':'ストックの箱'
 };
