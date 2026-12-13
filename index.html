@@ -487,7 +487,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.152'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.153'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -2394,6 +2394,7 @@ try{ matchMedia('(prefers-color-scheme: light)').addEventListener('change', appl
     if (d) hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [Math.round((hh * 60 + 360) % 360), Math.round(sa * 100), Math.round(l * 100)]; };
   const fromHsl = (h, sa, l) => { sa /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = sa * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)); return hex([f(0) * 255, f(8) * 255, f(4) * 255]); };
   const GRID = [[78, 90], [74, 82], [68, 73], [60, 63], [55, 52], [52, 41]].flatMap(([sa, l]) => [0, 18, 35, 50, 80, 125, 160, 178, 195, 212, 235, 262, 290, 330].map(h => fromHsl(h, sa, l)));   // 格子のパレット：横は色あい14、縦は淡い→濃いの6段
+  let SV = []; try{ SV = (JSON.parse(localStorage.getItem('kl_try_saved') || '[]') || []).filter(h => /^#[0-9a-f]{6}$/.test(h)).slice(0, 28); }catch(e){}   // とっておく色（この端末にだけ残る。28個まで）
   const S = {i: -1, c: '', all: true}; try{ Object.assign(S, JSON.parse(sessionStorage.getItem('kl_try') || '{}')); }catch(e){}
   const st = document.head.appendChild(document.createElement('style'));
   const isL = () => document.documentElement.classList.contains('light');
@@ -2412,7 +2413,7 @@ try{ matchMedia('(prefers-color-scheme: light)').addEventListener('change', appl
     #trybox .sw i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(128,128,128,.4)}#trybox .sw.on{border:2px solid var(--ink);padding:4px 5px}#trybox .rw{display:flex;gap:6px;margin:6px 0;align-items:center;flex-wrap:wrap}
     #trybox .rw button,#trybox .rw a{flex:1;padding:6px 8px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:12px;text-align:center;text-decoration:none;white-space:nowrap}#trybox .rw button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     #trybox code{user-select:all;-webkit-user-select:all;font-size:12px}#trybox p{margin:6px 0 0;color:var(--sub);font-size:11.5px;line-height:1.5}#trytg{display:none}
-    #trybox .gh{font-size:11px;color:var(--sub);margin:8px 0 4px}#trybox .grid{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-bottom:8px}#trybox .gx{aspect-ratio:1;min-width:0;padding:0;border-radius:5px;border:1px solid rgba(128,128,128,.28)}#trybox .gx.on{outline:2px solid var(--ink);outline-offset:1px}
+    #trybox .gh{font-size:11px;color:var(--sub);margin:8px 0 4px}#trybox .grid{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-bottom:8px}#trybox .gx{aspect-ratio:1;min-width:0;padding:0;border-radius:5px;border:1px solid rgba(128,128,128,.28)}#trybox .gx.on{outline:2px solid var(--ink);outline-offset:1px}#trybox i.gx.em{display:block;border-style:dashed;background:transparent}
     #try_adj{border:1px solid var(--line);border-radius:12px;padding:8px 9px;margin:6px 0}#try_adj .ah{display:flex;align-items:center;gap:7px;margin-bottom:4px}#try_adj .ah i{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(128,128,128,.4)}#try_adj .ah b{flex:1;font-size:12.5px}#try_adj .ah button{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:11.5px}
     #try_adj label{display:block;font-size:11px;color:var(--sub);margin-top:5px}#try_adj input[type=range]{display:block;width:100%;height:16px;margin:4px 0 2px;padding:0;border:1px solid rgba(128,128,128,.35);border-radius:999px;-webkit-appearance:none;appearance:none;outline:none}
     #try_adj input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #333;box-shadow:0 1px 4px rgba(0,0,0,.4)}#try_adj input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #333}
@@ -2424,6 +2425,8 @@ try{ matchMedia('(prefers-color-scheme: light)').addEventListener('change', appl
       <div class="rw"><a href="${esc(u(false))}" style="${solo ? '' : 'background:var(--ink);color:var(--bg)'}">共有版</a><a href="${esc(u(true))}" style="${solo ? 'background:var(--ink);color:var(--bg)' : ''}">Solo</a></div>
       <div class="sws">${PAL.map((p, i) => `<button class="sw${S.i === i ? ' on' : ''}" data-sw="${i}"><i style="background:${p[L ? 2 : 1]}"></i>${p[0]}</button>`).join('')}</div>
       <div class="gh">パレット（押すとその色に）</div><div class="grid">${GRID.map(h => `<button class="gx${S.i < 0 && S.c === h ? ' on' : ''}" data-hx="${h}" style="background:${h}" aria-label="${h}"></button>`).join('')}</div>
+      <div class="gh">とっておく色（この端末に残ります）</div><div class="grid" id="try_sv">${Array.from({length: 28}, (_, n) => SV[n] ? `<button class="gx${(c || '').toLowerCase() === SV[n] ? ' on' : ''}" data-hx="${SV[n]}" style="background:${SV[n]}" title="${SV[n]}" aria-label="${SV[n]}"></button>` : '<i class="gx em"></i>').join('')}</div>
+      <div class="rw"><button data-keep="1">＋ 今の色をとっておく</button><button data-keep="-1">選んだ色を外す</button></div>
       <div id="try_adj"><div class="ah"><i id="try_chip" style="background:${base}"></i><b>色を動かす</b><button data-sw="-2">元に戻す</button></div>
         <label>色あい<input type="range" id="try_h" min="0" max="360" step="0.5" value="${hsl[0]}"></label><label>あざやかさ<input type="range" id="try_s" min="0" max="100" step="0.5" value="${hsl[1]}"></label><label>明るさ<input type="range" id="try_l" min="0" max="100" step="0.5" value="${hsl[2]}"></label>
         <div class="av"><code id="try_hex">${base}</code>${['r', 'g', 'b'].map((k, n) => `<span class="nb"><b>${k.toUpperCase()}</b><button data-st="${k}" data-d="-1" aria-label="${k.toUpperCase()} を1つ下げる">▼</button><input type="number" id="try_${k}" min="0" max="255" step="1" inputmode="numeric" value="${rgb(base)[n]}"><button data-st="${k}" data-d="1" aria-label="${k.toUpperCase()} を1つ上げる">▲</button></span>`).join('')}</div></div>
@@ -2436,7 +2439,9 @@ try{ matchMedia('(prefers-color-scheme: light)').addEventListener('change', appl
   function paint(){ const g = k => +document.getElementById('try_' + k).value, h = g('h'), sa = g('s'), l = g('l');
     document.getElementById('try_h').style.background = `linear-gradient(90deg,${[0, 60, 120, 180, 240, 300, 360].map(x => fromHsl(x, Math.max(sa, 35), Math.min(Math.max(l, 35), 70))).join(',')})`;
     document.getElementById('try_s').style.background = `linear-gradient(90deg,${fromHsl(h, 0, l)},${fromHsl(h, 100, l)})`; document.getElementById('try_l').style.background = `linear-gradient(90deg,#000,${fromHsl(h, sa, 50)},#fff)`; }
-  box.addEventListener('click', ev => { const b = ev.target.closest('[data-sw],[data-tm],[data-hx],[data-st]'); if (!b) return;
+  box.addEventListener('click', ev => { const b = ev.target.closest('[data-sw],[data-tm],[data-hx],[data-st],[data-keep]'); if (!b) return;
+    if (b.dataset.keep) { const c = (cur() || '').toLowerCase(); if (!/^#[0-9a-f]{6}$/.test(c)) return; if (b.dataset.keep === '1') { if (!SV.includes(c)) { SV.push(c); if (SV.length > 28) SV.shift(); } } else SV = SV.filter(h => h !== c);
+      try{ localStorage.setItem('kl_try_saved', JSON.stringify(SV)); }catch(e){} draw(); return; }
     if (b.dataset.st) { const e = document.getElementById('try_' + b.dataset.st); e.value = Math.max(0, Math.min(255, (Math.round(+e.value) || 0) + (+b.dataset.d))); byRgb(); return; }   /* 矢印：1つずつ */
     if (b.dataset.hx) { S.i = -1; S.c = b.dataset.hx; apply(); return; }
     if (b.dataset.tm) { document.documentElement.classList.toggle('light', b.dataset.tm === 'light'); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = b.dataset.tm === 'light' ? '#f5f3f0' : '#171615'; apply(); return; }
