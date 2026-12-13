@@ -8,26 +8,36 @@
 
 を実行すると、次の全部が作り直される。
 
-    icon-180.png      iPhone のホーム画面アイコン
+    icon-180.png      iPhone のホーム画面アイコン（白い地・カートの中はチェック）
     icon-512.png      manifest 用の大きいアイコン
-    favicon.svg       パソコンのブラウザのタブ用（背景なし・カートを枠いっぱいに）
+    icon-solo-180.png / icon-solo-512.png   Solo のアイコン（同じ形でブルーグレー）
+    favicon.svg       パソコンのブラウザのタブ用（背景なし・カートを枠いっぱいに・チェック）
     favicon-64.png    favicon.svg が使えないブラウザ用
     index.html        最初の画面のロゴ（LOGO_SVG の1行を書き換える）
 
-必要なもの: pip install cairosvg
+アイコンはチェック、アプリの中のロゴ（最初の画面）は Z のまま。
+
+必要なもの: pip install cairosvg（無ければ playwright と Chrome で描く）
 """
 import math
 import re
 import sys
 from pathlib import Path
 
-import cairosvg
+try:
+    import cairosvg
+except (ImportError, OSError):      # cairo の本体が無い Mac など
+    cairosvg = None
 
 ROOT = Path(__file__).resolve().parent.parent
 
 # ---- 形と色（ここだけ直せばよい） ---------------------------------------
 ORANGE = "#EE6C35"
-BG = "#171615"
+BG = "#ffffff"          # アイコンの地（.147 から白。前は #171615）
+SOLO = "#7f97ad"        # Solo のアイコンのカートの色
+# アイコン用のチェック（Z の代わり。かごの中心に置く）
+CHECK = "M-19 -7L-6 7L19 -19"
+CHECK_W = 9.5
 WHITE = "#fff"
 # 設計座標：かごの中心が x=0。左右のタイヤは x=±25 で対称。
 BASKET = "M-48 -30L48 -30L38 20L-36 20Z"
@@ -59,19 +69,22 @@ def glint_points(half_len, half_w):
     return " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
 
 
-def art(wheel_offset=0.0, animated=False, glint=GLINT):
+def art(wheel_offset=0.0, animated=False, glint=GLINT, mark="z", color=ORANGE):
     """設計座標でのロゴ本体（背景なし）。"""
     p = [
-        f'<path d="{BASKET}" fill="{ORANGE}" stroke="{ORANGE}" stroke-width="{STROKE}" stroke-linejoin="round"/>',
-        f'<path d="{HANDLE}" fill="none" stroke="{ORANGE}" stroke-width="{STROKE}" stroke-linecap="round" stroke-linejoin="round"/>',
-        f'<path d="{Z_PATH}" fill="{WHITE}"/>',
+        f'<path d="{BASKET}" fill="{color}" stroke="{color}" stroke-width="{STROKE}" stroke-linejoin="round"/>',
+        f'<path d="{HANDLE}" fill="none" stroke="{color}" stroke-width="{STROKE}" stroke-linecap="round" stroke-linejoin="round"/>',
     ]
-    if glint:
+    if mark == "check":
+        p.append(f'<path d="{CHECK}" fill="none" stroke="{WHITE}" stroke-width="{CHECK_W:g}" stroke-linecap="round" stroke-linejoin="round"/>')
+    else:
+        p.append(f'<path d="{Z_PATH}" fill="{WHITE}"/>')
+    if glint and mark != "check":
         p.append(f'<polygon points="{glint_points(*glint)}" fill="{WHITE}"/>')
     for i, (x, y) in enumerate(WHEELS):
         cls = (' class="wh w2"' if i else ' class="wh"') if animated else ""
         cx = x + wheel_offset
-        p.append(f'<circle{cls} cx="{cx:g}" cy="{y:g}" r="{WHEEL_R:g}" fill="{ORANGE}"/>')
+        p.append(f'<circle{cls} cx="{cx:g}" cy="{y:g}" r="{WHEEL_R:g}" fill="{color}"/>')
     return "".join(p)
 
 
@@ -79,10 +92,10 @@ def placed(inner):
     return f'<g transform="translate(90 90) scale({SCALE:g}) translate(0 {SHIFT_Y:g})">{inner}</g>'
 
 
-def icon_svg(glint=GLINT):
-    """ホーム画面用：暗い地に置いたアイコン（角丸は iPhone が付ける）。"""
+def icon_svg(color=ORANGE):
+    """ホーム画面用：白い地に置いたアイコン（角丸は iPhone が付ける）。"""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">'
-            f'<rect width="180" height="180" fill="{BG}"/>{placed(art(glint=glint))}</svg>')
+            f'<rect width="180" height="180" fill="{BG}"/>{placed(art(mark="check", color=color))}</svg>')
 
 
 def favicon_svg(glint=GLINT):
@@ -93,7 +106,7 @@ def favicon_svg(glint=GLINT):
     x0 = (left + right) / 2 - side / 2
     y0 = (top + bottom) / 2 - side / 2
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:g} {y0:g} {side:g} {side:g}">'
-            f'{art(glint=glint)}</svg>')
+            f'{art(mark="check")}</svg>')
 
 
 def logo_svg():
@@ -103,23 +116,34 @@ def logo_svg():
 
 
 def png(svg, path, size):
-    cairosvg.svg2png(bytestring=svg.encode(), write_to=str(path), output_width=size, output_height=size)
+    if cairosvg:
+        cairosvg.svg2png(bytestring=svg.encode(), write_to=str(path), output_width=size, output_height=size)
+        return
+    from playwright.sync_api import sync_playwright
+    svg = svg.replace("<svg ", f'<svg width="{size}" height="{size}" ', 1)
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(channel="chrome")
+        pg = b.new_page(viewport={"width": size, "height": size})
+        pg.set_content(f'<body style="margin:0;background:transparent">{svg}</body>')
+        pg.screenshot(path=str(path), omit_background=True)
+        b.close()
 
 
 def main():
     png(icon_svg(), ROOT / "icon-180.png", 180)
     png(icon_svg(), ROOT / "icon-512.png", 512)
+    png(icon_svg(SOLO), ROOT / "icon-solo-180.png", 180)
+    png(icon_svg(SOLO), ROOT / "icon-solo-512.png", 512)
     (ROOT / "favicon.svg").write_text(favicon_svg(), encoding="utf-8")
     png(favicon_svg(), ROOT / "favicon-64.png", 64)
 
     index = ROOT / "index.html"
     html = index.read_text(encoding="utf-8")
-    new_line = "const LOGO_SVG = '" + logo_svg() + "';"
-    html, n = re.subn(r"const LOGO_SVG = '[^\n]*';", lambda m: new_line, html)
+    html, n = re.subn(r"const (LOGO_SVG0?) = '[^\n]*';", lambda m: "const " + m.group(1) + " = '" + logo_svg() + "';", html)
     if n != 1:
         sys.exit("index.html の LOGO_SVG の行が見つかりません（1行だけあるはず）")
     index.write_text(html, encoding="utf-8")
-    print("作り直しました: icon-180.png icon-512.png favicon.svg favicon-64.png index.html(LOGO_SVG)")
+    print("作り直しました: icon-180.png icon-512.png icon-solo-180.png icon-solo-512.png favicon.svg favicon-64.png index.html(LOGO_SVG)")
     print("アイコンを変えたら index.html の ?v= の数字と BUILD を1つ上げること。")
 
 

@@ -14,9 +14,9 @@
 <script>/* 見た目（Auto／Light／Dark）。描く前に決める */(function(){var t="";try{t=localStorage.getItem("kl_theme")||""}catch(e){}if(t!=="light"&&t!=="dark"&&t!=="auto")t=new URLSearchParams(location.search).has("solo")?"light":"auto";var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);if(l){document.documentElement.classList.add("light");var m=document.querySelector("meta[name=theme-color]");if(m)m.content="#f5f3f0"}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(new URLSearchParams(location.search).has("solo")){document.querySelector("link[rel=manifest]").href="manifest-solo.webmanifest";document.querySelector("meta[name=apple-mobile-web-app-title]").content="BuyMemoZ Solo";document.documentElement.classList.add("solo");document.addEventListener("DOMContentLoaded",function(){var _i=document.querySelector("link[rel=apple-touch-icon]");if(_i)_i.href="icon-solo-180.png";});}</script>
-<link rel="apple-touch-icon" href="icon-180.png?v=8">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=8">
-<link rel="alternate icon" type="image/png" sizes="64x64" href="favicon-64.png?v=8">
+<link rel="apple-touch-icon" href="icon-180.png?v=9">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=9">
+<link rel="alternate icon" type="image/png" sizes="64x64" href="favicon-64.png?v=9">
 <title>BuyMemoZ</title>
 <style>
 :root{
@@ -479,7 +479,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.146'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.147'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
