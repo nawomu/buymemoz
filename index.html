@@ -252,6 +252,9 @@ nav button.tab[data-t=talk].on{color:#ebd296}
 .phb .noemo{width:100%;height:100%;display:block;margin:0}
 .phbtns{display:flex;flex-wrap:wrap;gap:8px}
 .phbtns .mini{margin:0;padding:8px 12px;font-size:14px}
+.websteps{margin:10px 0 2px;padding:9px 12px;border-radius:12px;background:var(--soft);color:var(--sub);font-size:12.5px;line-height:1.5}.websteps b{color:var(--ink);font-weight:700}.websteps ol{margin:3px 0 0;padding-left:20px}.websteps small{display:block;margin-top:4px;font-size:11.5px}
+.mini.nudge{border-color:var(--accent);color:var(--accent);font-weight:700;animation:ch-nudge 1.6s ease-in-out infinite}   /* .197：ネットで探したあと「選ぶ」を目立たせる */
+@keyframes ch-nudge{0%,100%{box-shadow:0 0 0 0 rgba(229,110,58,.45)}50%{box-shadow:0 0 0 6px rgba(229,110,58,0)}}
 .ebox{background:#262321;border:1px solid #3d3833;border-radius:14px;padding:10px 12px}
 .ebox > label{margin-bottom:8px}
 .eskq .eski{font-size:26px;line-height:1;margin-right:2px}
@@ -508,7 +511,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.196'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.197'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1585,12 +1588,14 @@ function stockBody(){
   return stockRows(q, false) + (q ? '' : saddHtml(token));
 }
 // ＋の絵を押したとき：写真だけの小さい画面（撮る・選ぶ・ネットで探す）
+// .197：ネットで探す流れを、写真の画面にそのまま書く（Google の画面には書けないので）。ダウンロードを選ぶと iPhone の白い画面になる
+const WEB_STEPS = `<div class="websteps"><b>Search web, then:</b><ol><li>Long-press a picture → "Save to Photos"</li><li>Tap ✕ at the top left to come back</li><li>Tap "Choose" and pick the saved picture</li></ol><small>If you tap "Download", a white screen appears. Tap ✕ to come back.</small></div>`;
 function photoSheet(n){
   editName = n; editId = null;
   openSheet(`<div class="sh"><b>Photo · ${esc(n)}</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
     <div class="sb" id="ph_sheet"><div class="phf"><button class="phb" id="e_phb" data-act="ph_pick" aria-label="Choose a photo"></button>
       <div class="phbtns"><button class="mini" data-act="ph_cam">📷 Take photo</button><button class="mini" data-act="ph_pick">Choose</button><button class="mini" data-act="e_search">Search web</button><button class="mini hide" id="e_phdel" data-act="e_photo_del">Remove</button></div></div>
-      <p style="margin:8px 0 2px;color:var(--sub);font-size:12px;line-height:1.4">Search web: save a picture to Photos, come back, then tap Choose.</p></div>`);
+      ${WEB_STEPS}</div>`);
   $('sheet').classList.add('top'); $('back').classList.add('top');
   drawEditPhoto();
 }
@@ -1915,7 +1920,7 @@ function editSheet(id){
       <div class="f"><label for="e_note">Memo</label><input type="text" id="e_note" maxlength="700" value="${esc(memo)}" placeholder="e.g. 500g, 2 packs, a link" enterkeyhint="done" autocomplete="off"></div>
       <div class="f ebox phf"><button class="phb" id="e_phb" data-act="e_photo" aria-label="Add photo"></button>
         <div><label style="margin-bottom:6px">Photo</label><button class="mini" data-act="ph_cam" style="margin-left:0">📷 Take</button> <button class="mini" data-act="e_photo" style="margin-left:6px">Choose</button> <button class="mini" data-act="e_search" style="margin-left:6px">Search web</button> <button class="mini hide" id="e_phdel" data-act="e_photo_del" style="margin-left:6px">Remove</button>
-          <p style="margin:6px 0 0;color:var(--sub);font-size:12px;line-height:1.4">Search web: save a picture to Photos, come back, then tap Choose.</p></div>
+          ${WEB_STEPS}</div>
         <input type="file" id="e_file" accept="image/*" hidden></div>
       <div class="f ebox"><label>Stock</label><div class="eskq"><span class="eski">${BOX_SVG}</span>${(q => `<button data-act="e_sk_dec" id="e_skm" aria-label="Stock minus 1"${q<=0?' disabled':''}>−</button><b id="e_stk">${q}</b>`)(((state.stock||[]).find(v => v.name === i.name)||{qty:0}).qty)}<button data-act="e_sk_inc" aria-label="Stock plus 1">＋</button><span>at home</span></div></div>
       <div class="f"><label>Priority</label><div class="seg" id="e_pri" style="margin-top:0">${[[1,'High'],[2,'Mid'],[3,'Low']].map(([p,l])=>`<button data-act="e_pri" data-p="${p}" class="${i.priority===p?'on':''}">${l}</button>`).join('')}</div></div>
@@ -2298,6 +2303,7 @@ document.addEventListener('click', async ev => {
   if (a === 'ph_pick') { $('g_file').click(); return; }   // Stock の＋の絵：そのまま写真を選ぶ
   if (a === 'e_search') {                                // 品名で画像検索を別画面に開く。保存するのは使う人自身（アプリは画像を取りに行かない）
     const q = (($('e_name') || {}).value || ($('ph_sheet') ? editName : '') || '').trim(); if (!q) { toast('Enter a name first'); return; }
+    document.querySelectorAll('#sheet .mini[data-act=ph_pick],#sheet .mini[data-act=e_photo]').forEach(b => b.classList.add('nudge'));   // 戻ってきたら「選ぶ」が目に入るように
     window.open('https://www.google.com/search?udm=2&q=' + encodeURIComponent(q), '_blank', 'noopener'); return;
   }
   if (a === 'e_photo_del') { const nm = editName; delete photos[nm]; drawEditPhoto(); await act('delete_photo', {p_name: nm}, 'Photo removed'); return; }
@@ -2407,7 +2413,7 @@ const JA = {
   'Nothing to buy.':'買う物はありません。','Tap + to add.':'＋ で追加できます。','Your list is empty.':'買う物はまだありません。','Jot things down as they come to mind.':'思いついた時に、すぐメモ。','What you add shows up for everyone in the group.':'追加すると、グループのみんなにすぐ届きます。','Keep track of what you have left at home.':'シャンプーなど、家にある物の残りをメモ。','Use one up, take one off. Buy one, it goes up by one.':'使い切ったら減らす。買うと増えます。','Save':'保存','Send':'送信','Create':'作る','Reset':'戻す','Remove':'外す','Choose':'選ぶ','Delete':'削除','Cancel':'やめる','Done':'完了','Start':'始める','Join':'参加','Leave':'抜ける','Share':'共有','Show':'表示','Enter':'決定',
   'Memo':'メモ','Photo':'写真','Name':'名前','Qty':'数','Buy':'買う','Buy ›':'買う ›','+ List':'＋ リスト','✓ List':'✓ リスト','+Stock':'＋ストック','🔗 My link':'🔗 自分のリンク','at home':'家にある数',
   '📷 Take':'📷 撮る','📷 Take photo':'📷 写真を撮る','Search web':'ネットで探す','🗑 Remove from Stock':'🗑 ストックから外す','Add to Stock':'ストックに追加','Add to':'追加先',
-  'Search web: save a picture to Photos, come back, then tap Choose.':'ネットで探す：画像を写真に保存して戻り、「選ぶ」を押します。',
+  'Search web, then:':'ネットで探したら：','Long-press a picture → "Save to Photos"':'画像を長押し →「写真に保存」','If you tap "Download", a white screen appears. Tap ✕ to come back.':'※「ダウンロード」だと白い画面に。✕ で戻れます。','Tap ✕ at the top left to come back':'左上の ✕ で、ここに戻る','Tap "Choose" and pick the saved picture':'「選ぶ」を押して、保存した画像を選ぶ',
   'Bought it? Tap ＋ to count it.':'買いましたか？ ＋ で数に入れます。',
   'Type a name. Matching items appear here.':'名前を打つと、合う品物がここに出ます。','No match. Tap Add to add it as typed.':'一覧にありません。「追加」で打ったまま入ります。','No match.':'見つかりません。','Not in Stock.':'ストックにありません。',
   'Already in Stock. Tap Add to add one more.':'もうストックにあります。「追加」でもう1つ増えます。',
