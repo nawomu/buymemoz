@@ -389,20 +389,19 @@ html.solo #main .card h2{border-left-color:#9fb4c8}html.light.solo #main .card h
 @keyframes m-puff{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:.96}60%{opacity:.9;transform:translate(calc(var(--x)*.85),calc(var(--y)*.85)) scale(calc(var(--s)*.9))}100%{opacity:0;transform:translate(var(--x),calc(var(--y) - 10px)) scale(var(--s))}}
 @keyframes wspin{to{transform:rotate(360deg)}}
 #party{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
-#party svg{position:absolute;width:200px;height:200px;margin:-100px 0 0 -100px;overflow:visible;animation:ck-out 1.7s ease-in forwards}
-#party .ck-g{animation:ck-grow .46s cubic-bezier(.2,1.45,.4,1) both}
-#party .ck-d{fill:#fff;stroke:var(--pc);stroke-width:5}
-#party .ck-k{fill:var(--pc)}#party .ck-kl{fill:none;stroke:var(--pc);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
-#party .ck-b{transform-box:fill-box;transform-origin:50% 50%;animation:ck-pin .34s .66s cubic-bezier(.3,1.8,.5,1) both}
-#party .ck-r{fill:none;stroke:var(--pc);stroke-width:4;transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:ck-ring .7s .5s ease-out forwards}
-#party .ck-c{fill:none;stroke:#fff;stroke-width:9.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:56;stroke-dashoffset:56;animation:ck-draw .22s .46s cubic-bezier(.5,0,.2,1) forwards}
-#party .ck-s{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:ck-star .85s var(--d) cubic-bezier(.15,.8,.3,1) both}
-@keyframes ck-out{0%,82%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-12px)}}
-@keyframes ck-grow{0%{transform:translate(var(--sx),var(--sy)) scale(.24)}100%{transform:translate(0,0) scale(1)}}
-@keyframes ck-pin{0%{transform:scale(1)}45%{transform:scale(1.16) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
-@keyframes ck-ring{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+#party svg{position:absolute;width:220px;height:220px;margin:-110px 0 0 -110px;overflow:visible;animation:ck-out 3s ease-in forwards}
+#party .ck-g{animation:ck-grow 1s cubic-bezier(.3,.05,.25,1) both}
+#party .ck-d{fill:#fff4ea}
+#party .ck-b{transform-box:fill-box;transform-origin:50% 50%;animation:ck-pin .4s 1.85s cubic-bezier(.3,1.6,.5,1) both}
+#party .ck-z{transform-box:fill-box;transform-origin:50% 50%;animation:ck-zout .3s 1s ease-in forwards}
+#party .ck-c{fill:none;stroke:#fff;stroke-width:9.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:56;stroke-dashoffset:56;animation:ck-draw .55s 1.3s cubic-bezier(.45,0,.3,1) forwards}
+#party .ck-s{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:ck-star .7s var(--d) ease-out both}
+@keyframes ck-out{0%,88%{opacity:1}100%{opacity:0}}
+@keyframes ck-grow{0%{transform:translate(var(--sx),var(--sy)) scale(var(--s0))}100%{transform:translate(0,0) scale(1)}}
+@keyframes ck-pin{0%{transform:scale(1)}45%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes ck-zout{to{opacity:0;transform:scale(.6)}}
 @keyframes ck-draw{to{stroke-dashoffset:0}}
-@keyframes ck-star{0%{opacity:0;transform:translate(0,0) scale(.1) rotate(0)}22%{opacity:1;transform:translate(calc(var(--x)*.7),calc(var(--y)*.7)) scale(var(--k)) rotate(60deg)}60%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) - 22px)) scale(calc(var(--k)*.5)) rotate(160deg)}}
+@keyframes ck-star{0%{opacity:0;transform:scale(.1) rotate(0)}40%{opacity:1;transform:scale(var(--k)) rotate(45deg)}100%{opacity:0;transform:scale(.1) rotate(90deg)}}
 .sbox{text-align:center;margin:30px 0 0}
 .sbox button{position:relative;background:transparent;border:0;padding:8px 14px;line-height:1}
 .sbox .bx{display:inline-block;font-size:58px;line-height:1;opacity:.92;transform-origin:50% 88%;animation:b-rattle 5s ease-in-out infinite}
@@ -489,7 +488,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.158'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.159'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1386,17 +1385,16 @@ function mascotHtml(){
 }
 function listHtml(){ return listBody() + mascotHtml(); }
 // Bought を押したときのクラッカー：紙ふぶきが押した所からはじけて、ひらひら落ちる（1.6秒で消える。操作のじゃまはしない）
-function party(x, y, col){   // 買った物を片づけたとき（.158）：ボタンのカートの丸がぐいんと大きくなり（白い丸・色のふち）、カートの中にチェックが入って、まわりにきらめきが弾けて上へ消える。アイコン（カート＋チェック）と同じ絵
+function party(x, y, col, d0){   // 買った物を片づけたとき（.159）：ボタンの中のカートの白い丸そのものが、その場からゆっくり大きくなる → Z が消えて、チェックがゆっくり入る → きらん、で終わり
   const old = $('party'); if (old) old.remove();
   const box = document.createElement('div'); box.id = 'party'; box.setAttribute('aria-hidden', 'true');
-  const tx = Math.min(Math.max(x, 112), innerWidth - 112), ty = Math.min(Math.max(y - 120, 120), innerHeight - 112);   // 大きくなる先：ボタンの少し上。画面からはみ出さない
-  const star = 'M0 -9Q1.6 -1.6 9 0Q1.6 1.6 0 9Q-1.6 1.6 -9 0Q-1.6 -1.6 0 -9Z', cols = ['var(--pc)', '#ffc83d', '#ff8fb1', 'var(--pc)', '#ffc83d', '#7fd6e8'];
-  let sp = '';
-  for (let n = 0; n < 12; n++) { const an = Math.PI * 2 * (n + .5) / 12 - Math.PI / 2, c = Math.cos(an), q = Math.sin(an), far = n % 2 ? 34 : 22;
-    sp += `<g transform="translate(${(c * 76).toFixed(1)} ${(q * 76).toFixed(1)})">${n % 3 === 2 ? `<circle class="ck-s" r="4" fill="${cols[n % 6]}"` : `<path class="ck-s" d="${star}" fill="${cols[n % 6]}"`} style="--x:${(c * far).toFixed(1)}px;--y:${(q * far).toFixed(1)}px;--k:${n % 2 ? 1.6 : 1.1};--d:${(.6 + (n % 4) * .05).toFixed(2)}s"/></g>`; }
-  box.innerHTML = `<svg viewBox="-100 -100 200 200" style="left:${tx}px;top:${ty}px;--pc:${col || 'var(--accent)'};--sx:${(x - tx).toFixed(0)}px;--sy:${(y - ty).toFixed(0)}px"><circle class="ck-r" r="66"/><g class="ck-g"><circle class="ck-d" r="66"/>
-    <g transform="translate(6 -2) scale(.82)"><g class="ck-b"><path class="ck-k ck-kl" style="fill:var(--pc)" d="M-48 -30L48 -30L38 20L-36 20Z"/><path class="ck-kl" d="M-72 -46L-60 -46L-50 -30"/><circle class="ck-k" cx="-25" cy="47" r="11"/><circle class="ck-k" cx="25" cy="47" r="11"/><path class="ck-c" d="M-19 -7L-6 7L19 -19"/></g></g></g>${sp}</svg>`;
-  document.body.appendChild(box); setTimeout(() => box.remove(), 1850);
+  const R = 84, tx = Math.min(Math.max(x, R + 22), innerWidth - R - 22), ty = Math.min(Math.max(y - 96, R + 22), innerHeight - R - 22);   // 大きくなった丸の中心：ボタンの少し上。画面からはみ出さない
+  const g = LOGO_SVG.match(/<g transform="[^"]*">(.*)<\/g>/)[1].match(/<(?:path|polygon|circle)[^>]*\/>/g).map(e => e.replace(/ class="[^"]*"/, '')), isZ = e => /fill="#fff"/i.test(e);
+  const ink = e => e.replace(/(fill|stroke)="#(?!fff)[0-9a-f]{6}"/gi, '$1="var(--pc)"'), star = 'M0 -10Q1.7 -1.7 10 0Q1.7 1.7 0 10Q-1.7 1.7 -10 0Q-1.7 -1.7 0 -10Z';
+  const sp = [[-52, 1.5, 0], [-18, .8, .14], [-92, .75, .22], [14, 1.05, .3], [-128, 1, .1]].map(([deg, k, d]) => { const an = deg * Math.PI / 180; return `<g transform="translate(${(Math.cos(an) * (R + 20)).toFixed(1)} ${(Math.sin(an) * (R + 20)).toFixed(1)})"><path class="ck-s" d="${star}" fill="#ffc83d" style="--k:${k};--d:${(1.85 + d).toFixed(2)}s"/></g>`; }).join('');
+  box.innerHTML = `<svg viewBox="-110 -110 220 220" style="left:${tx}px;top:${ty}px;--pc:${col || '#EE6C35'};--sx:${(x - tx).toFixed(1)}px;--sy:${(y - ty).toFixed(1)}px;--s0:${((d0 || 36) / (R * 2)).toFixed(3)}"><g class="ck-g"><circle class="ck-d" r="${R}"/>
+    <g transform="scale(${(R * 2 * 30 / 36 / 180).toFixed(3)})"><g transform="scale(1.02) translate(0 -3.5)"><g class="ck-b">${g.filter(e => !isZ(e)).map(ink).join('')}<g class="ck-z">${g.filter(isZ).join('')}</g><path class="ck-c" d="M-19 -7L-6 7L19 -19"/></g></g></g></g>${sp}</svg>`;
+  document.body.appendChild(box); setTimeout(() => box.remove(), 3150);
 }
 // Stock の下の段ボール：5秒に1回ガタガタ。押すと、びっくり箱・爆発・走り去る、のどれか（Settings でカートと一緒に隠せる）
 let boxBusy = false, boxLast = -1;
@@ -2137,7 +2135,7 @@ document.addEventListener('click', async ev => {
   if (a === 'memo') { ev.stopPropagation(); editSheet(el.dataset.id); return; }
   if (a === 'm_save') { const id = el.closest('.sb').dataset.id; el.disabled = true; const r = await act('update_item', {p_id:id, p_note:$('m_note').value.trim()}, 'Memo saved'); el.disabled = false; if (r) closeSheet(); return; }
   if (a === 'clear_now') {
-    { const r = (el.querySelector('.cart') || el).getBoundingClientRect(); party(r.left + r.width / 2, r.top + r.height / 2, getComputedStyle(el).backgroundColor); }   // 買った、のチェック
+    { const k = el.querySelector('.cart') || el, r = k.getBoundingClientRect(), pa = k.querySelector('path'); party(r.left + r.width / 2, r.top + r.height / 2, pa ? getComputedStyle(pa).fill : '', r.width); }   // 買った、のチェック
     armed = null; el.disabled = true;
     try{
       const back = token, targets = shown().filter(t => { const st = stateOf(t); return !lfold.has(t) && st && st.items.some(i=>i.done); });
