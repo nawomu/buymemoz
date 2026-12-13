@@ -26,5 +26,31 @@
       "type": "image/png",
       "purpose": "any"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Add item",
+      "short_name": "Add item",
+      "url": "./?solo=1&go=add",
+      "icons": [
+        {
+          "src": "icon-solo-512.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Stock",
+      "short_name": "Stock",
+      "url": "./?solo=1&go=stock",
+      "icons": [
+        {
+          "src": "icon-solo-512.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

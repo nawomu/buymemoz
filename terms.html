@@ -7,7 +7,11 @@ main{max-width:680px;margin:0 auto;padding:22px 18px 60px}
 h1{font-size:22px;margin:6px 0 2px}h2{font-size:17px;margin:30px 0 6px;padding-left:10px;border-left:4px solid #ff7a3d}
 p,li{color:#cfd6de}ul{padding-left:20px;margin:6px 0}a{color:#5fd0c4}.sub{color:#8f9aa6;font-size:13px}
 hr{border:0;border-top:1px solid #2a3038;margin:36px 0}.back{display:inline-block;margin-bottom:10px;font-size:14px}
-</style></head><body><main>
+/* .210：アプリで白い見た目を選んでいるときは、このページも白く（色はアプリの html.light に合わせる） */
+html.light{color-scheme:light}html.light body{background:#f5f3f0;color:#1f1c19}html.light h2{border-left-color:#e25a20}
+html.light p,html.light li{color:#3a3530}html.light a{color:#1f8f88}html.light .sub{color:#6d665f}html.light hr{border-top-color:#e3ded7}
+</style>
+<script>/* .210：アプリと同じ kl_theme（light／dark／auto）を読む。auto は端末に合わせる */(function(){var t="";try{t=localStorage.getItem("kl_theme")||""}catch(e){}if(t!=="light"&&t!=="dark")t="auto";if(t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.classList.add("light")})();</script></head><body><main>
 <a class="back" href="./">‹ BuyMemoZ</a>
 <h1>利用のきまりとデータの扱い</h1>
 <p class="sub">最終更新 2026-12-12 ／ <a href="#en">English</a></p>
