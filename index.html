@@ -488,7 +488,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.161'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.162'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -2402,7 +2402,7 @@ try{ matchMedia('(prefers-color-scheme: light)').addEventListener('change', appl
   const BEIGE = [['付箋のイエロー', '#fff59d'], ['付箋のうす黄', '#fff9c4'], ['付箋のクリーム', '#fdf3b8'], ['付箋のベージュ', '#f3e3b8'], ['付箋のクラフト', '#dcc39a'], ['クラフト紙', '#c9a97a'], ['生成り', '#fbf5e6'], ['アイボリー', '#fffff0'], ['ベージュ', '#f5f5dc'], ['リネン', '#faf0e6'], ['小麦', '#f5deb3'], ['砂', '#e6d5b0'], ['きなこ', '#d9c08a'], ['ミルクティー', '#d8bfa3']]
     .concat([[65, 92], [58, 87], [52, 81], [46, 74], [40, 66]].flatMap(([sa, l]) => [24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63].map(h => ['', fromHsl(h, sa, l)])));   // ベージュ・付箋：上の1段は名前つき、下は色あいを少しずつ変えたもの
   let SV = []; try{ SV = (JSON.parse(localStorage.getItem('kl_try_saved') || '[]') || []).filter(h => /^#[0-9a-f]{6}$/.test(h)).slice(0, 28); }catch(e){}   // とっておく色（この端末にだけ残る。28個まで）
-  const S = {i: -1, c: '', all: true, g: 0, t: 'acc', b: '', nm: ''};   // g：パレットのタブ、t：色をつける場所（acc ボタンや文字／bg 画面の地）、b：地の色、nm：選んだ色の名前
+  const S = {i: -1, c: '', all: true, g: 0, t: 'acc', b: '', nm: '', k: 'auto'};   /* k：色の上にのる文字・マークの色（auto 自動／w 白／b 黒） */   // g：パレットのタブ、t：色をつける場所（acc ボタンや文字／bg 画面の地）、b：地の色、nm：選んだ色の名前
   try{ Object.assign(S, JSON.parse(sessionStorage.getItem('kl_try') || '{}')); }catch(e){}
   const st = document.head.appendChild(document.createElement('style'));
   const isL = () => document.documentElement.classList.contains('light');
@@ -2411,10 +2411,10 @@ try{ matchMedia('(prefers-color-scheme: light)').addEventListener('change', appl
   const nowText = () => { const c = cur(), a = okc(c) ? (S.i >= 0 ? PAL[S.i][0] + ' ' : S.nm ? S.nm + ' ' : '') + lab(c) : ''; return (a || (okc(S.b) ? '' : '元のまま')) + (okc(S.b) ? (a ? ' ／ ' : '') + '地 ' + lab(S.b) : ''); };
   const apply = keep => { const c = cur();   /* keep：色の窓を開いたまま動かしている間は、枠を作り直さない（作り直すと窓が閉じる） */ try{ sessionStorage.setItem('kl_try', JSON.stringify(S)); }catch(e){}
     let cs = '';
-    if (okc(c)) { const L = isL(), ink = lum(c) > .42 ? '#1f1c19' : '#ffffff', soft = mix(c, L ? '#ffffff' : '#171615', L ? .16 : .22), v = `--accent:${c}!important;--accent-ink:${ink}!important;--soft:${soft}!important`;
+    if (okc(c)) { const L = isL(), ink = S.k === 'w' ? '#ffffff' : S.k === 'b' ? '#1f1c19' : lum(c) > .42 ? '#1f1c19' : '#ffffff', soft = mix(c, L ? '#ffffff' : '#171615', L ? .16 : .22), v = `--accent:${c}!important;--accent-ink:${ink}!important;--soft:${soft}!important`;
       cs += `html{${v}}${S.all ? `#app,#sheet,#app nav{${v}}` : `#app nav{${v}}`}
       #bought{background:${c}!important;border-color:${mix(c, '#ffffff', .6)}!important;color:${ink}!important;box-shadow:0 5px 16px ${c}66,0 2px 6px rgba(0,0,0,.3)!important}#bought b{color:${ink}!important}
-      #main .card h2{border-left-color:${c}!important}svg.cart [fill="#EE6C35"],svg.cart [fill="#7F97AD"]{fill:${c}}svg.cart [stroke="#EE6C35"],svg.cart [stroke="#7F97AD"]{stroke:${c}}`; }
+      #main .card h2{border-left-color:${c}!important}svg.cart [fill="#EE6C35"],svg.cart [fill="#7F97AD"]{fill:${c}}svg.cart [stroke="#EE6C35"],svg.cart [stroke="#7F97AD"]{stroke:${c}}svg.cart [fill="#fff"]{fill:${ink}}#party .ck-z *{fill:${ink}}#party .ck-c{stroke:${ink}}`; }
     if (okc(S.b)) { const bg = S.b, dk = lum(bg) < .2, v2 = `--bg:${bg}!important;--card:${dk ? mix(bg, '#ffffff', .93) : mix(bg, '#ffffff', .42)}!important;--line:${dk ? mix(bg, '#ffffff', .82) : mix(bg, '#000000', .87)}!important;--ink:${dk ? '#f2efec' : '#1f1c19'}!important;--sub:${dk ? '#a39d96' : '#6d665f'}!important`; cs += `html,html.light{${v2}}body{background:${bg}!important}`; }   /* 地の色：紙（カード）は地より少し明るく、線は少し濃く。文字は地の明るさに合わせる */
     st.textContent = cs;
     if (!keep) draw(); };
@@ -2437,6 +2437,7 @@ try{ matchMedia('(prefers-color-scheme: light)').addEventListener('change', appl
       <div class="rw"><a href="${esc(u(false))}" style="${solo ? '' : 'background:var(--ink);color:var(--bg)'}">共有版</a><a href="${esc(u(true))}" style="${solo ? 'background:var(--ink);color:var(--bg)' : ''}">Solo</a></div>
       <div class="gh">色をつける場所</div><div class="rw"><button data-tg="acc" class="${S.t === 'bg' ? '' : 'on'}">ボタンや文字</button><button data-tg="bg" class="${S.t === 'bg' ? 'on' : ''}">画面の地（背景）</button></div>
       <div class="sws">${PAL.map((p, i) => `<button class="sw${S.i === i ? ' on' : ''}" data-sw="${i}"><i style="background:${p[L ? 2 : 1]}"></i>${p[0]}</button>`).join('')}</div>
+      <div class="gh">色の上にのる文字・マーク（＋ や Z）</div><div class="rw">${[['auto', '自動'], ['w', '白'], ['b', '黒']].map(([k, t]) => `<button data-k="${k}" class="${S.k === k ? 'on' : ''}">${t}</button>`).join('')}</div>
       <div class="gh">パレット（押すとその色に）</div><div class="rw">${['パステル', 'Web カラー', 'ベージュ・付箋'].map((t, n) => `<button data-g="${n}" class="${S.g === n ? 'on' : ''}">${t}</button>`).join('')}</div>
       <div class="grid" id="try_grid">${gl.map(([nm, h]) => `<button class="gx${(S.t === 'bg' || S.i < 0) && (c || '').toLowerCase() === h ? ' on' : ''}" data-hx="${h}" data-nm="${esc(nm)}" style="background:${h}" title="${esc(nm ? nm + ' ' + h : h)}" aria-label="${esc(nm || h)}"></button>`).join('')}</div>
       <div class="gh">とっておく色（この端末に残ります）</div><div class="grid" id="try_sv">${Array.from({length: 28}, (_, n) => SV[n] ? `<button class="gx${(c || '').toLowerCase() === SV[n] ? ' on' : ''}" data-hx="${SV[n]}" style="background:${SV[n]}" title="${SV[n]}" aria-label="${SV[n]}"></button>` : '<i class="gx em"></i>').join('')}</div>
@@ -2455,7 +2456,8 @@ try{ matchMedia('(prefers-color-scheme: light)').addEventListener('change', appl
   function paint(){ const g = k => +document.getElementById('try_' + k).value, h = g('h'), sa = g('s'), l = g('l');
     document.getElementById('try_h').style.background = `linear-gradient(90deg,${[0, 60, 120, 180, 240, 300, 360].map(x => fromHsl(x, Math.max(sa, 35), Math.min(Math.max(l, 35), 70))).join(',')})`;
     document.getElementById('try_s').style.background = `linear-gradient(90deg,${fromHsl(h, 0, l)},${fromHsl(h, 100, l)})`; document.getElementById('try_l').style.background = `linear-gradient(90deg,#000,${fromHsl(h, sa, 50)},#fff)`; }
-  box.addEventListener('click', ev => { const b = ev.target.closest('[data-sw],[data-tm],[data-hx],[data-st],[data-keep],[data-sl],[data-cp],[data-g],[data-tg]'); if (!b) return;
+  box.addEventListener('click', ev => { const b = ev.target.closest('[data-sw],[data-tm],[data-hx],[data-st],[data-keep],[data-sl],[data-cp],[data-g],[data-tg],[data-k]'); if (!b) return;
+    if (b.dataset.k) { S.k = b.dataset.k; apply(); return; }
     if (b.dataset.g) { S.g = +b.dataset.g; apply(); return; }
     if (b.dataset.tg) { S.t = b.dataset.tg; apply(); return; }
     if (b.dataset.cp) { const t = document.getElementById('try_now').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = 'コピーした'; setTimeout(() => { b.textContent = 'コピー'; }, 1400); }).catch(() => { const r = document.createRange(); r.selectNodeContents(document.getElementById('try_now')); const g = getSelection(); g.removeAllRanges(); g.addRange(r); }); return; }
@@ -2465,7 +2467,7 @@ try{ matchMedia('(prefers-color-scheme: light)').addEventListener('change', appl
     if (b.dataset.st) { const e = document.getElementById('try_' + b.dataset.st); e.value = Math.max(0, Math.min(255, (Math.round(+e.value) || 0) + (+b.dataset.d))); byRgb(); return; }   /* 矢印：1つずつ */
     if (b.dataset.hx) { setc(b.dataset.hx, b.dataset.nm); apply(); return; }
     if (b.dataset.tm) { document.documentElement.classList.toggle('light', b.dataset.tm === 'light'); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = b.dataset.tm === 'light' ? '#f5f3f0' : '#171615'; apply(); return; }
-    const i = +b.dataset.sw; if (i === -2) { S.i = -1; S.c = ''; S.b = ''; S.nm = ''; } else if (S.t === 'bg') S.b = PAL[i][isL() ? 2 : 1]; else { S.i = i; S.c = ''; S.nm = ''; } apply(); });
+    const i = +b.dataset.sw; if (i === -2) { S.i = -1; S.c = ''; S.b = ''; S.nm = ''; S.k = 'auto'; } else if (S.t === 'bg') S.b = PAL[i][isL() ? 2 : 1]; else { S.i = i; S.c = ''; S.nm = ''; } apply(); });
   box.addEventListener('input', ev => { if (/^try_[hsl]$/.test(ev.target.id)) { const g = k => +document.getElementById('try_' + k).value; live(fromHsl(g('h'), g('s'), g('l')), 'hsl'); }   /* つまみを動かしている間ずっと画面の色がついてくる（枠は作り直さない） */
     if (/^try_[rgb]$/.test(ev.target.id)) byRgb();
     if (/^try_[hsl]n$/.test(ev.target.id)) { const e = document.getElementById(ev.target.id.slice(0, 5)); e.value = Math.max(+e.min, Math.min(+e.max, +ev.target.value || 0)); const g = k => +document.getElementById('try_' + k).value; live(fromHsl(g('h'), g('s'), g('l')), 'hsl'); }   /* つまみの数字を打つ */
