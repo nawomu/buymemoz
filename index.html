@@ -79,7 +79,7 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:c
 .row .ed.tr{box-sizing:border-box;flex:0 0 40px;width:40px;min-width:40px;height:40px;padding:0;border-radius:50%;border:1.5px solid rgba(255,138,128,.6);background:var(--bg);font-size:22px;line-height:1;margin:0 4px 0 -4px;display:inline-flex;align-items:center;justify-content:center}
 .row .ed.arm{width:auto;height:30px;padding:0 14px;margin:0 6px 0 6px;border-radius:999px;background:#b71c1c;color:#fff;font-size:13px;font-weight:700}
 .row.srow{cursor:default;gap:6px}
-.row.srow .ed.mm{padding:0;width:62px;text-align:center}
+.row.srow .ed.mm{padding:0;width:62px;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:1px;font-size:15px;font-weight:700}.mli{width:20px;height:20px;display:block}.mli .w{fill:var(--bg)}
 .row .low{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--warn);font-size:12px;vertical-align:2px}
 .row .stp{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:18px;line-height:1}
 .row .stp:disabled{opacity:.35}
@@ -120,6 +120,7 @@ nav button.tab.on{color:var(--accent);font-weight:700;background:var(--bg);borde
 nav button.tab.on{font-size:14px;box-sizing:border-box;height:63px;padding:8px 0 0;align-self:start}
 nav button.tab.on .ic{font-size:27px;line-height:1.05}
 nav button.tab:focus{outline:none}
+nav .ic .ni{width:26px;height:26px;display:block;margin-bottom:2px}nav .tab .ni.if,nav .tab.on .ni.io{display:none}nav .tab.on .ni.if{display:block;width:29px;height:29px}.ni .w{fill:var(--bg)}.ni .ws{stroke:var(--bg)}   /* .209：試作1のアイコン。線、開いている画面だけぬりつぶし */
 nav button.tab.on::before{content:'';position:absolute;left:-1px;right:-1px;top:0;height:1px;background:var(--bg)}
 #gear,#xbtn{width:40px;height:40px;margin-right:5px;display:flex;align-items:center;justify-content:center;border-color:var(--line);background:var(--bg);color:var(--ink)}
 #xbtn{font-size:17px}
@@ -471,6 +472,7 @@ html.solo #main .card h2{border-left-color:#9fb4c8}html.light.solo #main .card h
 html.light{color-scheme:light;--lacc:#e25a20;--bg:#f5f3f0;--card:#ffffff;--ink:#1f1c19;--sub:#6d665f;--line:#e3ded7;--accent:#e25a20;--accent-ink:#ffffff;--soft:#fde6d8;--warn:#c62828;--hi:#d32f2f}
 html.light #app[data-tab=stock],html.light #sheet[data-tab=stock]{--accent:#1f8f88;--accent-ink:#fff;--soft:#d9f0ee}
 html.light #app[data-tab=hist]{--accent:#a85f3f;--soft:#f3e1d8}
+html.light nav button.tab[data-t=stock].on{color:#1f8f88}html.light nav button.tab[data-t=hist].on{color:#a85f3f}html.light nav button.tab[data-t=talk].on{color:#a97a1c}   /* .209：白い画面では選んだタブの色を濃く（ぬりつぶしアイコンが薄く見えないように） */
 html.light #app[data-tab=talk]{--accent:#a97a1c;--accent-ink:#fff;--soft:#f6ecd0}
 html.light.solo{--lacc:#5b7791}html.light.solo,html.light.solo #app nav{--accent:#5b7791;--accent-ink:#fff;--soft:#e4ebf1}
 html.light.solo #bought{background:#5b7791;border-color:#8fa6ba;box-shadow:0 4px 12px rgba(91,119,145,.35),0 2px 5px rgba(0,0,0,.15)}
@@ -499,11 +501,11 @@ html.light .emo img,html.light .tile img,html.light .phbig img{box-shadow:0 0 0 
   </div></div>
   <button id="bought" class="hide" data-act="clear_now" aria-label="Clear bought items"></button>
   <nav><div class="in">
-    <button class="tab" data-act="tab" data-t="list"><span class="ic">📝</span>List</button>
-    <button class="tab" data-act="tab" data-t="stock"><span class="ic"><svg class="zbox" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 18 32 30 6 18z" fill="#e0b073"/><path d="M6 18 32 30v28L6 46z" fill="#c98f4c"/><path d="M58 18 32 30v28l26-12z" fill="#a8733b"/><path d="M21.250 10.960 47.250 22.960 42.750 25.040 16.750 13.040z" fill="#f0d9ae"/><path d="M42.750 25.040v9l4.500-2.080v-9z" fill="#e6c992"/><g transform="matrix(1,0.4615,0,1,0,0) translate(19 29.23) scale(0.38) translate(-0.9 4.55)" fill="#1d1a17"><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8"/></g></svg></span>Stock</button>
+    <button class="tab" data-act="tab" data-t="list"><span class="ic"><svg class="ni io" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3.5" width="18" height="24.5" rx="4"/><path d="M10 10h.1M14 10h6M10 15.5h.1M14 15.5h6M10 21h.1M14 21h3"/><path d="M27.5 16.5l-6.8 6.8-1.2 3.4 3.4-1.2 6.8-6.8z"/></svg><svg class="ni if" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="19" height="25" rx="4" fill="currentColor"/><g class="w"><rect x="9" y="9" width="2.6" height="2.6" rx="1.3"/><rect x="13.5" y="9.3" width="7" height="2" rx="1"/><rect x="9" y="14.5" width="2.6" height="2.6" rx="1.3"/><rect x="13.5" y="14.8" width="7" height="2" rx="1"/><rect x="9" y="20" width="2.6" height="2.6" rx="1.3"/><rect x="13.5" y="20.3" width="4" height="2" rx="1"/></g><g transform="rotate(45 24 22)"><rect class="w" x="22" y="11" width="5" height="15" rx="1.2"/><rect x="22.8" y="11.8" width="3.4" height="13" rx=".8" fill="currentColor"/><path d="M22.8 24.8h3.4L24.5 28.6z" fill="currentColor"/></g></svg></span>List</button>
+    <button class="tab" data-act="tab" data-t="stock"><span class="ic"><svg class="ni io" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11L16 5.3 27.5 11v13.2L16 29.6 4.5 24.2z"/><path d="M4.5 11L16 16.6 27.5 11M16 16.6v13M10 8.1l11.6 5.6"/></svg><svg class="ni if" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11l12-6 12 6v13.5L16 30 4 24.5z" fill="currentColor"/><g class="ws" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l12 5.6L28 11"/><path d="M16 16.6V30"/><path d="M9.5 8.2l12 5.7" stroke-width="2.6" opacity=".55"/></g></svg></span>Stock</button>
     <button class="add" data-act="add" aria-label="Add item">＋</button>
-    <button class="tab" data-act="tab" data-t="hist"><span class="ic">🕘</span>History</button>
-    <button class="tab" data-act="tab" data-t="talk"><span class="ic">💬</span>Chat</button>
+    <button class="tab" data-act="tab" data-t="hist"><span class="ic"><svg class="ni io" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16.5" r="12"/><path d="M16 9.8v7.2l4.8 2.9"/></svg><svg class="ni if" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16.5" r="12.5" fill="currentColor"/><path class="ws" d="M16 9.5v7.5l5 3" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>History</button>
+    <button class="tab" data-act="tab" data-t="talk"><span class="ic"><svg class="ni io" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5h16a4.5 4.5 0 0 1 4.5 4.5v9a4.5 4.5 0 0 1-4.5 4.5H14l-6 4.6v-4.6A4.5 4.5 0 0 1 3.5 19v-9A4.5 4.5 0 0 1 8 5.5z"/><path d="M10.5 14.5h.1M16 14.5h.1M21.5 14.5h.1" stroke-width="3.4" stroke-linecap="round"/></svg><svg class="ni if" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h16a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H14l-6.5 5v-5H8a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5z" fill="currentColor"/><g class="w"><circle cx="10.5" cy="14.5" r="1.9"/><circle cx="16" cy="14.5" r="1.9"/><circle cx="21.5" cy="14.5" r="1.9"/></g></svg></span>Chat</button>
   </div></nav>
 </div>
 <div id="back"><div id="sheet"></div></div>
@@ -520,7 +522,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.208'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.209'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1035,7 +1037,7 @@ function adminPage(){
 }
 function boot(){
   if (new URLSearchParams(location.search).has('admin')) { adminPage(); return; }
-  if (SOLO) { const b = document.querySelector('nav .tab[data-t="talk"]'); if (b) { b.dataset.t = 'set'; b.innerHTML = '<span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:1px auto 2px"><circle cx="12" cy="12" r="3.200"/><path d="M19.400 13.500a7.600 7.600 0 0 0 0-3l2-1.500-2-3.500-2.400 1a7.600 7.600 0 0 0-2.600-1.500L14 2.500h-4l-.400 2.500a7.600 7.600 0 0 0-2.600 1.500l-2.400-1-2 3.500 2 1.500a7.600 7.600 0 0 0 0 3l-2 1.500 2 3.500 2.400-1a7.600 7.600 0 0 0 2.600 1.500l.400 2.500h4l.400-2.500a7.600 7.600 0 0 0 2.600-1.500l2.400 1 2-3.500z"/></svg></span>Settings'; } const g = $('gear'); if (g) g.style.display = 'none'; }
+  if (SOLO) { const b = document.querySelector('nav .tab[data-t="talk"]'); if (b) { b.dataset.t = 'set'; b.innerHTML = '<span class="ic"><svg class="ni io" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M19.400 13.500a7.600 7.600 0 0 0 0-3l2-1.500-2-3.500-2.400 1a7.600 7.600 0 0 0-2.600-1.500L14 2.500h-4l-.400 2.500a7.600 7.600 0 0 0-2.600 1.500l-2.400-1-2 3.500 2 1.500a7.600 7.600 0 0 0 0 3l-2 1.500 2 3.500 2.400-1a7.600 7.600 0 0 0 2.600 1.500l.400 2.500h4l.400-2.500a7.600 7.600 0 0 0 2.600-1.500l2.400 1 2-3.500z"/></svg><svg class="ni if" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.400 13.500a7.600 7.600 0 0 0 0-3l2-1.500-2-3.500-2.400 1a7.600 7.600 0 0 0-2.600-1.500L14 2.500h-4l-.400 2.500a7.600 7.600 0 0 0-2.600 1.500l-2.400-1-2 3.500 2 1.500a7.600 7.600 0 0 0 0 3l-2 1.500 2 3.500 2.400-1a7.600 7.600 0 0 0 2.600 1.500l.400 2.500h4l.400-2.500a7.600 7.600 0 0 0 2.600-1.500l2.400 1 2-3.500z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle class="w" cx="12" cy="12" r="3.200"/></svg></span>Settings'; } const g = $('gear'); if (g) g.style.display = 'none'; }
   if (!window.supabase) { document.body.innerHTML = '<p style="padding:24px">Could not load. Check your connection and reopen.</p>'; return; }
   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}});
   me = (store.get('kl_name') || '').slice(0,20);
@@ -1330,6 +1332,7 @@ let photos = {}, photosAt;
 const picHtml = (name, emoji) => { const u = (picPhotos || photos)[name]; if (u && u.startsWith('data:image/jpeg;base64,')) return `<img src="${u}" alt="">`; const f = PHOTO[name] || PHOTO[kana(name)]; return f ? `<img src="img/${f}.jpg" alt="" loading="lazy">` : emoji; };
 // 絵が決まっていない品物のしるし：カゴの線画（📦 は Stock のしるしなので使わない）
 // Stock のしるし：段ボール。左の側面に黒い Z（絵文字の 📦 をやめて自前の絵にした。端末で絵が変わらない）
+const MLI = '<svg class="mli" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="19" height="25" rx="4" fill="currentColor"/><g class="w"><rect x="9" y="9" width="2.6" height="2.6" rx="1.3"/><rect x="13.5" y="9.3" width="7" height="2" rx="1"/><rect x="9" y="14.5" width="2.6" height="2.6" rx="1.3"/><rect x="13.5" y="14.8" width="7" height="2" rx="1"/><rect x="9" y="20" width="2.6" height="2.6" rx="1.3"/><rect x="13.5" y="20.3" width="4" height="2" rx="1"/></g><g transform="rotate(45 24 22)"><rect class="w" x="22" y="11" width="5" height="15" rx="1.2"/><rect x="22.8" y="11.8" width="3.4" height="13" rx=".8" fill="currentColor"/><path d="M22.8 24.8h3.4L24.5 28.6z" fill="currentColor"/></g></svg>';   // .209：ストックの「＋リスト」のアイコン
 const BOX_SVG = '<svg class="zbox" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 18 32 30 6 18z" fill="#e0b073"/><path d="M6 18 32 30v28L6 46z" fill="#c98f4c"/><path d="M58 18 32 30v28l26-12z" fill="#a8733b"/><path d="M21.250 10.960 47.250 22.960 42.750 25.040 16.750 13.040z" fill="#f0d9ae"/><path d="M42.750 25.040v9l4.500-2.080v-9z" fill="#e6c992"/><g transform="matrix(1,0.4615,0,1,0,0) translate(19 29.23) scale(0.38) translate(-0.9 4.55)" fill="#1d1a17"><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8"/></g></svg>';
 const NOEMO_PLUS = true, NOEMO_Z = false;
 const NOEMO = (() => {   // ホーム画面のアイコン（LOGO_SVG）と同じ形・同じ大きさを、そのまま線だけにしたもの
@@ -1698,7 +1701,7 @@ function stockRows(q, multi){
       <span class="body"><span class="nm">${esc(x.name)}</span></span>
       ${darm ? `<button class="xbtn sm" data-act="unarm" aria-label="Cancel delete">✕</button><button class="ed arm" data-act="st_del" data-id="${x.id}">Delete</button>`
         : `<button class="stp" data-act="st_dec" data-id="${x.id}" aria-label="${esc(x.name)}: minus 1"${x.qty===0?' disabled':''}>−</button><span class="sq${x.qty===0?' q0':x.qty===1?' q1':''}" aria-label="${x.qty===0?'Empty':x.qty===1?'Last 1':'Stock '+x.qty}">${x.qty}</span><button class="stp" data-act="st_inc" data-id="${x.id}" aria-label="${esc(x.name)}: plus 1">＋</button>
-           <button class="ed mm${on?' onl':''}" data-act="st_buy" data-id="${x.id}" aria-label="${on ? esc(x.name)+' is on the list. Tap to take it off' : esc(x.name)+': add to list'}">${on?'✓ List':'+ List'}</button><button class="ed tr" data-act="st_del" data-id="${x.id}" aria-label="${esc(x.name)}: remove from Stock">🗑</button><span class="drag sdrag" aria-label="Drag to reorder" role="button">≡</span>`}</div>`;
+           <button class="ed mm${on?' onl':''}" data-act="st_buy" data-id="${x.id}" aria-label="${on ? esc(x.name)+' is on the list. Tap to take it off' : esc(x.name)+': add to list'}"><span>${on?'✓':'＋'}</span>${MLI}</button><button class="ed tr" data-act="st_del" data-id="${x.id}" aria-label="${esc(x.name)}: remove from Stock">🗑</button><span class="drag sdrag" aria-label="Drag to reorder" role="button">≡</span>`}</div>`;
   }).join('') + `</div>`;
   return h;
 }
