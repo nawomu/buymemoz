@@ -479,7 +479,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.144'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.145'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -849,16 +849,31 @@ function adminPage(){
     .adm .t img{width:72px;height:72px;border-radius:10px;display:block;margin:0 auto 4px;background:#fff;object-fit:cover}
     .adm .t .e{width:72px;height:72px;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:38px;border-radius:10px;border:1px dashed var(--line);opacity:.75}
     .adm .t.no{border-style:dashed}.adm .t .fn{display:block;color:var(--sub);font-size:10px}
-  </style><div class="adm"><h1>${APP_NAME} admin：品物と絵の一覧</h1>
-    <p class="sub">ビルド ${BUILD} ・ 品物 ${all.length} ・ 絵あり ${withP} ・ 絵なし ${all.length - withP} ・ 画像ファイル ${files.size} 枚 ・ <a href="./" style="color:var(--accent)">アプリへ戻る</a></p>
+    .admh{position:sticky;top:0;z-index:8;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:-18px -14px 16px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}.admh b{font-size:16px;white-space:nowrap}
+    .admh #adm_nav{display:flex;flex-wrap:wrap;gap:6px;flex:1}.admh #adm_nav button{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px}.admh #adm_nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+    .admh a{color:var(--accent);font-size:13px;white-space:nowrap}.adm section[hidden]{display:none}.adm .bar{top:52px}
+    .admc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:14px 0}.admc button{display:block;text-align:left;vertical-align:top;height:100%;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;color:var(--ink)}.admc b{display:block;font-size:16px;margin-bottom:4px}.admc span{display:block;font-size:12.5px;line-height:1.5;color:var(--sub)}
+    .admbox{background:var(--card);border:1px solid var(--accent);border-radius:14px;padding:12px 14px;margin:10px 0}
+  </style><div class="adm">
+    <header class="admh"><b>${APP_NAME} 管理</b><div id="adm_nav" role="navigation">${[['home','ホーム'],['num','分析（数字）'],['watch','管理（上限・停止）'],['cat','品物と絵'],['docs','資料（仕様・構想・競合）']].map(([k, t]) => `<button data-pg="${k}">${t}</button>`).join('')}</div><a href="./" target="_blank" rel="noopener">アプリを開く ↗</a><a href="./?solo=1" target="_blank" rel="noopener">Solo ↗</a></header>
+    <section data-pg="home"><h1>ホーム</h1><p class="sub">ビルド ${BUILD} ・ 品物 ${all.length} ・ 絵あり ${withP} ・ 絵なし ${all.length - withP} ・ 画像ファイル ${files.size} 枚</p>
+      <div id="adm_login"><p class="sub">読み込み中…</p></div><div id="adm_home"></div>
+      <div class="admc">${[['num','分析（数字）','グループとアカウントの数、日ごとの動き、どこから来たか、一覧に無かった品物、要望。合言葉が要ります。'],['watch','管理（上限・停止）','使われ方の分布、上限の変更、グループの停止、プラン、合言葉の変更。合言葉が要ります。'],['cat','品物と絵','組み込みの品物 ' + all.length + ' 品と、絵のある・なしの一覧。合言葉なしで見られます。'],['docs','資料（仕様・構想・競合）','今の仕様と構造、これからの構想と予定、競合の分析、記録。合言葉が要ります。']].map(([k, t, d]) => `<button data-pg="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div></section>
+    <section data-pg="num" hidden><h1>分析（数字）</h1><div id="adm_num"><p class="sub">ホームで合言葉を入れると見られます。</p></div></section>
+    <section data-pg="watch" hidden><h1>管理（上限・停止・プラン・合言葉）</h1><div id="adm_pw"><p class="sub">ホームで合言葉を入れると見られます。</p></div></section>
+    <section data-pg="cat" hidden><h1>品物と絵</h1><p class="sub">品物 ${all.length} ・ 絵あり ${withP} ・ 絵なし ${all.length - withP} ・ 画像ファイル ${files.size} 枚</p>
     <div class="bar"><button data-f="all">全部</button><button data-f="yes">絵あり</button><button data-f="no">絵なし</button><input type="text" id="adm_q" placeholder="名前で探す" autocomplete="off"><span id="adm_n" class="sub" style="margin:0"></span></div>
-    <div id="adm_body"></div>
-    <h2>数字（合言葉が要ります）</h2><div id="adm_num"><p class="sub">読み込み中…</p></div></div>`;
+    <div id="adm_body"></div></section>
+    <section data-pg="docs" hidden><h1>資料</h1><div id="adm_dp"><p class="sub">ホームで合言葉を入れると見られます。</p></div></section></div>`;
+  const root = document.querySelector('.adm'), lg = $('adm_login');
+  const goPg = k => { if (!root.querySelector('section[data-pg="' + k + '"]')) k = 'home'; root.querySelectorAll('section[data-pg]').forEach(x => { x.hidden = x.dataset.pg !== k; }); root.querySelectorAll('#adm_nav button').forEach(x => x.classList.toggle('on', x.dataset.pg === k)); try{ history.replaceState(null, '', '#' + k); }catch(e){} window.scrollTo(0, 0); };
+  root.addEventListener('click', ev => { const b = ev.target.closest('button[data-pg]'); if (b) goPg(b.dataset.pg); });
+  goPg(location.hash === '#cat' ? 'cat' : 'home');   // 読み込み直すと合言葉を聞き直すので、ホームから（品物と絵だけは合言葉なしで見られるので、そのまま）
   const num = $('adm_num'), dt = v => { try{ return new Date(v).toLocaleString('ja-JP', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'}); }catch(e){ return ''; } };
   const msg = e => { const m = String(e && e.message || e); return m.includes('admin_denied') ? '合言葉が違います。' : m.includes('admin_locked') ? '間違いが続いたので、1時間ほど止めています。' : m.includes('key_length') ? '合言葉は10文字以上にしてください。' : '読み込めませんでした。'; };
-  const form = (setup, note) => { num.innerHTML = setup
-    ? `<p class="sub">まだ合言葉が決まっていません。ここで決めた合言葉は、このページの数字を見るときに使います。10文字以上。保存されるのは照合用の値だけで、忘れると見られなくなります（作り直しは Claude に頼めます）。</p><div class="bar" style="position:static"><input type="password" id="adm_k1" placeholder="合言葉" autocomplete="new-password"><input type="password" id="adm_k2" placeholder="もう一度" autocomplete="new-password"><button id="adm_set">決める</button></div><p class="sub" id="adm_msg">${note || ''}</p>`
-    : `<div class="bar" style="position:static"><input type="password" id="adm_k1" placeholder="合言葉" autocomplete="current-password"><button id="adm_go">見る</button></div><p class="sub" id="adm_msg">${note || ''}</p>`; };
+  const form = (setup, note) => { lg.innerHTML = setup
+    ? `<div class="admbox"><b>まず、合言葉を決めてください</b><p class="sub" style="margin:6px 0 0">まだ合言葉が決まっていません。今は、このページを開いた人なら誰でも決められる状態です。ここで決めた合言葉は、このページの数字を見るときに使います。10文字以上。保存されるのは照合用の値だけで、忘れると見られなくなります（作り直しは Claude に頼めます）。</p><div class="bar" style="position:static"><input type="password" id="adm_k1" placeholder="合言葉" autocomplete="new-password"><input type="password" id="adm_k2" placeholder="もう一度" autocomplete="new-password"><button id="adm_set">決める</button></div><p class="sub" id="adm_msg">${note || ''}</p></div>`
+    : `<div class="admbox"><b>合言葉を入れると、数字・管理・資料が見られます</b><div class="bar" style="position:static"><input type="password" id="adm_k1" placeholder="合言葉" autocomplete="current-password"><button id="adm_go">入る</button></div><p class="sub" id="adm_msg" style="margin:0">${note || ''}</p></div>`; };
   const table = (head, rows) => `<div style="overflow:auto"><table class="admt"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${head.length}" style="color:var(--sub)">まだありません</td></tr>`}</table></div>`;
   const show = d => {
     const mb = b => (b / 1048576).toFixed(1) + ' MB', known = n => CAT_OF[n] || CAT_OF[kana(n)], hasP = n => PHOTO[n] || PHOTO[kana(n)];
@@ -877,7 +892,10 @@ function adminPage(){
       <h3>一覧に無かった品物（多い順）— 足すかどうかの判断</h3>${table(['品名', '回数', '最後', '今の状態'], (d.missing_item || []).map(x => [esc(x.name), x.n, dt(x.last_at), known(x.name) ? '一覧に追加済み' : (x.n >= 3 ? '<b style="color:var(--accent)">足す候補</b>' : '様子見')]))}
       <h3>絵の無かった品物（多い順）— 絵を作る順番</h3>${table(['品名', '回数', '最後', '今の状態'], (d.missing_photo || []).map(x => [esc(x.name), x.n, dt(x.last_at), hasP(x.name) ? '絵あり' : '絵なし']))}
       <h3>要望・感想（新しい順、100件まで）</h3>${table(['日時', '内容', '環境'], (d.feedback || []).map(x => [dt(x.at), `<span style="white-space:pre-wrap;display:block;min-width:240px;max-width:560px">${esc(x.body)}</span>`, esc(x.meta)]))}
-      <h3>合言葉を変える</h3><div class="bar" style="position:static"><input type="password" id="adm_o" placeholder="今の合言葉" autocomplete="current-password"><input type="password" id="adm_n1" placeholder="新しい合言葉（10文字以上）" autocomplete="new-password"><input type="password" id="adm_n2" placeholder="もう一度" autocomplete="new-password"><button id="adm_chg">変える</button></div><p class="sub" id="adm_cmsg"></p>`;
+      <div id="adm_chgbox"><h3>合言葉を変える</h3><div class="bar" style="position:static"><input type="password" id="adm_o" placeholder="今の合言葉" autocomplete="current-password"><input type="password" id="adm_n1" placeholder="新しい合言葉（10文字以上）" autocomplete="new-password"><input type="password" id="adm_n2" placeholder="もう一度" autocomplete="new-password"><button id="adm_chg">変える</button></div><p class="sub" id="adm_cmsg"></p></div>`;
+    const pw = $('adm_pw'); pw.innerHTML = ''; pw.appendChild($('adm_watch')); pw.appendChild($('adm_chgbox'));      // 見張り・上限・停止・プラン・合言葉の変更は「管理」のページへ
+    lg.innerHTML = '<p class="sub">合言葉で入っています。ページを読み込み直すと、もう一度聞かれます。</p>';
+    $('adm_home').innerHTML = `<div class="admk">${[['使われたことのあるグループ', d.groups_used], ['今日動いたグループ', d.groups_active_today], ['この7日に動いたグループ', d.groups_active7], ['データベース', mb(d.db_bytes) + ' / 500 MB'], ['要望', d.feedback_n]].map(([k, v]) => `<div><b>${esc(String(v == null ? '-' : v))}</b>${k}</div>`).join('')}</div>`;
   };
   const LIMN = {items: '1グループのリストの品物', stock: '1グループのストックの品物', items_plus: 'plus のグループのリストの品物', stock_plus: 'plus のグループのストックの品物', msgs_10m: '1グループの10分間のメッセージ', msgs_day: '1グループの1日のメッセージ', burst: '10分間の書き込みぜんぶ（品物・ストックの＋−・購入・写真・メッセージ。超えたら自動で停止）'};
   const watch = async () => { const el = $('adm_watch'); if (!el) return;
@@ -917,12 +935,15 @@ function adminPage(){
     return out.join('\n'); };
   const LINKS = [['公開中のアプリ', './'], ['一人用（Solo）', './?solo=1'], ['Terms', './terms.html'], ['GitHub', 'https://github.com/nawomu'], ['Supabase', 'https://supabase.com/dashboard/project/mrzjixrrgiwpqgqjnlkz'], ['仕様書（Claude Docs）', 'https://claude.ai/artifact/YLxuLW5VexboDu2VJU2CMy'], ['競合比較（画面写真つき）', 'https://claude.ai/artifact/DhXLzJg6mNxnYEtgVNceNa']];
   const docs = async () => { let r = null; try{ r = await rpc('admin_docs', {p_key: key}); }catch(e){} if (!r || !r.rows) return;
-    const old = $('adm_docs'); if (old) old.remove();
-    num.insertAdjacentHTML('afterbegin', `<div id="adm_docs"><style>.admd{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.admd button{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:var(--ink)}.admd small{display:block;color:var(--sub);font-size:11px;margin-top:3px}.adml a{display:inline-block;margin:0 12px 6px 0;color:var(--accent);font-size:13px}
+    const GEN = [['今の仕様・構造', ['SPEC_NOW', 'HANDOFF', 'CREDITS']], ['これからの構想・予定', ['ROADMAP', 'DESIGN_NOTES', 'STRATEGY']], ['分析（競合・ストア）', ['STORE_COMPARE.html', 'STORE_ANALYSIS']], ['記録', ['TALK_2026-12-11_free-vs-paid', 'CATALOG_ADDED_120']]];
+    const used = new Set(), card = x => { used.add(x.name); return `<button data-doc="${esc(x.name)}">${esc(x.title || x.name)}<small>${esc(/\.html$/.test(x.name) ? x.name : x.name + '.md')} ・ ${Math.round(x.size / 1000)}千字 ・ ${dt(x.updated_at)}</small></button>`; };
+    let h = GEN.map(([t, ns]) => { const xs = ns.map(n => r.rows.find(x => x.name === n)).filter(Boolean); return xs.length ? `<h3>${t}</h3><div class="admd">${xs.map(card).join('')}</div>` : ''; }).join('');
+    const rest = r.rows.filter(x => !used.has(x.name)); if (rest.length) h += `<h3>そのほか</h3><div class="admd">${rest.map(card).join('')}</div>`;
+    $('adm_dp').innerHTML = `<div id="adm_docs"><style>.admd{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.admd button{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:var(--ink)}.admd small{display:block;color:var(--sub);font-size:11px;margin-top:3px}.adml a{display:inline-block;margin:0 12px 6px 0;color:var(--accent);font-size:13px}
       #adm_rd{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}#adm_rd .rdh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}#adm_rd .rdh b{flex:1;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#adm_rd .rdh select{width:auto;max-width:46%;padding:7px 8px;font-size:13px}
       .md{max-width:860px;margin:0 auto;padding:6px 16px 80px;font-size:15px;line-height:1.75}.md h2{font-size:22px;margin:22px 0 8px}.md h3{font-size:18px;margin:26px 0 8px;padding-top:10px;border-top:1px solid var(--line)}.md h4{font-size:15px;margin:16px 0 4px;color:var(--accent)}.md h5{font-size:14px;margin:12px 0 4px}.md p{margin:6px 0}.md ul{margin:4px 0;padding-left:20px}.md li{margin:3px 0}.md code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 4px;font-size:.9em;word-break:break-all}.md pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;font-size:12px}.md a{color:var(--accent);word-break:break-all}.md hr{border:0;border-top:1px solid var(--line);margin:16px 0}.mdt{overflow:auto;margin:8px 0}.mdt table{border-collapse:collapse;font-size:13px}.mdt th,.mdt td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top;min-width:70px}.mdt th{background:var(--card);white-space:nowrap}</style>
-      <h3 style="margin-top:4px">資料</h3><div class="admd">${r.rows.map(x => `<button data-doc="${esc(x.name)}">${esc(x.title || x.name)}<small>${esc(/\.html$/.test(x.name) ? x.name : x.name + '.md')} ・ ${Math.round(x.size / 1000)}千字 ・ ${dt(x.updated_at)}</small></button>`).join('') || '<p class="sub">まだありません</p>'}</div>
-      <p class="adml" style="margin-top:10px">${LINKS.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</p></div>`); };
+      ${h || '<p class="sub">まだありません</p>'}
+      <h3>外のページ</h3><p class="adml">${LINKS.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</p></div>`; };
   const openDoc = async name => { let d = null; try{ d = await rpc('admin_doc', {p_key: key, p_name: name}); }catch(e){} if (!d || d.body == null) { toast('読めませんでした'); return; }
     const old = $('adm_rd'); if (old) old.remove();
     if (/\.html$/.test(d.name)) {       // HTML の資料（画面写真つきの調査など）：外と切り離した枠の中で開く（このページの中身や合言葉には触れない）
@@ -933,9 +954,9 @@ function adminPage(){
     const toc = w.querySelector('#adm_toc'); w.querySelectorAll('.md [data-lv="2"]').forEach(h => { const o = document.createElement('option'); o.value = h.id; o.textContent = h.textContent.slice(0, 40); toc.appendChild(o); });
     toc.onchange = () => { const h = toc.value && w.querySelector('#' + toc.value); if (h) w.scrollTo({top: h.offsetTop - 56}); toc.value = ''; };
     w.querySelector('#adm_rdx').onclick = () => w.remove(); };
-  num.addEventListener('click', ev => { const b = ev.target.closest('[data-doc]'); if (b) openDoc(b.dataset.doc); });
+  root.addEventListener('click', ev => { const b = ev.target.closest('[data-doc]'); if (b) openDoc(b.dataset.doc); });
   const load = async () => { try{ const d = await rpc('admin_stats', {p_key: key}); if (!d || d.denied) throw new Error('admin_denied'); if (d.locked) throw new Error('admin_locked'); show(d); watch(); docs(); }catch(e){ key = ''; form(false, msg(e)); } };
-  num.addEventListener('click', async ev => {
+  root.addEventListener('click', async ev => {
     const bt = ev.target.closest('[data-blk],[data-limset],[data-plan]');
     if (bt && bt.dataset.plan) { bt.disabled = true; try{ await rpc('admin_set_plan', {p_key: key, p_id: bt.dataset.plan, p_plan: bt.dataset.to}); }catch(e){} watch(); return; }
     if (bt && bt.dataset.blk) { bt.disabled = true; try{ await rpc('admin_block', {p_key: key, p_id: bt.dataset.blk, p_on: bt.dataset.on === '1'}); }catch(e){} watch(); return; }
@@ -951,11 +972,11 @@ function adminPage(){
     if (id !== 'adm_go' && id !== 'adm_set') return;
     const k = $('adm_k1').value; if (id === 'adm_set') { if (k.length < 10) { $('adm_msg').textContent = '合言葉は10文字以上にしてください。'; return; } if (k !== $('adm_k2').value) { $('adm_msg').textContent = '2つが同じではありません。'; return; }
       try{ if (!(await rpc('admin_setup', {p_key: k}))) { form(false, 'もう合言葉は決まっています。'); return; } }catch(e){ $('adm_msg').textContent = msg(e); return; } }
-    key = k; num.innerHTML = '<p class="sub">読み込み中…</p>'; load();
+    key = k; lg.innerHTML = '<p class="sub">読み込み中…</p>'; load();
   });
-  num.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'adm_k1' && $('adm_go')) $('adm_go').click(); });
+  root.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'adm_k1' && $('adm_go')) $('adm_go').click(); });
   if (window.supabase) { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}}); rpc('admin_has', {}).then(h => form(!h)).catch(() => form(false, '読み込めませんでした。')); }
-  else num.innerHTML = '<p class="sub">読み込めませんでした。</p>';
+  else lg.innerHTML = '<p class="sub">読み込めませんでした。</p>';
   const draw = () => {
     const q = st.q.trim(), qk = kana(q);
     const hit = x => (st.f === 'all' || (st.f === 'yes') === !!x.f) && (!q || x.n.includes(q) || kana(x.n).includes(qk) || (YOMI[x.n] || '').includes(qk));
