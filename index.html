@@ -496,7 +496,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.175'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.176'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1700,7 +1700,7 @@ function setHtml(){
       <ul class="gtk"><li>The invite link is the key to a group. Anyone who has it can read and edit.</li><li>History shows the latest 100 entries.</li><li>Stock counts go up to 99.</li><li>When you add an item that has no picture or is not in the built-in list, only its name is counted, to decide which items and pictures to add next. Your group and your name are not sent with it.</li><li>Once a day, opening the app is counted (totals only: phone or computer, app or browser, language). Nothing that identifies you or your device is sent.</li><li>Feedback you send is stored as text only.</li><li>Up to 300 photos per group. Photos are shrunk before saving.</li><li>Private memos (Chat → Only me) stay on this device only.</li><li>No sign-up. To use your groups on another device, use “My devices”.</li></ul><p><a href="terms.html" target="_blank" rel="noopener" class="tlink" style="color:#5fd0c4">Terms &amp; privacy ›</a></p></div>
     <div class="card"><h2>Use like an app on iPhone</h2><p style="margin-top:0">Open this page in Safari, tap Share, then “Add to Home Screen”. Enter your name again when you open it from the new icon.</p></div>
     <div class="card"><h2>App update</h2><button class="btn ghost" data-act="s_update">Check for update</button>
-      <p>Updates automatically when opened. Version: ${BUILD}</p></div>`;
+      <p id="s_ver">Updates automatically when opened. Version: ${BUILD}</p></div>`;
 }
 
 /* ---------- 入力欄の「×」（打った文字をまとめて消す） ----------
@@ -2033,6 +2033,21 @@ function resetInput(inp, refocus){   // 欄そのものを新しい空の欄に�
   const n = inp.cloneNode(false); n.value = ''; inp.replaceWith(n); if (refocus) n.focus(); placeClr(); return n; }
 // 入力欄にいる間に候補の絵や Add を押しても、入力欄から外さない（.172）。
 // 外してから戻すと、iPhone ではカーソルは見えるのに、次の字を打った瞬間に欄から外れる。外れなければ、キーボードはそのまま次の字を受け取れる
+/* 入力の記録（.176）：設定の一番下の「バージョン」を5回押すと、画面の左上に入力まわりの出来事が出る（もう一度5回で消える）。iPhone で何が起きたか写真で見るため */
+let dbgOn = store.get('kl_dbg') === '1', dbgLines = [];
+function dbg(m){ if (!dbgOn) return; const d = new Date(); dbgLines.push(`${String(d.getSeconds()).padStart(2, '0')}.${String(d.getMilliseconds()).padStart(3, '0').slice(0, 2)} ${m}`); dbgLines = dbgLines.slice(-16);
+  let b = document.getElementById('dbgbox'); if (!b) { b = document.createElement('pre'); b.id = 'dbgbox'; b.style.cssText = 'position:fixed;left:4px;top:calc(env(safe-area-inset-top) + 4px);z-index:9999;margin:0;padding:4px 6px;max-width:70vw;font:10px/1.3 ui-monospace,Menlo,monospace;background:rgba(0,0,0,.72);color:#9f9;border-radius:6px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(b); }
+  b.textContent = dbgLines.join('\n'); }
+if (dbgOn) { const tg = e => e && (e.id || (e.dataset && e.dataset.act) || e.tagName); const ae = () => (document.activeElement && document.activeElement.id) || '-';
+  for (const t of ['focusin', 'focusout']) document.addEventListener(t, ev => dbg(`${t} ${tg(ev.target)}`), true);
+  for (const t of ['compositionstart', 'compositionupdate', 'compositionend']) document.addEventListener(t, ev => dbg(`${t.slice(11)} "${ev.data || ''}"`), true);
+  document.addEventListener('beforeinput', ev => dbg(`before ${ev.inputType} "${ev.data || ''}" @${ae()}`), true);
+  document.addEventListener('input', ev => dbg(`input ${tg(ev.target)} "${ev.target.value || ''}"`), true);
+  document.addEventListener('keydown', ev => dbg(`key ${ev.key} @${ae()}`), true);
+  document.addEventListener('touchend', ev => dbg(`touch ${tg(ev.target.closest && ev.target.closest('[data-act],input') || ev.target)} @${ae()}`), true); }
+let verTaps = 0, verAt = 0;
+document.addEventListener('click', ev => { if (!ev.target.closest || !ev.target.closest('#s_ver')) return; const n = Date.now(); verTaps = n - verAt < 600 ? verTaps + 1 : 1; verAt = n;
+  if (verTaps >= 5) { verTaps = 0; dbgOn = !dbgOn; store.set('kl_dbg', dbgOn ? '1' : '0'); toast(dbgOn ? 'Input log on' : 'Input log off'); setTimeout(() => location.reload(), 700); } }, true);
 const KEEP_IN = '[data-act="a_pick"],[data-act="sa_pick"],[data-act="a_add"],[data-act="sa_add"]';
 const keepEl = ev => { const ae = document.activeElement, el = ev.target && ev.target.closest && ev.target.closest(KEEP_IN); return el && ae && (ae.id === 'a_name' || ae.id === 'sa_name') ? el : null; };
 let keepT0 = null;
@@ -2040,7 +2055,15 @@ document.addEventListener('touchstart', ev => { const t = ev.touches[0]; keepT0 
 document.addEventListener('touchend', ev => {   // 指を離したところで、こちらで押したことにする（ブラウザ自身の「押す」は止める。止めないと欄から外れる）
   const el = keepEl(ev), t = ev.changedTouches[0]; if (!el || !t || !keepT0) return;
   if (Math.hypot(t.clientX - keepT0[0], t.clientY - keepT0[1]) > 10) return;   // 候補を指でずらして見ているときは押さない
-  ev.preventDefault(); el.click(); }, {capture: true, passive: false});
+  ev.preventDefault();
+  // .176：変換中（下線の出ている字）のまま欄を空にすると、iPhone の日本語入力が止まり、そのあと何を打っても入らなくなった（.172〜.175）。
+  // 変換中なら、いったん欄から外して変換を確定させ、すぐ戻してから押したことにする（指を離した操作の中なので、キーボードは出たまま）
+  const ae = document.activeElement; if (composing && ae) { dbg('keep: commit ' + ae.id); ae.blur(); composing = false; ae.focus(); }
+  dbg('keep: click ' + el.dataset.act); el.click(); }, {capture: true, passive: false});
+let composing = false;   // 入力欄で変換中か（日本語入力の下線が出ている間）
+document.addEventListener('compositionstart', ev => { if (ev.target.id === 'a_name' || ev.target.id === 'sa_name') composing = true; }, true);
+document.addEventListener('compositionend', () => { composing = false; }, true);
+document.addEventListener('focusout', ev => { if (ev.target.id === 'a_name' || ev.target.id === 'sa_name') composing = false; }, true);
 document.addEventListener('mousedown', ev => { if (keepEl(ev)) ev.preventDefault(); }, true);   // マウスでも欄から外さない
 const clearIn = (inp, had) => { if (document.activeElement === inp) { inp.value = ''; placeClr(); return inp; } return resetInput(inp, had); };   // 欄にいたら値だけ空に。いなければ前のやり方
 function justTyping(id){ const i = $(id); return !!i && (document.activeElement === i || Date.now() - (blurAt[id] || 0) < 1500); }
@@ -2361,7 +2384,7 @@ const JA = {
   'Join the shared group':'共有のグループに参加','Use another group':'別のグループを使う','Tap a name you used before to start':'前に使った名前を押すと始められます','Getting ready… open Settings again in a moment.':'準備中です。少ししてから設定を開き直してください。','Loading…':'読み込み中…',
   'Group name (e.g. Home, Family)':'グループの名前（例：うち、家族）','Your name (e.g. Dad, Mom)':'あなたの名前（例：パパ、ママ）',
   'Item name':'品物の名前','Item name (e.g. Shampoo)':'品物の名前（例：シャンプー）','Message or memo':'メッセージやメモ','Message to members':'メンバーへのメッセージ','Search Stock':'ストックを探す','e.g. 500g, 2 packs, a link':'例：500g、2パック、リンク','e.g. 500g, 2 packs, brand':'例：500g、2パック、銘柄','Paste a link (My devices link or invite link)':'リンクを貼る（自分の端末のリンク、または招待リンク）','e.g. Private, Parents':'例：自分用、実家','Listening… say item names':'聞いています… 品物の名前をどうぞ',
-  'Cleared':'消しました','Bought!':'購入しました','Copied':'コピーしました','Could not copy':'コピーできませんでした','Could not check. Are you offline?':'確認できませんでした。オフラインですか？','Could not start the microphone':'マイクを始められませんでした','Could not use this image':'この画像は使えません',
+  'Cleared':'消しました','Input log on':'入力の記録を出します','Input log off':'入力の記録を消します','Bought!':'購入しました','Copied':'コピーしました','Could not copy':'コピーできませんでした','Could not check. Are you offline?':'確認できませんでした。オフラインですか？','Could not start the microphone':'マイクを始められませんでした','Could not use this image':'この画像は使えません',
   'Enter a group name':'グループの名前を入れてください','Enter a name first':'先に名前を入れてください','Enter a name':'名前を入れてください','Enter your name':'あなたの名前を入れてください','Link selected. Copy it':'リンクを選びました。コピーしてください','Max 99':'99までです','Max 300 photos':'写真は300枚までです',
   'Microphone is not allowed':'マイクが許可されていません','No microphone found':'マイクが見つかりません','Removed from your devices':'端末から外しました','Saved':'保存しました','This group was removed on another device':'このグループは別の端末で外されました','This link looks wrong':'リンクが正しくないようです','Up to date':'最新です',
   'Cart hidden':'カートを隠しました','Cart is back on the List':'カートを出しました','Open Settings to copy the link':'設定からリンクをコピーできます','Already deleted':'もう消えています','Deleted':'削除しました','Memo saved':'メモを保存しました','Photo added':'写真を入れました','Photo removed':'写真を外しました','Removed from Stock':'ストックから外しました',
