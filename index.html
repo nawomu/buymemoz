@@ -158,7 +158,7 @@ input[type=text],input[type=search],input[type=url],select,textarea{width:100%;p
 .phf{display:flex;align-items:center;gap:12px}
 .phb{flex:none;width:72px;height:72px;border-radius:14px;border:0;padding:0;background:transparent;overflow:hidden;font-size:30px;color:var(--sub);display:flex;align-items:center;justify-content:center}
 .phb img{width:100%;height:100%;object-fit:cover;display:block}
-#ph_sheet .phb{width:128px;height:128px;border-radius:18px}#ph_sheet .phf{align-items:center}
+#ph_sheet .phb{width:128px;height:128px;border-radius:18px}.phb .phemo{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--soft);font-size:44px;line-height:1}#ph_sheet .phb .phemo{font-size:80px}#ph_sheet .phf{align-items:center}
 .f label{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
 .line{display:flex;gap:8px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
@@ -508,7 +508,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.195'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.196'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1215,7 +1215,8 @@ function drawEditPhoto(){
   const b = $('e_phb'); if (!b) return;
   const u = photos[editName];
   const f = PHOTO[editName] || PHOTO[kana(editName)];      // 自分の写真が無ければ、もともと入っている絵を見せる（押せば自分の写真に変えられる）
-  b.innerHTML = u ? `<img src="${u}" alt="">` : f ? `<img src="img/${f}.jpg" alt="">` : NOEMO; b.classList.toggle('has', !!(u || f));
+  const e = u || f ? '' : emoOf({name: editName, category: CAT_OF[editName] || CAT_OF[kana(editName)] || 'other'});   // .196：写真も無ければ、行と同じ絵文字を見せる（前は絵文字の品物でも「＋」になっていた）
+  b.innerHTML = u ? `<img src="${u}" alt="">` : f ? `<img src="img/${f}.jpg" alt="">` : e === NOEMO ? NOEMO : `<span class="phemo">${e}</span>`; b.classList.toggle('has', !!(u || f));
   $('e_phdel').classList.toggle('hide', !u);
 }
 document.addEventListener('change', async ev => {
