@@ -419,18 +419,18 @@ html.solo #main .card h2{border-left-color:#9fb4c8}html.light.solo #main .card h
 .sbox .bx{display:inline-block;font-size:58px;line-height:1;opacity:.92;transform-origin:50% 88%;animation:b-rattle 5s ease-in-out infinite}
 @keyframes b-rattle{0%,84%,100%{transform:none}86%{transform:rotate(-8deg) translateX(-2px)}88%{transform:rotate(7deg) translate(2px,-3px)}90%{transform:rotate(-6deg) translateX(-1px)}92%{transform:rotate(5deg) translateY(-2px)}94%{transform:rotate(-3deg)}96%{transform:rotate(2deg)}98%{transform:rotate(-1deg)}}
 .sbox .jack{position:absolute;left:50%;top:18px;margin-left:-20px;width:40px;font-size:36px;line-height:1;opacity:0;pointer-events:none;z-index:-1}
-.sbox.pop .bx{animation:b-squash 1.8s ease-out}
+.sbox.pop .bx{animation:b-squash .45s ease-out}
 .sbox .jack.win{font-size:46px;margin-left:-25px;width:50px;filter:drop-shadow(0 0 4px #ffd54a)}
 .sbox .jack .fx{position:absolute;left:50%;top:50%;pointer-events:none;z-index:-1;font-style:normal}   /* .187：当たり・はずれの背景 */
-.sbox .jack .glow{width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:radial-gradient(circle,rgba(255,225,110,.9) 0 20%,rgba(255,213,74,.35) 45%,transparent 70%);animation:fx-glow 1.2s ease-out both}   /* .190：当たりは黄色い光がぱっと出て、星が一瞬きらっ */
+.sbox .jack .glow{width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:radial-gradient(circle,rgba(255,225,110,.9) 0 20%,rgba(255,213,74,.35) 45%,transparent 70%);animation:fx-glow .95s ease-out both}   /* .190：当たりは黄色い光がぱっと出て、星が一瞬きらっ */
 .sbox .jack .tw{font-size:13px;line-height:1;margin:-7px 0 0 -7px;opacity:0;animation:fx-tw .45s ease-out var(--d) both}
-.sbox .jack .gloom{width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:radial-gradient(circle,rgba(96,128,178,.5),rgba(96,128,178,.16) 50%,transparent 70%);animation:fx-mist 1.6s ease-in-out both}   /* はずれは青いもやもやが少しゆれる */
+.sbox .jack .gloom{width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:radial-gradient(circle,rgba(96,128,178,.5),rgba(96,128,178,.16) 50%,transparent 70%);animation:fx-mist 1.05s ease-in-out both}   /* はずれは青いもやもやが少しゆれる */
 @keyframes fx-glow{0%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:scale(1.1)}60%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
 @keyframes fx-tw{0%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(.4)}}
 @keyframes fx-mist{0%{opacity:0;transform:scale(.6) translateX(0)}20%{opacity:1;transform:scale(1) translateX(-3px)}45%{transform:scale(1.08,.94) translateX(3px)}70%{opacity:1;transform:scale(.96,1.05) translateX(-2px)}100%{opacity:0;transform:scale(1.04) translateX(0)}}
-.sbox .jack{animation:b-jack 1.8s cubic-bezier(.2,.9,.3,1) forwards}
-@keyframes b-squash{0%{transform:none}6%{transform:scale(1.18,.8)}14%{transform:scale(.92,1.12)}24%,100%{transform:none}}
-@keyframes b-jack{0%{opacity:0;transform:translateY(8px) scale(.4)}8%{opacity:1}22%{transform:translateY(-78px) scale(1.25) rotate(-12deg)}32%{transform:translateY(-62px) scale(1.1) rotate(10deg)}42%{transform:translateY(-72px) scale(1.15) rotate(-8deg)}52%{transform:translateY(-64px) scale(1.1) rotate(6deg)}72%{opacity:1;transform:translateY(-66px) scale(1.1) rotate(0)}100%{opacity:0;transform:translateY(6px) scale(.4)}}
+.sbox .jack{animation:b-jack 1.05s cubic-bezier(.2,.9,.3,1) forwards}   /* .192：ぽーんと出て、さっと揺れて、早めに消える */
+@keyframes b-squash{0%{transform:none}25%{transform:scale(1.18,.8)}58%{transform:scale(.92,1.12)}100%{transform:none}}
+@keyframes b-jack{0%{opacity:0;transform:translateY(8px) scale(.4)}10%{opacity:1}26%{transform:translateY(-78px) scale(1.25) rotate(-12deg)}36%{transform:translateY(-66px) scale(1.1) rotate(10deg)}45%{transform:translateY(-71px) scale(1.14) rotate(-6deg)}53%{transform:translateY(-67px) scale(1.1) rotate(0)}68%{opacity:1;transform:translateY(-67px) scale(1.1)}100%{opacity:0;transform:translateY(-86px) scale(.95)}}
 .sbox .bang{position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px;width:64px;font-size:58px;line-height:64px;opacity:0;pointer-events:none}
 .sbox .chip{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5px 0 0 -5px;border-radius:2px;background:#b98a55;opacity:0;pointer-events:none}
 .sbox.boom .bx{animation:b-burst .3s ease-in forwards}
@@ -508,7 +508,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.191'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.192'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -2251,9 +2251,9 @@ document.addEventListener('click', async ev => {
       const fx = kind === 'win' ? '<i class="fx glow"></i>' + [[-34,-22,.12],[32,-28,.22],[4,-40,.32]].map(([x, y, d]) => `<i class="fx tw" style="left:calc(50% + ${x}px);top:calc(50% + ${y}px);--d:${d}s">✨</i>`).join('')   // .190：当たりは黄色い光と星が一瞬
         : kind === 'miss' ? '<i class="fx gloom"></i>' : '';   // はずれは青いもやもやだけ
       // .190：絵文字は連打できる。押すたびに新しい絵文字が飛び出す（前のは そのまま飛んで消える）。箱のへこみは押すたびにやり直す
-      const j = document.createElement('span'); j.className = 'jack' + (kind ? ' ' + kind : ''); j.innerHTML = fx + who; btn.appendChild(j); setTimeout(() => j.remove(), 1850);
+      const j = document.createElement('span'); j.className = 'jack' + (kind ? ' ' + kind : ''); j.innerHTML = fx + who; btn.appendChild(j); setTimeout(() => j.remove(), 1100);
       const js = btn.querySelectorAll('.jack'); if (js.length > 6) js[0].remove();
-      m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); clearTimeout(boxPopT); boxPopT = setTimeout(() => { const x = B(); if (x) x.classList.remove('pop'); }, 1850);
+      m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); clearTimeout(boxPopT); boxPopT = setTimeout(() => { const x = B(); if (x) x.classList.remove('pop'); }, 1100);
     } else if (k === 1) {                                // 爆発：箱がはじけて、上から落ちて戻る
       boxBusy = true;
       btn.insertAdjacentHTML('beforeend', '<span class="bang">💥</span>' + [1,2,3,4,5,6,7,8].map(n => `<i class="chip c${n}"></i>`).join(''));
