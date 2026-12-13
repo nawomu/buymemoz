@@ -375,6 +375,7 @@ html.solo #main .card h2{border-left-color:#9fb4c8}html.light.solo #main .card h
 #toast.on{opacity:.95}
 #onb{position:relative;max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 36px) 18px 40px}
 #onb .logo{text-align:center}
+.idbox{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.idl{font-size:13px;color:var(--sub)}.idv{font-size:17px;font-weight:700;word-break:break-all}.idc{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--accent)}   /* .213：あなたのID と表示名 */
 #onb .logo .cart{display:inline-block;overflow:visible;animation:poko 1.1s ease-in-out infinite;transform-origin:50% 90%;will-change:transform}
 #onb .logo .wh{transform-box:fill-box;transform-origin:calc(50% - 1.5px) 50%;animation:wspin .7s linear infinite}
 #onb .logo .wh.w2{animation-delay:-.35s}
@@ -549,7 +550,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.212'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.213'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -885,7 +886,8 @@ function newListSheet(){
 const PCODE_RE = /^[2-9A-HJ-NP-Z]{16}$/;
 function pid(){ const c = store.get('kl_pid') || ''; return PCODE_RE.test(c) ? c : null; }
 function jset(k){ try{ const a = JSON.parse(store.get(k) || '[]'); return new Set(Array.isArray(a) ? a : []); }catch(e){ return new Set(); } }
-function readPcode(v){ const m = String(v||'').match(/[?&#]p=([0-9A-Za-z-]{16,24})/); const c = (m ? m[1] : '').toUpperCase().replace(/[^0-9A-Z]/g,''); return PCODE_RE.test(c) ? c : null; }
+function readPcode(v){ const m = String(v||'').match(/[?&#]p=([0-9A-Za-z-]{16,24})/); let c = (m ? m[1] : '').toUpperCase().replace(/[^0-9A-Z]/g,''); if (!m && !/[?&#]t=|[0-9a-f]{8}-[0-9a-f]{4}/i.test(String(v||''))) c = String(v||'').toUpperCase().replace(/[^0-9A-Z]/g,'');   /* .213：IDだけを打っても入れる */ return PCODE_RE.test(c) ? c : null; }
+const fmtId = c => String(c||'').match(/.{1,4}/g).join('-');   // .213：あなたのID は 4文字ずつ区切って見せる
 function deviceUrl(){ const u = new URL(location.href); u.search=''; u.hash=''; if (SOLO) u.searchParams.set('solo', '1'); u.searchParams.set('p', pid()||''); return u.toString(); }
 function sharedUrl(){ const u = new URL(location.href); u.search=''; u.hash=''; if (token) u.searchParams.set('t', token); return u.toString(); }   // 同じリストを、家族と共有する版で開く
 let syncing = false, syncedAt = 0;
@@ -1273,7 +1275,29 @@ function onboard(msg){
     o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1><div class="card" id="o_langpick"><h2>言語 / Language</h2><p style="margin:0 0 12px;color:var(--sub);font-size:14px">あとから設定で変えられます。<br>You can change this later in Settings.</p>${ja ? bj + be : be + bj}</div>`;
     return;
   }
-  const nameField = `<div class="f"><label for="o_me">Your name (e.g. Dad, Mom)</label><input type="text" id="o_me" maxlength="20" value="${esc(me)}" autocomplete="off"></div>`;
+  if (!pid() && !getLists().length && store.get('kl_idok') !== '1') {   // .213：はじめての人は、グループの前に「あなたのID」と表示名を作る（どの端末でも同じ自分だと分かるように）
+    o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1>
+      <div class="card" id="o_idnew"><h2>Make your ID</h2>
+        <p style="margin:0 0 10px;color:var(--sub);font-size:14px">Your ID is you. Use it to sign in on your other phones and computers.</p>
+        <div class="f"><label for="o_dname">Display name (e.g. Dad, Mom)</label><input type="text" id="o_dname" maxlength="20" value="${esc(me)}" autocomplete="off"></div>
+        <button class="btn" data-act="o_mkid" style="width:100%">Make my ID</button></div>
+      <div class="card"><h2>Already have an ID?</h2>
+        <div class="f"><label for="o_link">Your ID or link</label><input type="text" id="o_link" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX"></div>
+        <button class="btn ghost" data-act="o_paste" style="width:100%">Sign in with my ID</button></div>`;
+    return;
+  }
+  if (pid() && store.get('kl_idok') === 'show') {   // .213：作ったIDを見せて、保存してもらう
+    const u = deviceUrl(), mail = 'mailto:?subject=' + encodeURIComponent(APP_NAME + ': ' + tr('my ID')) + '&body=' + encodeURIComponent(tr('My ID:') + ' ' + fmtId(pid()) + '\n' + tr('Open this on my other device:') + '\n' + u);
+    o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1>
+      <div class="card" id="o_idshow"><h2>This is your ID</h2>
+        <div class="idbox"><div class="idl">Display name</div><div class="idv lnm">${esc(me)}</div><div class="idl">Your ID</div><div class="idv idc">${fmtId(pid())}</div></div>
+        <div class="qr" data-qr="${esc(u)}" style="margin:12px auto"></div>
+        <p style="margin:0 0 10px;color:var(--sub);font-size:14px">Save it now: take a screenshot, or email it to yourself. On another device, scan this code or enter your ID. Keep it to yourself.</p>
+        <div class="line"><button class="btn ghost" data-act="p_copy" style="flex:1">Copy</button><a class="btn ghost" href="${esc(mail)}" style="flex:1;text-align:center;text-decoration:none">Email to me</a>${navigator.share ? '<button class="btn ghost" data-act="o_idshare" style="flex:1">Share</button>' : ''}</div>
+        <button class="btn" data-act="o_idnext" style="width:100%;margin-top:12px">Next</button></div>`;
+    return;
+  }
+  const nameField = pid() && me ? `<input type="hidden" id="o_me" value="${esc(me)}"><p style="margin:0 0 10px;color:var(--sub);font-size:14px">${esc(tr('Display name'))}: <b class="lnm">${esc(me)}</b></p>` : `<div class="f"><label for="o_me">Your name (e.g. Dad, Mom)</label><input type="text" id="o_me" maxlength="20" value="${esc(me)}" autocomplete="off"></div>`;   // .213：IDを作ったときの表示名を使う
   if (token) {
     o.innerHTML = `<button class="olang" data-act="o_lang" data-l2="${lang==='ja'?'en':'ja'}">${lang==='ja'?'English':'日本語'}</button><div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1><p class="lead">Join the shared group</p>
       <div class="card"><div id="o_names"></div>${nameField}<button class="btn" data-act="o_join" style="width:100%">Start</button></div>
@@ -1282,10 +1306,13 @@ function onboard(msg){
   } else {
     o.innerHTML = `<button class="olang" data-act="o_lang" data-l2="${lang==='ja'?'en':'ja'}">${lang==='ja'?'English':'日本語'}</button><div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1><p class="lead">A shopping memo for your family or group</p>
       ${msg ? `<div class="card" style="border-color:var(--warn)">${esc(msg)}</div>` : ''}
-      <div class="card"><h2>Already in a group?</h2>
+      ${pid() ? `<div class="card"><h2>Join your family's group</h2>
+        <p style="margin:0 0 10px;color:var(--sub);font-size:14px">Paste the invite link you got from your family. Or scan their invite QR code with this device.</p>
+        <div class="f"><label for="o_link">Invite link</label><input type="text" id="o_link" autocomplete="off" autocapitalize="off"></div>
+        <button class="btn" data-act="o_paste" style="width:100%">Join with the link</button></div>` : `<div class="card"><h2>Already in a group?</h2>
         <p style="margin:0 0 10px;color:var(--sub);font-size:14px">On a device that has your groups, open Settings → My devices and scan the QR code with this device. Or paste a link here.</p>
         <div class="f"><label for="o_link">Paste a link (My devices link or invite link)</label><input type="text" id="o_link" autocomplete="off" autocapitalize="off"></div>
-        <button class="btn" data-act="o_paste" style="width:100%">Open my group</button></div>
+        <button class="btn" data-act="o_paste" style="width:100%">Open my group</button></div>`}
       <div class="card"><h2>New group</h2>
         <p style="margin:0 0 10px;color:var(--sub);font-size:14px">First time? Start a new group.</p>
         <div class="f"><label for="o_house">Group name (e.g. Home, Family)</label><input type="text" id="o_house" maxlength="40" autocomplete="off"></div>
@@ -1322,11 +1349,20 @@ async function onbAct(a, btn){
   if (a==='o_solo'){ soloStart(); return; }
   if (a==='o_lang'){ setLang(btn.dataset.l2); return; }
   if (a==='o_pick'){ $('o_me').value = btn.dataset.n; a = 'o_join'; }
+  if (a==='o_mkid'){   // .213：あなたのID（個人キー）を作る
+    const dn = ($('o_dname').value||'').trim().slice(0,20); if (!dn) { toast('Enter your name'); return; }
+    btn.disabled = true;
+    try{ const code = await rpc('create_profile', {p_name: dn}); store.set('kl_pid', code); store.del('kl_synced'); me = dn; store.set('kl_name', me); store.set('kl_idok', 'show'); onboard(); }
+    catch(e){ toast(errMsg(e)); }finally{ btn.disabled = false; }
+    return;
+  }
+  if (a==='o_idnext'){ store.set('kl_idok', '1'); onboard(); return; }
+  if (a==='o_idshare'){ try{ await navigator.share({title: APP_NAME, text: tr('My ID:') + ' ' + fmtId(pid()), url: deviceUrl()}); }catch(e){} return; }
   const nm = ($('o_me') ? $('o_me').value : '').trim().slice(0,20);
   if (a==='o_reset'){ token=null; store.del('kl_token'); putTokenInUrl(); onboard(); return; }
   if (a==='o_paste'){
     const pc = readPcode($('o_link').value);
-    if (pc) { adoptCode(pc); const r = await syncProfile(true); if (r && r.invalid) { toast('This link looks wrong'); return; } const ls = getLists(); if (ls.length) { token = firstFree(); if (me) { start(); return; } } onboard(); return; }
+    if (pc) { adoptCode(pc); const r = await syncProfile(true); if (r && r.invalid) { toast('This ID was not found'); return; } store.set('kl_idok', '1'); const ls = getLists(); if (ls.length) { token = firstFree(); if (me) { start(); return; } } onboard(); return; }
     const m = ($('o_link').value||'').match(UUID_RE);
     if (!m) { toast('This link looks wrong'); return; }
     token = m[0].toLowerCase(); onboard(); return;
@@ -1989,11 +2025,12 @@ function setHtml(){
     <h3 class="grp">You</h3>
     <div class="card${SOLO ? ' hide' : ''}"><h2>Your name</h2><div class="line"><input type="text" id="s_me" maxlength="20" value="${esc(me)}" autocomplete="off"><button class="btn" data-act="s_name">Save</button></div>
       <p>Shown on purchases and messages.</p></div>
-    <div class="card" id="s_dev"><h2>My devices</h2>
-      <p style="margin-top:0">Use all your groups on your phone and computer. Scan this with your other device, or open the link there.</p>
+    <div class="card" id="s_dev"><h2>Your ID</h2>
+      ${pid() ? `<div class="idbox"><div class="idl">Display name</div><div class="idv lnm">${esc(me)}</div><div class="idl">Your ID</div><div class="idv idc">${fmtId(pid())}</div></div>` : ''}
+      <p style="margin-top:8px">Use all your groups on your phone and computer. Scan this with your other device, or enter your ID there.</p>
       ${pid() ? `<div class="qr" data-qr="${esc(deviceUrl())}"></div>
       <div class="line"><button class="btn" data-act="p_copy" style="flex:1">Copy my link</button><a class="btn ghost" href="${esc('mailto:?subject=' + encodeURIComponent(APP_NAME + ': ' + tr('my devices link')) + '&body=' + encodeURIComponent(tr('Open this on my other device:') + '\n' + deviceUrl()))}" style="flex:1;text-align:center;text-decoration:none">Email to me</a></div>
-      <p>This is your personal key. Keep it to yourself. To share with family, open My groups and use Invite.</p>` : `<p>Getting ready… open Settings again in a moment.</p>`}</div>
+      <p>Your ID is your key. Keep it to yourself. To share with family, open My groups and use Invite.</p>` : `<p>Getting ready… open Settings again in a moment.</p>`}</div>
     <h3 class="grp">App</h3>
     <div class="card" id="s_tell"><h2>Tell a friend</h2>
       <div class="line"><button class="btn" data-act="t_copy" style="flex:1">Copy link</button>${navigator.share?'<button class="btn ghost" data-act="t_share" style="flex:1">Share</button>':''}<a class="btn ghost" href="${esc('mailto:?subject=' + encodeURIComponent(APP_NAME + ': ' + tr('a simple shopping memo')) + '&body=' + encodeURIComponent(tr('Try this simple shopping memo app. Free, no sign-up:') + '\n' + appUrl()))}" style="flex:1;text-align:center;text-decoration:none">Email</a></div>
@@ -2765,7 +2802,7 @@ const JA = {
   'Tap the circles to choose which groups to show. Edit is for renaming, reordering and removing.':'丸で、表示するグループを選びます。名前の変更・並び替え・外すは「編集」から。','Edit is for renaming, reordering and removing.':'名前の変更・並び替え・外すは「編集」から。','Tap a name or Invite to show the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前か「招待」を押すと、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Drag ≡ to reorder. 🗑 removes an item.':'≡ をドラッグで並び替え。🗑 で外します。',
   'join my shopping group':'買い物グループへの招待','Open this link to join our shopping group:':'このリンクを開くと、買い物グループに入れます：','my devices link':'自分の端末のリンク','Open this on my other device:':'もう1台の端末で開く：','a simple shopping memo':'シンプルな買い物メモ','Try this simple shopping memo app. Free, no sign-up:':'シンプルな買い物メモのアプリです。無料・登録なし：','Try this simple shopping memo app. Free, no sign-up.':'シンプルな買い物メモのアプリです。無料・登録なし。','Shopping list invite':'買い物リストへの招待',
   'Offline. Saved on this device. It will be sent when you are back online':'オフラインです。この端末に控えました。つながったら送ります','Not sent yet.':'まだ送れていません。',
-  'Groups on this device':'この端末のグループ','This device also has groups that are not in the link you opened:':'この端末には、開いたリンクに入っていないグループもあります：','Remove them from this device? They stay for the other members.':'この端末から外しますか？ ほかのメンバーには残ります。','Remove from this device':'この端末から外す','Keep them too':'残す',
+  'Groups on this device':'この端末のグループ',"Join your family's group":'家族のグループに入る','Paste the invite link you got from your family. Or scan their invite QR code with this device.':'家族から届いた招待リンクを貼ります。または、家族の招待のQRコードをこの端末で読みます。','Invite link':'招待リンク','Join with the link':'リンクで入る','Make your ID':'あなたのIDを作る','Your ID is you. Use it to sign in on your other phones and computers.':'IDは「あなた」です。ほかのスマホやパソコンでも、このIDで入れます。','Display name (e.g. Dad, Mom)':'表示名（例：パパ、ママ）','Make my ID':'IDを作る','Already have an ID?':'IDを持っている方','Your ID or link':'あなたのID、またはリンク','Sign in with my ID':'IDで入る','This is your ID':'これがあなたのIDです','Display name':'表示名','Your ID':'あなたのID','Save it now: take a screenshot, or email it to yourself. On another device, scan this code or enter your ID. Keep it to yourself.':'いま保存しておきましょう。スクリーンショットを撮るか、自分にメールで送ります。別の端末では、このQRコードを読むか、IDを入れます。人には教えないでください。','Copy':'コピー','Next':'次へ','my ID':'わたしのID','My ID:':'わたしのID：','This ID was not found':'このIDは見つかりません','Use all your groups on your phone and computer. Scan this with your other device, or enter your ID there.':'スマホとパソコンで同じグループを使えます。もう1台でこのQRコードを読むか、IDを入れます。','Your ID is your key. Keep it to yourself. To share with family, open My groups and use Invite.':'IDはあなた専用の鍵です。人に教えないでください。家族と共有するときは、グループの「招待」を使います。','This device also has groups that are not in the link you opened:':'この端末には、開いたリンクに入っていないグループもあります：','Remove them from this device? They stay for the other members.':'この端末から外しますか？ ほかのメンバーには残ります。','Remove from this device':'この端末から外す','Keep them too':'残す',
   'You opened an invite to a new group, but this device already has 2 groups.':'新しいグループの招待を開きましたが、この端末にはもうグループが2つあります。','To join it, remove a group you no longer use in My groups (it stays for the other members), then tap Join.':'入るには、使っていないグループを「グループ」から外してから（ほかのメンバーには残ります）、「参加」を押します。','Join the group from the invite link':'招待リンクのグループに参加',
   'Close':'閉じる','Close settings':'設定を閉じる','Voice input':'声で入力','Switch group':'グループを切り替え','Clear bought items':'買った物を消す','Add photo':'写真を入れる','Choose a photo':'写真を選ぶ','Send to':'送り先','Back to my groups':'グループへ戻る','Cancel delete':'削除をやめる','Minus 1':'1つ減らす','Plus 1':'1つ増やす','Stock minus 1':'ストックを1つ減らす','Stock plus 1':'ストックを1つ増やす','Last 1':'残り1','Empty':'なし','Stock box':'ストックの箱'
 };
