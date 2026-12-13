@@ -511,7 +511,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.199'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.200'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -562,6 +562,8 @@ const YOMI = {
   '食器用洗剤':'しょっきようせんざい','洗濯洗剤':'せんたくせんざい','柔軟剤':'じゅうなんざい','歯ブラシ':'はぶらし','歯みがき粉':'はみがきこ','ゴミ袋':'ごみぶくろ','保存袋':'ほぞんぶくろ','薬':'くすり','電池':'でんち','電球':'でんきゅう'
 };
 const kana = s => String(s||'').replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0)-0x60)).toLowerCase().replace(/\s+/g,'');
+const SMALL_KANA = {'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','っ':'つ','ゃ':'や','ゅ':'ゆ','ょ':'よ','ゎ':'わ','ゕ':'か','ゖ':'け'};
+const kfold = s => kana(s).replace(/[ぁぃぅぇぉっゃゅょゎゕゖ]/g, c => SMALL_KANA[c]);   // 候補を探すときだけ：「ちよ」でもチョコレートが出る
 // 品物の一覧の追加分（2026-12-12）。[絵, 名前, 読み]。多めに入れて、使ってみて要らない物を削っていく
 const CATALOG_MORE = {
   veg:[["🥬","水菜","みずな"],["🥬","春菊","しゅんぎく"],["🥬","チンゲン菜","ちんげんさい"],["🥬","サニーレタス"],["🥬","ベビーリーフ"],["🥬","カット野菜","かっとやさい"],["🌿","セロリ"],["🌿","アスパラガス"],["🌿","オクラ"],["🥒","ズッキーニ"],["🫑","パプリカ"],["🥒","ゴーヤ"],["🥔","里芋","さといも"],["🥔","長芋","ながいも"],["🥬","かぶ"],["🌱","青ねぎ","あおねぎ"],["🌿","みょうが"],["🌿","パセリ"],["🌿","パクチー"],["🌿","バジル"],["🌱","かいわれ"],["🌱","豆苗","とうみょう"],["🍄","エリンギ"],["🍄","なめこ"],["🍄","マッシュルーム"],["🎍","たけのこ"],["🫛","さやえんどう"],["🫛","スナップエンドウ"],["🫘","そら豆","そらまめ"],["🌰","栗","くり"],["🍊","柿","かき"],["🍐","梨","なし"],["🍑","桃","もも"],["🍉","すいか"],["🍈","メロン"],["🍍","パイナップル"],["🍊","グレープフルーツ"],["🍊","オレンジ"],["🍒","さくらんぼ"],["🫐","ブルーベリー"],["🥭","マンゴー"],["🍋","ゆず"],["🍋","すだち"],["🍋","ライム"],["🍇","シャインマスカット"],["🍌","冷凍フルーツ","れいとうふるーつ"]],
@@ -1642,8 +1644,8 @@ function drawStockAdd(){                                 // 打った文字に�
   if (!q) { el.innerHTML = `<p style="color:var(--sub);font-size:14px;margin:4px 2px">Type a name. Matching items appear here.</p>`; return; }
   const push = (e,n) => {
     if (seen.has(n) || have.has(n)) return;
-    const a = kana(n), b = YOMI[n] || '';
-    const r = (a.startsWith(q) || b.startsWith(q) || CANON[q] === n) ? 0 : (a.includes(q) || b.includes(q)) ? 1 : -1;
+    const a = kfold(n), b = kfold(YOMI[n] || ''), qf = kfold(q);   // .200：小さい字（ょ・っ など）と大きい字を区別しない
+    const r = (a.startsWith(qf) || b.startsWith(qf) || CANON[q] === n) ? 0 : (a.includes(qf) || b.includes(qf)) ? 1 : -1;
     if (r < 0) return; seen.add(n); hits.push([r,e,n]);
   };
   for (const k in CATALOG) for (const [e,n] of CATALOG[k]) push(e,n);
@@ -1800,8 +1802,8 @@ function drawAdd(){
     const seen = new Set(), hits = [];
     const push = (e,n,k) => {
       if (seen.has(n)) return;
-      const a = kana(n), b = YOMI[n] || '';
-      const r = (a.startsWith(q) || b.startsWith(q) || CANON[q] === n) ? 0 : (a.includes(q) || b.includes(q)) ? 1 : -1;
+      const a = kfold(n), b = kfold(YOMI[n] || ''), qf = kfold(q);   // .200：小さい字（ょ・っ など）と大きい字を区別しない
+      const r = (a.startsWith(qf) || b.startsWith(qf) || CANON[q] === n) ? 0 : (a.includes(qf) || b.includes(qf)) ? 1 : -1;
       if (r < 0) return; seen.add(n); hits.push([r,e,n,k]);
     };
     for (const i of state.items) push(emoOf(i), i.name, catOf(i));
