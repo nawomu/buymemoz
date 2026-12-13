@@ -497,7 +497,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.183'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.184'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -2055,34 +2055,28 @@ if (dbgOn) { const tg = e => e && (e.id || (e.dataset && e.dataset.act) || e.tag
 let verTaps = 0, verAt = 0;
 document.addEventListener('click', ev => { if (!ev.target.closest || !ev.target.closest('#s_ver')) return; const n = Date.now(); verTaps = n - verAt < 600 ? verTaps + 1 : 1; verAt = n;
   if (verTaps >= 5) { verTaps = 0; dbgOn = !dbgOn; store.set('kl_dbg', dbgOn ? '1' : '0'); toast(dbgOn ? 'Input log on' : 'Input log off'); setTimeout(() => location.reload(), 700); } }, true);
+// .184：候補・追加に指が触れた瞬間（pointerdown）に、欄の ✕ と同じやり方で字を消す（欄から外さない・キーボードは出たまま）。
+// 阿部さんの案：手で ✕ を押すと、変換中の字も消えて、そのまま次の字を打てる。.172〜.176 は「指を離したときに、ブラウザの押す動作を止めてこちらで押す」作りで、それで入力が止まった、と見る。
+// ここでは押す動作は止めない（ブラウザがふつうに「押した」を出す）。消した字は pend に覚えておき、追加ではその字を使う。指をずらしただけ（押していない）なら字を戻す
 const KEEP_IN = '[data-act="a_pick"],[data-act="sa_pick"],[data-act="a_add"],[data-act="sa_add"]';
-const keepEl = ev => { const ae = document.activeElement, el = ev.target && ev.target.closest && ev.target.closest(KEEP_IN); return el && ae && (ae.id === 'a_name' || ae.id === 'sa_name') && !ae.value ? el : null; };   // .182：欄が空のときだけ欄にとどまる（字があるときは、ふつうに入力を終える）
-let keepT0 = null;
-document.addEventListener('touchstart', ev => { const t = ev.touches[0]; keepT0 = t ? [t.clientX, t.clientY] : null; }, {capture: true, passive: true});
-document.addEventListener('touchend', ev => {   // 指を離したところで、こちらで押したことにする（ブラウザ自身の「押す」は止める。止めないと欄から外れる）
-  const el = keepEl(ev), t = ev.changedTouches[0]; if (!el || !t || !keepT0) return;
-  if (Math.hypot(t.clientX - keepT0[0], t.clientY - keepT0[1]) > 10) return;   // 候補を指でずらして見ているときは押さない
-  ev.preventDefault();
-  // .176：変換中（下線の出ている字）のまま欄を空にすると、iPhone の日本語入力が止まり、そのあと何を打っても入らなくなった（.172〜.175）。
-  // 変換中なら、いったん欄から外して変換を確定させ、すぐ戻してから押したことにする（指を離した操作の中なので、キーボードは出たまま）
-  dbg('keep: click ' + el.dataset.act + (composing ? ' (composing)' : '')); el.click(); }, {capture: true, passive: false});
-let composing = false;   // 入力欄で変換中か（日本語入力の下線が出ている間）
+let pend = null;   // {inp, text, x, y}：指が触れた瞬間に消した字
+let composing = false;   // 入力欄で変換中か（日本語入力の下線が出ている間）。記録用
 document.addEventListener('compositionstart', ev => { if (ev.target.id === 'a_name' || ev.target.id === 'sa_name') composing = true; }, true);
 document.addEventListener('compositionend', () => { composing = false; }, true);
 document.addEventListener('focusout', ev => { if (ev.target.id === 'a_name' || ev.target.id === 'sa_name') composing = false; }, true);
-document.addEventListener('mousedown', ev => { if (keepEl(ev)) ev.preventDefault(); }, true);   // マウスでも欄から外さない
-// .182：字を打ってから候補・Add を押したら、ふつうのアプリと同じく入力を終える（欄から外れて、キーボードが閉じる）→ そのあと欄を空にする。
-// iPhone の日本語入力は、押しても打っている字（下線）を確定しない。その字を JS で消すと入力が止まり（.172〜.176）、残すと次の字とつながる（.178〜.181「ああ」）。
-// 欄から外れれば確定するので、確定してから空にする。次は欄をもう一度押して打つ
-const clearIn = (inp, had) => {
-  const empty = () => { if (!inp.isConnected) return; inp.value = ''; inp.dispatchEvent(new Event('input', {bubbles: true})); placeClr(); dbg('cleared'); };
-  if (document.activeElement !== inp) { empty(); return inp; }   // もう欄から外れている（パソコンなど）：空にするだけ。欄に戻さない（.171 の「カーソルが消える」を避ける）
-  if (!inp.value) return inp;
-  dbg('end input "' + inp.value + '"'); inp.blur();
-  setTimeout(empty, 120);
-  return inp;
-};
-const qOf = id => { const i = $(id); return i ? i.value : ''; };
+document.addEventListener('pointerdown', ev => {
+  const el = ev.target && ev.target.closest && ev.target.closest(KEEP_IN), inp = document.activeElement;
+  if (!el || !inp || (inp.id !== 'a_name' && inp.id !== 'sa_name')) return;
+  ev.preventDefault();   // ✕ と同じ：欄から外さない
+  if (!inp.value) return;
+  pend = {inp, text: inp.value, x: ev.clientX, y: ev.clientY};
+  dbg('down: clear "' + inp.value + '"' + (composing ? ' (composing)' : '')); inp.value = ''; placeClr();   // ✕ と同じ消し方。候補の絵はまだ消さない（押すところが無くなるので）
+}, true);
+const unPend = why => { if (!pend) return; const {inp, text} = pend; pend = null; if (inp.isConnected && !inp.value) { inp.value = text; placeClr(); } dbg('restore "' + text + '" (' + why + ')'); };
+document.addEventListener('pointercancel', () => unPend('cancel'), true);   // 候補を指でずらして見ていた
+document.addEventListener('pointerup', ev => { if (!pend) return; if (Math.hypot(ev.clientX - pend.x, ev.clientY - pend.y) > 10) { unPend('moved'); return; } const p0 = pend; setTimeout(() => { if (pend === p0) unPend('no click'); }, 700); }, true);
+const clearIn = inp => { pend = null; if (!inp || !inp.isConnected) return inp; inp.value = ''; inp.dispatchEvent(new Event('input', {bubbles: true})); placeClr(); dbg('cleared'); return inp; };
+const qOf = id => { if (pend && pend.inp.id === id) return pend.text; const i = $(id); return i ? i.value : ''; };
 function justTyping(id){ const i = $(id); return !!i && (document.activeElement === i || Date.now() - (blurAt[id] || 0) < 1500); }
 document.addEventListener('click', async ev => {
   if (Date.now() - swipedAt < 350) { ev.preventDefault(); return; }   // スワイプ直後のタップ扱いを無視
@@ -2216,7 +2210,7 @@ document.addEventListener('click', async ev => {
   if (a === 'clear') { if (armed !== 'clear') { arm('clear'); return; } armed = null; await act('clear_done', {}, 'Cleared'); return; }
   if (a === 'a_cat') { addCat = el.dataset.k; drawAdd(); return; }
   if (a === 'a_pick') { const n = el.dataset.n, k = el.dataset.k || addCat; el.classList.add('on'); const inp = $('a_name'); const had = !!inp.value || justTyping('a_name'); clearIn(inp, had); await addItem(n, k); return; }   // 打っている途中で絵を押したら、すぐ次を打てるよう入力欄に戻す
-  if (a === 'a_add') { const inp = $('a_name'); const n = canon(qOf('a_name')); if (document.activeElement === inp) clearIn(inp, true); else { inp.value = ''; placeClr(); } await addItem(n, CAT_OF[n] || CAT_OF[kana(n)] || 'other'); return; }
+  if (a === 'a_add') { const inp = $('a_name'); const n = canon(qOf('a_name')); clearIn(inp); await addItem(n, CAT_OF[n] || CAT_OF[kana(n)] || 'other'); return; }
   if (a === 'zoom_close') { const d = $('lb'); if (d) d.remove(); return; }
   if (a === 'm_tap') {
     // タップ → 煙を出して右へ走り去る → 煙が消えたら案内の文 → 左から戻ってきて真ん中で止まり、またガタゴト。消すのは Settings から
