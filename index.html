@@ -493,7 +493,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.171'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.172'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -2028,6 +2028,18 @@ document.addEventListener('focusout', ev => { if (ev.target && ev.target.id) blu
 // いったん欄から外して変換を終わらせてから空にし、すぐ戻す（押した操作の中で戻すので、キーボードはそのまま使える）
 function resetInput(inp, refocus){   // 欄そのものを新しい空の欄に入れ替える（古い欄に残った変換の状態を持ち越さない）。押した操作の中で新しい欄に移るので、キーボードは出たまま
   const n = inp.cloneNode(false); n.value = ''; inp.replaceWith(n); if (refocus) n.focus(); placeClr(); return n; }
+// 入力欄にいる間に候補の絵や Add を押しても、入力欄から外さない（.172）。
+// 外してから戻すと、iPhone ではカーソルは見えるのに、次の字を打った瞬間に欄から外れる。外れなければ、キーボードはそのまま次の字を受け取れる
+const KEEP_IN = '[data-act="a_pick"],[data-act="sa_pick"],[data-act="a_add"],[data-act="sa_add"]';
+const keepEl = ev => { const ae = document.activeElement, el = ev.target && ev.target.closest && ev.target.closest(KEEP_IN); return el && ae && (ae.id === 'a_name' || ae.id === 'sa_name') ? el : null; };
+let keepT0 = null;
+document.addEventListener('touchstart', ev => { const t = ev.touches[0]; keepT0 = t ? [t.clientX, t.clientY] : null; }, {capture: true, passive: true});
+document.addEventListener('touchend', ev => {   // 指を離したところで、こちらで押したことにする（ブラウザ自身の「押す」は止める。止めないと欄から外れる）
+  const el = keepEl(ev), t = ev.changedTouches[0]; if (!el || !t || !keepT0) return;
+  if (Math.hypot(t.clientX - keepT0[0], t.clientY - keepT0[1]) > 10) return;   // 候補を指でずらして見ているときは押さない
+  ev.preventDefault(); el.click(); }, {capture: true, passive: false});
+document.addEventListener('mousedown', ev => { if (keepEl(ev)) ev.preventDefault(); }, true);   // マウスでも欄から外さない
+const clearIn = (inp, had) => { if (document.activeElement === inp) { inp.value = ''; placeClr(); return inp; } return resetInput(inp, had); };   // 欄にいたら値だけ空に。いなければ前のやり方
 function justTyping(id){ const i = $(id); return !!i && (document.activeElement === i || Date.now() - (blurAt[id] || 0) < 1500); }
 document.addEventListener('click', async ev => {
   if (Date.now() - swipedAt < 350) { ev.preventDefault(); return; }   // スワイプ直後のタップ扱いを無視
@@ -2110,7 +2122,7 @@ document.addEventListener('click', async ev => {
   if (a === 'st_addrow') { const t = el.dataset.t; if (t && t !== token) activate(t); stockAddSheet(); return; }
   if (a === 'sa_pick' || a === 'sa_add') {
     const inp = $('sa_name'), n = a === 'sa_pick' ? el.dataset.n : canon(inp.value); if (!n) { toast('Enter a name'); return; }
-    const had = a === 'sa_add' || !!inp.value || justTyping('sa_name'); resetInput(inp, had);
+    const had = a === 'sa_add' || !!inp.value || justTyping('sa_name'); clearIn(inp, had);
     await act('stock_change', {p_name:n, p_delta:1}, `“${n}” added to Stock` + (shown().length > 1 ? ' · ' + listName(token) : '')); noteMissing(n); nearFull('stock'); drawStockAdd(); return;
   }
   if (a === 'stk_open') { ev.stopPropagation(); stkSheet(el.dataset.n); return; }
@@ -2161,8 +2173,8 @@ document.addEventListener('click', async ev => {
   }
   if (a === 'clear') { if (armed !== 'clear') { arm('clear'); return; } armed = null; await act('clear_done', {}, 'Cleared'); return; }
   if (a === 'a_cat') { addCat = el.dataset.k; drawAdd(); return; }
-  if (a === 'a_pick') { const n = el.dataset.n, k = el.dataset.k || addCat; el.classList.add('on'); const inp = $('a_name'); const had = !!inp.value || justTyping('a_name'); resetInput(inp, had); await addItem(n, k); return; }   // 打っている途中で絵を押したら、すぐ次を打てるよう入力欄に戻す
-  if (a === 'a_add') { const inp = $('a_name'); const n = canon(inp.value); inp.value = ''; inp.focus(); await addItem(n, CAT_OF[n] || CAT_OF[kana(n)] || 'other'); return; }
+  if (a === 'a_pick') { const n = el.dataset.n, k = el.dataset.k || addCat; el.classList.add('on'); const inp = $('a_name'); const had = !!inp.value || justTyping('a_name'); clearIn(inp, had); await addItem(n, k); return; }   // 打っている途中で絵を押したら、すぐ次を打てるよう入力欄に戻す
+  if (a === 'a_add') { const inp = $('a_name'); const n = canon(inp.value); inp.value = ''; placeClr(); if (document.activeElement !== inp) inp.focus(); await addItem(n, CAT_OF[n] || CAT_OF[kana(n)] || 'other'); return; }
   if (a === 'zoom_close') { const d = $('lb'); if (d) d.remove(); return; }
   if (a === 'm_tap') {
     // タップ → 煙を出して右へ走り去る → 煙が消えたら案内の文 → 左から戻ってきて真ん中で止まり、またガタゴト。消すのは Settings から
