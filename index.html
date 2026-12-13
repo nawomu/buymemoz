@@ -347,9 +347,9 @@ html.solo #main .card h2{border-left-color:#9fb4c8}html.light.solo #main .card h
 #bought b{color:var(--accent);margin-left:2px}
 #bought{display:flex;align-items:center;gap:8px;padding:6px 18px 6px 7px;background:#e2541b;border-color:#ff8a55;color:#fff;font-size:16px;box-shadow:0 5px 16px rgba(226,84,27,.45),0 2px 6px rgba(0,0,0,.5)}
 #bought b{color:#fff;background:rgba(0,0,0,.22);border-radius:999px;padding:0 8px;margin-left:1px}
-#bought .cart{flex:none;width:36px;height:36px;padding:3px;box-sizing:border-box;border-radius:50%;background:#fff4ea;overflow:visible;transform-origin:50% 100%;animation:bt-hop 4.8s ease-in-out infinite}
+#bought .cart{flex:none;width:36px;height:36px;padding:3px;box-sizing:border-box;border-radius:50%;background:#fff4ea;overflow:visible;transform-origin:50% 100%;animation:bt-hop 14.4s ease-in-out infinite}
 #bought .wh{transform-box:fill-box;transform-origin:calc(50% - 1.5px) 50%;animation:wspin .465s linear infinite}
-@keyframes bt-hop{0%,100%{transform:translateY(0) scale(1)}1.2%{transform:translateY(0) scale(1.08,.9)}6.2%{transform:translateY(-9px) scale(.96,1.06)}11.2%{transform:translateY(0) scale(1.06,.93)}13.6%{transform:translateY(0) scale(1)}16.1%{transform:translateY(0) scale(1.08,.9)}21.1%{transform:translateY(-9px) scale(.96,1.06)}26.0%{transform:translateY(0) scale(1.06,.93)}28.5%{transform:translateY(0) scale(1)}31.0%{transform:translateY(0) scale(1.08,.9)}36.0%{transform:translateY(-9px) scale(.96,1.06)}40.9%{transform:translateY(0) scale(1.06,.93)}43.4%{transform:translateY(0) scale(1)}}
+@keyframes bt-hop{0%,100%{transform:translateY(0) scale(1)}.4%{transform:translateY(0) scale(1.08,.9)}2.07%{transform:translateY(-9px) scale(.96,1.06)}3.73%{transform:translateY(0) scale(1.06,.93)}4.53%{transform:translateY(0) scale(1)}5.37%{transform:translateY(0) scale(1.08,.9)}7.03%{transform:translateY(-9px) scale(.96,1.06)}8.67%{transform:translateY(0) scale(1.06,.93)}9.5%{transform:translateY(0) scale(1)}10.33%{transform:translateY(0) scale(1.08,.9)}12%{transform:translateY(-9px) scale(.96,1.06)}13.63%{transform:translateY(0) scale(1.06,.93)}14.47%{transform:translateY(0) scale(1)}}
 #bought.hide{display:none}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 150px);transform:translateX(-50%);z-index:20;background:#222;color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
 #toast.on{opacity:.95}
@@ -389,10 +389,18 @@ html.solo #main .card h2{border-left-color:#9fb4c8}html.light.solo #main .card h
 @keyframes m-puff{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:.96}60%{opacity:.9;transform:translate(calc(var(--x)*.85),calc(var(--y)*.85)) scale(calc(var(--s)*.9))}100%{opacity:0;transform:translate(var(--x),calc(var(--y) - 10px)) scale(var(--s))}}
 @keyframes wspin{to{transform:rotate(360deg)}}
 #party{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
-#party i{position:absolute;margin:-5px 0 0 -5px;opacity:0;animation:pt-fly 1.4s cubic-bezier(.12,.75,.3,1) forwards}
-#party b{position:absolute;margin:-30px 0 0 -30px;width:60px;font-size:50px;line-height:60px;text-align:center;font-weight:400;opacity:0;animation:pt-pop .9s ease-out forwards}
-@keyframes pt-fly{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.4)}45%{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--r) * .6)) scale(1)}100%{opacity:0;transform:translate(calc(var(--dx) * 1.12),calc(var(--dy) + 150px)) rotate(var(--r)) scale(.9)}}
-@keyframes pt-pop{0%{opacity:0;transform:translateY(0) scale(.3)}25%{opacity:1;transform:translateY(-70px) scale(1.5) rotate(-12deg)}60%{opacity:1;transform:translateY(-84px) scale(1.3) rotate(8deg)}100%{opacity:0;transform:translateY(-100px) scale(1.2)}}
+#party svg{position:absolute;width:160px;height:160px;margin:-80px 0 0 -80px;overflow:visible;animation:ck-out 1.15s ease-in forwards}
+#party .ck-d{fill:#e2541b;transform-box:fill-box;transform-origin:50% 50%;animation:ck-disc .42s cubic-bezier(.2,1.6,.4,1) both}
+#party .ck-r{fill:none;stroke:#e2541b;stroke-width:5;transform-box:fill-box;transform-origin:50% 50%;animation:ck-ring .75s ease-out both}
+#party .ck-c{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:56;stroke-dashoffset:56;animation:ck-draw .26s .2s cubic-bezier(.5,0,.2,1) forwards}
+#party .ck-p{fill:#e2541b;opacity:0;animation:ck-dot .55s .32s ease-out both}
+html.solo #party .ck-d,html.solo #party .ck-p{fill:#7f97ad}html.solo #party .ck-r{stroke:#7f97ad}
+html.light.solo #party .ck-d,html.light.solo #party .ck-p{fill:#5b7791}html.light.solo #party .ck-r{stroke:#5b7791}
+@keyframes ck-out{0%,74%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+@keyframes ck-disc{0%{opacity:0;transform:scale(.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes ck-ring{0%{opacity:.7;transform:scale(.3)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes ck-draw{to{stroke-dashoffset:0}}
+@keyframes ck-dot{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}
 .sbox{text-align:center;margin:30px 0 0}
 .sbox button{position:relative;background:transparent;border:0;padding:8px 14px;line-height:1}
 .sbox .bx{display:inline-block;font-size:58px;line-height:1;opacity:.92;transform-origin:50% 88%;animation:b-rattle 5s ease-in-out infinite}
@@ -479,7 +487,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-13.147'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-13.148'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1376,18 +1384,14 @@ function mascotHtml(){
 }
 function listHtml(){ return listBody() + mascotHtml(); }
 // Bought を押したときのクラッカー：紙ふぶきが押した所からはじけて、ひらひら落ちる（1.6秒で消える。操作のじゃまはしない）
-function party(x, y){
+function party(x, y){   // 買った物を片づけたとき：丸が広がり、チェックが入り、まわりに点がぱっと出て消える（.148。前はクラッカー）
   const old = $('party'); if (old) old.remove();
   const box = document.createElement('div'); box.id = 'party'; box.setAttribute('aria-hidden', 'true');
-  const cols = ['#ff5a4f','#ffb300','#ffe14d','#35c48d','#3aa0ff','#b06cff','#ff7ab8','#ffffff'], bits = [];
-  for (let n = 0; n < 46; n++) {
-    const ang = -Math.PI * (0.08 + 0.84 * Math.random()), d = 90 + Math.random() * 230;     // 上の半円へ飛ぶ
-    const dx = Math.cos(ang) * d * (x > innerWidth * 0.6 ? 1.15 : 1) - (x > innerWidth * 0.6 ? 70 : 0), dy = Math.sin(ang) * d - 40;
-    const w = 6 + Math.random() * 7, h = Math.random() < .4 ? w : w * (1.6 + Math.random());
-    bits.push(`<i style="left:${x}px;top:${y}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;background:${cols[n % cols.length]};border-radius:${Math.random() < .3 ? '50%' : '2px'};--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px;--r:${(Math.random() * 900 - 450).toFixed(0)}deg;animation-delay:${(Math.random() * .08).toFixed(2)}s;animation-duration:${(1.2 + Math.random() * .5).toFixed(2)}s"></i>`);
-  }
-  box.innerHTML = bits.join('') + `<b style="left:${x}px;top:${y}px">🎉</b>`;
-  document.body.appendChild(box); setTimeout(() => box.remove(), 1900);
+  x = Math.min(Math.max(x, 96), innerWidth - 96); y = Math.min(Math.max(y - 84, 96), innerHeight - 96);   // ボタンの少し上。画面からはみ出さない
+  let dots = '';
+  for (let n = 0; n < 10; n++) { const an = Math.PI * 2 * n / 10 - Math.PI / 2, c = Math.cos(an), q = Math.sin(an); dots += `<circle class="ck-p" cx="${(c * 50).toFixed(1)}" cy="${(q * 50).toFixed(1)}" r="${n % 2 ? 3.6 : 5.4}" style="--x:${(c * 24).toFixed(1)}px;--y:${(q * 24).toFixed(1)}px"/>`; }
+  box.innerHTML = `<svg viewBox="-80 -80 160 160" style="left:${x}px;top:${y}px"><circle class="ck-r" r="38"/><circle class="ck-d" r="38"/><path class="ck-c" d="M-17 1L-5 13L18 -12"/>${dots}</svg>`;
+  document.body.appendChild(box); setTimeout(() => box.remove(), 1300);
 }
 // Stock の下の段ボール：5秒に1回ガタガタ。押すと、びっくり箱・爆発・走り去る、のどれか（Settings でカートと一緒に隠せる）
 let boxBusy = false, boxLast = -1;
@@ -2128,7 +2132,7 @@ document.addEventListener('click', async ev => {
   if (a === 'memo') { ev.stopPropagation(); editSheet(el.dataset.id); return; }
   if (a === 'm_save') { const id = el.closest('.sb').dataset.id; el.disabled = true; const r = await act('update_item', {p_id:id, p_note:$('m_note').value.trim()}, 'Memo saved'); el.disabled = false; if (r) closeSheet(); return; }
   if (a === 'clear_now') {
-    { const r = el.getBoundingClientRect(); party(r.left + r.width / 2, r.top + r.height / 2); }   // 買い物おつかれさま、のクラッカー
+    { const r = el.getBoundingClientRect(); party(r.left + r.width / 2, r.top + r.height / 2); }   // 買った、のチェック
     armed = null; el.disabled = true;
     try{
       const back = token, targets = shown().filter(t => { const st = stateOf(t); return !lfold.has(t) && st && st.items.some(i=>i.done); });
