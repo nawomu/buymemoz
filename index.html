@@ -129,7 +129,7 @@ nav button.tab.on .ic{font-size:27px;line-height:1.05}
 nav button.tab:focus{outline:none}
 nav .ic .ni{width:26px;height:26px;display:block;margin-bottom:2px}nav .tab .ni.if,nav .tab.on .ni.io{display:none}nav .tab.on .ni.if{display:block;width:29px;height:29px}.ni .w{fill:var(--bg)}.ni .ws{stroke:var(--bg)}   /* .209：試作1のアイコン。線、開いている画面だけぬりつぶし */
 nav button.tab.on::before{content:'';position:absolute;left:-1px;right:-1px;top:0;height:1px;background:var(--bg)}
-#fsbtn{width:40px;height:40px;margin-right:6px;display:flex;align-items:center;justify-content:center;border-color:var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;padding:0}#fsbtn.on{border-color:var(--accent);color:var(--accent)}
+#fsbtn{width:40px;height:40px;margin-right:2px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--sub);font-weight:700;font-size:17px;padding:0;box-shadow:none}#fsbtn.on{color:var(--accent)}
 #fs_pop{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 104px);z-index:35;max-width:420px;margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}#fs_pop b{font-size:14px}#fs_pop .fsl{margin:10px 0 4px}#fs_pop .line{display:flex;align-items:center;gap:8px;margin-top:8px}#fs_pop .line span{flex:1;color:var(--sub);font-size:14px}
 #gear,#xbtn{width:40px;height:40px;margin-right:5px;display:flex;align-items:center;justify-content:center;border-color:var(--line);background:var(--bg);color:var(--ink)}
 #xbtn{font-size:17px}
@@ -563,7 +563,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.226'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.227'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -2226,11 +2226,7 @@ function setHtml(){
     <div class="card"><h2>Appearance</h2><div class="langs">${['auto','light','dark'].map(t => `<button class="btn${themeMode()===t?'':' ghost'}" data-act="theme" data-th="${t}" aria-pressed="${themeMode()===t}">${t==='auto'?'Auto':t==='light'?'Light':'Dark'}</button>`).join('')}</div><p>Auto follows this device.</p>
       <h2 style="margin-top:14px">List color</h2><div class="accs">${accSw()}</div><div class="line" style="align-items:center;margin-top:8px"><span style="color:var(--sub);font-size:13px;flex:1">For the List screen and the + button. This device only.</span><button class="mini" data-act="acc" data-ac="">Reset</button></div></div>
     <div class="card"><h2>Language</h2><div class="langs"><button class="btn${lang==='en'?'':' ghost'}" data-act="lang" data-l2="en" aria-pressed="${lang==='en'}">English</button><button class="btn${lang==='ja'?'':' ghost'}" data-act="lang" data-l2="ja" aria-pressed="${lang==='ja'}">日本語</button></div></div>
-    <div class="card"><h2>Text size</h2>
-      <div class="sec flat fsdemo fsfix" aria-hidden="true"><div class="row"><span class="emo">🥛</span><span class="body"><span class="nm">牛乳</span><br><span class="memo has">低脂肪 2本</span></span></div></div>
-      <div class="fsl"><span style="font-size:13px">A</span><input type="range" id="fs_range" min="${FS_MIN}" max="${FS_MAX}" step="0.05" value="${fsNow()}" aria-label="Text size"><span style="font-size:24px">A</span></div>
-      <div class="line" style="align-items:center;margin-top:8px"><span id="fs_pct" style="color:var(--sub);font-size:14px">${Math.round(fsNow()*100)}%</span><button class="mini" data-act="fs_reset">Reset</button></div>
-      <p>Item names, memos, history and chat. Saved on this device.</p></div>
+    <!-- .227：文字の大きさは上の「Aa」だけにした（設定の中のスライドは外した） -->
     <div class="card"><h2>Cart &amp; box</h2><div class="line" style="align-items:center"><button class="btn ghost" data-act="m_toggle">${mascotOn() ? 'Hide the cart' : 'Show the cart'}</button><span class="mcart${mascotOn() ? '' : ' off'}">${LOGO_SVG}</span></div>
       <p>The little cart that rolls along under your list.</p></div>
     <div class="card"><h2>Feedback</h2>
