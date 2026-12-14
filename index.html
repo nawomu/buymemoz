@@ -46,6 +46,7 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:c
 .sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;position:relative}
 .qr{width:168px;max-width:60%;margin:12px auto 10px;padding:6px;background:#fff;border-radius:10px;line-height:0;min-height:60px}
 .qr svg{width:100%;height:auto;display:block}
+#o_idshow .qr,#main #s_dev .qr{width:100px;padding:4px;margin:8px auto}   /* .221：IDのQRは小さく（縦の場所を節約。100pxでも読める） */
 .row[data-act=toggle]{touch-action:pan-y}
 .row.swiping{position:relative;z-index:1;background:var(--card);transition:none}
 .row.swback{position:relative;z-index:1;background:var(--card);transition:transform .18s ease-out}
@@ -373,11 +374,14 @@ html.solo #main .card h2{border-left-color:#9fb4c8}html.light.solo #main .card h
 #bought.hide{display:none}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 150px);transform:translateX(-50%);z-index:20;background:#222;color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
 #toast.on{opacity:.95}
+#toast.on.lim{pointer-events:auto;cursor:pointer;text-decoration:underline}
 #onb{position:relative;max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 36px) 18px 40px}
 #onb .logo{text-align:center}
 .dupt{margin-left:6px;font-size:12px;font-weight:400;color:var(--sub);font-family:ui-monospace,Menlo,monospace}   /* .214 */
 .steps{margin:0 0 12px;padding-left:1.3em;font-size:14px;line-height:1.6}.steps li{margin-bottom:4px}
 .dupq{border:1px solid var(--accent);border-radius:12px;padding:12px;margin-bottom:12px}.dupq p{margin:0 0 10px}.dqh{font-size:15px;margin:14px 0 4px}.dqn{font-size:13px;color:var(--sub)}.asking > p,.asking > [data-act=o_join]{display:none}
+#plans .plf{margin:4px 0 0;padding-left:20px;line-height:1.8}
+#plans .plt{width:100%;border-collapse:collapse;font-size:14px}#plans .plt th,#plans .plt td{padding:7px 4px;border-bottom:1px solid var(--line,#ddd);text-align:center}#plans .plt td:first-child{text-align:left}#plans .plt th{color:var(--sub);font-weight:600;font-size:13px}
 .idwarn{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(232,140,40,.12);font-size:13px;line-height:1.5}
 .idbox{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.idl{font-size:13px;color:var(--sub)}.idv{font-size:17px;font-weight:700;word-break:break-all}.idc{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--accent)}   /* .213：あなたのID と表示名 */
 #onb .logo .cart{display:inline-block;overflow:visible;animation:poko 1.1s ease-in-out infinite;transform-origin:50% 90%;will-change:transform}
@@ -554,7 +558,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.220'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.221'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -785,7 +789,9 @@ let state = {household:{name:''}, items:[], events:[]};
 let lastJson = '', tab = 'list', view = store.get('kl_view')==='pri' ? 'pri' : 'cat';
 let collapsed = new Set(), addCat = 'veg', timer = null, armed = null, armTimer = null;
 
-function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2200); }
+// .221：上限に当たったときの知らせは、押すと「機能と上限」を開く
+const LIMIT_MSG = /^(This group is full|Up to \d+ groups|This list is full|Max 300 photos|Message limit for today|Stock is full)/;
+function toast(m){ const t=$('toast'), lim = LIMIT_MSG.test(String(m||'')); t.textContent = lim ? m + ' ' + tr('(tap for details)') : m; if (lim) t.dataset.act = 'plans'; else delete t.dataset.act; t.classList.toggle('lim', lim); t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on','lim'), lim ? 4500 : 2200); }
 function errMsg(e){
   const m = String((e && e.message) || e || '');
   if (m.includes('invalid_token')) return 'List not found';
@@ -1310,6 +1316,17 @@ function boot(){
   if (token && me && groupFull(token)) { const t = token, sv = ((store.get('kl_token') || '').match(UUID_RE) || [''])[0].toLowerCase(); token = getLists().some(l => l.t === sv) ? sv : getLists()[0].t; start(); fullSheet(t); return; }
   if (token && me) start(); else onboard();
 }
+// .221：機能と上限・プラン（設定から、上限の知らせから開く）。数はデータベースの limits と同じにする（管理画面で変えたらここも）
+const PLAN_LIM = [['Groups per person', MAX_GROUPS, 10], ['Members per group', 20, 50], ['Items on a list', 99, 300], ['Items in Stock', 99, 300], ['Photos per group', 300, 300], ['Messages per day', 100, 100]];
+function plansSheet(){
+  const feats = ['Share lists with family, live', 'Invite with a link or QR code', 'Stock: what you have at home', 'History of what was bought', 'Messages in each group', 'Photos and memos for items', 'Voice input', 'Use on your phone and computer with your ID', 'Light and dark, list colors', 'English and Japanese'];
+  openSheet(`<div class="sh"><b>Features and limits</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
+    <div class="sb" id="plans"><div class="card"><h2>What you can do</h2><ul class="plf">${feats.map(f => `<li>${f}</li>`).join('')}</ul></div>
+      <div class="card"><h2>How much you can use</h2><table class="plt"><thead><tr><th></th><th>Free</th><th>Paid (planned)</th></tr></thead><tbody>
+        ${PLAN_LIM.map(([n, f, pd]) => `<tr><td>${n}</td><td>${f}</td><td>${pd}</td></tr>`).join('')}</tbody></table>
+        <p>When you reach a limit, the app tells you. Nothing you already have is removed.</p></div>
+      <div class="card"><h2>Plans</h2><p>Everything is free now, with no ads.</p><p>Paid plans may come later: one without ads, and one with more room for big families and teams. The free plan will stay.</p></div></div>`);
+}
 // .210：グループが上限のときに招待リンクを開いた。どれかを外せば、そのまま参加できる
 let fullJoin = null;
 function fullSheet(t){
@@ -1382,7 +1399,7 @@ function onboard(msg){
     o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1>
       <div class="card" id="o_idshow"><h2>This is your ID</h2>
         <div class="idbox"><div class="idl">Display name</div><div class="idv lnm">${esc(me)}</div><div class="idl">Your ID</div><div class="idv idc">${fmtId(pid())}</div></div>
-        <div class="qr" data-qr="${esc(u)}" style="margin:12px auto"></div>
+        <div class="qr" data-qr="${esc(u)}"></div>
         <p style="margin:0 0 8px;color:var(--sub);font-size:14px">Save it now: save it as a picture, take a screenshot, or email it to yourself. On another device, scan this code or enter your ID.</p>
         <p class="idwarn">You need this ID to use the app on another device, or when you change phones. Without it, your lists can't move over, and you'll have to start again. Keep it to yourself.</p>
         <button class="btn" data-act="p_idimg" style="width:100%;margin-bottom:8px">Save as a picture</button>
@@ -2166,6 +2183,8 @@ function setHtml(){
       <div class="line"><button class="btn" data-act="p_copy" style="flex:1">Copy my link</button><a class="btn ghost" href="${esc('mailto:?subject=' + encodeURIComponent(APP_NAME + ': ' + tr('my devices link')) + '&body=' + encodeURIComponent(tr('Open this on my other device:') + '\n' + deviceUrl()))}" style="flex:1;text-align:center;text-decoration:none">Email to me</a></div>
       <p>Your ID is your key. Keep it to yourself. To share with family, open My groups and use Invite.</p>` : `<p>Getting ready… open Settings again in a moment.</p>`}</div>
     <h3 class="grp">App</h3>
+    <div class="card" id="s_plan"><h2>Features and limits</h2><button class="btn ghost" data-act="plans" style="width:100%">See features and limits</button>
+      <p>What the app can do, how much you can use for free, and plans.</p></div>
     <div class="card" id="s_tell"><h2>Tell a friend</h2>
       <div class="line"><button class="btn" data-act="t_copy" style="flex:1">Copy link</button>${navigator.share?'<button class="btn ghost" data-act="t_share" style="flex:1">Share</button>':''}<a class="btn ghost" href="${esc('mailto:?subject=' + encodeURIComponent(APP_NAME + ': ' + tr('a simple shopping memo')) + '&body=' + encodeURIComponent(tr('Try this simple shopping memo app. Free, no sign-up:') + '\n' + appUrl()))}" style="flex:1;text-align:center;text-decoration:none">Email</a></div>
       <div class="qr" data-qr="${esc(appUrl())}"></div>
@@ -2604,6 +2623,7 @@ document.addEventListener('click', async ev => {
     return;
   }
   if (a === 'l_add') { newListSheet(); return; }
+  if (a === 'plans') { $('toast').classList.remove('on', 'lim'); plansSheet(); return; }   // .221
   if (a === 'lists') { lEdit = false; invTo = (getLists()[0] || {}).t || token; listsSheet(); return; }   // 一番上のグループの招待を、最初から開いておく
   if (a === 'l_edit') { lEdit = !lEdit; armed = null; invTo = lEdit ? '' : ((getLists()[0] || {}).t || token); listsSheet(); return; }   // グループが1つなら最初から開いておく。2つ以上なら一覧だけ見せる
   if (a === 'c_to') { chatTo = el.dataset.v; render(); $('msg').focus(); return; }
@@ -2938,7 +2958,12 @@ const JA = {
   'Tap the circles to choose which groups to show. Edit is for renaming, reordering and removing.':'丸で、表示するグループを選びます。名前の変更・並び替え・外すは「編集」から。','Edit is for renaming, reordering and removing.':'名前の変更・並び替え・外すは「編集」から。','Tap a name or Invite to show the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前か「招待」を押すと、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Drag ≡ to reorder. 🗑 removes an item.':'≡ をドラッグで並び替え。🗑 で外します。',
   'join my shopping group':'買い物グループへの招待','Open this link to join our shopping group:':'このリンクを開くと、買い物グループに入れます：','my devices link':'自分の端末のリンク','Open this on my other device:':'もう1台の端末で開く：','a simple shopping memo':'シンプルな買い物メモ','Try this simple shopping memo app. Free, no sign-up:':'シンプルな買い物メモのアプリです。無料・登録なし：','Try this simple shopping memo app. Free, no sign-up.':'シンプルな買い物メモのアプリです。無料・登録なし。','Shopping list invite':'買い物リストへの招待',
   'Offline. Saved on this device. It will be sent when you are back online':'オフラインです。この端末に控えました。つながったら送ります','Not sent yet.':'まだ送れていません。',
-  'Groups on this device':'この端末のグループ','Save it now: save it as a picture, take a screenshot, or email it to yourself. On another device, scan this code or enter your ID.':'いま保存しておきましょう。画像で保存するか、スクリーンショットを撮るか、自分にメールで送ります。別の端末では、このQRコードを読むか、IDを入れます。',
+  'Groups on this device':'この端末のグループ','(tap for details)':'（押すと詳しく）','Features and limits':'機能と上限','See features and limits':'機能と上限を見る','What the app can do, how much you can use for free, and plans.':'できること、無料で使える量、プランのご案内。',
+  'What you can do':'できること','How much you can use':'使える量','Free':'無料','Paid (planned)':'有料（予定）','Plans':'プラン',
+  'Groups per person':'1人のグループ','Members per group':'1グループのメンバー','Items on a list':'リストの品物','Items in Stock':'ストックの品物','Photos per group':'1グループの写真','Messages per day':'1日のメッセージ',
+  'Share lists with family, live':'家族とリストをすぐ共有','Invite with a link or QR code':'リンクやQRコードで招待','Stock: what you have at home':'ストック：家にある物','History of what was bought':'買った物のりれき','Messages in each group':'グループごとのメッセージ','Photos and memos for items':'品物の写真とメモ','Voice input':'声で入力','Use on your phone and computer with your ID':'IDでスマホとパソコンの両方で使える','Light and dark, list colors':'白い画面・黒い画面、リストの色','English and Japanese':'英語と日本語',
+  'When you reach a limit, the app tells you. Nothing you already have is removed.':'上限に当たったときは、お知らせします。今あるものが消えることはありません。',
+  'Everything is free now, with no ads.':'今は、すべて無料で、広告もありません。','Paid plans may come later: one without ads, and one with more room for big families and teams. The free plan will stay.':'あとで有料プランを用意するかもしれません（広告なしのプラン、大家族やチーム向けにたくさん使えるプラン）。無料プランはなくしません。','Save it now: save it as a picture, take a screenshot, or email it to yourself. On another device, scan this code or enter your ID.':'いま保存しておきましょう。画像で保存するか、スクリーンショットを撮るか、自分にメールで送ります。別の端末では、このQRコードを読むか、IDを入れます。',
   "You need this ID to use the app on another device, or when you change phones. Without it, your lists can't move over, and you'll have to start again. Keep it to yourself.":'このIDは、別の端末で使うときと、機種変更のときに必要です。IDが無いと引き継げず、最初から作り直すことになります。人には教えないでください。',
   "You need this ID when you change phones. Without it, your lists can't move over.":'機種変更のときは、このIDが必要です。IDが無いと引き継げません。',
   'Save as a picture':'画像で保存','Use this ID on another device or a new phone.':'別の端末や新しいスマホで、このIDを使います。','Keep it to yourself.':'人には教えないでください。','Could not make the picture. Please take a screenshot.':'画像を作れませんでした。スクリーンショットを撮ってください。','Someone in this group already uses this name':'このグループに同じ名前の人がいます','This group is full (up to 20 members)':'このグループはいっぱいです（20人まで）','your group':'あなたのグループ','is already in this group. Are you the same person?':'はこのグループにもういます。同一人物ですか？','Same person (you on another device)':'同一人物のとき（別の端末のあなた）','Enter the ID from your other device (Settings → Your ID). This device will use the same ID, and your groups come together. You stay one person.':'前の端末の「あなたのID」（設定 → あなたのID）を入れてください。この端末も同じ管理IDとしてひも付けます。グループもそろい、ひとりのあなたのままです。','Use the same ID and join':'同じIDにひも付けて入る','Different person':'別の人のとき','Use another name so everyone can tell you apart (e.g. Dad 2).':'みんなが見分けられるように、ほかの名前にしてください（例：パパ2）。','Another name':'ほかの名前','Join with this name':'この名前で入る','Someone in “%s” already uses this name. Try “%s 2”.':'「%s」に同じ名前の人がいます。「%s2」のように変えてください。','Is this your first time?':'はじめてですか？','First time':'はじめて使う','I already use it on another device':'ほかの端末で使っている','Got a new phone, or using a computer too? Choose the second one. Making a new ID gives you a different you.':'スマホを買い替えた・パソコンでも使うときは、下を選んでください。新しくIDを作ると、別の人として始まります。','Sign in with your ID':'あなたのIDで入る','On the device you already use, open Settings → Your ID.':'いま使っている端末で、設定 →「あなたのID」を開きます。','Scan its QR code with this device. Or tap Email to me there and open the email here.':'そのQRコードをこの端末で読みます。または、そこで「自分にメール」を押し、届いたメールをこの端末で開きます。','Or type your ID below.':'または、下にIDを入れます。','Lost your old device?':'前の端末が無いとき','If you saved your ID (screenshot or email), type it above. If not, start as new and ask your family to send the group\'s invite link again. Your lists are still there.':'IDを保存していれば（スクリーンショットやメール）、上に入れます。無ければ、新しく始めて、家族にグループの招待リンクをもう一度送ってもらいます。リストはそのまま残っています。','Start as new':'新しく始める','Back':'戻る','I already have an ID':'IDを持っている方','You already have a group with this name':'同じ名前のグループがもうあります',"Join your family's group":'家族のグループに入る','Paste the invite link you got from your family. Or scan their invite QR code with this device.':'家族から届いた招待リンクを貼ります。または、家族の招待のQRコードをこの端末で読みます。','Invite link':'招待リンク','Join with the link':'リンクで入る','Make your ID':'あなたのIDを作る','Your ID is you. Use it to sign in on your other phones and computers.':'IDは「あなた」です。ほかのスマホやパソコンでも、このIDで入れます。','Display name (e.g. Dad, Mom)':'表示名（例：パパ、ママ）','Make my ID':'IDを作る','Already have an ID?':'IDを持っている方','Your ID or link':'あなたのID、またはリンク','Sign in with my ID':'IDで入る','This is your ID':'これがあなたのIDです','Display name':'表示名','Your ID':'あなたのID','Save it now: take a screenshot, or email it to yourself. On another device, scan this code or enter your ID. Keep it to yourself.':'いま保存しておきましょう。スクリーンショットを撮るか、自分にメールで送ります。別の端末では、このQRコードを読むか、IDを入れます。人には教えないでください。','Copy':'コピー','Next':'次へ','my ID':'わたしのID','My ID:':'わたしのID：','This ID was not found':'このIDは見つかりません','Use all your groups on your phone and computer. Scan this with your other device, or enter your ID there.':'スマホとパソコンで同じグループを使えます。もう1台でこのQRコードを読むか、IDを入れます。','Your ID is your key. Keep it to yourself. To share with family, open My groups and use Invite.':'IDはあなた専用の鍵です。人に教えないでください。家族と共有するときは、グループの「招待」を使います。','This device also has groups that are not in the link you opened:':'この端末には、開いたリンクに入っていないグループもあります：','Remove them from this device? They stay for the other members.':'この端末から外しますか？ ほかのメンバーには残ります。','Remove from this device':'この端末から外す','Keep them too':'残す',
