@@ -99,8 +99,19 @@ def _f(x):
     return f"{x:.2f}".rstrip("0").rstrip(".")
 
 
-def icon_parts(color=ORANGE, p=ICON):
-    """アイコン用（チェック）の絵。設計座標で、かごの中心が原点。iconsim.html の art() と同じ計算。"""
+def _down(d, dy):
+    """パスや点の並びの y（2つ目ごとの数）に dy を足す。"""
+    n = [0]
+    def rep(m):
+        n[0] += 1
+        v = float(m.group(0))
+        return f"{v + dy:.1f}" if n[0] % 2 == 0 else m.group(0)
+    return re.sub(r"-?\d+(?:\.\d+)?", rep, d)
+
+
+def icon_parts(color=ORANGE, p=ICON, mark="check", animated=False, wheel_offset=0.0):
+    """アイコンの絵。設計座標で、かごの中心が原点。iconsim.html の art() と同じ計算。
+    mark="z" はアプリの中のロゴ用（チェックの代わりに白い Z と光。.247 からアプリの中もこの形）。"""
     sc = 1.02 * p["k"]
     w, t = p["w"], p["t"]
     pts = lambda a: "L".join(f"{_f(x)} {_f(y)}" for x, y in a)
@@ -116,8 +127,11 @@ def icon_parts(color=ORANGE, p=ICON):
     wx, wo = 25 * w * p["wg"], p["wx"] / sc
     body = (f'<path d="M{pts(bk)}Z" fill="{color}" stroke="{color}" stroke-width="{STROKE}" stroke-linejoin="round"/>'
             f'<path d="M{pts(hd)}" fill="none" stroke="{color}" stroke-width="{_f(STROKE * p["hw"])}" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<path d="M{pts(ck)}" fill="none" stroke="{WHITE}" stroke-width="{_f(CHECK_W * p["ckw"])}" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<circle cx="{_f(-wx + wo)}" cy="{_f(wy)}" r="{_f(r)}" fill="{color}"/><circle cx="{_f(wx + wo)}" cy="{_f(wy)}" r="{_f(r)}" fill="{color}"/>')
+            + (f'<path d="M{pts(ck)}" fill="none" stroke="{WHITE}" stroke-width="{_f(CHECK_W * p["ckw"])}" stroke-linecap="round" stroke-linejoin="round"/>' if mark == "check"
+               # Z は前の形のまま、かごの中心（前は y=-5、今は 0）に合わせて 5 下げる（座標に直接足す。アプリの中で要素を1つずつ取り出すので g で包まない）
+               else f'<path d="{_down(Z_PATH, 5)}" fill="{WHITE}"/>' + (f'<polygon points="{_down(glint_points(*GLINT), 5)}" fill="{WHITE}"/>' if GLINT else ''))
+            + "".join(f'<circle{(" class=\"wh w2\"" if i else " class=\"wh\"") if animated else ""} cx="{_f(cx + wheel_offset)}" cy="{_f(wy)}" r="{_f(r)}" fill="{color}"/>'
+                      for i, cx in enumerate((-wx + wo, wx + wo))))
     # 絵の外側（タブのアイコンを枠いっぱいにするため）
     box = (ex - STROKE * p["hw"] / 2, min(by + 5 * t - STROKE * p["hw"] / 2, -25 * t - 5),
            max(48 * w + STROKE / 2, wx + wo + r), wy + r)
@@ -147,9 +161,13 @@ def favicon_svg(glint=GLINT):
 
 
 def logo_svg():
-    """最初の画面用：タイヤが回るインライン SVG。"""
-    return ('<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ">'
-            + placed(art(wheel_offset=WHEEL_OFFSET, animated=True)) + '</svg>')
+    """アプリの中のカート（最初の画面・購入ボタン・走るカート・購入の演出）：タイヤが回るインライン SVG。
+    形と置き方はホーム画面のアイコン（ICON）と同じ。印は Z。購入の演出で Z がチェックに変わるので、そのチェックを data-ck に入れておく。"""
+    body, sc, _ = icon_parts(mark="z", animated=True, wheel_offset=WHEEL_OFFSET)
+    p, t = ICON, ICON["t"]
+    ck = "L".join(f"{_f(x * p['ck'])} {_f(-6 + (y + 6) * p['ck'] + p['cky'] / sc + 5 * t)}" for x, y in [(-19, -7), (-6, 7), (19, -19)])
+    return (f'<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M{ck}" data-ckw="{_f(CHECK_W * p["ckw"])}">'
+            f'<g transform="translate(90 90) translate({_f(ICON["dx"])} {_f(ICON["dy"])}) scale({sc:.4f})">{body}</g></svg>')
 
 
 def png(svg, path, size):
