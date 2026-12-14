@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#171615">
 <meta name="application-name" content="BuyMemoZ">
-<script>/* 見た目（Auto／Light／Dark）。描く前に決める */(function(){var t="";try{t=localStorage.getItem("kl_theme")||""}catch(e){}if(t!=="light"&&t!=="dark"&&t!=="auto")t=new URLSearchParams(location.search).has("solo")?"light":"auto";var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);if(l){document.documentElement.classList.add("light");var m=document.querySelector("meta[name=theme-color]");if(m)m.content="#f5f3f0"}})();</script>
+<script>/* 見た目（Auto／Light／Dark）。描く前に決める */(function(){var t="",A=new URLSearchParams(location.search).has("admin");try{t=localStorage.getItem(A?"kl_admin_theme":"kl_theme")||""}catch(e){}if(A&&t!=="light")t="dark";if(t!=="light"&&t!=="dark"&&t!=="auto")t=new URLSearchParams(location.search).has("solo")?"light":"auto";var l=t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);if(l){document.documentElement.classList.add("light");var m=document.querySelector("meta[name=theme-color]");if(m)m.content="#f5f3f0"}})();</script>
 <script>/* .210：リストの色（この端末だけ）。描く前に決める */(function(){var a="";try{a=localStorage.getItem("kl_acc")||""}catch(e){}if(/^(red|pink|purple|blue|green|gray)$/.test(a))document.documentElement.setAttribute("data-acc",a)})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(new URLSearchParams(location.search).has("solo")){document.querySelector("link[rel=manifest]").href="manifest-solo.webmanifest";document.querySelector("meta[name=apple-mobile-web-app-title]").content="BuyMemoZ Solo";document.documentElement.classList.add("solo");document.addEventListener("DOMContentLoaded",function(){var _i=document.querySelector("link[rel=apple-touch-icon]");if(_i)_i.href="icon-solo-180.png";});}</script>
@@ -604,7 +604,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.236'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.237'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1198,9 +1198,10 @@ function adminPage(){
     .admh #adm_nav{display:flex;flex-wrap:wrap;gap:6px;flex:1}.admh #adm_nav button{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px}.admh #adm_nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
     .admh a{color:var(--accent);font-size:13px;white-space:nowrap}.adm section[hidden]{display:none}.adm .bar{top:52px}
     .admc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:14px 0}.admc button{display:block;text-align:left;vertical-align:top;height:100%;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;color:var(--ink)}.admc b{display:block;font-size:16px;margin-bottom:4px}.admc span{display:block;font-size:12.5px;line-height:1.5;color:var(--sub)}
+    .admtm{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;white-space:nowrap}
     .admbox{background:var(--card);border:1px solid var(--accent);border-radius:14px;padding:12px 14px;margin:10px 0}
   </style><div class="adm">
-    <header class="admh"><b>${APP_NAME} 管理</b><div id="adm_nav" role="navigation">${[['home','ホーム'],['num','分析（数字）'],['watch','管理（上限・停止）'],['cat','品物と絵'],['docs','資料']].map(([k, t]) => `<button data-pg="${k}">${t}</button>`).join('')}</div><a href="./" target="_blank" rel="noopener">アプリを開く ↗</a><a href="./?solo=1" target="_blank" rel="noopener">Solo ↗</a><a href="./?colors=1" target="_blank" rel="noopener">色を試す ↗</a></header>
+    <header class="admh"><b>${APP_NAME} 管理</b><div id="adm_nav" role="navigation">${[['home','ホーム'],['num','分析（数字）'],['watch','管理（上限・停止）'],['cat','品物と絵'],['docs','資料']].map(([k, t]) => `<button data-pg="${k}">${t}</button>`).join('')}</div><a href="./" target="_blank" rel="noopener">アプリを開く ↗</a><a href="./?solo=1" target="_blank" rel="noopener">Solo ↗</a><a href="./?colors=1" target="_blank" rel="noopener">色を試す ↗</a><button id="adm_tm" class="admtm" type="button">${document.documentElement.classList.contains('light') ? '黒い画面にする' : '白い画面にする'}</button></header>
     <section data-pg="home"><h1>ホーム</h1><p class="sub">ビルド ${BUILD} ・ 品物 ${all.length} ・ 絵あり ${withP} ・ 絵なし ${all.length - withP} ・ 画像ファイル ${files.size} 枚</p>
       <div id="adm_login"><p class="sub">読み込み中…</p></div><div id="adm_home"></div>
       <div class="admc">${[['num','分析（数字）','グループとアカウントの数、日ごとの動き、どこから来たか、一覧に無かった品物、要望。合言葉が要ります。'],['watch','管理（上限・停止）','使われ方の分布、上限の変更、グループの停止、プラン、合言葉の変更。合言葉が要ります。'],['cat','品物と絵','組み込みの品物 ' + all.length + ' 品と、絵のある・なしの一覧。合言葉なしで見られます。'],['docs','資料','作業の資料。合言葉が要ります。']].map(([k, t, d]) => `<button data-pg="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div></section>
@@ -1213,6 +1214,7 @@ function adminPage(){
   const root = document.querySelector('.adm'), lg = $('adm_login');
   const goPg = k => { if (!root.querySelector('section[data-pg="' + k + '"]')) k = 'home'; root.querySelectorAll('section[data-pg]').forEach(x => { x.hidden = x.dataset.pg !== k; }); root.querySelectorAll('#adm_nav button').forEach(x => x.classList.toggle('on', x.dataset.pg === k)); try{ history.replaceState(null, '', '#' + k); }catch(e){} window.scrollTo(0, 0); };
   root.addEventListener('click', ev => { const b = ev.target.closest('button[data-pg]'); if (b) goPg(b.dataset.pg); });
+  root.addEventListener('click', ev => { const b = ev.target.closest('#adm_tm'); if (!b) return; const l = !document.documentElement.classList.contains('light'); store.set('kl_admin_theme', l ? 'light' : 'dark'); applyTheme(); b.textContent = l ? '黒い画面にする' : '白い画面にする'; });   // .237
   goPg(location.hash === '#cat' ? 'cat' : 'home');   // 読み込み直すと合言葉を聞き直すので、ホームから（品物と絵だけは合言葉なしで見られるので、そのまま）
   const num = $('adm_num'), dt = v => { try{ return new Date(v).toLocaleString('ja-JP', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'}); }catch(e){ return ''; } };
   const msg = e => { const m = String(e && e.message || e); return m.includes('admin_denied') ? '合言葉が違います。' : m.includes('admin_locked') ? '間違いが続いたので、1時間ほど止めています。' : m.includes('key_length') ? '合言葉は10文字以上にしてください。' : '読み込めませんでした。'; };
@@ -3207,7 +3209,8 @@ function trEl(root){
   at(root); if (root.querySelectorAll) root.querySelectorAll('[placeholder],[aria-label]').forEach(at);
 }
 // 見た目：Auto（端末の設定に合わせる）／Light／Dark。端末ごとに覚える
-function themeMode(){ const t = store.get('kl_theme'); return t === 'light' || t === 'dark' || t === 'auto' ? t : (SOLO ? 'light' : 'auto'); }   // 選んでいなければ：一人用は白、共有版は端末に合わせる
+const ADMIN_PAGE = new URLSearchParams(location.search).has('admin');   // .237：管理画面はアプリの色と別。基本は黒、上のボタンで白に
+function themeMode(){ if (ADMIN_PAGE) return store.get('kl_admin_theme') === 'light' ? 'light' : 'dark'; const t = store.get('kl_theme'); return t === 'light' || t === 'dark' || t === 'auto' ? t : (SOLO ? 'light' : 'auto'); }   // 選んでいなければ：一人用は白、共有版は端末に合わせる
 function applyTheme(){ const t = themeMode(), l = t === 'light' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
   document.documentElement.classList.toggle('light', !!l); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = l ? '#f5f3f0' : '#171615'; }
 function setTheme(t){ store.set('kl_theme', t === 'light' || t === 'dark' ? t : 'auto'); applyTheme(); }
