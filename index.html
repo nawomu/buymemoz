@@ -177,7 +177,7 @@ input[type=text],input[type=search],input[type=url],select,textarea{width:100%;p
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
 .tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px 6px;text-align:center;min-height:76px}
 .tile .e{display:block;font-size:30px;line-height:1.2}
-.tile .t{display:block;font-size:12px;word-break:break-word}
+.tile .t{display:block;font-size:12px;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}.tile .t.lw{font-size:11px;letter-spacing:-.2px}   /* .244：長い英語・ドイツ語の名前は、字の途中で切らずにハイフンで分ける */
 /* 文字の大きさ（Settings → Text size）。品名・メモ・履歴・チャットの文字だけを変える。ボタンや絵の大きさは変えない */
 .row .nm{font-size:calc(17px * var(--fs,1))}
 .row .memo{font-size:calc(13px * var(--fs,1))}
@@ -619,7 +619,8 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.243'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.244'; // 更新のたびに変える（自動更新の判定に使う）
+const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -2498,7 +2499,7 @@ function drawAdd(){
     all = base.concat(extra).map(x=>[x[0],x[1],addCat]);
   }
   const sets = q ? setHits(q) : [];
-  $('a_grid').innerHTML = (all.length || sets.length) ? sets.map(x => `<button class="tile set" data-act="set_add" data-id="${x.id}" data-t="${token}"><span class="e">${IC.stack}</span><span class="t">${esc(x.name)}</span><small class="ts">Set · ${x.items.length}</small></button>`).join('') + all.map(([e,n,k,typed])=>`<button class="tile${onList.has(n)?' on':''}${typed?' typed':''}" data-act="a_pick" data-n="${esc(n)}" data-k="${k}"><span class="e">${picHtml(n, e)}</span><span class="t">${esc(n)}</span></button>`).join('')
+  $('a_grid').innerHTML = (all.length || sets.length) ? sets.map(x => `<button class="tile set" data-act="set_add" data-id="${x.id}" data-t="${token}"><span class="e">${IC.stack}</span><span class="t${lwc(x.name)}">${esc(x.name)}</span><small class="ts">Set · ${x.items.length}</small></button>`).join('') + all.map(([e,n,k,typed])=>`<button class="tile${onList.has(n)?' on':''}${typed?' typed':''}" data-act="a_pick" data-n="${esc(n)}" data-k="${k}"><span class="e">${picHtml(n, e)}</span><span class="t${lwc(n)}">${esc(n)}</span></button>`).join('')
     : `<p style="grid-column:1/-1;color:var(--sub);font-size:14px">${q ? 'No match. Tap Add to add it as typed.' : 'Type a name. Matching items appear here.'}</p>`;
 }
 /* ---------- 声で入れる（＋の画面のマイク） ----------
