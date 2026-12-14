@@ -38,18 +38,19 @@ h1{font-size:17px;margin:8px 0 2px} p.sub{color:var(--sub);font-size:12.5px;marg
   <div id="bar">
     <button id="v_near" class="on" type="button">近く</button>
     <button id="v_all" type="button">画面全体</button>
+    <button id="v_grid" type="button">罫線</button>
     <button id="v_line" type="button">中心線</button>
     <label>写真を選ぶ<input id="file" type="file" accept="image/*" hidden></label>
-    <button id="v_clr" type="button">写真を消す</button>
+    <button id="v_clr" type="button">元の写真</button>
   </div>
 </div>
 <main>
   <h1>ホーム画面のアイコンを試す</h1>
-  <p class="sub">数字を動かすと、上のホーム画面のアイコンがその場で変わります。自分のホーム画面のスクリーンショットを「写真を選ぶ」で入れると、本物と並べて見られます（写真はこの端末の中にだけ保存し、どこにも送りません）。画面全体のときにアイコンの場所を押すと、そこへ動きます。</p>
+  <p class="sub">数字を動かすと、上のホーム画面（阿部さんの iPhone）の BuyMemoZ のアイコンがその場で変わります。「罫線」はアイコンの白い地に灰色の線（縦3本・横3本）、「中心線」は青い線をカートの上に出します。ほかのホーム画面で見たいときは「写真を選ぶ」（その写真はこの端末の中にだけ保存）。画面全体のときにアイコンの場所を押すと、そこへ動きます。</p>
   <div class="pre" id="pre"></div>
   <div id="rows"></div>
   <div id="big"><svg id="one" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"></svg>
-    <p class="sub" style="margin:0">大きく見たところ（線はアイコンの中心）。<br>決まったら下の数字を送ってください。</p></div>
+    <p class="sub" style="margin:0">大きく見たところ。<br>決まったら下の数字を送ってください。</p></div>
   <textarea id="out" rows="5" readonly></textarea>
   <div class="act"><button id="copy" type="button">数字をコピー</button><button id="reset" class="g" type="button">今のアイコンに戻す</button></div>
   <div id="msg"></div>
@@ -94,9 +95,9 @@ const PRESETS = [
   ['⑥ 1.1倍＋横1.1', PS({k:1.1, w:1.1})],
   ['④ 1.15倍＋縦1.1', PS({k:1.15, t:1.1})],
 ];
-let S = Object.assign({}, NOW), view = 'near', lines = false, photo = null, slot = {c:2, r:4};
-try { const s = JSON.parse(localStorage.getItem('iconsim') || 'null'); if (s) { Object.assign(S, s.S || {}); if (s.slot) slot = s.slot; lines = !!s.lines; } } catch (e) {}
-const save = () => { try { localStorage.setItem('iconsim', JSON.stringify({S, slot, lines})); } catch (e) {} };
+let S = Object.assign({}, NOW), view = 'near', lines = false, grid = true, photo = null, slot = {c:2, r:4};
+try { const s = JSON.parse(localStorage.getItem('iconsim') || 'null'); if (s) { Object.assign(S, s.S || {}); if (s.slot) slot = s.slot; lines = !!s.lines; if ('grid' in s) grid = !!s.grid; } } catch (e) {}
+const save = () => { try { localStorage.setItem('iconsim', JSON.stringify({S, slot, lines, grid})); } catch (e) {} };
 const f = (x, d = 1) => (+x).toFixed(d).replace(/\.?0+$/, '') || '0';
 
 function art(s) {          // アイコン 180×180 の中身（白い地なし）。設計座標は build_icons.py と同じ
@@ -114,31 +115,28 @@ function art(s) {          // アイコン 180×180 の中身（白い地なし�
     + `<circle cx="${f(-wx+wo,2)}" cy="${f(wy,2)}" r="${f(r,3)}" fill="${O}"/><circle cx="${f(wx+wo,2)}" cy="${f(wy,2)}" r="${f(r,3)}" fill="${O}"/></g>`;
 }
 const LN = '<path d="M90 0V180M0 90H180" stroke="#4a8cff" stroke-width=".6" fill="none"/>';
+// 罫線：白い地に灰色で縦3本・横3本（4等分）。真ん中の1本だけ少し濃く。カートの下に敷く
+const GR = '<path d="M45 0V180M135 0V180M0 45H180M0 135H180" stroke="#d2d2d2" stroke-width=".7" fill="none"/><path d="M90 0V180M0 90H180" stroke="#b4b4b4" stroke-width=".9" fill="none"/>';
+const HOME = 'sim/home.jpg';   // 阿部さんのホーム画面（本人の了承で公開。2026-12-15）
 
 // iPhone（幅1179の画面写真）のホーム画面の並び：4列×6段、アイコン 190
 const GX = [86, 358, 631, 903], GY = [241, 537, 833, 1129, 1425, 1721], IS = 190;
-function fake() {           // 写真が無いときの見本のホーム画面
-  let g = '<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b2a63"/><stop offset="1" stop-color="#3b1d33"/></linearGradient></defs><rect width="1179" height="2556" fill="url(#bg)"/>';
-  const col = ['#f2f2f2','#4fc35a','#3d8df5','#f0a33a','#e5e5ea','#d84b4b','#7a5af5','#55c1d9'];
-  GY.forEach((y, r) => GX.forEach((x, c) => { g += `<rect x="${x}" y="${y}" width="${IS}" height="${IS}" rx="43" fill="${col[(r*4+c)%col.length]}" opacity=".9"/><rect x="${x+35}" y="${y+212}" width="120" height="26" rx="13" fill="#fff" opacity=".55"/>`; }));
-  [[104,2262],[364,2262],[624,2262],[884,2262]].forEach(([x,y], i) => g += `<rect x="${x}" y="${y}" width="${IS}" height="${IS}" rx="43" fill="${col[(i+3)%col.length]}"/>`);
-  return g + '<text x="180" y="110" fill="#fff" font-size="64" font-weight="600" font-family="-apple-system,sans-serif">9:41</text>';
-}
 function draw() {
   const x = GX[slot.c], y = GY[slot.r];
-  const bg = photo ? `<image href="${photo}" x="0" y="0" width="1179" height="2556" preserveAspectRatio="none"/>` : fake();
+  const bg = `<rect width="1179" height="2556" fill="#3b1d33"/><image href="${photo || HOME}" x="0" y="0" width="1179" height="2556" preserveAspectRatio="none"/>`;
   const icon = `<clipPath id="cp"><rect x="${x-2}" y="${y-2}" width="${IS+4}" height="${IS+4}" rx="44"/></clipPath>`
     + `<g clip-path="url(#cp)"><rect x="${x-2}" y="${y-2}" width="${IS+4}" height="${IS+4}" fill="#fff"/>`
-    + `<svg x="${x}" y="${y}" width="${IS}" height="${IS}" viewBox="0 0 180 180">${art(S)}${lines ? LN : ''}</svg></g>`;
+    + `<svg x="${x}" y="${y}" width="${IS}" height="${IS}" viewBox="0 0 180 180">${grid ? GR : ''}${art(S)}${lines ? LN : ''}</svg></g>`;
   const home = document.getElementById('home');
   home.innerHTML = bg + icon;
   home.setAttribute('viewBox', view === 'all' ? '0 0 1179 2556' : `0 ${y - 296 - 40} 1179 ${296*2 + 270}`);
-  document.getElementById('one').innerHTML = '<rect width="180" height="180" fill="#fff"/>' + art(S) + LN;
+  document.getElementById('one').innerHTML = '<rect width="180" height="180" fill="#fff"/>' + (grid ? GR : '') + art(S) + (lines ? LN : '');
   document.getElementById('out').value = 'アイコン ' + PK.map(([k, n]) => `${n}=${f(S[k], 2)}`).join(' ');
   PK.forEach(([k,, , , , , d]) => { const i = document.getElementById('r_' + k), o = document.getElementById('o_' + k); if (i) { i.value = S[k]; o.textContent = f(S[k], d); } });
   document.getElementById('v_near').classList.toggle('on', view === 'near');
   document.getElementById('v_all').classList.toggle('on', view === 'all');
   document.getElementById('v_line').classList.toggle('on', lines);
+  document.getElementById('v_grid').classList.toggle('on', grid);
   save();
 }
 // つまみ
@@ -159,6 +157,7 @@ document.getElementById('reset').onclick = () => { S = Object.assign({}, NOW); d
 document.getElementById('v_near').onclick = () => { view = 'near'; draw(); };
 document.getElementById('v_all').onclick = () => { view = 'all'; draw(); };
 document.getElementById('v_line').onclick = () => { lines = !lines; draw(); };
+document.getElementById('v_grid').onclick = () => { grid = !grid; draw(); };
 // 画面全体のときに押した場所のアイコンへ動かす
 document.getElementById('home').addEventListener('click', e => {
   if (view !== 'all') return;
