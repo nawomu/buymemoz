@@ -541,6 +541,28 @@ html[data-acc] #bought svg.cart [fill="#EE6C35"],html[data-acc] #bought svg.cart
 .lhelp{margin:0;padding-left:1.2em;list-style:disc}.lhelp li{margin:3px 0;line-height:1.5}
 #app[data-tab=hist] #main > .lsbar{position:sticky;top:0;z-index:3;background:var(--bg)}
 .lsnm{display:block;padding:0 90px 0 6px;line-height:34px;font-size:calc(14px * var(--fs,1));font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* .234：セット */
+.lbtns{position:absolute;right:2px;top:0;z-index:2;display:flex;align-items:center}
+.lbtns .lsort{position:static}
+.lsetb{height:34px;padding:0 8px;border:0;background:transparent;color:var(--accent);font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:3px}
+.lsetb .ico{width:17px;height:17px}
+.sgrp .lbtns{height:36px}.sgrp .lhead{padding-right:170px}.lsnm{padding-right:170px!important}.sgrp .lsetb{height:36px}
+.setfor{margin:0 4px 8px;font-weight:700}
+.setrow{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 4px;border-top:1px solid var(--line)}
+.setrow:first-child{border-top:0}
+.setnm{flex:1;min-width:0;text-align:left;padding:4px 8px;background:transparent;border:0;font:inherit;color:var(--ink)}
+.setnm b{display:block;font-size:16px}
+.setnm span{display:block;font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.btn.sm{padding:7px 14px;font-size:14px}
+.setmk{display:flex;gap:8px;margin:12px 0 6px}.setmk .btn{flex:1}
+.setnone{color:var(--sub);font-size:14px;margin:6px 4px}
+.setfoot{color:var(--sub);font-size:13px;margin-top:14px}
+.setin,.setfrom{flex-wrap:wrap;overflow:visible;margin:4px 0 10px}
+.setin button{border-color:var(--accent)}
+.btn.danger{color:#d9786a}
+.tile.set{border-color:var(--accent)}
+.tile.set .e{display:flex;justify-content:center;color:var(--accent)}.tile.set .e .ico{width:30px;height:30px;margin:6px 0 4px}
+.tile.set .ts{display:block;font-size:11px;color:var(--sub);margin-top:1px}
 </style>
 </head>
 <body>
@@ -581,7 +603,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.233'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.234'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -819,6 +841,9 @@ function toast(m){ const t=$('toast'), lim = LIMIT_MSG.test(String(m||'')); t.te
 function errMsg(e){
   const m = String((e && e.message) || e || '');
   if (m.includes('invalid_token')) return 'List not found';
+  if (m.includes('sets_max')) return 'Up to 30 sets in a group';   // .234
+  if (m.includes('set_items_max')) return 'Up to 50 things in a set';
+  if (m.includes('set_not_found')) return 'This set was deleted';
   if (m.includes('item_not_found')) return 'Already deleted';
   if (m.includes('too_many_photos')) return 'Max 300 photos';
   if (m.includes('group_blocked')) return 'This group is paused. Please contact us';
@@ -1910,7 +1935,7 @@ function secHtml(key, title, arr, extra){
 let mascotBusy = false;
 const mascotOn = () => store.get('kl_mascot') !== '0';
 // .229：線だけのアイコン（絵文字をやめて、文字と同じ色の線で描く）
-const IC = {"uplus": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5M18.5 8v6M15.5 11h6\"/></svg>", "mic": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11.5\" rx=\"3\"/><path d=\"M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3\"/></svg>", "trash": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l.9 13h9.2l.9-13M10 10.5v5.5M14 10.5v5.5\"/></svg>", "cam": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8.5h3.2l1.6-2.5h6.4l1.6 2.5H20v10H4z\"/><circle cx=\"12\" cy=\"13.3\" r=\"3.3\"/></svg>", "pin": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3.5h6M10 3.5v5.5L7 12.5h10L14 9V3.5M12 12.5V20\"/></svg>", "chat": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 5.5h15v10h-8l-4.5 3.5v-3.5H4.5z\"/></svg>"};
+const IC = {"stack": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"14\" height=\"13\" rx=\"2.5\"/><path d=\"M7 4.5h11.5A2.5 2.5 0 0 1 21 7v10\"/><path d=\"M7 13h6M7 16.5h4\"/></svg>", "uplus": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5M18.5 8v6M15.5 11h6\"/></svg>", "mic": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11.5\" rx=\"3\"/><path d=\"M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3\"/></svg>", "trash": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l.9 13h9.2l.9-13M10 10.5v5.5M14 10.5v5.5\"/></svg>", "cam": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8.5h3.2l1.6-2.5h6.4l1.6 2.5H20v10H4z\"/><circle cx=\"12\" cy=\"13.3\" r=\"3.3\"/></svg>", "pin": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3.5h6M10 3.5v5.5L7 12.5h10L14 9V3.5M12 12.5V20\"/></svg>", "chat": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 5.5h15v10h-8l-4.5 3.5v-3.5H4.5z\"/></svg>"};
 // 文字の大きさ（この端末だけの設定）
 const FS_MIN = 0.85, FS_MAX = 1.7, FS_OLD = {s:.9, m:1, l:1.2, x:1.4};   // 前は4段階だった。その設定は数字に読み替える
 const fsNow = () => { const v = store.get('kl_fs'); const n = FS_OLD[v] || parseFloat(v); return n >= FS_MIN && n <= FS_MAX ? n : 1; };
@@ -1984,7 +2009,7 @@ function listBody(){
       for (const t of sh) {
         const st = stateOf(t);
         const nm = (st && st.household && st.household.name) || names.get(t) || tr('(no name)');
-        h += `<div class="sgrp">` + lheadHtml(t, st ? st.items.filter(i=>!i.done).length : 0) + (st && st.items.length > 1 && !lfold.has(t) ? sortBtn(t) : '');
+        h += `<div class="sgrp">` + lheadHtml(t, st ? st.items.filter(i=>!i.done).length : 0) + (lfold.has(t) ? '' : hdBtns(t, st && st.items.length > 1));
         if (lfold.has(t)) { h += `</div>`; continue; }
         if (!st) { h += `<p class="lempty">Loading…</p></div>`; continue; }
         rowStock = st.stock || []; rowList = t; picPhotos = t === token ? photos : cachedPhotos(t);
@@ -1999,7 +2024,7 @@ function listBody(){
   if (!GROUPED) {
     // 買ったものも場所は動かさない。その場で小さく・線つきになる（消すのは右下の Bought ボタン）
     const ci = k => CATS.findIndex(c=>c.k===k);
-    if (state.items.length > 1 || !SOLO) h += `<div class="lsbar">${SOLO ? '' : `<span class="lsnm lhn">${esc(listName(token))}</span>`}${state.items.length > 1 ? sortBtn(token) : ''}</div>`;   // .233：1グループだけのときも、グループ名を小さく出す
+    h += `<div class="lsbar">${SOLO ? '' : `<span class="lsnm lhn">${esc(listName(token))}</span>`}${hdBtns(token, state.items.length > 1)}</div>`;   // .234：セットの入口も、グループ名の右   // .233：1グループだけのときも、グループ名を小さく出す
     if (lSort === token) h += sortBlock(token, state.items);
     else { const a = itemSort(state.items); if (a.length) h += `<div class="sec flat">${a.map(rowHtml).join('')}</div>`; }
   } else if (view === 'cat') {
@@ -2325,6 +2350,65 @@ document.addEventListener('touchmove', ev => {
   const sb = ev.target.closest && ev.target.closest('#sheet .sb, #sheet .chips');
   if (!sb || (sb.classList.contains('sb') && sb.scrollHeight <= sb.clientHeight + 1)) ev.preventDefault();
 }, {passive: false});
+/* ---------- .234：セット（いつも一緒に買う物をまとめておき、ポンとリストに入れる） ----------
+   グループごとに item_sets（名前と品名の並び）。呼ぶと、リストに無い物だけを足す。＋の画面で名前を打つ・言うと、候補の先頭にも出る。 */
+const SETS = {};                                     // token → [{id, name, items}]
+function loadSets(t){ t = t || token; return rpc('list_sets', {p_token: t}).then(x => { SETS[t] = Array.isArray(x) ? x : []; return SETS[t]; }).catch(() => SETS[t] || []); }
+let setT = '', setEd = null;                         // setEd = {id, name, items: []}
+function setBtn(t){ return `<button class="lsetb" data-act="set_open" data-t="${t}">${IC.stack}Sets</button>`; }
+function hdBtns(t, sort){ const b = (lSort === t ? '' : setBtn(t)) + (sort ? sortBtn(t) : ''); return b ? `<span class="lbtns">${b}</span>` : ''; }
+function setListHtml(ls){
+  if (!ls.length) return `<p class="setnone">No sets yet.</p>`;
+  return `<div class="sec">` + ls.map(x => `<div class="setrow"><button class="setnm" data-act="set_edit" data-id="${x.id}"><b class="ut">${esc(x.name)}</b><span class="ut">${esc(x.items.join('・'))}</span></button><button class="btn sm" data-act="set_add" data-id="${x.id}" data-t="${setT}">Add</button></div>`).join('') + `</div>`;
+}
+function setSheet(t){
+  setT = t || setT || token; setEd = null; const ls = SETS[setT];
+  openSheet(`<div class="sh"><b>Sets</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
+    <div class="sb">${SOLO ? '' : `<p class="setfor"><span class="ut">${esc(listName(setT))}</span></p>`}
+      <div id="set_list">${ls ? setListHtml(ls) : '<p class="lempty">Loading…</p>'}</div>
+      <div class="setmk"><button class="btn" data-act="set_new" data-m="list">Make from the list</button><button class="btn ghost" data-act="set_new" data-m="pick">Pick items</button></div>
+      <ul class="lhelp setfoot"><li>A set is things you often buy together, like the ingredients for a hot pot.</li><li>Tap Add to put the whole set on the list. Things already on the list are skipped.</li><li>On the ＋ screen, type or say the set name to find it.</li><li>Tap a set's name to change or delete it.</li></ul>
+    </div>`);
+  const t0 = setT; loadSets(t0).then(x => { const el = $('set_list'); if (el && setT === t0 && !setEd) el.innerHTML = setListHtml(x); });
+}
+function listNow(t){ const st = stateOf(t); return st ? (st.items || []).filter(i => !i.done).map(i => i.name) : []; }
+function setEditSheet(id, mode){
+  const x = id ? (SETS[setT] || []).find(v => v.id === id) : null; if (id && !x) return;
+  setEd = {id: id || null, name: x ? x.name : '', items: x ? x.items.slice() : (mode === 'list' ? listNow(setT) : [])};
+  openSheet(`<div class="sh"><b>${id ? 'Edit set' : 'New set'}</b><button class="xbtn" data-act="set_open" data-t="${setT}" aria-label="Back to sets">✕</button></div>
+    <div class="sb">
+      <div class="f"><label for="set_nm">Set name</label><input type="text" id="set_nm" maxlength="40" placeholder="e.g. Hot pot" value="${esc(setEd.name)}" autocomplete="off" enterkeyhint="done"></div>
+      <label class="glab">In this set</label><div class="chips setin" id="set_in"></div>
+      <div class="line"><input type="text" id="set_q" maxlength="80" placeholder="Add a thing" autocomplete="off" enterkeyhint="done"><button class="btn ghost" data-act="set_put_q">Add</button></div>
+      <div id="set_fromw"><label class="glab">From the list (tap to add)</label><div class="chips setfrom" id="set_from"></div></div>
+      <div class="setmk"><button class="btn" data-act="set_save">${id ? 'Save' : 'Make set'}</button>${id ? `<button class="btn ghost danger" data-act="set_del">Delete set</button>` : ''}</div>
+    </div>`, true);
+  drawSetEd();
+  if (!id) $('set_nm').focus();
+}
+function drawSetEd(){
+  if (!setEd || !$('set_in')) return;
+  $('set_in').innerHTML = setEd.items.length ? setEd.items.map(n => `<button data-act="set_rm" data-n="${esc(n)}" aria-label="Remove ${esc(n)}"><span class="ut">${esc(n)}</span> ✕</button>`).join('') : `<span class="setnone">Nothing yet. Add things below.</span>`;
+  const rest = listNow(setT).filter(n => !setEd.items.includes(n));
+  $('set_fromw').classList.toggle('hide', !rest.length);
+  $('set_from').innerHTML = rest.map(n => `<button data-act="set_put" data-n="${esc(n)}"><span class="ut">${esc(n)}</span></button>`).join('');
+}
+function setPut(n){ n = canon(String(n || '').trim()); if (!n || !setEd) return; if (setEd.items.length >= 50) { toast('Up to 50 things in a set'); return; } if (!setEd.items.includes(n)) setEd.items.push(n); drawSetEd(); }
+async function addSet(t, id){
+  const x = (SETS[t] || []).find(v => v.id === id); if (!x) return;
+  if (t !== token) activate(t);
+  const cats = {}; for (const n of x.items) cats[n] = CAT_OF[n] || CAT_OF[kana(n)] || '';
+  const r = await act('add_set', {p_id: id, p_actor: me, p_cats: cats});
+  if (r === null) return;
+  toast(+r > 0 ? `“${x.name}”: ${r} added` : `“${x.name}”: all already on the list`);
+  if ($('a_grid')) drawAdd();
+}
+let fqAt = null, fqMap = new Map();
+function buyFreq(){ if (fqAt === state.events) return fqMap; fqAt = state.events; fqMap = new Map(); for (const e of state.events || []) if (e.kind === 'bought' && e.body) fqMap.set(e.body, (fqMap.get(e.body) || 0) + 1); return fqMap; }
+function setHits(q){
+  const qf = dfold(q); if (!qf) return [];
+  return (SETS[token] || []).filter(x => dfold(x.name).includes(qf) || dfold(YOMI[x.name] || '').includes(qf));
+}
 function addSheet(){
   openSheet(`<div class="sh"><b>Add item</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
     <div class="sb"><div class="chips hide" id="a_to"></div><div class="line f"><input type="text" id="a_name" placeholder="Item name" maxlength="80" enterkeyhint="done" autocomplete="off">${SR ? '<button class="btn ghost mic" id="a_mic" data-act="a_mic" aria-label="Voice input" aria-pressed="false">' + IC.mic + '</button>' : ''}<button class="btn" data-act="a_add">Add</button></div>
@@ -2332,6 +2416,7 @@ function addSheet(){
   $('sheet').classList.add('top'); $('back').classList.add('top');
   drawAddTo(); drawAdd();
   $('a_name').focus();
+  const t0 = token; loadSets(t0).then(() => { if (token === t0 && $('a_grid')) drawAdd(); });   // .234：セットも候補に出す
 }
 // まとめ表示のときだけ、どのリストに入れるかを選ぶチップを出す
 function drawAddTo(){
@@ -2358,8 +2443,8 @@ function drawAdd(){
     };
     for (const i of state.items) push(emoOf(i), i.name, catOf(i));
     for (const C of catsFor(q)) for (const k in C) for (const [e,n] of C[k]) push(e,n,k);   // .210：英語のときは英語の一覧
-    const yk = n => YOMI[n] || kana(n);
-    hits.sort((x,y)=> (x[0]-y[0]) || yk(x[2]).localeCompare(yk(y[2]), catLoc(q)));
+    const yk = n => YOMI[n] || kana(n), fq = buyFreq();   // .234：よく買う物を上に（前から付いている「買った」の記録を数えるだけ）
+    hits.sort((x,y)=> ((x[0]>1)-(y[0]>1)) || ((fq.get(y[2])||0)-(fq.get(x[2])||0)) || (x[0]-y[0]) || yk(x[2]).localeCompare(yk(y[2]), catLoc(q)));
     all = hits.slice(0,24).map(h=>[h[1],h[2],h[3]]);
     // 打ったままの名前も、押せる札として最後に並べる（一覧に無い品物でも「これを押せば入る」と分かる）
     const raw = canon(qOf('a_name'));
@@ -2373,7 +2458,8 @@ function drawAdd(){
     const extra = state.items.filter(i=>i.done && catOf(i)===addCat && !seen.has(i.name)).map(i=>[emoOf(i), i.name]);
     all = base.concat(extra).map(x=>[x[0],x[1],addCat]);
   }
-  $('a_grid').innerHTML = all.length ? all.map(([e,n,k,typed])=>`<button class="tile${onList.has(n)?' on':''}${typed?' typed':''}" data-act="a_pick" data-n="${esc(n)}" data-k="${k}"><span class="e">${picHtml(n, e)}</span><span class="t">${esc(n)}</span></button>`).join('')
+  const sets = q ? setHits(q) : [];
+  $('a_grid').innerHTML = (all.length || sets.length) ? sets.map(x => `<button class="tile set" data-act="set_add" data-id="${x.id}" data-t="${token}"><span class="e">${IC.stack}</span><span class="t">${esc(x.name)}</span><small class="ts">Set · ${x.items.length}</small></button>`).join('') + all.map(([e,n,k,typed])=>`<button class="tile${onList.has(n)?' on':''}${typed?' typed':''}" data-act="a_pick" data-n="${esc(n)}" data-k="${k}"><span class="e">${picHtml(n, e)}</span><span class="t">${esc(n)}</span></button>`).join('')
     : `<p style="grid-column:1/-1;color:var(--sub);font-size:14px">${q ? 'No match. Tap Add to add it as typed.' : 'Type a name. Matching items appear here.'}</p>`;
 }
 /* ---------- 声で入れる（＋の画面のマイク） ----------
@@ -2412,6 +2498,7 @@ function startMic(){
       const draw = stk ? drawStockAdd : drawAdd;
       if (!res.isFinal) { inp.value = t; draw(); continue; }
       const {items, rest} = splitSpoken(t);
+      if (!stk) { const sx = (SETS[token] || []).find(x => dfold(x.name) === dfold(t.replace(/[\s、。]/g, '')) || (rest && dfold(x.name) === dfold(rest.replace(/[\s、。]/g, '')))); if (sx) { inp.value = ''; draw(); await addSet(token, sx.id); continue; } }   // .234：セットの名前を言ったら、セットごと入れる
       inp.value = rest; draw();
       for (const nm of items) { if (stk) await act('stock_change', {p_name: nm, p_delta: 1}, `“${nm}” added to Stock`); else await addItem(nm, CAT_OF[nm] || CAT_OF[kana(nm)] || 'other'); }
       if (stk) draw();
@@ -2733,7 +2820,7 @@ document.addEventListener('click', async ev => {
     listsSheet(); render(true); syncAndApply(true); toast('Removed from your devices'); return;
   }
   if (a === 'a_mic') { micOn ? stopMic() : startMic(); return; }
-  if (a === 'a_to') { activate(el.dataset.t); drawAddTo(); drawAdd(); return; }
+  if (a === 'a_to') { activate(el.dataset.t); drawAddTo(); drawAdd(); const t0 = token; if (!SETS[t0]) loadSets(t0).then(() => { if (token === t0) drawAdd(); }); return; }
   if (a === 'l_create') {
     const nm = ($('l_new').value||'').trim(); if (!nm) { toast('Enter a group name'); return; }
     if (getLists().some(l => (l.name || listName(l.t)) === nm)) { toast('You already have a group with this name'); return; }   // .214
@@ -2752,6 +2839,33 @@ document.addEventListener('click', async ev => {
     try{ const st = await rpc('get_state', {p_token: t}); rememberList(t, st.household && st.household.name); switchTo(t); }
     catch(e){ toast(errMsg(e)); el.disabled = false; }
     return;
+  }
+  if (a === 'set_open') { setSheet(el.dataset.t || setT); return; }   // .234：セット
+  if (a === 'set_new') { setEditSheet(null, el.dataset.m); return; }
+  if (a === 'set_edit') { setEditSheet(el.dataset.id); return; }
+  if (a === 'set_put') { setPut(el.dataset.n); return; }
+  if (a === 'set_put_q') { const i = $('set_q'); setPut(i.value); i.value = ''; i.focus(); return; }
+  if (a === 'set_rm') { if (setEd) { setEd.items = setEd.items.filter(n => n !== el.dataset.n); drawSetEd(); } return; }
+  if (a === 'set_save') {
+    if (!setEd) return; const nm = ($('set_nm').value || '').trim(); const q = $('set_q'); if (q && q.value.trim()) { setPut(q.value); q.value = ''; }
+    if (!nm) { toast('Enter a set name'); $('set_nm').focus(); return; }
+    if (!setEd.items.length) { toast('Add at least one thing'); return; }
+    el.disabled = true;
+    try{ await rpc('save_set', {p_token: setT, p_id: setEd.id, p_name: nm, p_items: setEd.items}); toast(setEd.id ? 'Saved' : `“${nm}” created`); await loadSets(setT); setSheet(setT); }
+    catch(e){ toast(errMsg(e)); el.disabled = false; }
+    return;
+  }
+  if (a === 'set_del') {
+    if (!setEd || !setEd.id) return;
+    if (armed !== 'setdel:' + setEd.id) { armed = 'setdel:' + setEd.id; el.textContent = tr('Tap again to delete'); setTimeout(() => { if (armed === 'setdel:' + (setEd && setEd.id)) { armed = null; if (el.isConnected) el.textContent = tr('Delete set'); } }, 5000); return; }
+    armed = null; el.disabled = true;
+    try{ await rpc('delete_set', {p_token: setT, p_id: setEd.id}); toast('Set deleted'); await loadSets(setT); setSheet(setT); }catch(e){ toast(errMsg(e)); el.disabled = false; }
+    return;
+  }
+  if (a === 'set_add') {
+    const t = el.dataset.t || token, id = el.dataset.id; el.disabled = true;
+    const inp = $('a_name'); if (inp) inp.value = '';
+    await addSet(t, id); el.disabled = false; return;
   }
   if (a === 'close') { closeSheet(); return; }
   if (a === 'h_drop') { holdDrop(); return; }                                    // .210：保留中のグループを、この端末から外す
@@ -2984,6 +3098,8 @@ document.addEventListener('keydown', ev => {
   if (ev.target.id === 'a_name') { ev.preventDefault(); document.querySelector('[data-act="a_add"]').click(); }
   else if (ev.target.id === 'e_note' || ev.target.id === 'e_name') { ev.preventDefault(); document.querySelector('[data-act="e_save"]').click(); }
   else if (ev.target.id === 'st_name') { ev.preventDefault(); ev.target.blur(); }
+  else if (ev.target.id === 'set_q') { ev.preventDefault(); document.querySelector('[data-act="set_put_q"]').click(); }
+  else if (ev.target.id === 'set_nm') { ev.preventDefault(); ev.target.blur(); }
   else if (ev.target.id === 'sa_name') { ev.preventDefault(); document.querySelector('[data-act="sa_add"]').click(); }
   else if (ev.target.id === 'msg') { ev.preventDefault(); sendMsg(); }
 });
@@ -3008,7 +3124,7 @@ const JA = {
   'Your purchase history appears here.':'買った物がここに出ます。','Write a message to members, or a private memo, below.':'下から、メンバーへの連絡や自分用のメモを書けます。',
   'Only me':'自分だけ','Private memo (this device only)':'自分用メモ（この端末だけ）','Private memos. Members can\'t see them.':'自分用メモ。メンバーには見えません。','Saved on this device only.':'この端末だけに保存します。','You':'自分','Someone':'だれか',
   'Fruit & Veg':'野菜・果物','Meat & Fish':'肉・魚','Deli & Frozen':'惣菜・冷凍','Dairy & Eggs':'乳製品・卵','Bread, Rice, Noodles':'パン・米・麺','Seasoning':'調味料','Cans & Dry':'缶詰・乾物','Drinks':'飲み物','Home & Health':'日用品','Other':'その他',
-  'My groups':'グループ','Groups':'グループ','New group':'新しいグループ','Open my groups':'グループを開く','Open my group':'自分のグループを開く','Invite':'招待','You can have up to 2 groups, including ones you joined by invite.':'グループは2つまで持てます（招待されて入ったグループも数えます）。','This QR code adds members to “':'「','”.':'」にメンバーを追加するQRコードです。','Each group has its own code and link. Send the link, or let family scan the code. Anyone with the link can join.':'QRコードとリンクはグループごとに違います。リンクを送るか、QRコードを読んでもらいます。リンクを知っている人は誰でも入れます。','Invite people to this group. Whoever opens the link becomes a member and uses this list with you: they see it, add things and mark them bought.':'このグループにメンバーを招待します。リンクを開いた人はメンバーになり、このリストを一緒に使えます（見る・足す・買った印を付ける）。','Tap a circle to show that group on the List screen. Turn on two or more to see them together.':'丸で、リストの画面に出すグループを選べます。2つ以上選ぶと、まとめて並びます。','Each group is its own list, for example one for family and one just for you. Make more with New group.':'グループごとに別のリストです（家族用・自分用など）。「新しいグループ」で増やせます。','Tap the group name at the top left to come back here any time.':'左上のグループ名を押すと、いつでもこの画面に来られます。','Edit is for renaming, reordering and removing. Removing only takes it off your devices. It stays for the other members.':'名前の変更・並び替え・外すは「編集」から。外しても自分の端末から消えるだけで、ほかのメンバーには残ります。','Members':'メンバー','Copy link':'リンクをコピー','Copy my link':'自分のリンクをコピー','Email':'メール','Email to me':'自分にメール','Open link':'リンクを開く',
+  'My groups':'グループ','Groups':'グループ','New group':'新しいグループ','Open my groups':'グループを開く','Open my group':'自分のグループを開く','Invite':'招待','Sets':'セット','Make from the list':'リストから作る','Pick items':'選んで作る','No sets yet.':'セットはまだありません。','A set is things you often buy together, like the ingredients for a hot pot.':'セットは、いつも一緒に買う物のまとまりです（鍋の材料など）。','Tap Add to put the whole set on the list. Things already on the list are skipped.':'「追加」で、セットの物をまとめてリストに入れます。もうリストにある物は入れません。','On the ＋ screen, type or say the set name to find it.':'＋の画面で、セットの名前を打つか言うと、候補に出ます。','Tap a set\'s name to change or delete it.':'セットの名前を押すと、変更・削除ができます。','Edit set':'セットを変える','New set':'新しいセット','Set name':'セットの名前','e.g. Hot pot':'例：ほうとう鍋','In this set':'セットに入っている物','Add a thing':'品物を足す','From the list (tap to add)':'リストから（押すと入ります）','Make set':'セットを作る','Delete set':'セットを削除','Back to sets':'セットの一覧に戻る','Nothing yet. Add things below.':'まだありません。下から足してください。','Up to 50 things in a set':'1つのセットは50品まで','Enter a set name':'セットの名前を入れてください','Add at least one thing':'品物を1つ以上入れてください','Set deleted':'セットを削除しました','Up to 30 sets in a group':'セットは1グループ30個まで','This set was deleted':'このセットは削除されています','You can have up to 2 groups, including ones you joined by invite.':'グループは2つまで持てます（招待されて入ったグループも数えます）。','This QR code adds members to “':'「','”.':'」にメンバーを追加するQRコードです。','Each group has its own code and link. Send the link, or let family scan the code. Anyone with the link can join.':'QRコードとリンクはグループごとに違います。リンクを送るか、QRコードを読んでもらいます。リンクを知っている人は誰でも入れます。','Invite people to this group. Whoever opens the link becomes a member and uses this list with you: they see it, add things and mark them bought.':'このグループにメンバーを招待します。リンクを開いた人はメンバーになり、このリストを一緒に使えます（見る・足す・買った印を付ける）。','Tap a circle to show that group on the List screen. Turn on two or more to see them together.':'丸で、リストの画面に出すグループを選べます。2つ以上選ぶと、まとめて並びます。','Each group is its own list, for example one for family and one just for you. Make more with New group.':'グループごとに別のリストです（家族用・自分用など）。「新しいグループ」で増やせます。','Tap the group name at the top left to come back here any time.':'左上のグループ名を押すと、いつでもこの画面に来られます。','Edit is for renaming, reordering and removing. Removing only takes it off your devices. It stays for the other members.':'名前の変更・並び替え・外すは「編集」から。外しても自分の端末から消えるだけで、ほかのメンバーには残ります。','Members':'メンバー','Copy link':'リンクをコピー','Copy my link':'自分のリンクをコピー','Email':'メール','Email to me':'自分にメール','Open link':'リンクを開く',
   'Rename, invite, see members, reorder, add or remove groups.':'名前の変更・招待・メンバー・並び替え・追加や削除。',
   'Changes the name for every member.':'全員の画面で名前が変わります。','Names that added or bought something in this group.':'このグループで追加や購入をした人の名前です。',
   'Invite opens the name, members, link and QR code of that group. The trash button removes a group from your devices only. It stays for the other members.':'「招待」で、そのグループの名前・メンバー・リンク・QRコードが開きます。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。',
@@ -3059,6 +3175,7 @@ const JA = {
   'Close':'閉じる','Close settings':'設定を閉じる','Voice input':'声で入力','Switch group':'グループを切り替え','Clear bought items':'買った物を消す','Add photo':'写真を入れる','Choose a photo':'写真を選ぶ','Send to':'送り先','Back to my groups':'グループへ戻る','Cancel delete':'削除をやめる','Minus 1':'1つ減らす','Plus 1':'1つ増やす','Stock minus 1':'ストックを1つ減らす','Stock plus 1':'ストックを1つ増やす','Last 1':'残り1','Empty':'なし','Stock box':'ストックの箱'
 };
 const JA_RE = [
+  [/^“(.+)”: (\d+) added$/, '「$1」から$2品を追加しました'], [/^“(.+)”: all already on the list$/, '「$1」の物は、もう全部リストにあります'], [/^Set · (\d+)$/, 'セット・$1品'], [/^Remove (.+)$/, '$1 を外す'],
   [/^“(.+)” added$/, '「$1」を追加しました'], [/^“(.+)” added to Stock( · .+)?$/, '「$1」をストックに追加しました$2'], [/^“(.+)” added to list$/, '「$1」をリストに入れました'], [/^“(.+)” off the list$/, '「$1」をリストから外しました'],
   [/^“(.+)” is out\. Added to list$/, '「$1」が切れました。リストに入れました'], [/^“(.+)” created$/, '「$1」を作りました'], [/^(.+) bought this$/, '$1 が買いました'], [/^(.+) \(you\)$/, '$1（自分）'],
   [/^Photo · (.+)$/, '写真 · $1'], [/^Stock( · .+)$/, 'ストック$1'], [/^Add to Stock( · .+)$/, 'ストックに追加$1'], [/^Updates automatically when opened\. Version: (.+)$/, '開いたときに自動で更新します。バージョン：$1'],
