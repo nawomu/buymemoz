@@ -18,6 +18,7 @@
 | strawberry.jpg | いちご | William Warby | https://unsplash.com/photos/y7jUXGIVwSI |
 | kiwi.jpg | キウイ | Mehmet Keskin | https://unsplash.com/photos/NdaZlcT4A9Y |
 | avocado.jpg | アボカド | Анна Ширяева | https://unsplash.com/photos/lUJZTE5SagI |
+| asparagus.jpg | アスパラガス | Vitalii Abakumov | https://unsplash.com/photos/L1OohUKNgXg |
 | lettuce.jpg | レタス | Gabriel Mihalcea | https://unsplash.com/photos/5MU_4hPl67Y |
 | eggplant.jpg | なす | Mockup Graphics | https://unsplash.com/photos/wZA_OQVjyaI |
 | broccoli.jpg | ブロッコリー | Leilani Angel | https://unsplash.com/photos/QSbIs4HSNBw |
