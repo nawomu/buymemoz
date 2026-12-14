@@ -61,7 +61,7 @@ WHEEL_OFFSET = 1.5
 #   k 全体 / dy・dx 位置（180の中、かごの中心がアイコンの中心からどれだけずれるか）/ w・t かごの横・縦 /
 #   ck・ckw・cky チェックの大きさ・太さ・上下 / wr・wg・wy・wx タイヤの大きさ・間・上下・左右 /
 #   h・hg・hw 取っ手の長さ・持つ所の長さ・太さ（かごとのつなぎ目は動かない）
-#   ut・ub かごの上の辺・下の辺の長さ（倍、真ん中から両側へ）/ tr・br・bl かごの右上・右下・左下の角を右へ（180の中。.248〜）
+#   tl・tr・bl・br かごの上の辺・下の辺を左・右へ伸ばす（180の中、真ん中は動かさない）/ hx・hy 取っ手だけを右・下へ（.248〜）
 ICON = dict(k=1, dy=-2.5, dx=0, w=1.08, t=1.16, ck=1, ckw=1.15, cky=0,
             wr=1, wg=0.9, wy=-3.5, wx=0, h=0.85, hg=0.8, hw=1.5)
 # -------------------------------------------------------------------------
@@ -116,15 +116,14 @@ def icon_parts(color=ORANGE, p=ICON, mark="check", animated=False, wheel_offset=
     sc = 1.02 * p["k"]
     w, t = p["w"], p["t"]
     pts = lambda a: "L".join(f"{_f(x)} {_f(y)}" for x, y in a)
-    # 台形の角：tr 右上・br 右下・bl 左下を右へずらす（180の中の量。左上は取っ手のつなぎ目なので動かさない）
+    # 台形：上の辺・下の辺を左右それぞれ外へ伸ばす（180の中の量）
     g = lambda k: p.get(k, 0) / sc
-    ut, ub = p.get("ut", 1), p.get("ub", 1)
-    hs = -48 * w * (ut - 1)          # 上の辺を伸ばすと左上の角が動く → 取っ手も一緒に
-    bk = [(-48 * w * ut, -30 * t + 5 * t), (48 * w * ut + g("tr"), -30 * t + 5 * t), (38 * w * ub + g("br"), 20 * t + 5 * t), (-36 * w * ub + g("bl"), 20 * t + 5 * t)]
+    hs, hv = -g("tl") + g("hx"), g("hy")   # 上の辺を左へ伸ばすと取っ手も一緒に。hx・hy は取っ手だけ
+    bk = [(-48 * w - g("tl"), -30 * t + 5 * t), (48 * w + g("tr"), -30 * t + 5 * t), (38 * w + g("br"), 20 * t + 5 * t), (-36 * w - g("bl"), 20 * t + 5 * t)]
     ax, ay = -50 * w, -30 * t
     bx, by = ax + (-60 * w - ax) * p["h"], ay + (-46 * t - ay) * p["h"]
     ex = bx - 12 * w * p["h"] * p["hg"]
-    hd = [(ex + hs, by + 5 * t), (bx + hs, by + 5 * t), (ax + hs, ay + 5 * t)]
+    hd = [(ex + hs, by + hv + 5 * t), (bx + hs, by + hv + 5 * t), (ax + hs, ay + hv + 5 * t)]
     ckc = -6
     ck = [(x * p["ck"], ckc + (y - ckc) * p["ck"] + p["cky"] / sc + 5 * t) for x, y in [(-19, -7), (-6, 7), (19, -19)]]
     r = WHEEL_R * p["wr"] / p["k"]
@@ -138,8 +137,8 @@ def icon_parts(color=ORANGE, p=ICON, mark="check", animated=False, wheel_offset=
             + "".join(f'<circle{(" class=\"wh w2\"" if i else " class=\"wh\"") if animated else ""} cx="{_f(cx + wheel_offset)}" cy="{_f(wy)}" r="{_f(r)}" fill="{color}"/>'
                       for i, cx in enumerate((-wx + wo, wx + wo))))
     # 絵の外側（タブのアイコンを枠いっぱいにするため）
-    box = (ex + hs - STROKE * p["hw"] / 2, min(by + 5 * t - STROKE * p["hw"] / 2, -25 * t - 5),
-           max(48 * w * ut + g("tr") + STROKE / 2, wx + wo + r), wy + r)
+    box = (ex + hs - STROKE * p["hw"] / 2, min(by + hv + 5 * t - STROKE * p["hw"] / 2, -25 * t - 5),
+           max(48 * w + g("tr") + STROKE / 2, wx + wo + r), wy + r)
     return body, sc, box
 
 
