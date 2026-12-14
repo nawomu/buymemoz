@@ -553,7 +553,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.216'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.217'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -755,6 +755,9 @@ function errMsg(e){
   if (m.includes('item_not_found')) return 'Already deleted';
   if (m.includes('too_many_photos')) return 'Max 300 photos';
   if (m.includes('group_blocked')) return 'This group is paused. Please contact us';
+  if (m.includes('name_taken')) return 'Someone in this group already uses this name';   // .217
+  if (m.includes('group_members_full')) return 'This group is full (up to 20 members)';
+  if (m.includes('groups_full')) return `Up to ${MAX_GROUPS} groups. Remove one first`;
   if (m.includes('list_full')) return 'This list is full. Clear some items first';
   if (m.includes('msg_fast')) return 'Too many messages. Please wait a few minutes';
   if (m.includes('msg_day')) return 'Message limit for today reached';
@@ -1016,7 +1019,7 @@ function invCardHtml(){
   const ls = getLists(); if (!ls.some(l => l.t === invTo)) return '';
   const nm = l => esc(l.name || (l.t ? listName(l.t) : '') || tr('(no name)'));
   const cur = ls.find(l => l.t === invTo) || {t: invTo};
-  const st = stateOf(invTo);
+  const st = stateOf(invTo); fetchMembers(invTo);
   if (!st) rpc('get_state', {p_token: invTo}).then(x => { others[invTo] = x; const c = $('inv_card'); if (c && !(document.activeElement && document.activeElement.id === 'g_name')) c.innerHTML = invCardHtml(); }).catch(()=>{});
   if (lEdit) return `
         <label class="glab" for="g_name">Name</label>
@@ -1345,22 +1348,25 @@ function onboard(msg){
 }
 // このリストで使われたことのある呼び名を出して、1回押すだけで始められるようにする
 // このリストで追加・購入・書き込みをした呼び名（アカウントがないので、履歴に出てくる名前＝メンバー）
+const memCache = {}, memAt = {};   // .217：グループの名簿（表示名だけ。IDは来ない）
+function fetchMembers(t){ if (!t || Date.now() - (memAt[t]||0) < 20000) return; memAt[t] = Date.now(); rpc('group_members', {p_token: t, p_code: pid() || ''}).then(x => { memCache[t] = Array.isArray(x) ? x : []; const c = $('g_members'); if (c && invTo === t) c.innerHTML = withList(t, membersHtml); }).catch(() => { memAt[t] = 0; }); }
 function memberNames(){
   const cnt = {};
+  for (const m of (memCache[token]||[])) if (m && m.name) cnt[m.name] = (cnt[m.name]||0) + 1000;   // 名簿にいる人を先に
   for (const e of (state.events||[])) if (e.actor) cnt[e.actor] = (cnt[e.actor]||0) + 1;
   for (const i of (state.items||[])) for (const n of [i.added_by, i.done_by]) if (n) cnt[n] = (cnt[n]||0) + 1;
   if (me && !cnt[me]) cnt[me] = 0;
   return Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,12);
 }
 function namesOf(st){ const n = new Set(); if (!st) return n; for (const e of (st.events||[])) if (e.actor) n.add(e.actor); for (const i of (st.items||[])) for (const x of [i.added_by, i.done_by]) if (x) n.add(x); return n; }   // .215：グループに出てくる呼び名
-function nameTaken(v){ for (const l of getLists()) { const st = stateOf(l.t); if (st && namesOf(st).has(v) && v !== me) return l.name || listName(l.t); } return null; }   // .215：自分のグループで、ほかの人がもう使っている名前か
+function nameTaken(v){ for (const l of getLists()) { const st = stateOf(l.t), roster = (memCache[l.t]||[]).filter(m => !m.me).map(m => m.name); if (v !== me && ((st && namesOf(st).has(v)) || roster.includes(v))) return l.name || listName(l.t); } return null; }   // .215：自分のグループで、ほかの人がもう使っている名前か
 function membersHtml(){
   return memberNames().map(n=>`<button disabled style="opacity:1;cursor:default">${esc(n)}${n===me?' (you)':''}</button>`).join('') || '<span style="color:var(--sub)">—</span>';
 }
 async function knownNames(t){
   try{
     const st = await rpc('get_state', {p_token: t});
-    if (t !== token || !$('o_names')) return;
+    if (t !== token || !$('o_names') || $('o_dupq')) return;   // .217：「同一人物ですか？」を出している間は上書きしない
     const cnt = {};
     for (const e of st.events) if (e.actor) cnt[e.actor] = (cnt[e.actor]||0) + 1;
     for (const i of st.items) for (const n of [i.added_by, i.done_by]) if (n) cnt[n] = (cnt[n]||0) + 1;
@@ -1370,6 +1376,15 @@ async function knownNames(t){
       ? `<div class="f"><label>Tap a name you used before to start</label><div class="chips" style="flex-wrap:wrap;overflow:visible">${names.map(n=>`<button data-act="o_pick" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>` : '');
   }catch(e){}
 }
+function showDupq(nm){ const box = $('o_names'); if (!box) return; box.innerHTML = `<div class="dupq" id="o_dupq"><p><b>${lang === 'ja' ? '「' + esc(nm) + '」' : '“' + esc(nm) + '”'}</b> ${esc(tr('is already in this group. Are you the same person?'))}</p>
+          <h3 class="dqh">Same person (you on another device)</h3>
+          <p class="dqn">Enter the ID from your other device (Settings → Your ID). This device will use the same ID, and your groups come together. You stay one person.</p>
+          <div class="f"><input type="text" id="o_sameid" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="Your ID"></div>
+          <button class="btn" data-act="o_merge" style="width:100%">Use the same ID and join</button>
+          <h3 class="dqh">Different person</h3>
+          <p class="dqn">Use another name so everyone can tell you apart (e.g. Dad 2).</p>
+          <div class="f"><input type="text" id="o_new2" maxlength="20" autocomplete="off" aria-label="Another name"></div>
+          <button class="btn ghost" data-act="o_rename" style="width:100%">Join with this name</button></div>`; box.parentElement.classList.add('asking'); box.scrollIntoView({block:'center'}); }   // .215/.217
 async function onbAct(a, btn){
   if (a==='o_solo'){ soloStart(); return; }
   if (a==='o_lang'){ setLang(btn.dataset.l2); return; }
@@ -1383,7 +1398,9 @@ async function onbAct(a, btn){
       adoptCode(pc); let r = await syncProfile(true); if (!r && syncing) { await new Promise(f => setTimeout(f, 1500)); r = await syncProfile(true); }
       if (!r || r.invalid) { if (prev) store.set('kl_pid', prev); store.del('kl_synced'); toast('This ID was not found'); return; }
       store.set('kl_idok', '1'); if (groupFull(token)) { toast(`Up to ${MAX_GROUPS} groups. Remove one first`); return; }
-      const n2 = (($('o_me') ? $('o_me').value : '') || me || '').trim().slice(0,20); if (n2) { me = n2; store.set('kl_name', me); } start();
+      const n2 = (($('o_me') ? $('o_me').value : '') || me || '').trim().slice(0,20); if (n2) { me = n2; store.set('kl_name', me); }
+      try{ await rpc('join_group', {p_code: pid(), p_token: token, p_name: ''}); }catch(e){ const m = String(e && e.message); if (m.includes('groups_full') || m.includes('group_members_full')) { toast(errMsg(e)); return; } }   // .217
+      start();
     }catch(e){ toast(errMsg(e)); }finally{ btn.disabled = false; }
     return;
   }
@@ -1417,21 +1434,13 @@ async function onbAct(a, btn){
       const hn = ($('o_house').value||'').trim();
       if (!hn) { toast('Enter a group name'); return; }
       if (getLists().some(l => (l.name || listName(l.t)) === hn)) { toast('You already have a group with this name'); return; }   // .214
-      token = await rpc('create_household', {p_name: hn}); rememberList(token, hn);   // 名前をすぐ覚える（最初の読み込み前に My lists を開いても名前が出る）
+      token = await rpc('create_household', {p_name: hn}); rememberList(token, hn);
+      if (pid()) rpc('join_group', {p_code: pid(), p_token: token, p_name: nm}).catch(()=>{});   // .217：作った人を名簿に   // 名前をすぐ覚える（最初の読み込み前に My lists を開いても名前が出る）
     } else {
       const st = await rpc('get_state', {p_token: token});
-      if (!same && namesOf(st).has(nm)) {   // .215：同じ表示名の人がもういる → 自分か、別の人かを聞く
-        const box = $('o_names'); if (box) { box.innerHTML = `<div class="dupq" id="o_dupq"><p><b>${lang === 'ja' ? '「' + esc(nm) + '」' : '“' + esc(nm) + '”'}</b> ${esc(tr('is already in this group. Are you the same person?'))}</p>
-          <h3 class="dqh">Same person (you on another device)</h3>
-          <p class="dqn">Enter the ID from your other device (Settings → Your ID). This device will use the same ID, and your groups come together. You stay one person.</p>
-          <div class="f"><input type="text" id="o_sameid" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="Your ID"></div>
-          <button class="btn" data-act="o_merge" style="width:100%">Use the same ID and join</button>
-          <h3 class="dqh">Different person</h3>
-          <p class="dqn">Use another name so everyone can tell you apart (e.g. Dad 2).</p>
-          <div class="f"><input type="text" id="o_new2" maxlength="20" autocomplete="off" aria-label="Another name"></div>
-          <button class="btn ghost" data-act="o_rename" style="width:100%">Join with this name</button></div>`; box.parentElement.classList.add('asking'); box.scrollIntoView({block:'center'}); }
-        return;
-      }
+      if (!same && namesOf(st).has(nm)) { showDupq(nm); return; }   // .215：同じ表示名の人がもういる → 自分か、別の人かを聞く
+      if (pid()) { try{ await rpc('join_group', {p_code: pid(), p_token: token, p_name: nm}); }   // .217：名簿に入る（ほかの人と同じ名前・人数・グループ数はサーバーが止める）
+        catch(e){ const m = String(e && e.message); if (m.includes('name_taken') && !same) { showDupq(nm); return; } if (m.includes('groups_full') || m.includes('group_members_full')) { toast(errMsg(e)); return; } if (!m.includes('name_taken')) throw e; } }
     }
     if (pid() && me && nm !== me) rpc('profile_set_name', {p_code: pid(), p_name: nm}).catch(()=>{});
     me = nm; store.set('kl_name', me);
@@ -2722,7 +2731,7 @@ document.addEventListener('click', async ev => {
     const id = editId; closeSheet(); await act('delete_item', {p_id:id}, 'Deleted'); return;
   }
   if (a === 'send') { sendMsg(); return; }
-  if (a === 's_name') { const v = $('s_me').value.trim().slice(0,20); if (!v) { toast('Enter your name'); return; } { const g = nameTaken(v); if (g) { toast(tr('Someone in “%s” already uses this name. Try “%s 2”.').replace('%s', g).replace('%s', v)); return; } }   /* .215：同じグループで同じ表示名を止める */ me = v; store.set('kl_name', me); toast('Saved'); render(); if (pid()) rpc('profile_set_name', {p_code: pid(), p_name: me}).catch(()=>{}); return; }
+  if (a === 's_name') { const v = $('s_me').value.trim().slice(0,20); if (!v) { toast('Enter your name'); return; } { const g = nameTaken(v); if (g) { toast(tr('Someone in “%s” already uses this name. Try “%s 2”.').replace('%s', g).replace('%s', v)); return; } }   /* .215：同じグループで同じ表示名を止める */ if (pid() && v !== me) { try{ await rpc('profile_set_name', {p_code: pid(), p_name: v}); }catch(e){ if (String(e && e.message).includes('name_taken')) { toast(tr('Someone in “%s” already uses this name. Try “%s 2”.').replace('%s', tr('your group')).replace('%s', v)); return; } } }   /* .217：名簿でも確かめる */ me = v; store.set('kl_name', me); toast('Saved'); render(); return; }
   if (a === 's_copy') {
     const u = inviteUrl(el.dataset.t);
     try{ await navigator.clipboard.writeText(u); toast('Copied'); }
@@ -2859,7 +2868,7 @@ const JA = {
   'Tap the circles to choose which groups to show. Edit is for renaming, reordering and removing.':'丸で、表示するグループを選びます。名前の変更・並び替え・外すは「編集」から。','Edit is for renaming, reordering and removing.':'名前の変更・並び替え・外すは「編集」から。','Tap a name or Invite to show the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前か「招待」を押すと、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Drag ≡ to reorder. 🗑 removes an item.':'≡ をドラッグで並び替え。🗑 で外します。',
   'join my shopping group':'買い物グループへの招待','Open this link to join our shopping group:':'このリンクを開くと、買い物グループに入れます：','my devices link':'自分の端末のリンク','Open this on my other device:':'もう1台の端末で開く：','a simple shopping memo':'シンプルな買い物メモ','Try this simple shopping memo app. Free, no sign-up:':'シンプルな買い物メモのアプリです。無料・登録なし：','Try this simple shopping memo app. Free, no sign-up.':'シンプルな買い物メモのアプリです。無料・登録なし。','Shopping list invite':'買い物リストへの招待',
   'Offline. Saved on this device. It will be sent when you are back online':'オフラインです。この端末に控えました。つながったら送ります','Not sent yet.':'まだ送れていません。',
-  'Groups on this device':'この端末のグループ','is already in this group. Are you the same person?':'はこのグループにもういます。同一人物ですか？','Same person (you on another device)':'同一人物のとき（別の端末のあなた）','Enter the ID from your other device (Settings → Your ID). This device will use the same ID, and your groups come together. You stay one person.':'前の端末の「あなたのID」（設定 → あなたのID）を入れてください。この端末も同じ管理IDとしてひも付けます。グループもそろい、ひとりのあなたのままです。','Use the same ID and join':'同じIDにひも付けて入る','Different person':'別の人のとき','Use another name so everyone can tell you apart (e.g. Dad 2).':'みんなが見分けられるように、ほかの名前にしてください（例：パパ2）。','Another name':'ほかの名前','Join with this name':'この名前で入る','Someone in “%s” already uses this name. Try “%s 2”.':'「%s」に同じ名前の人がいます。「%s2」のように変えてください。','Is this your first time?':'はじめてですか？','First time':'はじめて使う','I already use it on another device':'ほかの端末で使っている','Got a new phone, or using a computer too? Choose the second one. Making a new ID gives you a different you.':'スマホを買い替えた・パソコンでも使うときは、下を選んでください。新しくIDを作ると、別の人として始まります。','Sign in with your ID':'あなたのIDで入る','On the device you already use, open Settings → Your ID.':'いま使っている端末で、設定 →「あなたのID」を開きます。','Scan its QR code with this device. Or tap Email to me there and open the email here.':'そのQRコードをこの端末で読みます。または、そこで「自分にメール」を押し、届いたメールをこの端末で開きます。','Or type your ID below.':'または、下にIDを入れます。','Lost your old device?':'前の端末が無いとき','If you saved your ID (screenshot or email), type it above. If not, start as new and ask your family to send the group\'s invite link again. Your lists are still there.':'IDを保存していれば（スクリーンショットやメール）、上に入れます。無ければ、新しく始めて、家族にグループの招待リンクをもう一度送ってもらいます。リストはそのまま残っています。','Start as new':'新しく始める','Back':'戻る','I already have an ID':'IDを持っている方','You already have a group with this name':'同じ名前のグループがもうあります',"Join your family's group":'家族のグループに入る','Paste the invite link you got from your family. Or scan their invite QR code with this device.':'家族から届いた招待リンクを貼ります。または、家族の招待のQRコードをこの端末で読みます。','Invite link':'招待リンク','Join with the link':'リンクで入る','Make your ID':'あなたのIDを作る','Your ID is you. Use it to sign in on your other phones and computers.':'IDは「あなた」です。ほかのスマホやパソコンでも、このIDで入れます。','Display name (e.g. Dad, Mom)':'表示名（例：パパ、ママ）','Make my ID':'IDを作る','Already have an ID?':'IDを持っている方','Your ID or link':'あなたのID、またはリンク','Sign in with my ID':'IDで入る','This is your ID':'これがあなたのIDです','Display name':'表示名','Your ID':'あなたのID','Save it now: take a screenshot, or email it to yourself. On another device, scan this code or enter your ID. Keep it to yourself.':'いま保存しておきましょう。スクリーンショットを撮るか、自分にメールで送ります。別の端末では、このQRコードを読むか、IDを入れます。人には教えないでください。','Copy':'コピー','Next':'次へ','my ID':'わたしのID','My ID:':'わたしのID：','This ID was not found':'このIDは見つかりません','Use all your groups on your phone and computer. Scan this with your other device, or enter your ID there.':'スマホとパソコンで同じグループを使えます。もう1台でこのQRコードを読むか、IDを入れます。','Your ID is your key. Keep it to yourself. To share with family, open My groups and use Invite.':'IDはあなた専用の鍵です。人に教えないでください。家族と共有するときは、グループの「招待」を使います。','This device also has groups that are not in the link you opened:':'この端末には、開いたリンクに入っていないグループもあります：','Remove them from this device? They stay for the other members.':'この端末から外しますか？ ほかのメンバーには残ります。','Remove from this device':'この端末から外す','Keep them too':'残す',
+  'Groups on this device':'この端末のグループ','Someone in this group already uses this name':'このグループに同じ名前の人がいます','This group is full (up to 20 members)':'このグループはいっぱいです（20人まで）','your group':'あなたのグループ','is already in this group. Are you the same person?':'はこのグループにもういます。同一人物ですか？','Same person (you on another device)':'同一人物のとき（別の端末のあなた）','Enter the ID from your other device (Settings → Your ID). This device will use the same ID, and your groups come together. You stay one person.':'前の端末の「あなたのID」（設定 → あなたのID）を入れてください。この端末も同じ管理IDとしてひも付けます。グループもそろい、ひとりのあなたのままです。','Use the same ID and join':'同じIDにひも付けて入る','Different person':'別の人のとき','Use another name so everyone can tell you apart (e.g. Dad 2).':'みんなが見分けられるように、ほかの名前にしてください（例：パパ2）。','Another name':'ほかの名前','Join with this name':'この名前で入る','Someone in “%s” already uses this name. Try “%s 2”.':'「%s」に同じ名前の人がいます。「%s2」のように変えてください。','Is this your first time?':'はじめてですか？','First time':'はじめて使う','I already use it on another device':'ほかの端末で使っている','Got a new phone, or using a computer too? Choose the second one. Making a new ID gives you a different you.':'スマホを買い替えた・パソコンでも使うときは、下を選んでください。新しくIDを作ると、別の人として始まります。','Sign in with your ID':'あなたのIDで入る','On the device you already use, open Settings → Your ID.':'いま使っている端末で、設定 →「あなたのID」を開きます。','Scan its QR code with this device. Or tap Email to me there and open the email here.':'そのQRコードをこの端末で読みます。または、そこで「自分にメール」を押し、届いたメールをこの端末で開きます。','Or type your ID below.':'または、下にIDを入れます。','Lost your old device?':'前の端末が無いとき','If you saved your ID (screenshot or email), type it above. If not, start as new and ask your family to send the group\'s invite link again. Your lists are still there.':'IDを保存していれば（スクリーンショットやメール）、上に入れます。無ければ、新しく始めて、家族にグループの招待リンクをもう一度送ってもらいます。リストはそのまま残っています。','Start as new':'新しく始める','Back':'戻る','I already have an ID':'IDを持っている方','You already have a group with this name':'同じ名前のグループがもうあります',"Join your family's group":'家族のグループに入る','Paste the invite link you got from your family. Or scan their invite QR code with this device.':'家族から届いた招待リンクを貼ります。または、家族の招待のQRコードをこの端末で読みます。','Invite link':'招待リンク','Join with the link':'リンクで入る','Make your ID':'あなたのIDを作る','Your ID is you. Use it to sign in on your other phones and computers.':'IDは「あなた」です。ほかのスマホやパソコンでも、このIDで入れます。','Display name (e.g. Dad, Mom)':'表示名（例：パパ、ママ）','Make my ID':'IDを作る','Already have an ID?':'IDを持っている方','Your ID or link':'あなたのID、またはリンク','Sign in with my ID':'IDで入る','This is your ID':'これがあなたのIDです','Display name':'表示名','Your ID':'あなたのID','Save it now: take a screenshot, or email it to yourself. On another device, scan this code or enter your ID. Keep it to yourself.':'いま保存しておきましょう。スクリーンショットを撮るか、自分にメールで送ります。別の端末では、このQRコードを読むか、IDを入れます。人には教えないでください。','Copy':'コピー','Next':'次へ','my ID':'わたしのID','My ID:':'わたしのID：','This ID was not found':'このIDは見つかりません','Use all your groups on your phone and computer. Scan this with your other device, or enter your ID there.':'スマホとパソコンで同じグループを使えます。もう1台でこのQRコードを読むか、IDを入れます。','Your ID is your key. Keep it to yourself. To share with family, open My groups and use Invite.':'IDはあなた専用の鍵です。人に教えないでください。家族と共有するときは、グループの「招待」を使います。','This device also has groups that are not in the link you opened:':'この端末には、開いたリンクに入っていないグループもあります：','Remove them from this device? They stay for the other members.':'この端末から外しますか？ ほかのメンバーには残ります。','Remove from this device':'この端末から外す','Keep them too':'残す',
   'You opened an invite to a new group, but this device already has 2 groups.':'新しいグループの招待を開きましたが、この端末にはもうグループが2つあります。','To join it, remove a group you no longer use in My groups (it stays for the other members), then tap Join.':'入るには、使っていないグループを「グループ」から外してから（ほかのメンバーには残ります）、「参加」を押します。','Join the group from the invite link':'招待リンクのグループに参加',
   'Close':'閉じる','Close settings':'設定を閉じる','Voice input':'声で入力','Switch group':'グループを切り替え','Clear bought items':'買った物を消す','Add photo':'写真を入れる','Choose a photo':'写真を選ぶ','Send to':'送り先','Back to my groups':'グループへ戻る','Cancel delete':'削除をやめる','Minus 1':'1つ減らす','Plus 1':'1つ増やす','Stock minus 1':'ストックを1つ減らす','Stock plus 1':'ストックを1つ増やす','Last 1':'残り1','Empty':'なし','Stock box':'ストックの箱'
 };
