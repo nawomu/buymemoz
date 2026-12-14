@@ -382,6 +382,9 @@ html.solo #main .card h2{border-left-color:#9fb4c8}html.light.solo #main .card h
 .dupq{border:1px solid var(--accent);border-radius:12px;padding:12px;margin-bottom:12px}.dupq p{margin:0 0 10px}.dqh{font-size:15px;margin:14px 0 4px}.dqn{font-size:13px;color:var(--sub)}.asking > p,.asking > [data-act=o_join]{display:none}
 #plans .plf{margin:4px 0 0;padding-left:20px;line-height:1.8}
 #plans .plt{width:100%;border-collapse:collapse;font-size:14px}#plans .plt th,#plans .plt td{padding:7px 4px;border-bottom:1px solid var(--line,#ddd);text-align:center}#plans .plt td:first-child{text-align:left}#plans .plt th{color:var(--sub);font-weight:600;font-size:13px}
+.idimg{display:block;width:100%;max-width:380px;height:auto;margin:4px auto 6px;border-radius:12px;-webkit-touch-callout:default;user-select:auto}
+.idtxt{display:flex;gap:10px;justify-content:center;align-items:baseline;flex-wrap:wrap;margin:0 0 2px}.idtxt .lnm{font-weight:700}.idtxt .idc{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--accent);user-select:all;-webkit-user-select:all}
+.idhint{margin:0 0 8px;text-align:center;color:var(--sub);font-size:12px}
 .idwarn{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(232,140,40,.12);font-size:13px;line-height:1.5}
 .idbox{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.idl{font-size:13px;color:var(--sub)}.idv{font-size:17px;font-weight:700;word-break:break-all}.idc{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--accent)}   /* .213：あなたのID と表示名 */
 #onb .logo .cart{display:inline-block;overflow:visible;animation:poko 1.1s ease-in-out infinite;transform-origin:50% 90%;will-change:transform}
@@ -558,7 +561,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.221'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.222'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1027,25 +1030,38 @@ function leftLocally(t){ const s = jset('kl_left'); s.add(t); store.set('kl_left
 function adoptCode(code){ if (pid() !== code) { const mine = getLists().map(l => l.t); if (mine.length) store.set('kl_hold', JSON.stringify(mine)); else store.del('kl_hold'); store.set('kl_pid', code); store.del('kl_synced'); store.del('kl_left'); holdAsked = false; } syncedAt = 0; }
 function firstFree(){ const h = jset('kl_hold'), ls = getLists(); return (ls.find(l => !h.has(l.t)) || ls[0] || {}).t || null; }   // .210：保留中でない最初のグループ（リンクで来たグループを先に開く）
 
-// .220：表示名・ID・QRを1枚の画像にする。スマホは共有シートの「画像を保存」、パソコンはダウンロード
+// .222：表示名・ID・QRを1枚の横長カードの画像にする。画面ではこの画像をそのまま見せる（長押しで写真に保存できる）
+async function idCardCanvas(){
+  await loadQr();
+  const u = deviceUrl(), q = window.qrcode(0, 'M'); q.addData(u); q.make();
+  const n = q.getModuleCount(), W = 960, H = 440, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'), F = '"Hiragino Sans","Noto Sans JP",system-ui,sans-serif', nm = String(me || store.get('kl_name') || '');
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  c.strokeStyle = '#ddd'; c.lineWidth = 4; c.strokeRect(2, 2, W - 4, H - 4);
+  const cell = Math.floor(360 / n), qs = cell * n, qx = 30 + (360 - qs) / 2, qy = (H - qs) / 2; c.fillStyle = '#111';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(qx + k * cell, qy + r * cell, cell, cell);
+  const x = 430, fit = (t, max) => { while (c.measureText(t).width > max && t.length > 1) t = t.slice(0, -1); return t; };
+  c.textAlign = 'left'; c.fillStyle = '#222'; c.font = 'bold 40px ' + F; c.fillText(APP_NAME, x, 84);
+  c.fillStyle = '#777'; c.font = '26px ' + F; c.fillText(tr('Display name'), x, 152);
+  c.fillStyle = '#222'; c.font = 'bold 44px ' + F; c.fillText(fit(nm, 500), x, 204);
+  c.fillStyle = '#777'; c.font = '26px ' + F; c.fillText(tr('Your ID'), x, 266);
+  c.fillStyle = '#222'; c.font = 'bold 38px ui-monospace,Menlo,monospace'; c.fillText(fmtId(pid()), x, 314);
+  c.fillStyle = '#777'; c.font = '22px ' + F; c.fillText(fit(tr('Use this ID on another device or a new phone.'), 500), x, 372); c.fillText(fit(tr('Keep it to yourself.'), 500), x, 404);
+  return cv;
+}
+function idFileName(){ const nm = String(me || store.get('kl_name') || '').replace(/[\\/:*?"<>|\s]+/g, '').slice(0, 20); return 'BMZ_' + (nm ? nm + '_' : '') + 'ID.png'; }
+function drawIdImgs(){
+  for (const el of document.querySelectorAll('img[data-idimg]:not([data-done])')) {
+    el.dataset.done = '1'; idCardCanvas().then(cv => { if (el.isConnected) el.src = cv.toDataURL('image/png'); }).catch(() => el.removeAttribute('data-done'));
+  }
+}
+new MutationObserver(drawIdImgs).observe(document.documentElement, {childList: true, subtree: true});
+const idCardHtml = () => `<img class="idimg" data-idimg alt="${esc(String(me || '') + ' ' + fmtId(pid()))}" width="960" height="440">
+  <div class="idtxt"><span class="lnm">${esc(me)}</span><span class="idc">${fmtId(pid())}</span></div>
+  <p class="idhint">${tr('Press and hold the picture to save it to your photos.')}</p>`;
 async function saveIdImage(){
   try {
-    await loadQr();
-    const u = deviceUrl(), q = window.qrcode(0, 'M'); q.addData(u); q.make();
-    const n = q.getModuleCount(), W = 720, H = 1000, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    const c = cv.getContext('2d'), F = '"Hiragino Sans","Noto Sans JP",system-ui,sans-serif';
-    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = '#222'; c.textAlign = 'center';
-    c.font = 'bold 44px ' + F; c.fillText(APP_NAME, W/2, 80);
-    c.font = '28px ' + F; c.fillStyle = '#666'; c.fillText(tr('Display name'), W/2, 150);
-    c.font = 'bold 40px ' + F; c.fillStyle = '#222'; c.fillText(String(me || store.get('kl_name') || ''), W/2, 200);
-    c.font = '28px ' + F; c.fillStyle = '#666'; c.fillText(tr('Your ID'), W/2, 270);
-    c.font = 'bold 52px ui-monospace,Menlo,monospace'; c.fillStyle = '#222'; c.fillText(fmtId(pid()), W/2, 330);
-    const S = 440, cell = Math.floor(S / (n + 4)), x0 = (W - cell * n) / 2, y0 = 380;
-    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(x0 + k * cell, y0 + r * cell, cell, cell);
-    c.font = '24px ' + F; c.fillStyle = '#666';
-    const lines = [tr('Use this ID on another device or a new phone.'), tr('Keep it to yourself.')];
-    lines.forEach((t, i) => c.fillText(t, W/2, y0 + cell * n + 70 + i * 40));
-    const blob = await new Promise(ok => cv.toBlob(ok, 'image/png')), name = APP_NAME + '-ID.png';
+    const cv = await idCardCanvas(), blob = await new Promise(ok => cv.toBlob(ok, 'image/png')), name = idFileName();
     const file = new File([blob], name, {type: 'image/png'});
     if (navigator.canShare && navigator.canShare({files: [file]}) && /iPhone|iPad|Android/i.test(navigator.userAgent)) {
       try { await navigator.share({files: [file], title: APP_NAME}); } catch(e){}
@@ -1398,12 +1414,11 @@ function onboard(msg){
     const u = deviceUrl(), mail = 'mailto:?subject=' + encodeURIComponent(APP_NAME + ': ' + tr('my ID')) + '&body=' + encodeURIComponent(tr('My ID:') + ' ' + fmtId(pid()) + '\n' + tr('Open this on my other device:') + '\n' + u);
     o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1>
       <div class="card" id="o_idshow"><h2>This is your ID</h2>
-        <div class="idbox"><div class="idl">Display name</div><div class="idv lnm">${esc(me)}</div><div class="idl">Your ID</div><div class="idv idc">${fmtId(pid())}</div></div>
-        <div class="qr" data-qr="${esc(u)}"></div>
+        ${idCardHtml()}
         <p style="margin:0 0 8px;color:var(--sub);font-size:14px">Save it now: save it as a picture, take a screenshot, or email it to yourself. On another device, scan this code or enter your ID.</p>
         <p class="idwarn">You need this ID to use the app on another device, or when you change phones. Without it, your lists can't move over, and you'll have to start again. Keep it to yourself.</p>
         <button class="btn" data-act="p_idimg" style="width:100%;margin-bottom:8px">Save as a picture</button>
-        <div class="line"><button class="btn ghost" data-act="p_copy" style="flex:1">Copy</button><a class="btn ghost" href="${esc(mail)}" style="flex:1;text-align:center;text-decoration:none">Email to me</a>${navigator.share ? '<button class="btn ghost" data-act="o_idshare" style="flex:1">Share</button>' : ''}</div>
+        <div class="line"><button class="btn ghost" data-act="p_idcopy" style="flex:1">Copy</button><a class="btn ghost" href="${esc(mail)}" style="flex:1;text-align:center;text-decoration:none">Email to me</a>${navigator.share ? '<button class="btn ghost" data-act="o_idshare" style="flex:1">Share</button>' : ''}</div>
         <button class="btn" data-act="o_idnext" style="width:100%;margin-top:12px">Next</button></div>`;
     return;
   }
@@ -2175,10 +2190,9 @@ function setHtml(){
     <div class="card${SOLO ? ' hide' : ''}"><h2>Your name</h2><div class="line"><input type="text" id="s_me" maxlength="20" value="${esc(me)}" autocomplete="off"><button class="btn" data-act="s_name">Save</button></div>
       <p>Shown on purchases and messages.</p></div>
     <div class="card" id="s_dev"><h2>Your ID</h2>
-      ${pid() ? `<div class="idbox"><div class="idl">Display name</div><div class="idv lnm">${esc(me)}</div><div class="idl">Your ID</div><div class="idv idc">${fmtId(pid())}</div></div>` : ''}
+      ${pid() ? idCardHtml() : ''}
       <p style="margin-top:8px">Use all your groups on your phone and computer. Scan this with your other device, or enter your ID there.</p>
-      ${pid() ? `<div class="qr" data-qr="${esc(deviceUrl())}"></div>
-      <p class="idwarn">You need this ID when you change phones. Without it, your lists can't move over.</p>
+      ${pid() ? `<p class="idwarn">You need this ID when you change phones. Without it, your lists can't move over.</p>
       <button class="btn ghost" data-act="p_idimg" style="width:100%;margin-bottom:8px">Save as a picture</button>
       <div class="line"><button class="btn" data-act="p_copy" style="flex:1">Copy my link</button><a class="btn ghost" href="${esc('mailto:?subject=' + encodeURIComponent(APP_NAME + ': ' + tr('my devices link')) + '&body=' + encodeURIComponent(tr('Open this on my other device:') + '\n' + deviceUrl()))}" style="flex:1;text-align:center;text-decoration:none">Email to me</a></div>
       <p>Your ID is your key. Keep it to yourself. To share with family, open My groups and use Invite.</p>` : `<p>Getting ready… open Settings again in a moment.</p>`}</div>
@@ -2838,6 +2852,11 @@ document.addEventListener('click', async ev => {
     catch(e){ const ta = document.createElement('textarea'); ta.value = u; ta.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(ta); ta.select(); let ok = false; try{ ok = document.execCommand('copy'); }catch(_){} ta.remove(); toast(ok ? 'Copied' : u); }
     return;
   }
+  if (a === 'p_idcopy') {   // .222：表示名・ID・リンクを文字でコピー
+    const t = tr('Display name') + ': ' + me + '\n' + tr('My ID:') + ' ' + fmtId(pid()) + '\n' + deviceUrl();
+    try{ await navigator.clipboard.writeText(t); toast('Copied'); }catch(e){ toast('Could not copy'); }
+    return;
+  }
   if (a === 'p_idimg') { saveIdImage(); return; }   // .220：IDとQRを1枚の画像にして保存
   if (a === 'p_copy') {
     const u = deviceUrl();
@@ -2966,7 +2985,7 @@ const JA = {
   'Everything is free now, with no ads.':'今は、すべて無料で、広告もありません。','Paid plans may come later: one without ads, and one with more room for big families and teams. The free plan will stay.':'あとで有料プランを用意するかもしれません（広告なしのプラン、大家族やチーム向けにたくさん使えるプラン）。無料プランはなくしません。','Save it now: save it as a picture, take a screenshot, or email it to yourself. On another device, scan this code or enter your ID.':'いま保存しておきましょう。画像で保存するか、スクリーンショットを撮るか、自分にメールで送ります。別の端末では、このQRコードを読むか、IDを入れます。',
   "You need this ID to use the app on another device, or when you change phones. Without it, your lists can't move over, and you'll have to start again. Keep it to yourself.":'このIDは、別の端末で使うときと、機種変更のときに必要です。IDが無いと引き継げず、最初から作り直すことになります。人には教えないでください。',
   "You need this ID when you change phones. Without it, your lists can't move over.":'機種変更のときは、このIDが必要です。IDが無いと引き継げません。',
-  'Save as a picture':'画像で保存','Use this ID on another device or a new phone.':'別の端末や新しいスマホで、このIDを使います。','Keep it to yourself.':'人には教えないでください。','Could not make the picture. Please take a screenshot.':'画像を作れませんでした。スクリーンショットを撮ってください。','Someone in this group already uses this name':'このグループに同じ名前の人がいます','This group is full (up to 20 members)':'このグループはいっぱいです（20人まで）','your group':'あなたのグループ','is already in this group. Are you the same person?':'はこのグループにもういます。同一人物ですか？','Same person (you on another device)':'同一人物のとき（別の端末のあなた）','Enter the ID from your other device (Settings → Your ID). This device will use the same ID, and your groups come together. You stay one person.':'前の端末の「あなたのID」（設定 → あなたのID）を入れてください。この端末も同じ管理IDとしてひも付けます。グループもそろい、ひとりのあなたのままです。','Use the same ID and join':'同じIDにひも付けて入る','Different person':'別の人のとき','Use another name so everyone can tell you apart (e.g. Dad 2).':'みんなが見分けられるように、ほかの名前にしてください（例：パパ2）。','Another name':'ほかの名前','Join with this name':'この名前で入る','Someone in “%s” already uses this name. Try “%s 2”.':'「%s」に同じ名前の人がいます。「%s2」のように変えてください。','Is this your first time?':'はじめてですか？','First time':'はじめて使う','I already use it on another device':'ほかの端末で使っている','Got a new phone, or using a computer too? Choose the second one. Making a new ID gives you a different you.':'スマホを買い替えた・パソコンでも使うときは、下を選んでください。新しくIDを作ると、別の人として始まります。','Sign in with your ID':'あなたのIDで入る','On the device you already use, open Settings → Your ID.':'いま使っている端末で、設定 →「あなたのID」を開きます。','Scan its QR code with this device. Or tap Email to me there and open the email here.':'そのQRコードをこの端末で読みます。または、そこで「自分にメール」を押し、届いたメールをこの端末で開きます。','Or type your ID below.':'または、下にIDを入れます。','Lost your old device?':'前の端末が無いとき','If you saved your ID (screenshot or email), type it above. If not, start as new and ask your family to send the group\'s invite link again. Your lists are still there.':'IDを保存していれば（スクリーンショットやメール）、上に入れます。無ければ、新しく始めて、家族にグループの招待リンクをもう一度送ってもらいます。リストはそのまま残っています。','Start as new':'新しく始める','Back':'戻る','I already have an ID':'IDを持っている方','You already have a group with this name':'同じ名前のグループがもうあります',"Join your family's group":'家族のグループに入る','Paste the invite link you got from your family. Or scan their invite QR code with this device.':'家族から届いた招待リンクを貼ります。または、家族の招待のQRコードをこの端末で読みます。','Invite link':'招待リンク','Join with the link':'リンクで入る','Make your ID':'あなたのIDを作る','Your ID is you. Use it to sign in on your other phones and computers.':'IDは「あなた」です。ほかのスマホやパソコンでも、このIDで入れます。','Display name (e.g. Dad, Mom)':'表示名（例：パパ、ママ）','Make my ID':'IDを作る','Already have an ID?':'IDを持っている方','Your ID or link':'あなたのID、またはリンク','Sign in with my ID':'IDで入る','This is your ID':'これがあなたのIDです','Display name':'表示名','Your ID':'あなたのID','Save it now: take a screenshot, or email it to yourself. On another device, scan this code or enter your ID. Keep it to yourself.':'いま保存しておきましょう。スクリーンショットを撮るか、自分にメールで送ります。別の端末では、このQRコードを読むか、IDを入れます。人には教えないでください。','Copy':'コピー','Next':'次へ','my ID':'わたしのID','My ID:':'わたしのID：','This ID was not found':'このIDは見つかりません','Use all your groups on your phone and computer. Scan this with your other device, or enter your ID there.':'スマホとパソコンで同じグループを使えます。もう1台でこのQRコードを読むか、IDを入れます。','Your ID is your key. Keep it to yourself. To share with family, open My groups and use Invite.':'IDはあなた専用の鍵です。人に教えないでください。家族と共有するときは、グループの「招待」を使います。','This device also has groups that are not in the link you opened:':'この端末には、開いたリンクに入っていないグループもあります：','Remove them from this device? They stay for the other members.':'この端末から外しますか？ ほかのメンバーには残ります。','Remove from this device':'この端末から外す','Keep them too':'残す',
+  'Save as a picture':'画像で保存','Press and hold the picture to save it to your photos.':'画像を長押しすると、写真に保存できます。','Use this ID on another device or a new phone.':'別の端末や新しいスマホで、このIDを使います。','Keep it to yourself.':'人には教えないでください。','Could not make the picture. Please take a screenshot.':'画像を作れませんでした。スクリーンショットを撮ってください。','Someone in this group already uses this name':'このグループに同じ名前の人がいます','This group is full (up to 20 members)':'このグループはいっぱいです（20人まで）','your group':'あなたのグループ','is already in this group. Are you the same person?':'はこのグループにもういます。同一人物ですか？','Same person (you on another device)':'同一人物のとき（別の端末のあなた）','Enter the ID from your other device (Settings → Your ID). This device will use the same ID, and your groups come together. You stay one person.':'前の端末の「あなたのID」（設定 → あなたのID）を入れてください。この端末も同じ管理IDとしてひも付けます。グループもそろい、ひとりのあなたのままです。','Use the same ID and join':'同じIDにひも付けて入る','Different person':'別の人のとき','Use another name so everyone can tell you apart (e.g. Dad 2).':'みんなが見分けられるように、ほかの名前にしてください（例：パパ2）。','Another name':'ほかの名前','Join with this name':'この名前で入る','Someone in “%s” already uses this name. Try “%s 2”.':'「%s」に同じ名前の人がいます。「%s2」のように変えてください。','Is this your first time?':'はじめてですか？','First time':'はじめて使う','I already use it on another device':'ほかの端末で使っている','Got a new phone, or using a computer too? Choose the second one. Making a new ID gives you a different you.':'スマホを買い替えた・パソコンでも使うときは、下を選んでください。新しくIDを作ると、別の人として始まります。','Sign in with your ID':'あなたのIDで入る','On the device you already use, open Settings → Your ID.':'いま使っている端末で、設定 →「あなたのID」を開きます。','Scan its QR code with this device. Or tap Email to me there and open the email here.':'そのQRコードをこの端末で読みます。または、そこで「自分にメール」を押し、届いたメールをこの端末で開きます。','Or type your ID below.':'または、下にIDを入れます。','Lost your old device?':'前の端末が無いとき','If you saved your ID (screenshot or email), type it above. If not, start as new and ask your family to send the group\'s invite link again. Your lists are still there.':'IDを保存していれば（スクリーンショットやメール）、上に入れます。無ければ、新しく始めて、家族にグループの招待リンクをもう一度送ってもらいます。リストはそのまま残っています。','Start as new':'新しく始める','Back':'戻る','I already have an ID':'IDを持っている方','You already have a group with this name':'同じ名前のグループがもうあります',"Join your family's group":'家族のグループに入る','Paste the invite link you got from your family. Or scan their invite QR code with this device.':'家族から届いた招待リンクを貼ります。または、家族の招待のQRコードをこの端末で読みます。','Invite link':'招待リンク','Join with the link':'リンクで入る','Make your ID':'あなたのIDを作る','Your ID is you. Use it to sign in on your other phones and computers.':'IDは「あなた」です。ほかのスマホやパソコンでも、このIDで入れます。','Display name (e.g. Dad, Mom)':'表示名（例：パパ、ママ）','Make my ID':'IDを作る','Already have an ID?':'IDを持っている方','Your ID or link':'あなたのID、またはリンク','Sign in with my ID':'IDで入る','This is your ID':'これがあなたのIDです','Display name':'表示名','Your ID':'あなたのID','Save it now: take a screenshot, or email it to yourself. On another device, scan this code or enter your ID. Keep it to yourself.':'いま保存しておきましょう。スクリーンショットを撮るか、自分にメールで送ります。別の端末では、このQRコードを読むか、IDを入れます。人には教えないでください。','Copy':'コピー','Next':'次へ','my ID':'わたしのID','My ID:':'わたしのID：','This ID was not found':'このIDは見つかりません','Use all your groups on your phone and computer. Scan this with your other device, or enter your ID there.':'スマホとパソコンで同じグループを使えます。もう1台でこのQRコードを読むか、IDを入れます。','Your ID is your key. Keep it to yourself. To share with family, open My groups and use Invite.':'IDはあなた専用の鍵です。人に教えないでください。家族と共有するときは、グループの「招待」を使います。','This device also has groups that are not in the link you opened:':'この端末には、開いたリンクに入っていないグループもあります：','Remove them from this device? They stay for the other members.':'この端末から外しますか？ ほかのメンバーには残ります。','Remove from this device':'この端末から外す','Keep them too':'残す',
   'You opened an invite to a new group, but this device already has 2 groups.':'新しいグループの招待を開きましたが、この端末にはもうグループが2つあります。','To join it, remove a group you no longer use in My groups (it stays for the other members), then tap Join.':'入るには、使っていないグループを「グループ」から外してから（ほかのメンバーには残ります）、「参加」を押します。','Join the group from the invite link':'招待リンクのグループに参加',
   'Close':'閉じる','Close settings':'設定を閉じる','Voice input':'声で入力','Switch group':'グループを切り替え','Clear bought items':'買った物を消す','Add photo':'写真を入れる','Choose a photo':'写真を選ぶ','Send to':'送り先','Back to my groups':'グループへ戻る','Cancel delete':'削除をやめる','Minus 1':'1つ減らす','Plus 1':'1つ増やす','Stock minus 1':'ストックを1つ減らす','Stock plus 1':'ストックを1つ増やす','Last 1':'残り1','Empty':'なし','Stock box':'ストックの箱'
 };
