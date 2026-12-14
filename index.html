@@ -256,7 +256,8 @@ nav button.tab[data-t=stock].on{color:#2fa7a0}
 nav button.tab[data-t=hist].on{color:#c4775a}
 nav button.tab[data-t=talk].on{color:#ebd296}
 .row .stk{border-color:#2fa7a0;color:#58c4bd}
-.btn.mic{flex:none;width:48px;padding:0;font-size:20px;line-height:1;border-radius:12px}
+.btn.mic{flex:none;width:48px;padding:0;font-size:20px;line-height:1;border-radius:12px;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}.btn.mic.on{color:#fff}
+.ico{width:1.2em;height:1.2em;vertical-align:-.22em;flex:none}.btn.mic .ico{width:24px;height:24px}.ed.tr .ico{width:22px;height:22px;color:#d9786a}.mini .ico,.skdel .ico{width:18px;height:18px;margin-right:4px}.pinm .ico{width:15px;height:15px;color:var(--accent);vertical-align:-.15em}.empty .big .ico{width:56px;height:56px;color:var(--sub)}
 .btn.mic.on{background:#b3261e;border-color:#b3261e;animation:mic-pulse 1.2s ease-in-out infinite}
 @keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.55)}50%{box-shadow:0 0 0 7px rgba(179,38,30,0)}}
 .gtk{margin:0;padding-left:18px;color:var(--sub);font-size:13px;line-height:1.6}
@@ -569,7 +570,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.228'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.229'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -922,8 +923,8 @@ function listsSheet(){
   openSheet(`<div class="sh big"><b>My groups</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
     <div class="sb${lEdit ? ' lmode' : ''}">
       ${fullJoin && !groupFull(fullJoin) ? `<button class="btn" data-act="f_join" style="width:100%;margin-bottom:14px">Join the group from the invite link</button>` : ''}
-      <div class="lcap"><span>${ls.length > 1 && !lEdit ? 'Show' : ''}</span><button class="ledit" data-act="l_edit" aria-pressed="${lEdit}">${lEdit ? 'Done' : 'Edit'}</button></div><div class="sec" style="margin-bottom:16px">${ls.map(l=>{ const la = armed === 'lleave:' + l.t; return `<div class="lrow" data-t="${l.t}"><button class="ckb${sh.includes(l.t)?' on':''}" data-act="l_show" data-t="${l.t}" role="checkbox" aria-checked="${sh.includes(l.t)}" aria-label="Show ${esc(l.name||'group')} on the List screen"></button><button class="lnm" data-act="l_pick" data-t="${l.t}">${esc(l.name||tr('(no name)'))}${dupTag(l.t, l.name)}</button>${la ? `<button class="xbtn sm" data-act="l_unarm" aria-label="Cancel">✕</button><button class="ed arm" data-act="l_leave" data-t="${l.t}" style="flex:none;height:36px;padding:0 14px;margin:0 8px 0 6px;border-radius:999px;background:#b71c1c;color:#fff;font-size:13px;font-weight:700">Leave</button>` : `<button class="linv${l.t===invTo?' on':''}" data-act="l_invite" data-t="${l.t}" aria-expanded="${l.t===invTo}" aria-label="Invite to ${esc(l.name||'group')}: name, members, link and QR code">Invite<i></i></button><button class="ltr" data-act="l_leave" data-t="${l.t}" aria-label="Leave ${esc(l.name||'group')}">🗑</button>${ls.length > 1 ? `<span class="drag" aria-label="Drag to reorder" role="button">≡</span>` : ''}`}</div>${l.t === invTo ? `<div class="linvp" id="inv_card">${invCardHtml()}</div>` : ''}`; }).join('')}<button class="laddrow" data-act="l_add"><span class="pl">＋</span>New group</button></div>
-      <p style="margin:-8px 4px 14px;color:var(--sub);font-size:13px">${lEdit ? `Tap a name to rename it and see its members. ${ls.length > 1 ? 'Drag ≡ to reorder. ' : ''}🗑 removes a group from your devices only. It stays for the other members.` : `${ls.length > 1 ? 'Tap the circles to choose which groups to show. ' : ''}Edit is for renaming, reordering and removing.`}</p>
+      <div class="lcap"><span>${ls.length > 1 && !lEdit ? 'Show' : ''}</span><button class="ledit" data-act="l_edit" aria-pressed="${lEdit}">${lEdit ? 'Done' : 'Edit'}</button></div><div class="sec" style="margin-bottom:16px">${ls.map(l=>{ const la = armed === 'lleave:' + l.t; return `<div class="lrow" data-t="${l.t}"><button class="ckb${sh.includes(l.t)?' on':''}" data-act="l_show" data-t="${l.t}" role="checkbox" aria-checked="${sh.includes(l.t)}" aria-label="Show ${esc(l.name||'group')} on the List screen"></button><button class="lnm" data-act="l_pick" data-t="${l.t}">${esc(l.name||tr('(no name)'))}${dupTag(l.t, l.name)}</button>${la ? `<button class="xbtn sm" data-act="l_unarm" aria-label="Cancel">✕</button><button class="ed arm" data-act="l_leave" data-t="${l.t}" style="flex:none;height:36px;padding:0 14px;margin:0 8px 0 6px;border-radius:999px;background:#b71c1c;color:#fff;font-size:13px;font-weight:700">Leave</button>` : `<button class="linv${l.t===invTo?' on':''}" data-act="l_invite" data-t="${l.t}" aria-expanded="${l.t===invTo}" aria-label="Invite to ${esc(l.name||'group')}: name, members, link and QR code">Invite<i></i></button><button class="ltr" data-act="l_leave" data-t="${l.t}" aria-label="Leave ${esc(l.name||'group')}">${IC.trash}</button>${ls.length > 1 ? `<span class="drag" aria-label="Drag to reorder" role="button">≡</span>` : ''}`}</div>${l.t === invTo ? `<div class="linvp" id="inv_card">${invCardHtml()}</div>` : ''}`; }).join('')}<button class="laddrow" data-act="l_add"><span class="pl">＋</span>New group</button></div>
+      <p style="margin:-8px 4px 14px;color:var(--sub);font-size:13px">${lEdit ? `Tap a name to rename it and see its members. ${ls.length > 1 ? 'Drag ≡ to reorder. ' : ''}The trash button removes a group from your devices only. It stays for the other members.` : `${ls.length > 1 ? 'Tap the circles to choose which groups to show. ' : ''}Edit is for renaming, reordering and removing.`}</p>
     </div>`);
   $('sheet').classList.add('tall');
 }
@@ -1881,12 +1882,12 @@ function rowHtml(i){
   const darm = armed === 'del:' + i.id, pend = obWait(rowList || token, i.id);
   return `<div class="row${i.done?' done':''}${pend?' pend':''}" data-act="toggle" data-id="${i.id}"${rowList?` data-l="${rowList}"`:''}>
     ${(p => `<button class="emo${p === NOEMO ? ' addpic' : ''}" data-act="pic_add" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${p === NOEMO ? 'add a picture' : 'change the picture'}">${p}</button>`)(picHtml(i.name, emoOf(i)))}
-    <span class="body" role="button" tabindex="0" aria-pressed="${i.done?'true':'false'}">${pend ? '<span class="vh">Not sent yet. </span>' : ''}<span class="nm">${i.pinned && !i.done ? '<span class="pinm" aria-label="Pinned">📌</span>' : ''}${!i.done && i.priority===1?'<span class="pri" title="High priority">!</span>':''}${esc(i.name)}${i.qty?`<span class="qty">${esc(i.qty)}</span>`:''}</span>${memo}
+    <span class="body" role="button" tabindex="0" aria-pressed="${i.done?'true':'false'}">${pend ? '<span class="vh">Not sent yet. </span>' : ''}<span class="nm">${i.pinned && !i.done ? '<span class="pinm" aria-label="Pinned">' + IC.pin + '</span>' : ''}${!i.done && i.priority===1?'<span class="pri" title="High priority">!</span>':''}${esc(i.name)}${i.qty?`<span class="qty">${esc(i.qty)}</span>`:''}</span>${memo}
     ${meta.length?`<span class="meta"><br>${meta.join(' ・ ')}</span>`:''}</span>
     ${stk && !darm ? `<button class="stk" data-act="stk_open" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${stk.qty} in Stock. Change">${BOX_SVG}${stk.qty}</button>` : ''}
     ${darm
       ? `<button class="xbtn sm" data-act="unarm" aria-label="Cancel delete">✕</button><button class="ed arm" data-act="del" data-id="${i.id}" aria-label="${esc(i.name)}: delete">Delete</button>`
-      : `${i.done && !stock.some(x=>x.name===i.name) ? `<button class="ed mm" data-act="to_stock" data-id="${i.id}" aria-label="${esc(i.name)}: add to Stock">+Stock</button>` : `<button class="ed mo" data-act="edit" data-id="${i.id}" aria-label="${esc(i.name)}: memo and edit">ME<br>MO</button>`}<button class="ed tr" data-act="del" data-id="${i.id}" aria-label="${esc(i.name)}: delete">🗑</button>`}</div>`;
+      : `${i.done && !stock.some(x=>x.name===i.name) ? `<button class="ed mm" data-act="to_stock" data-id="${i.id}" aria-label="${esc(i.name)}: add to Stock">+Stock</button>` : `<button class="ed mo" data-act="edit" data-id="${i.id}" aria-label="${esc(i.name)}: memo and edit">ME<br>MO</button>`}<button class="ed tr" data-act="del" data-id="${i.id}" aria-label="${esc(i.name)}: delete">${IC.trash}</button>`}</div>`;
 }
 function secHtml(key, title, arr, extra){
   const c = collapsed.has(key);
@@ -1895,6 +1896,8 @@ function secHtml(key, title, arr, extra){
 // List の下の空いたところに、小さな跳ねるカート。タップ2回で隠せる。Settings でまた出せる
 let mascotBusy = false;
 const mascotOn = () => store.get('kl_mascot') !== '0';
+// .229：線だけのアイコン（絵文字をやめて、文字と同じ色の線で描く）
+const IC = {"mic": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11.5\" rx=\"3\"/><path d=\"M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3\"/></svg>", "trash": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l.9 13h9.2l.9-13M10 10.5v5.5M14 10.5v5.5\"/></svg>", "cam": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8.5h3.2l1.6-2.5h6.4l1.6 2.5H20v10H4z\"/><circle cx=\"12\" cy=\"13.3\" r=\"3.3\"/></svg>", "pin": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3.5h6M10 3.5v5.5L7 12.5h10L14 9V3.5M12 12.5V20\"/></svg>", "chat": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 5.5h15v10h-8l-4.5 3.5v-3.5H4.5z\"/></svg>"};
 // 文字の大きさ（この端末だけの設定）
 const FS_MIN = 0.85, FS_MAX = 1.7, FS_OLD = {s:.9, m:1, l:1.2, x:1.4};   // 前は4段階だった。その設定は数字に読み替える
 const fsNow = () => { const v = store.get('kl_fs'); const n = FS_OLD[v] || parseFloat(v); return n >= FS_MIN && n <= FS_MAX ? n : 1; };
@@ -2091,7 +2094,7 @@ function histHtml(){
 function chatHtml(){
   if (chatTo === 'me') return memoHtml();
   const groups = evGroups('message');
-  if (!groups.length) return `<div class="empty"><div class="big">💬</div><p>Write a message to members, or a private memo, below.</p></div>`;
+  if (!groups.length) return `<div class="empty"><div class="big">${IC.chat}</div><p>Write a message to members, or a private memo, below.</p></div>`;
   let h = '', day = '';
   for (const g of groups) {
     const d = fmtDay(g.first);
@@ -2104,7 +2107,7 @@ function chatHtml(){
 // 入力欄は作り直さない（作り直すと、日本語入力の変換中の文字が切れて濁点が打てなくなる）。下の #st_body だけ書き換える
 let stEdit = false;   // Stock の Edit（並び替え・外す）を開いているか
 function stockHtml(){
-  return `${stEdit ? `<p class="shint"><span class="shtx">Drag ≡ to reorder. 🗑 removes an item.</span></p>` : ''}<div class="line f stl${stEdit ? ' ed' : ''}"><input type="search" id="st_name" placeholder="Search Stock" maxlength="80" enterkeyhint="search" autocomplete="off"></div><div id="st_body" class="${stEdit ? 'smode' : ''}">${stockBody()}</div>${boxHtml()}`;
+  return `${stEdit ? `<p class="shint"><span class="shtx">Drag ≡ to reorder. The trash button removes an item.</span></p>` : ''}<div class="line f stl${stEdit ? ' ed' : ''}"><input type="search" id="st_name" placeholder="Search Stock" maxlength="80" enterkeyhint="search" autocomplete="off"></div><div id="st_body" class="${stEdit ? 'smode' : ''}">${stockBody()}</div>${boxHtml()}`;
 }
 // 足すのは、グループごとの「＋ Add」から（押すと入力の画面が開く）。上の欄は探すだけ
 const saddHtml = t => `<button class="sadd" data-act="st_addrow" data-t="${t}"><span class="pl">＋</span>Add</button>`;
@@ -2126,7 +2129,7 @@ function photoSheet(n){
   editName = n; editId = null;
   openSheet(`<div class="sh"><b>Photo · ${esc(n)}</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
     <div class="sb" id="ph_sheet"><div class="phf"><button class="phb" id="e_phb" data-act="ph_pick" aria-label="Choose a photo"></button>
-      <div class="phbtns"><button class="mini" data-act="ph_cam">📷 Take photo</button><button class="mini" data-act="ph_pick">Choose</button><button class="mini" data-act="e_search">Search web</button><button class="mini hide" id="e_phdel" data-act="e_photo_del">Remove</button></div></div>
+      <div class="phbtns"><button class="mini" data-act="ph_cam">${IC.cam}Take photo</button><button class="mini" data-act="ph_pick">Choose</button><button class="mini" data-act="e_search">Search web</button><button class="mini hide" id="e_phdel" data-act="e_photo_del">Remove</button></div></div>
       ${WEB_STEPS}</div>`);
   $('sheet').classList.add('top'); $('back').classList.add('top');
   drawEditPhoto();
@@ -2159,11 +2162,11 @@ function drawStk(){
     <div class="skq"><button data-act="sk_dec" aria-label="Minus 1"${x.qty===0?' disabled':''}>−</button><b class="${x.qty===0?'q0':x.qty===1?'q1':''}" id="sk_q">${x.qty}</b><button data-act="sk_inc" aria-label="Plus 1">＋</button></div>
     <div class="skbuy"><span>Buy</span>${buyUrl(x.name) ? `<button data-act="sk_shop" data-s="link">🔗 My link</button>` : ''}<button data-act="sk_shop" data-s="amazon">Amazon</button>${EN_CAT ? '' : '<button data-act="sk_shop" data-s="rakuten">Rakuten</button>'}</div>
     <p class="skhint" id="sk_hint">${buyWent === x.name ? 'Bought it? Tap ＋ to count it.' : ''}</p>
-    <button class="skdel" data-act="sk_del">🗑 Remove from Stock</button>`;
+    <button class="skdel" data-act="sk_del">${IC.trash}Remove from Stock</button>`;
 }
 function stockAddSheet(){
   openSheet(`<div class="sh"><b>Add to Stock${shown().length > 1 ? ' · ' + esc(listName(token)) : ''}</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
-    <div class="sb"><div class="line f"><input type="text" id="sa_name" placeholder="Item name (e.g. Shampoo)" maxlength="80" enterkeyhint="done" autocomplete="off">${SR ? '<button class="btn ghost mic" id="a_mic" data-act="a_mic" aria-label="Voice input" aria-pressed="false">🎤</button>' : ''}<button class="btn" data-act="sa_add">Add</button></div>
+    <div class="sb"><div class="line f"><input type="text" id="sa_name" placeholder="Item name (e.g. Shampoo)" maxlength="80" enterkeyhint="done" autocomplete="off">${SR ? '<button class="btn ghost mic" id="a_mic" data-act="a_mic" aria-label="Voice input" aria-pressed="false">' + IC.mic + '</button>' : ''}<button class="btn" data-act="sa_add">Add</button></div>
     <div id="sa_body"></div></div>`);
   $('sheet').classList.add('top'); $('back').classList.add('top'); $('sheet').dataset.tab = 'stock';
   drawStockAdd(); $('sa_name').focus();
@@ -2217,7 +2220,7 @@ function stockRows(q, multi){
       <span class="body"><span class="nm">${esc(x.name)}</span></span>
       ${darm ? `<button class="xbtn sm" data-act="unarm" aria-label="Cancel delete">✕</button><button class="ed arm" data-act="st_del" data-id="${x.id}">Delete</button>`
         : `<button class="stp" data-act="st_dec" data-id="${x.id}" aria-label="${esc(x.name)}: minus 1"${x.qty===0?' disabled':''}>−</button><span class="sq${x.qty===0?' q0':x.qty===1?' q1':''}" aria-label="${x.qty===0?'Empty':x.qty===1?'Last 1':'Stock '+x.qty}">${x.qty}</span><button class="stp" data-act="st_inc" data-id="${x.id}" aria-label="${esc(x.name)}: plus 1">＋</button>
-           <button class="ed mm${on?' onl':''}" data-act="st_buy" data-id="${x.id}" aria-label="${on ? esc(x.name)+' is on the list. Tap to take it off' : esc(x.name)+': add to list'}"><span>${on?'✓':'＋'}</span>${MLI}</button><button class="ed tr" data-act="st_del" data-id="${x.id}" aria-label="${esc(x.name)}: remove from Stock">🗑</button><span class="drag sdrag" aria-label="Drag to reorder" role="button">≡</span>`}</div>`;
+           <button class="ed mm${on?' onl':''}" data-act="st_buy" data-id="${x.id}" aria-label="${on ? esc(x.name)+' is on the list. Tap to take it off' : esc(x.name)+': add to list'}"><span>${on?'✓':'＋'}</span>${MLI}</button><button class="ed tr" data-act="st_del" data-id="${x.id}" aria-label="${esc(x.name)}: remove from Stock">${IC.trash}</button><span class="drag sdrag" aria-label="Drag to reorder" role="button">≡</span>`}</div>`;
   }).join('') + `</div>`;
   return h;
 }
@@ -2310,7 +2313,7 @@ document.addEventListener('touchmove', ev => {
 }, {passive: false});
 function addSheet(){
   openSheet(`<div class="sh"><b>Add item</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
-    <div class="sb"><div class="chips hide" id="a_to"></div><div class="line f"><input type="text" id="a_name" placeholder="Item name" maxlength="80" enterkeyhint="done" autocomplete="off">${SR ? '<button class="btn ghost mic" id="a_mic" data-act="a_mic" aria-label="Voice input" aria-pressed="false">🎤</button>' : ''}<button class="btn" data-act="a_add">Add</button></div>
+    <div class="sb"><div class="chips hide" id="a_to"></div><div class="line f"><input type="text" id="a_name" placeholder="Item name" maxlength="80" enterkeyhint="done" autocomplete="off">${SR ? '<button class="btn ghost mic" id="a_mic" data-act="a_mic" aria-label="Voice input" aria-pressed="false">' + IC.mic + '</button>' : ''}<button class="btn" data-act="a_add">Add</button></div>
     <div class="chips" id="a_chips"></div><div class="grid" id="a_grid"></div></div>`);
   $('sheet').classList.add('top'); $('back').classList.add('top');
   drawAddTo(); drawAdd();
@@ -2455,7 +2458,7 @@ function editSheet(id){
       <div class="f"><label for="e_name">Name</label><input type="text" id="e_name" maxlength="80" value="${esc(i.name)}" enterkeyhint="done" autocomplete="off"></div>
       <div class="f"><label for="e_note">Memo</label><input type="text" id="e_note" maxlength="700" value="${esc(memo)}" placeholder="e.g. 500g, 2 packs, a link" enterkeyhint="done" autocomplete="off"></div>
       <div class="f ebox phf"><button class="phb" id="e_phb" data-act="e_photo" aria-label="Add photo"></button>
-        <div><label style="margin-bottom:6px">Photo</label><button class="mini" data-act="ph_cam" style="margin-left:0">📷 Take</button> <button class="mini" data-act="e_photo" style="margin-left:6px">Choose</button> <button class="mini" data-act="e_search" style="margin-left:6px">Search web</button> <button class="mini hide" id="e_phdel" data-act="e_photo_del" style="margin-left:6px">Remove</button>
+        <div><label style="margin-bottom:6px">Photo</label><button class="mini" data-act="ph_cam" style="margin-left:0">${IC.cam}Take</button> <button class="mini" data-act="e_photo" style="margin-left:6px">Choose</button> <button class="mini" data-act="e_search" style="margin-left:6px">Search web</button> <button class="mini hide" id="e_phdel" data-act="e_photo_del" style="margin-left:6px">Remove</button>
           ${WEB_STEPS}</div>
         <input type="file" id="e_file" accept="image/*" hidden></div>
       <div class="f ebox"><label>Stock</label><div class="eskq"><span class="eski">${BOX_SVG}</span>${(q => `<button data-act="e_sk_dec" id="e_skm" aria-label="Stock minus 1"${q<=0?' disabled':''}>−</button><b id="e_stk">${q}</b>`)(((state.stock||[]).find(v => v.name === i.name)||{qty:0}).qty)}<button data-act="e_sk_inc" aria-label="Stock plus 1">＋</button><span>at home</span></div></div>
@@ -2982,7 +2985,7 @@ const JA = {
   'Category':'分類','Priority':'優先','High':'高','Mid':'中','Low':'低','Add':'追加','Add item':'品物を追加','Bought':'購入','Clear':'消す','Tap again to clear':'もう一度で消す',
   'Nothing to buy.':'買う物はありません。','Tap + to add.':'＋ で追加できます。','Your list is empty.':'買う物はまだありません。','Jot things down as they come to mind.':'思いついた時に、すぐメモ。','What you add shows up for everyone in the group.':'追加すると、グループのみんなにすぐ届きます。','Keep track of what you have left at home.':'シャンプーなど、家にある物の残りをメモ。','Use one up, take one off. Buy one, it goes up by one.':'使い切ったら減らす。買うと増えます。','Save':'保存','Send':'送信','Create':'作る','Reset':'戻す','Remove':'外す','Choose':'選ぶ','Delete':'削除','Cancel':'やめる','Done':'完了','Start':'始める','Join':'参加','Leave':'抜ける','Share':'共有','Show':'表示','Enter':'決定',
   'Memo':'メモ','Photo':'写真','Name':'名前','Qty':'数','Buy':'買う','Buy ›':'買う ›','+ List':'＋ リスト','✓ List':'✓ リスト','+Stock':'＋ストック','🔗 My link':'🔗 自分のリンク','at home':'家にある数',
-  '📷 Take':'📷 撮る','📷 Take photo':'📷 写真を撮る','Search web':'ネットで探す','🗑 Remove from Stock':'🗑 ストックから外す','Add to Stock':'ストックに追加','Add to':'追加先',
+  '📷 Take':'📷 撮る','📷 Take photo':'📷 写真を撮る','Take':'撮る','Take photo':'写真を撮る','Search web':'ネットで探す','🗑 Remove from Stock':'🗑 ストックから外す','Remove from Stock':'ストックから外す','Add to Stock':'ストックに追加','Add to':'追加先',
   'Search web, then:':'ネットで探したら：','Tap a picture to make it big':'画像をタップして大きくする','Long-press the big picture → "Save to Photos" (it goes into your iPhone\'s Photos)':'大きい画像を長押し →「写真に保存」（iPhone の写真に入ります）','Don\'t use Google\'s "Save" button or "Download". If the screen turns white, tap ✕ at the top left.':'※ Google の「保存」ボタンや「ダウンロード」ではありません。白い画面になったら左上の ✕ で戻れます。','Tap ✕ at the top left to come back':'左上の ✕ で、ここに戻る','Tap "Choose" and pick the saved picture':'「選ぶ」を押して、保存した画像を選ぶ',
   'Bought it? Tap ＋ to count it.':'買いましたか？ ＋ で数に入れます。',
   'Type a name. Matching items appear here.':'名前を打つと、合う品物がここに出ます。','No match. Tap Add to add it as typed.':'一覧にありません。「追加」で打ったまま入ります。','No match.':'見つかりません。','Not in Stock.':'ストックにありません。',
@@ -2994,7 +2997,7 @@ const JA = {
   'My groups':'グループ','Groups':'グループ','New group':'新しいグループ','Open my groups':'グループを開く','Open my group':'自分のグループを開く','Invite':'招待','Members':'メンバー','Copy link':'リンクをコピー','Copy my link':'自分のリンクをコピー','Email':'メール','Email to me':'自分にメール','Open link':'リンクを開く',
   'Rename, invite, see members, reorder, add or remove groups.':'名前の変更・招待・メンバー・並び替え・追加や削除。',
   'Changes the name for every member.':'全員の画面で名前が変わります。','Names that added or bought something in this group.':'このグループで追加や購入をした人の名前です。',
-  'Invite opens the name, members, link and QR code of that group. 🗑 removes a group from your devices only. It stays for the other members.':'「招待」で、そのグループの名前・メンバー・リンク・QRコードが開きます。🗑 は自分の端末から外すだけで、ほかのメンバーには残ります。',
+  'Invite opens the name, members, link and QR code of that group. The trash button removes a group from your devices only. It stays for the other members.':'「招待」で、そのグループの名前・メンバー・リンク・QRコードが開きます。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。',
   'A group is one shared shopping memo. Make one for family, one for work, one just for you.':'グループは、みんなで使う買い物メモ1つぶんです。家族用、仕事用、自分用と作れます。',
   'You can show several groups together on one screen, and switch any time.':'いくつかのグループを1つの画面に並べて、いつでも切り替えられます。',
   'Only people with the invite link can see a group. Share the link with no one to keep it private.':'招待リンクを持つ人だけが見られます。誰にも渡さなければ自分だけです。',
@@ -3019,14 +3022,14 @@ const JA = {
   'Cart hidden':'カートを隠しました','Cart is back on the List':'カートを出しました','Open Settings to copy the link':'設定からリンクをコピーできます','Already deleted':'もう消えています','Deleted':'削除しました','Memo saved':'メモを保存しました','Photo added':'写真を入れました','Photo removed':'写真を外しました','Removed from Stock':'ストックから外しました',
   'List not found':'リストが見つかりません','Offline. Check your connection':'オフラインです。接続を確認してください','Something went wrong':'うまくいきませんでした','Too long or empty':'長すぎるか、空です','Too busy right now. Try again later':'今は混み合っています。あとでもう一度どうぞ','Please try again in a few minutes':'数分してから、もう一度どうぞ','You can send twice a day. Thank you':'送れるのは1日2回までです。ありがとうございます','Too many messages. Please wait a few minutes':'メッセージが多すぎます。数分待ってください','Message limit for today reached':'今日のメッセージの上限です','Too many changes in a short time. If this goes on, the group will be paused':'短い時間に書き込みが多すぎます。続くと、このグループは止まります','This group is paused. Please contact us':'このグループは止められています。連絡してください','This list is full. Clear some items first':'いっぱいです。先にいくつか消してください','Could not load. Check your connection and reopen.':'読み込めませんでした。接続を確認して開き直してください。','Tap again to delete':'もう一度で削除','To hide this cart, go to Settings.':'カートを隠すには設定へ。',
   'Send the link, or let family scan the code. Anyone with the link can join.':'リンクを送るか、QRコードを読んでもらいます。リンクを知っている人は誰でも入れます。',
-  'Tap a name to open that group. Tap the circles to show several groups together. Drag ≡ to reorder. Invite opens the name, members, link and QR code of that group. 🗑 removes a group from your devices only. It stays for the other members.':'名前を押すとそのグループが開きます。丸を押すと、いくつかのグループを並べて表示します。≡ をドラッグで並び替え。「招待」で、そのグループの名前・メンバー・リンク・QRコードが開きます。🗑 は自分の端末から外すだけで、ほかのメンバーには残ります。',
+  'Tap a name to open that group. Tap the circles to show several groups together. Drag ≡ to reorder. Invite opens the name, members, link and QR code of that group. The trash button removes a group from your devices only. It stays for the other members.':'名前を押すとそのグループが開きます。丸を押すと、いくつかのグループを並べて表示します。≡ をドラッグで並び替え。「招待」で、そのグループの名前・メンバー・リンク・QRコードが開きます。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。',
   'Reset invite link':'招待リンクを作り直す','Tap again. The old link will stop working':'もう一度押すと、古いリンクは使えなくなります','If the link got out, make a new one. People who joined with the old link need the new link.':'リンクが外に出たら作り直せます。古いリンクで入った人には、新しいリンクが必要です。','New invite link is ready':'新しい招待リンクができました','Invite link was reset':'招待リンクが作り直されました','List not found.':'リストが見つかりません。',
   'Once a day, opening the app is counted (totals only: phone or computer, app or browser, language). Nothing that identifies you or your device is sent.':'1日1回、アプリを開いたことを数えます（合計だけ：スマホかパソコンか、アプリかブラウザか、ことば）。あなたや端末を見分ける情報は送りません。',
   'Feedback':'要望・感想','Missing an item or a picture? Something hard to use? Tell us.':'足りない品物や絵、使いにくい所があれば教えてください。','Write here':'ここに書く','Up to 500 letters, twice a day. Only the text is sent. No name, no group. We can\'t reply, so please don\'t write personal details.':'500文字まで、1日2回まで。送るのは文だけです。名前やグループは送りません。返事はできないので、個人の情報は書かないでください。','Write something first':'先に何か書いてください','Thank you. Sent':'ありがとうございます。送りました',
   'Feedback you send is stored as text only.':'送った要望は、文だけを保存します。',
-  'Edit':'編集','Tap a name to rename it and see its members. Drag ≡ to reorder. 🗑 removes a group from your devices only. It stays for the other members.':'名前を押すと、名前の変更とメンバーが開きます。≡ をドラッグで並び替え。🗑 は自分の端末から外すだけで、ほかのメンバーには残ります。','Tap a name to rename it and see its members. 🗑 removes a group from your devices only. It stays for the other members.':'名前を押すと、名前の変更とメンバーが開きます。🗑 は自分の端末から外すだけで、ほかのメンバーには残ります。','Tap a name to open that group. Tap the circles to show several groups together. Invite shows the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前を押すとそのグループが開きます。丸を押すと、いくつかのグループを並べて表示します。「招待」で、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Invite shows the link and QR code of that group. Edit is for renaming, reordering and removing.':'「招待」で、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。',
+  'Edit':'編集','Tap a name to rename it and see its members. Drag ≡ to reorder. The trash button removes a group from your devices only. It stays for the other members.':'名前を押すと、名前の変更とメンバーが開きます。≡ をドラッグで並び替え。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。','Tap a name to rename it and see its members. The trash button removes a group from your devices only. It stays for the other members.':'名前を押すと、名前の変更とメンバーが開きます。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。','Tap a name to open that group. Tap the circles to show several groups together. Invite shows the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前を押すとそのグループが開きます。丸を押すと、いくつかのグループを並べて表示します。「招待」で、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Invite shows the link and QR code of that group. Edit is for renaming, reordering and removing.':'「招待」で、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。',
   'Share with family':'家族と共有する','Open the shared version':'共有する版を開く','This is the simple version for one person. The shared version adds groups, invites and chat. Your list and stock stay as they are.':'これは一人用のシンプル版です。共有する版では、グループ・招待・チャットが使えます。リストとストックはそのまま引き継がれます。','Getting your list ready…':'リストを用意しています…','Try again':'もう一度','This link did not work.':'このリンクは使えませんでした。','(no name)':'（名前なし）','Save the new name first':'先に新しい名前を保存してください','Memo is up to 200 characters':'メモは200文字までです',
-  'Tap the circles to choose which groups to show. Edit is for renaming, reordering and removing.':'丸で、表示するグループを選びます。名前の変更・並び替え・外すは「編集」から。','Edit is for renaming, reordering and removing.':'名前の変更・並び替え・外すは「編集」から。','Tap a name or Invite to show the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前か「招待」を押すと、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Drag ≡ to reorder. 🗑 removes an item.':'≡ をドラッグで並び替え。🗑 で外します。',
+  'Tap the circles to choose which groups to show. Edit is for renaming, reordering and removing.':'丸で、表示するグループを選びます。名前の変更・並び替え・外すは「編集」から。','Edit is for renaming, reordering and removing.':'名前の変更・並び替え・外すは「編集」から。','Tap a name or Invite to show the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前か「招待」を押すと、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Drag ≡ to reorder. The trash button removes an item.':'≡ をドラッグで並び替え。ゴミ箱で外します。',
   'join my shopping group':'買い物グループへの招待','Open this link to join our shopping group:':'このリンクを開くと、買い物グループに入れます：','my devices link':'自分の端末のリンク','Open this on my other device:':'もう1台の端末で開く：','a simple shopping memo':'シンプルな買い物メモ','Try this simple shopping memo app. Free, no sign-up:':'シンプルな買い物メモのアプリです。無料・登録なし：','Try this simple shopping memo app. Free, no sign-up.':'シンプルな買い物メモのアプリです。無料・登録なし。','Shopping list invite':'買い物リストへの招待',
   'Offline. Saved on this device. It will be sent when you are back online':'オフラインです。この端末に控えました。つながったら送ります','Not sent yet.':'まだ送れていません。',
   'Groups on this device':'この端末のグループ','(tap for details)':'（押すと詳しく）','Features and limits':'機能と上限','See features and limits':'機能と上限を見る','What the app can do, how much you can use for free, and plans.':'できること、無料で使える量、プランのご案内。',
