@@ -553,7 +553,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.217'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.218'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -620,6 +620,23 @@ const CATALOG_MORE = {
 };
 CATALOG_MORE.meat.push(['🥩','すき焼き用の肉','すきやきようのにく'],['🥩','ローストビーフ'],['🥩','ひき肉','ひきにく'],['🥩','牛もも','ぎゅうもも'],['🥩','牛バラ','ぎゅうばら'],['🥩','牛カルビ','ぎゅうかるび'],['🥩','牛ロース','ぎゅうろーす'],['🥩','豚肩ロース','ぶたかたろーす'],['🍗','手羽中','てばなか'],['🥩','ステーキ肉','すてーきにく']);
 for (const k in CATALOG_MORE) for (const [e,n,y] of CATALOG_MORE[k]) { CATALOG[k].push([e,n]); if (y) YOMI[n] = y; }
+// .218：買うものかごの調べ（114章）から、うちに無かった一般の品物を足す。[絵, 名前, 読み]。商品名は入れない
+const CATALOG_218 = {
+  veg:[['🍇','巨峰','きょほう'],['🌿','みつば'],['🌼','菜の花','なのはな'],['🌱','スプラウト'],['🥦','カリフラワー'],['🫑','ししとう'],['🍄','松茸','まつたけ'],['🧅','新玉ねぎ','しんたまねぎ'],['🍋','かぼす'],['🧄','らっきょう'],['🥔','山芋','やまいも']],
+  meat:[['🍣','ネギトロ'],['🍣','サーモン'],['🐟','鯛','たい'],['🐟','カレイ'],['🐟','ヒラメ'],['🐟','さわら'],['🐟','銀だら','ぎんだら'],['🐟','にしん'],['🐟','あじの開き','あじのひらき'],['🦑','するめ'],['🐚','はまぐり'],['🍣','うに'],['🍣','数の子','かずのこ'],
+        ['🥩','牛切り落とし','ぎゅうきりおとし'],['🥩','豚ブロック','ぶたぶろっく'],['🥩','牛ブロック','ぎゅうぶろっく'],['🥩','ホルモン'],['🍖','サラミ'],['🥓','厚切りベーコン','あつぎりべーこん'],['🥓','パンチェッタ'],['🐟','スモークサーモン']],
+  deli:[['🥟','水餃子','すいぎょうざ'],['🥟','ワンタン'],['🍣','巻き寿司','まきずし'],['🍤','揚げ物','あげもの'],['🫘','煮豆','にまめ'],['🍥','なると'],['🦐','シーフードミックス'],['🍟','冷凍ポテト','れいとうぽてと'],['🍱','冷凍のお弁当おかず','れいとうのおべんとうおかず']],
+  dairy:[['🧈','無塩バター','むえんばたー'],['🧀','ブルーチーズ']],
+  staple:[['🍚','雑穀米','ざっこくまい'],['🥪','調理パン','ちょうりぱん']],
+  season:[['🫙','とんかつソース'],['🍛','ハヤシライスの素','はやしらいすのもと'],['🍛','ハッシュドビーフの素','はっしゅどびーふのもと'],['🌶️','黒こしょう','くろこしょう'],['🫙','ワインビネガー'],['🍯','オリゴ糖','おりごとう']],
+  can:[['🥜','おつまみ'],['🍄','なめ茸','なめたけ'],['🐟','いりこ'],['🍄','きくらげ'],['🫘','キドニービーンズ'],['🥫','マッシュルーム缶','まっしゅるーむかん'],['🫒','ケーパー'],['🌰','松の実','まつのみ'],['🍚','丼の具','どんぶりのぐ']],
+  drink:[['☕','コーヒーフレッシュ'],['🍵','茶葉','ちゃば']],
+  daily:[['📦','保存容器','ほぞんようき'],['🔥','カセットボンベ'],['🪥','歯間ブラシ','しかんぶらし'],['💐','花','はな'],['💊','痛み止め','いたみどめ'],['💊','サプリ'],['💊','整腸剤','せいちょうざい'],['💊','便秘薬','べんぴやく'],['💄','化粧品','けしょうひん'],['💇','ヘアカラー'],['🧴','保湿クリーム','ほしつくりーむ']]
+};
+for (const k in CATALOG_218) for (const [e,n,y] of CATALOG_218[k]) if (!CATALOG[k].some(x => x[1] === n)) { CATALOG[k].push([e,n]); if (y) YOMI[n] = y; }
+// .218：種類の見直し（練り物は豆腐などの売り場、赤ちゃんの物は日用品、ゼリー飲料は飲み物）
+for (const [n, to] of Object.entries({'かまぼこ':'deli','ちくわ':'deli','はんぺん':'deli','さつま揚げ':'deli','カニカマ':'deli','粉ミルク':'daily','ベビーフード':'daily','ゼリー飲料':'drink'}))
+  for (const k in CATALOG) { const i = CATALOG[k].findIndex(x => x[1] === n); if (i >= 0 && k !== to) CATALOG[to].push(CATALOG[k].splice(i, 1)[0]); }
 const CATALOG_EN = {   // .210：英語の品物の一覧。[絵, 米国の名前, 写真を借りる日本の名前（同じ物のときだけ）, 英国の名前（違うときだけ）]
   veg:[
     ['🍎','Apples','りんご'],['🍌','Bananas','バナナ'],['🍊','Oranges'],['🍊','Clementines','みかん'],['🍋','Lemons','レモン'],['🍋','Limes'],
@@ -692,6 +709,18 @@ const CATALOG_EN = {   // .210：英語の品物の一覧。[絵, 米国の名�
   ],
   other:[]
 };
+// .218：海外で要りそうな物を英語の一覧に足す（米国の名前、写真を借りる日本の名前、英国の名前）
+for (const [k, a] of Object.entries({
+  veg:[['🍑','Peaches','桃'],['🍐','Pears','梨'],['🍉','Watermelon','すいか'],['🥭','Mangoes','マンゴー'],['🍍','Pineapple','パイナップル'],['🍒','Cherries','さくらんぼ'],['🫐','Raspberries'],['🥬','Kale'],['🥬','Brussels sprouts'],['🧅','Leeks'],['🌶️','Jalapeños'],['🎃','Butternut squash'],['🌿','Basil','バジル'],['🌱','Radishes'],['🥕','Beets','','Beetroot'],['🌿','Fresh herbs']],
+  meat:[['🦃','Turkey'],['🦃','Ground turkey','','Turkey mince'],['🥩','Pork tenderloin','豚ヒレ'],['🥩','Roast beef','ローストビーフ'],['🍕','Pepperoni'],['🍖','Salami','サラミ'],['🍖','Prosciutto','生ハム'],['🐟','Tuna steaks'],['🐟','Smoked salmon','スモークサーモン'],['🐟','Tilapia'],['🥩','Meatballs']],
+  deli:[['🌯','Burritos'],['🥟','Frozen dumplings','冷凍餃子'],['🧇','Frozen waffles'],['🥧','Pie'],['🍰','Cake','ケーキ'],['🍩','Donuts','ドーナツ','Doughnuts'],['🍱','Ready meals'],['🥗','Coleslaw'],['🥖','Garlic bread']],
+  dairy:[['🥛','Half-and-half','','Single cream'],['🥛','Coffee creamer','コーヒーフレッシュ'],['🥣','Greek yogurt'],['🧀','Cottage cheese'],['🧀','Feta'],['🧀','Brie','カマンベール'],['🥛','Sour cream'],['🥛','Lactose-free milk']],
+  staple:[['🥯','English muffins'],['🫓','Pita bread'],['🫓','Naan','ナン'],['🍞','Dinner rolls','ロールパン','Bread rolls'],['🍚','Brown rice','玄米'],['🌾','Quinoa'],['🌾','Couscous'],['🥞','Pancake mix','ホットケーキミックス'],['🧁','Muffins']],
+  season:[['🍁','Maple syrup','メープルシロップ'],['🧂','Baking soda','重曹','Bicarbonate of soda'],['🧂','Baking powder','ベーキングパウダー'],['🍞','Yeast'],['🍦','Vanilla extract'],['🍫','Cocoa powder'],['🥗','Ranch dressing'],['🫙','Gravy'],['🌶️','Sriracha'],['🫙','Teriyaki sauce'],['🌿','Oregano'],['🌿','Cumin'],['🌶️','Paprika'],['🫙','Balsamic vinegar','バルサミコ酢'],['🫙','Fish sauce','ナンプラー'],['🫙','Oyster sauce','オイスターソース']],
+  can:[['🥥','Coconut milk'],['🍲','Broth','','Stock'],['🍅','Tomato paste','','Tomato purée'],['🍎','Applesauce'],['🫘','Lentils'],['🫘','Kidney beans','キドニービーンズ'],['🍿','Popcorn','ポップコーン'],['🥨','Pretzels'],['🍫','Protein bars'],['🥜','Trail mix'],['🌰','Almonds','アーモンド'],['🍇','Raisins','レーズン']],
+  drink:[['🍋','Lemonade'],['🧋','Iced tea'],['🍎','Cider'],['🍾','Sparkling wine','スパークリングワイン'],['🫖','Kombucha'],['☕','Coffee pods'],['🍶','Sake','日本酒']],
+  daily:[['🧴','Bleach','漂白剤'],['🧴','Glass cleaner'],['🧺','Dryer sheets'],['🪥','Dental floss','デンタルフロス'],['🧴','Mouthwash','マウスウォッシュ'],['🧴','Lotion','保湿クリーム'],['💄','Lip balm','リップクリーム'],['🧴','Shaving cream','シェービングフォーム'],['💊','Pain relievers','痛み止め','Painkillers'],['💊','Allergy medicine'],['💊','Vitamins','サプリ'],['💊','Cough drops','','Throat lozenges'],['🐾','Cat litter','猫砂'],['🐾','Dog treats'],['🧻','Napkins','','Serviettes'],['🕯️','Candles','ろうそく']]
+})) for (const x of a) if (!CATALOG_EN[k].some(y => y[1] === x[1])) CATALOG_EN[k].push(x);
 // .210：英語の一覧を候補に出すか。kl_lang が en なら英語、ja なら日本語。未設定なら端末の言語が日本語のときだけ日本語（今の利用者を変えない）。store と lang はまだ無いので直接読む
 const NAV_LANG = String(navigator.language || '').toLowerCase();
 const EN_CAT = (() => { let v = null; try { v = localStorage.getItem('kl_lang'); } catch(e){} return v === 'en' || (v !== 'ja' && !NAV_LANG.startsWith('ja')); })();
@@ -718,6 +747,10 @@ const ALIAS = {
   '米':'お米','こめ':'お米','ライス':'お米','スパゲッティ':'パスタ','スパゲティ':'パスタ','饂飩':'うどん','蕎麦':'そば','餅':'もち','お餅':'もち',
   'トイペ':'トイレットペーパー','ティッシュペーパー':'ティッシュ','ごみ袋':'ゴミ袋','絆創膏':'ばんそうこう','乾電池':'電池','歯磨き粉':'歯みがき粉','コンディショナー':'リンス','サランラップ':'ラップ','ミネラルウォーター':'水','お水':'水','緑茶':'お茶'
 };
+// .218：別の書き方（今ある品物に寄せる。もう決めてある物は変えない）
+{ const have = new Set(Object.values(CATALOG).flat().map(x => x[1]));
+  for (const [a, n] of Object.entries({'鶏もも肉':'鶏もも','鶏むね肉':'鶏むね','鶏ささみ':'ささみ','豚コマ':'豚こま','牛豚合い挽き':'合いびき肉','合い挽き':'合いびき肉','醤油':'しょうゆ','味噌':'みそ','お酢':'酢','お水':'水','お餅':'もち','プチトマト':'ミニトマト','舞茸':'まいたけ','しそ':'大葉','唐揚げ':'からあげ','あぶら揚げ':'油揚げ','カニスティック':'カニカマ','海苔':'のり','食器洗剤':'食器用洗剤','ボディーソープ':'ボディソープ','鎮痛剤':'痛み止め','かいわれ大根':'かいわれ','貝割れ大根':'かいわれ','小ねぎ':'青ねぎ','整髪料':'ヘアワックス','離乳食':'ベビーフード','シチューの素':'シチューのルー','牛切り落し':'牛切り落とし','砂ずり':'砂肝','シャケ':'鮭','鰹節':'かつお節','スパゲッティ':'パスタ','ソーセージ':'ウインナー','漬け物':'漬物','らっきょ':'らっきょう','銀ダラ':'銀だら','卵豆腐':'たまご豆腐','穀米':'雑穀米','牛しゃぶ':'しゃぶしゃぶ用の肉','豚しゃぶ':'しゃぶしゃぶ用の肉','牛すき焼き用':'すき焼き用の肉','牛ステーキ用':'牛ステーキ','サプリメント':'サプリ','ビタミン剤':'サプリ','コンタクト液':'コンタクト洗浄液','パルメザンチーズ':'粉チーズ','シュレッドチーズ':'ピザ用チーズ','ミックスチーズ':'ピザ用チーズ','お茶っぱ':'茶葉','ホットケーキ':'ホットケーキミックス','和だし':'だしの素','わさびチューブ':'チューブわさび','からしチューブ':'からし','山いも':'山芋','かにかま':'カニカマ'}))
+    if (!(a in ALIAS) && have.has(n) && !have.has(a)) ALIAS[a] = n; }
 const CANON = {};
 for (const k in CATALOG) for (const [e,n] of CATALOG[k]) { CANON[kana(n)] = n; if (YOMI[n]) CANON[YOMI[n]] = n; }
 // 読みが同じ品物（柿と牡蠣など）は、ひらがなで打ったときに勝手にどちらかへ寄せない（候補に両方出るので、そこから選ぶ）
