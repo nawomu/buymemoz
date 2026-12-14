@@ -129,6 +129,8 @@ nav button.tab.on .ic{font-size:27px;line-height:1.05}
 nav button.tab:focus{outline:none}
 nav .ic .ni{width:26px;height:26px;display:block;margin-bottom:2px}nav .tab .ni.if,nav .tab.on .ni.io{display:none}nav .tab.on .ni.if{display:block;width:29px;height:29px}.ni .w{fill:var(--bg)}.ni .ws{stroke:var(--bg)}   /* .209：試作1のアイコン。線、開いている画面だけぬりつぶし */
 nav button.tab.on::before{content:'';position:absolute;left:-1px;right:-1px;top:0;height:1px;background:var(--bg)}
+#fsbtn{width:40px;height:40px;margin-right:6px;display:flex;align-items:center;justify-content:center;border-color:var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;padding:0}#fsbtn.on{border-color:var(--accent);color:var(--accent)}
+#fs_pop{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 104px);z-index:35;max-width:420px;margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}#fs_pop b{font-size:14px}#fs_pop .fsl{margin:10px 0 4px}#fs_pop .line{display:flex;align-items:center;gap:8px;margin-top:8px}#fs_pop .line span{flex:1;color:var(--sub);font-size:14px}
 #gear,#xbtn{width:40px;height:40px;margin-right:5px;display:flex;align-items:center;justify-content:center;border-color:var(--line);background:var(--bg);color:var(--ink)}
 #xbtn{font-size:17px}
 .sh > .xbtn,#xbtn{width:40px;height:40px;margin-right:5px;border:2px solid var(--sub);background:var(--bg);color:var(--ink);font-size:17px}
@@ -527,7 +529,7 @@ html[data-acc] #bought svg.cart [fill="#EE6C35"],html[data-acc] #bought svg.cart
 <div id="onb" class="hide"></div>
 <div id="app" class="hide">
   <header>
-    <div class="hrow"><h1 id="title" data-act="lists" role="button" aria-label="Switch group">BuyMemoZ</h1><span id="scr" aria-live="polite">List</span><button id="dot" class="dot" data-act="off_tip" role="status" aria-label="Offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 18.500h9.200a3.800 3.800 0 0 0 1.600-7.250A5.800 5.800 0 0 0 8.300 8.100"/><path d="M6.100 10.300A4.300 4.300 0 0 0 7.500 18.500"/><path d="M4 4l16 16"/></svg></button><button id="gear" class="xbtn gear" data-act="tab" data-t="set" aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M9.84 5.03L10.38 2.54L13.62 2.54L14.16 5.03L15.41 5.54L17.54 4.16L19.84 6.46L18.46 8.59L18.97 9.84L21.46 10.38L21.46 13.62L18.97 14.16L18.46 15.41L19.84 17.54L17.54 19.84L15.41 18.46L14.16 18.97L13.62 21.46L10.38 21.46L9.84 18.97L8.59 18.46L6.46 19.84L4.16 17.54L5.54 15.41L5.03 14.16L2.54 13.62L2.54 10.38L5.03 9.84L5.54 8.59L4.16 6.46L6.46 4.16L8.59 5.54Z"/><circle cx="12" cy="12" r="3.1"/></svg></button><button id="xbtn" class="xbtn hide" data-act="tab" data-t="list" aria-label="Close settings">✕</button></div>
+    <div class="hrow"><h1 id="title" data-act="lists" role="button" aria-label="Switch group">BuyMemoZ</h1><span id="scr" aria-live="polite">List</span><button id="dot" class="dot" data-act="off_tip" role="status" aria-label="Offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 18.500h9.200a3.800 3.800 0 0 0 1.600-7.250A5.800 5.800 0 0 0 8.300 8.100"/><path d="M6.100 10.300A4.300 4.300 0 0 0 7.500 18.500"/><path d="M4 4l16 16"/></svg></button><button id="fsbtn" class="xbtn" data-act="fs_pop" aria-label="Text size">Aa</button><button id="gear" class="xbtn gear" data-act="tab" data-t="set" aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M9.84 5.03L10.38 2.54L13.62 2.54L14.16 5.03L15.41 5.54L17.54 4.16L19.84 6.46L18.46 8.59L18.97 9.84L21.46 10.38L21.46 13.62L18.97 14.16L18.46 15.41L19.84 17.54L17.54 19.84L15.41 18.46L14.16 18.97L13.62 21.46L10.38 21.46L9.84 18.97L8.59 18.46L6.46 19.84L4.16 17.54L5.54 15.41L5.03 14.16L2.54 13.62L2.54 10.38L5.03 9.84L5.54 8.59L4.16 6.46L6.46 4.16L8.59 5.54Z"/><circle cx="12" cy="12" r="3.1"/></svg></button><button id="xbtn" class="xbtn hide" data-act="tab" data-t="list" aria-label="Close settings">✕</button></div>
     <div class="seg" id="viewseg">
       <button data-act="view" data-v="cat">Category</button>
       <button data-act="view" data-v="pri">Priority</button>
@@ -561,7 +563,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.225'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.226'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1846,7 +1848,7 @@ function render(force){
   $('title').style.visibility = tab === 'set' ? 'hidden' : '';   // Settings では左上のリスト切り替えを出さない（押すと別の画面に見えてしまう）。切り替えは「Manage lists」から
   document.querySelectorAll('#viewseg button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
   $('viewseg').classList.toggle('hide', !GROUPED || tab !== 'list');
-  $('xbtn').classList.toggle('hide', tab !== 'set'); $('gear').classList.toggle('hide', tab === 'set');   // 右上：ふだんは ⚙、Settings を開いている間は ✕
+  $('xbtn').classList.toggle('hide', tab !== 'set'); $('gear').classList.toggle('hide', tab === 'set'); $('fsbtn').classList.toggle('hide', tab === 'set'); if (tab === 'set') fsPopClose(false);   // 右上：ふだんは ⚙、Settings を開いている間は ✕
   $('scr').textContent = ({list:'List', stock:'Stock', hist:'History', talk:'Chat', set:'Settings'})[tab] || '';
   { const nd = tab === 'list' ? shown().filter(t=>!lfold.has(t)).reduce((n,t)=>{ const st = stateOf(t); return n + (st ? st.items.filter(i=>i.done).length : 0); }, 0) : 0; const fb = $('bought'); boughtN = nd; if (fb.classList.contains('fxgone') && nd !== boughtAt) fb.classList.remove('fxgone'); fb.classList.toggle('hide', !nd && !fb.classList.contains('fxhold')); if (nd && fb.dataset.n !== String(nd)) { fb.dataset.n = nd; fb.innerHTML = `${LOGO_SVG}Bought <b>${nd}</b>`; } }   // 数が変わったときだけ書き換える（毎回書き換えるとカートのゆれが止まる）
   $('composer').style.display = tab === 'talk' ? 'block' : 'none';
@@ -1892,6 +1894,21 @@ const FS_MIN = 0.85, FS_MAX = 1.7, FS_OLD = {s:.9, m:1, l:1.2, x:1.4};   // 前�
 const fsNow = () => { const v = store.get('kl_fs'); const n = FS_OLD[v] || parseFloat(v); return n >= FS_MIN && n <= FS_MAX ? n : 1; };
 function applyFs(){ document.documentElement.style.setProperty('--fs', fsNow()); }
 applyFs();
+// .226：上の「Aa」から文字の大きさ。下の画面を見たままスライドで変え、「決定」で閉じる（「やめる」で元に戻す）
+let fsBefore = null;
+function fsPopOpen(){
+  if ($('fs_pop')) return fsPopClose(true);
+  fsBefore = store.get('kl_fs') || '1';
+  const d = document.createElement('div'); d.id = 'fs_pop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', tr('Text size'));
+  d.innerHTML = `<b>${tr('Text size')}</b><div class="fsl"><span style="font-size:13px">A</span><input type="range" id="fs_range" min="${FS_MIN}" max="${FS_MAX}" step="0.05" value="${fsNow()}" aria-label="${tr('Text size')}"><span style="font-size:24px">A</span></div>
+    <div class="line"><span id="fs_pct">${Math.round(fsNow()*100)}%</span><button class="mini" data-act="fs_reset">${tr('Reset')}</button><button class="mini" data-act="fs_cancel">${tr('Cancel')}</button><button class="btn" style="width:auto;padding:8px 18px" data-act="fs_ok">${tr('Apply size')}</button></div>`;
+  document.body.appendChild(d); $('fsbtn').classList.add('on');
+}
+function fsPopClose(keep){
+  const d = $('fs_pop'); if (!d) return; d.remove(); $('fsbtn').classList.remove('on');
+  if (!keep && fsBefore !== null) { store.set('kl_fs', fsBefore); applyFs(); }
+  fsBefore = null; render(true);
+}
 function mascotHtml(idle){
   if (!mascotOn()) return '';
   return `<div class="mascot${idle ? ' idle' : ''}"><button data-act="m_tap" aria-label="BuyMemoZ cart">${LOGO_SVG}</button></div>`;
@@ -2776,7 +2793,10 @@ document.addEventListener('click', async ev => {
     setTimeout(() => { if (mascotBusy) return; m = M(); const t = m && m.querySelector('p'); if (t) t.remove(); }, 6500);
     return;
   }
-  if (a === 'fs_reset') { store.set('kl_fs', '1'); applyFs(); render(true); return; }
+  if (a === 'fs_reset') { store.set('kl_fs', '1'); applyFs(); const r = $('fs_range'); if (r) r.value = 1; const t = $('fs_pct'); if (t) t.textContent = '100%'; if (!$('fs_pop')) render(true); return; }
+  if (a === 'fs_pop') { fsPopOpen(); return; }
+  if (a === 'fs_ok') { fsPopClose(true); return; }
+  if (a === 'fs_cancel') { fsPopClose(false); return; }
   if (a === 'b_tap') {
     if (boxBusy) return; const B = () => document.querySelector('.sbox'); let m = B(); if (!m) return;   // 爆発・走り去るの間だけ押せない
     const r = Math.random(); let k = r < 6 / 8 ? 0 : r < 7 / 8 ? 1 : 2; if (k && k === boxLast) k = 0; boxLast = k;   // .183：絵文字 6/8・爆発 1/8・走り去る 1/8（爆発・走り去るは2回続けない）
@@ -2954,7 +2974,7 @@ const JA = {
   'My devices':'自分の端末','Use all your groups on your phone and computer. Scan this with your other device, or open the link there.':'スマホとパソコンで同じグループを使えます。もう1台でこのQRコードを読むか、リンクを開きます。',
   'This is your personal key. Keep it to yourself. To share with family, open My groups and use Invite.':'これはあなた専用の鍵です。人に渡さないでください。家族と共有するときは、グループの「招待」を使います。',
   'Tell a friend':'友だちに教える','Shares the app only, not your groups. They start with their own new group.':'アプリだけを教えます。あなたのグループは渡りません。相手は自分のグループから始めます。',
-  'Your name':'あなたの名前','Shown on purchases and messages.':'買った記録とメッセージに出ます。','Text size':'文字の大きさ','Cart & box':'カートと箱','Hide the cart':'カートを隠す','Show the cart':'カートを出す','The little cart that rolls along under your list.':'リストの下を走る小さなカートです。',
+  'Your name':'あなたの名前','Shown on purchases and messages.':'買った記録とメッセージに出ます。','Text size':'文字の大きさ','Apply size':'決定','Cart & box':'カートと箱','Hide the cart':'カートを隠す','Show the cart':'カートを出す','The little cart that rolls along under your list.':'リストの下を走る小さなカートです。',
   'Good to know':'知っておくこと','The invite link is the key to a group. Anyone who has it can read and edit.':'招待リンクはグループの鍵です。持っている人は誰でも読み書きできます。','History shows the latest 100 entries.':'りれきは新しい100件までです。','Stock counts go up to 99.':'ストックの数は99までです。',
   'Up to 300 photos per group. Photos are shrunk before saving.':'写真は1グループ300枚まで。小さくしてから保存します。','Private memos (Chat → Only me) stay on this device only.':'自分用メモ（チャット → 自分だけ）は、この端末だけに残ります。',
   'When you add an item that has no picture or is not in the built-in list, only its name is counted, to decide which items and pictures to add next. Your group and your name are not sent with it.':'絵の無い品物や一覧に無い品物を足したときは、品名だけを数えます（次に足す品物や絵を決めるため）。グループやあなたの名前は送りません。',
