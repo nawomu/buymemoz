@@ -56,6 +56,13 @@ SCALE = 1.02
 SHIFT_Y = -3.5
 # 最初の画面：タイヤを本来の中心からこれだけずらして描き、本来の中心を軸に回す
 WHEEL_OFFSET = 1.5
+# ホーム画面のアイコンとタブのアイコン（チェック）の形と置き方（.246、DESIGN_NOTES 163章の候補B）。
+# 管理画面の「アイコンを試す」（iconsim.html）の数字と同じ意味。最初の画面の Z のロゴはこれを使わない（上の定数のまま）。
+#   k 全体 / dy・dx 位置（180の中、かごの中心がアイコンの中心からどれだけずれるか）/ w・t かごの横・縦 /
+#   ck・ckw・cky チェックの大きさ・太さ・上下 / wr・wg・wy・wx タイヤの大きさ・間・上下・左右 /
+#   h・hg・hw 取っ手の長さ・持つ所の長さ・太さ（かごとのつなぎ目は動かない）
+ICON = dict(k=1, dy=-2.5, dx=0, w=1.08, t=1.16, ck=1, ckw=1.15, cky=0,
+            wr=1, wg=0.9, wy=-3.5, wx=0, h=0.85, hg=0.8, hw=1.5)
 # -------------------------------------------------------------------------
 
 
@@ -88,25 +95,55 @@ def art(wheel_offset=0.0, animated=False, glint=GLINT, mark="z", color=ORANGE):
     return "".join(p)
 
 
+def _f(x):
+    return f"{x:.2f}".rstrip("0").rstrip(".")
+
+
+def icon_parts(color=ORANGE, p=ICON):
+    """アイコン用（チェック）の絵。設計座標で、かごの中心が原点。iconsim.html の art() と同じ計算。"""
+    sc = 1.02 * p["k"]
+    w, t = p["w"], p["t"]
+    pts = lambda a: "L".join(f"{_f(x)} {_f(y)}" for x, y in a)
+    bk = [(-48 * w, -30 * t + 5 * t), (48 * w, -30 * t + 5 * t), (38 * w, 20 * t + 5 * t), (-36 * w, 20 * t + 5 * t)]
+    ax, ay = -50 * w, -30 * t
+    bx, by = ax + (-60 * w - ax) * p["h"], ay + (-46 * t - ay) * p["h"]
+    ex = bx - 12 * w * p["h"] * p["hg"]
+    hd = [(ex, by + 5 * t), (bx, by + 5 * t), (ax, ay + 5 * t)]
+    ckc = -6
+    ck = [(x * p["ck"], ckc + (y - ckc) * p["ck"] + p["cky"] / sc + 5 * t) for x, y in [(-19, -7), (-6, 7), (19, -19)]]
+    r = WHEEL_R * p["wr"] / p["k"]
+    wy = 47 * t + p["wy"] / sc + 5 * t
+    wx, wo = 25 * w * p["wg"], p["wx"] / sc
+    body = (f'<path d="M{pts(bk)}Z" fill="{color}" stroke="{color}" stroke-width="{STROKE}" stroke-linejoin="round"/>'
+            f'<path d="M{pts(hd)}" fill="none" stroke="{color}" stroke-width="{_f(STROKE * p["hw"])}" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="M{pts(ck)}" fill="none" stroke="{WHITE}" stroke-width="{_f(CHECK_W * p["ckw"])}" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<circle cx="{_f(-wx + wo)}" cy="{_f(wy)}" r="{_f(r)}" fill="{color}"/><circle cx="{_f(wx + wo)}" cy="{_f(wy)}" r="{_f(r)}" fill="{color}"/>')
+    # 絵の外側（タブのアイコンを枠いっぱいにするため）
+    box = (ex - STROKE * p["hw"] / 2, min(by + 5 * t - STROKE * p["hw"] / 2, -25 * t - 5),
+           max(48 * w + STROKE / 2, wx + wo + r), wy + r)
+    return body, sc, box
+
+
 def placed(inner):
     return f'<g transform="translate(90 90) scale({SCALE:g}) translate(0 {SHIFT_Y:g})">{inner}</g>'
 
 
 def icon_svg(color=ORANGE):
     """ホーム画面用：白い地に置いたアイコン（角丸は iPhone が付ける）。"""
+    body, sc, _ = icon_parts(color)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">'
-            f'<rect width="180" height="180" fill="{BG}"/>{placed(art(mark="check", color=color))}</svg>')
+            f'<rect width="180" height="180" fill="{BG}"/>'
+            f'<g transform="translate({_f(90 + ICON["dx"])} {_f(90 + ICON["dy"])}) scale({sc:.4f})">{body}</g></svg>')
 
 
 def favicon_svg(glint=GLINT):
-    """タブ用：背景なしで、カートを枠いっぱいに。"""
-    left, right = -72 - STROKE / 2, 48 + STROKE / 2      # 取っ手の左端 〜 かごの右端
-    top, bottom = -46 - STROKE / 2, 47 + WHEEL_R         # 取っ手の上端 〜 タイヤの下端
+    """タブ用：背景なしで、カートを枠いっぱいに（形はホーム画面のアイコンと同じ）。"""
+    body, _, (left, top, right, bottom) = icon_parts()
     side = max(right - left, bottom - top) + 2
     x0 = (left + right) / 2 - side / 2
     y0 = (top + bottom) / 2 - side / 2
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:g} {y0:g} {side:g} {side:g}">'
-            f'{art(mark="check")}</svg>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.2f} {y0:.2f} {side:.2f} {side:.2f}">'
+            f'{body}</svg>')
 
 
 def logo_svg():

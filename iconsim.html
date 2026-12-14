@@ -83,11 +83,14 @@ const P = [   // [名前, 見出し, 説明, 最小, 最大, 刻み, 小数]。�
 ];
 const PK = P.filter(p => typeof p !== 'string');
 const DEF = {k:1, w:1, t:1, ck:1, ckw:1, cky:0, wr:1, wg:1, wy:0, wx:0, h:1, hg:1, hw:1, dy:0, dx:0};
-// 今のアイコン：scale 1.02・translate(0 -3.5)。かごの中心(y=-5)はアイコンの 90+1.02×(-8.5)=81.3 → dy=-8.7
-const NOW = Object.assign({}, DEF, {dy:-8.7});
+// 前のアイコン（.245まで）：scale 1.02・translate(0 -3.5)。かごの中心(y=-5)はアイコンの 90+1.02×(-8.5)=81.3 → dy=-8.7
+const OLD = Object.assign({}, DEF, {dy:-8.7});
+// 今のアイコン（.246〜、候補B。tools/build_icons.py の ICON と同じ数字）
+const NOW = Object.assign({}, DEF, {dy:-2.5, w:1.08, t:1.16, ckw:1.15, wg:0.9, wy:-3.5, h:0.85, hg:0.8, hw:1.5});
 const PS = o => Object.assign({}, DEF, {h:.55}, o);
 const PRESETS = [
-  ['今', NOW],
+  ['今（B）', NOW],
+  ['前のアイコン', OLD],
   ['⑦ 1.05倍', PS({k:1.05})],
   ['⑧ 1.05倍＋横1.1', PS({k:1.05, w:1.1})],
   ['⑤ 横だけ1.1', PS({w:1.1})],

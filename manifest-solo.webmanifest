@@ -16,7 +16,7 @@
   "theme_color": "#171615",
   "icons": [
     {
-      "src": "icon-solo-180.png",
+      "src": "icon-solo-180.png?v=10",
       "sizes": "180x180",
       "type": "image/png"
     },
