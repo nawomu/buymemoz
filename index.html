@@ -292,7 +292,13 @@ nav button.tab[data-t=talk].on{color:#ebd296}
 .olang{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#39424d);background:transparent;color:var(--sub);font:inherit;font-size:13px}
 .fsfix{height:108px;display:flex;align-items:center;overflow:hidden;margin-bottom:10px}.fsfix .row{width:100%}
 .skdel{display:block;margin:8px auto 4px;padding:9px 16px;border-radius:999px;border:1px solid #8a4a44;background:transparent;color:#e39a92;font:inherit;font-size:14px}
-.sgrp{margin:0 0 14px}
+.sgrp{margin:0 0 14px;position:relative}
+.lsort{position:absolute;right:2px;top:0;z-index:2;height:36px;padding:0 8px;border:0;background:transparent;color:var(--accent);font:inherit;font-size:14px;font-weight:600}.lsbar{position:relative;height:34px}.lsbar .lsort{height:34px}
+.lshint{display:flex;align-items:center;gap:8px;margin:0 2px 8px;font-size:13px;color:var(--sub)}.lshint span{flex:1}.lshint button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 10px;font:inherit;font-size:12px}
+.irow .pinck{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:transparent;color:var(--sub);font:inherit;font-size:10px;padding:0 2px;width:40px}.irow .pinck i{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;color:#fff}.irow .pinck.on i{background:var(--accent);border-color:var(--accent)}.irow .pinck.on{color:var(--accent)}
+.irow .nm{flex:1;min-width:0}.irow .idrag{flex:none;width:44px;height:40px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--sub);cursor:grab;touch-action:none}
+.sorting .irow{transition:transform .18s ease, scale .16s ease}.sorting .irow.dragging{transition:scale .16s ease, box-shadow .16s ease}.irow.dragging{background:var(--soft);position:relative;z-index:2;scale:1.03;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.6)}
+.pinm{font-size:.8em;margin-right:4px}
 .sgrp .lhead{color:var(--ink)}
 .sgrp .lhead.shut{margin-bottom:0}
 .sadd{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:46px;margin:6px 0 4px;border:1px dashed var(--line);border-radius:14px;background:transparent;color:var(--accent);font:inherit;font-size:15px;font-weight:700}
@@ -563,7 +569,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.227'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.228'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1875,7 +1881,7 @@ function rowHtml(i){
   const darm = armed === 'del:' + i.id, pend = obWait(rowList || token, i.id);
   return `<div class="row${i.done?' done':''}${pend?' pend':''}" data-act="toggle" data-id="${i.id}"${rowList?` data-l="${rowList}"`:''}>
     ${(p => `<button class="emo${p === NOEMO ? ' addpic' : ''}" data-act="pic_add" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${p === NOEMO ? 'add a picture' : 'change the picture'}">${p}</button>`)(picHtml(i.name, emoOf(i)))}
-    <span class="body" role="button" tabindex="0" aria-pressed="${i.done?'true':'false'}">${pend ? '<span class="vh">Not sent yet. </span>' : ''}<span class="nm">${!i.done && i.priority===1?'<span class="pri" title="High priority">!</span>':''}${esc(i.name)}${i.qty?`<span class="qty">${esc(i.qty)}</span>`:''}</span>${memo}
+    <span class="body" role="button" tabindex="0" aria-pressed="${i.done?'true':'false'}">${pend ? '<span class="vh">Not sent yet. </span>' : ''}<span class="nm">${i.pinned && !i.done ? '<span class="pinm" aria-label="Pinned">📌</span>' : ''}${!i.done && i.priority===1?'<span class="pri" title="High priority">!</span>':''}${esc(i.name)}${i.qty?`<span class="qty">${esc(i.qty)}</span>`:''}</span>${memo}
     ${meta.length?`<span class="meta"><br>${meta.join(' ・ ')}</span>`:''}</span>
     ${stk && !darm ? `<button class="stk" data-act="stk_open" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${stk.qty} in Stock. Change">${BOX_SVG}${stk.qty}</button>` : ''}
     ${darm
@@ -1937,6 +1943,19 @@ const BOX_MISS = ['💩','👻','🙈','💤','🐌','🌧️','🥶','😱','�
 let boxLastEmo = '';
 function boxPick(){ const r = Math.random(), list = r < .1 ? BOX_WIN : r < .8 ? BOX_GOOD : BOX_MISS; let e; do { e = list[Math.floor(Math.random() * list.length)]; } while (e === boxLastEmo && list.length > 1); boxLastEmo = e; return [e, list === BOX_WIN ? 'win' : list === BOX_MISS ? 'miss' : '']; }
 function boxHtml(){ return mascotOn() ? `<div class="sbox"><button data-act="b_tap" aria-label="Stock box"><span class="bx">${BOX_SVG}</span></button></div>` : ''; }
+// .228：並べ替えと固定。固定した物がいちばん上、次に指で並べた順、まだ並べていない物はジャンル順
+let lSort = '';   // 並べ替えモードのグループ（token）
+function itemSort(arr){
+  const ci = k => CATS.findIndex(c=>c.k===k);
+  return arr.slice().sort((x,y)=> ((y.pinned?1:0)-(x.pinned?1:0)) || ((x.pos!=null && y.pos!=null) ? x.pos-y.pos : x.pos!=null ? -1 : y.pos!=null ? 1 : 0) || (ci(catOf(x))-ci(catOf(y))) || (x.priority-y.priority) || (x.created_at < y.created_at ? -1 : 1));
+}
+function sortRowHtml(i, t){
+  return `<div class="row irow" data-id="${i.id}" data-l="${t}"><button class="pinck${i.pinned?' on':''}" data-act="l_pin" data-id="${i.id}" data-t="${t}" aria-pressed="${!!i.pinned}" aria-label="${esc(i.name)}: pin to top"><i>${i.pinned?'✓':''}</i>Pin</button><span class="emo">${picHtml(i.name, emoOf(i))}</span><span class="nm">${esc(i.name)}</span><span class="drag idrag" aria-label="Drag to reorder">≡</span></div>`;
+}
+function sortBlock(t, items){
+  return `<p class="lshint"><span>Drag ≡ to reorder. Check Pin to keep it at the top.</span><button data-act="l_sortreset" data-t="${t}">Category order</button></p><div class="sec flat">${itemSort(items).map(i => sortRowHtml(i, t)).join('')}</div>`;
+}
+function sortBtn(t){ return `<button class="lsort" data-act="l_sort" data-t="${t}" aria-pressed="${lSort===t}">${lSort===t ? 'Done' : 'Sort'}</button>`; }
 function listBody(){
   const todo = state.items.filter(i=>!i.done), done = state.items.filter(i=>i.done);
   const ord = (a,b)=> (a.priority-b.priority) || (a.created_at < b.created_at ? -1 : 1);
@@ -1949,11 +1968,12 @@ function listBody(){
       for (const t of sh) {
         const st = stateOf(t);
         const nm = (st && st.household && st.household.name) || names.get(t) || tr('(no name)');
-        h += `<div class="sgrp">` + lheadHtml(t, st ? st.items.filter(i=>!i.done).length : 0);
+        h += `<div class="sgrp">` + lheadHtml(t, st ? st.items.filter(i=>!i.done).length : 0) + (st && st.items.length > 1 && !lfold.has(t) ? sortBtn(t) : '');
         if (lfold.has(t)) { h += `</div>`; continue; }
         if (!st) { h += `<p class="lempty">Loading…</p></div>`; continue; }
         rowStock = st.stock || []; rowList = t; picPhotos = t === token ? photos : cachedPhotos(t);
-        const a = st.items.slice().sort((x,y)=> (ci(catOf(x))-ci(catOf(y))) || ord(x,y));
+        if (lSort === t) { h += sortBlock(t, st.items) + `</div>`; continue; }
+        const a = itemSort(st.items);
         h += (a.length ? `<div class="sec flat">${a.map(rowHtml).join('')}</div>` : '') + `<button class="sadd" data-act="l_addrow" data-t="${t}"><span class="pl">＋</span>Add</button></div>`;   // グループごとの「＋ Add」：そのグループに足す
       }
     } finally { rowStock = null; rowList = ''; picPhotos = null; }
@@ -1963,8 +1983,9 @@ function listBody(){
   if (!GROUPED) {
     // 買ったものも場所は動かさない。その場で小さく・線つきになる（消すのは右下の Bought ボタン）
     const ci = k => CATS.findIndex(c=>c.k===k);
-    const a = state.items.slice().sort((x,y)=> (ci(catOf(x))-ci(catOf(y))) || ord(x,y));
-    if (a.length) h += `<div class="sec flat">${a.map(rowHtml).join('')}</div>`;
+    if (state.items.length > 1) h += `<div class="lsbar">${sortBtn(token)}</div>`;
+    if (lSort === token) h += sortBlock(token, state.items);
+    else { const a = itemSort(state.items); if (a.length) h += `<div class="sec flat">${a.map(rowHtml).join('')}</div>`; }
   } else if (view === 'cat') {
     for (const c of CATS) { const a = todo.filter(i=>catOf(i)===c.k).sort(ord); if (a.length) h += secHtml('c:'+c.k, esc(c.n), a); }
   } else {
@@ -2449,8 +2470,8 @@ function editSheet(id){
 function arm(key){ armed = key; clearTimeout(armTimer); armTimer = setTimeout(()=>{ armed = null; render(); }, 6000); render(); }
 // ---- リスト切り替えの画面：≡ をドラッグして並び替え ----
 document.addEventListener('pointerdown', ev => {
-  const h = ev.target.closest && ev.target.closest('.lrow .drag, .srow .sdrag'); if (!h) return;
-  const RS = h.closest('.srow') ? '.srow' : '.lrow';
+  const h = ev.target.closest && ev.target.closest('.lrow .drag, .srow .sdrag, .irow .idrag'); if (!h) return;
+  const RS = h.closest('.srow') ? '.srow' : h.closest('.irow') ? '.irow' : '.lrow';
   { const pnl = $('inv_card'); if (pnl) { invTo = ''; pnl.remove(); document.querySelectorAll('.linv.on').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); }); } }   // 並び替えの間は、開いている招待の枠を閉じる
   const row = h.closest(RS), box = row.parentNode, rows = [...box.querySelectorAll(RS)]; ev.preventDefault();
   const from = rows.indexOf(row), n = rows.length, H = row.getBoundingClientRect().height, y0 = ev.clientY;
@@ -2474,6 +2495,13 @@ document.addEventListener('pointerdown', ev => {
       rows.forEach(r => { r.style.transform = ''; });
       if (to !== from) {
         box.insertBefore(row, to > from ? rows[to].nextSibling : rows[to]);
+        if (RS === '.irow') {                               // .228：リストの並び順を覚える
+          const ids = [...box.querySelectorAll('.irow')].map(r => r.dataset.id), t = row.dataset.l || token, st = stateOf(t);
+          if (st && st.items) for (const x of st.items) { const i = ids.indexOf(x.id); if (i >= 0) x.pos = i + 1; }
+          if (t === token) { try{ store.set('kl_cache_' + t, JSON.stringify(state)); }catch(e){} }
+          noteWrite(); rpc('set_item_order', {p_token: t, p_ids: ids}).then(() => ping()).catch(e => toast(errMsg(e)));
+          render(true); return;
+        }
         if (RS === '.srow') {                               // Stock：そのグループの並び順を覚える
           const ids = [...box.querySelectorAll('.srow')].map(r => r.dataset.id), t = row.dataset.l || token, st = stateOf(t);
           if (st && st.stock) for (const x of st.stock) { const i = ids.indexOf(x.id); if (i >= 0) x.pos = i + 1; }
@@ -2498,6 +2526,7 @@ document.addEventListener('touchstart', ev => {
   sw = null;
   if ((tab !== 'list' && tab !== 'stock') || ev.touches.length !== 1) return;
   if (tab === 'stock' && stEdit) return;   // 並び替えの間はスワイプしない
+  if (tab === 'list' && lSort) return;
   const row = ev.target.closest(tab === 'stock' ? '#main .row.srow' : '#main .row[data-act=toggle]'); if (!row || !row.dataset.id) return;
   const t = ev.touches[0]; sw = {row, k: tab, id: row.dataset.id, l: row.dataset.l || '', x: t.clientX, y: t.clientY, dx: 0, on: false, w: row.offsetWidth};
 }, {passive: true});
@@ -2639,12 +2668,15 @@ document.addEventListener('click', async ev => {
   { const lr = el.closest('[data-l]'); if (lr && lr.dataset.l && lr.dataset.l !== token) activate(lr.dataset.l); }   // ほかのリストの行や見出しをさわった
   if (a === 'l_focus') return;
   if (a.startsWith('o_')) { onbAct(a, el); return; }
-  if (a === 'tab') { if (stEdit) { stEdit = false; const sb0 = $('st_body'); if (sb0) sb0.remove(); } tab = (el.dataset.t === tab) ? 'list' : el.dataset.t; armed = null; render(); if (tab !== 'talk' && tab !== 'hist') $('main').scrollTop = 0; else refresh(); return; }
+  if (a === 'tab') { lSort = ''; if (stEdit) { stEdit = false; const sb0 = $('st_body'); if (sb0) sb0.remove(); } tab = (el.dataset.t === tab) ? 'list' : el.dataset.t; armed = null; render(); if (tab !== 'talk' && tab !== 'hist') $('main').scrollTop = 0; else refresh(); return; }
   if (a === 'view') { view = el.dataset.v; store.set('kl_view', view); render(); return; }
   if (a === 'fold') { const k = el.dataset.k; collapsed.has(k) ? collapsed.delete(k) : collapsed.add(k); render(); return; }
   if (a === 'l_addrow') { const t = el.dataset.t; if (t && t !== token) activate(t); addSheet(); return; }
   if (a === 'add') { { const sh = shown(); if (sh.length > 1 && sh[0] !== token) activate(sh[0]); }   // 下の＋は、いつも一番上のグループから始める（前に選んだ別のグループが残らない）
     if (tab !== 'list') { tab = 'list'; armed = null; render(); $('main').scrollTop = 0; } addSheet(); return; }   // ＋は List に足すボタン。ほかの画面で押したら、後ろも List に切り替える
+  if (a === 'l_sort') { const t = el.dataset.t; lSort = lSort === t ? '' : t; armed = null; render(true); return; }
+  if (a === 'l_pin') { ev.stopPropagation(); const t = el.dataset.t, st = stateOf(t), it = st && st.items.find(x => x.id === el.dataset.id); if (!it) return; it.pinned = !it.pinned; render(true); noteWrite(); rpc('set_item_pin', {p_token: t, p_id: it.id, p_pinned: it.pinned}).then(() => ping()).catch(e => { toast(errMsg(e)); refresh(); }); return; }
+  if (a === 'l_sortreset') { const t = el.dataset.t, st = stateOf(t); if (st) for (const x of st.items) x.pos = null; render(true); noteWrite(); rpc('set_item_order', {p_token: t, p_ids: []}).then(() => ping()).catch(e => toast(errMsg(e))); return; }
   if (a === 'l_fold') { const t = el.dataset.t; lfold.has(t) ? lfold.delete(t) : lfold.add(t); render(true); placeCaps(); return; }
   if (a === 'l_invite') {                                // その行のすぐ下に「名前・メンバー・招待」を開く／もう一度で閉じる（開くのは1つだけ）
     invTo = invTo === el.dataset.t ? '' : el.dataset.t;
@@ -2970,7 +3002,7 @@ const JA = {
   'My devices':'自分の端末','Use all your groups on your phone and computer. Scan this with your other device, or open the link there.':'スマホとパソコンで同じグループを使えます。もう1台でこのQRコードを読むか、リンクを開きます。',
   'This is your personal key. Keep it to yourself. To share with family, open My groups and use Invite.':'これはあなた専用の鍵です。人に渡さないでください。家族と共有するときは、グループの「招待」を使います。',
   'Tell a friend':'友だちに教える','Shares the app only, not your groups. They start with their own new group.':'アプリだけを教えます。あなたのグループは渡りません。相手は自分のグループから始めます。',
-  'Your name':'あなたの名前','Shown on purchases and messages.':'買った記録とメッセージに出ます。','Text size':'文字の大きさ','Apply size':'決定','Cart & box':'カートと箱','Hide the cart':'カートを隠す','Show the cart':'カートを出す','The little cart that rolls along under your list.':'リストの下を走る小さなカートです。',
+  'Your name':'あなたの名前','Shown on purchases and messages.':'買った記録とメッセージに出ます。','Text size':'文字の大きさ','Sort':'並べ替え','Pin':'固定','Drag ≡ to reorder. Check Pin to keep it at the top.':'≡ を動かして並べ替え。「固定」にすると一番上に残ります。','Category order':'ジャンル順に戻す','Apply size':'決定','Cart & box':'カートと箱','Hide the cart':'カートを隠す','Show the cart':'カートを出す','The little cart that rolls along under your list.':'リストの下を走る小さなカートです。',
   'Good to know':'知っておくこと','The invite link is the key to a group. Anyone who has it can read and edit.':'招待リンクはグループの鍵です。持っている人は誰でも読み書きできます。','History shows the latest 100 entries.':'りれきは新しい100件までです。','Stock counts go up to 99.':'ストックの数は99までです。',
   'Up to 300 photos per group. Photos are shrunk before saving.':'写真は1グループ300枚まで。小さくしてから保存します。','Private memos (Chat → Only me) stay on this device only.':'自分用メモ（チャット → 自分だけ）は、この端末だけに残ります。',
   'When you add an item that has no picture or is not in the built-in list, only its name is counted, to decide which items and pictures to add next. Your group and your name are not sent with it.':'絵の無い品物や一覧に無い品物を足したときは、品名だけを数えます（次に足す品物や絵を決めるため）。グループやあなたの名前は送りません。',
