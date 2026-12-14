@@ -539,6 +539,8 @@ html[data-acc] #bought svg.cart [fill="#EE6C35"],html[data-acc] #bought svg.cart
 .sb:not(.lmode) .linvp{margin-left:0;border-left:0;border-top:1px solid var(--line);background:var(--bg);padding:12px 14px 14px}
 .invlead{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--ink)}
 .lhelp{margin:0;padding-left:1.2em;list-style:disc}.lhelp li{margin:3px 0;line-height:1.5}
+#app[data-tab=hist] #main > .lsbar{position:sticky;top:0;z-index:3;background:var(--bg)}
+.lsnm{display:block;padding:0 90px 0 6px;line-height:34px;font-size:calc(14px * var(--fs,1));font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -579,7 +581,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-14.232'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-14.233'; // 更新のたびに変える（自動更新の判定に使う）
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ"><g transform="translate(90 90) scale(1.02) translate(0 -3.5)"><path d="M-48 -30L48 -30L38 20L-36 20Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-72 -46L-60 -46L-50 -30" fill="none" stroke="#EE6C35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 14.0L16.0 14.0L16.0 6.4L-3.0 6.4C-1.7 4.9 -0.4 3.4 0.9 1.9L15.8 -16.3L15.8 -23.1L-13.8 -23.1L-13.8 -15.5L4.9 -15.5C3.5 -14.0 2.2 -12.5 1.0 -11.0L-14.2 7.2Z" fill="#fff"/><polygon points="-13.8,-12.9 -0.3,-2.2 15.8,3.9 2.3,-6.8" fill="#fff"/><circle class="wh" cx="-23.5" cy="47" r="11" fill="#EE6C35"/><circle class="wh w2" cx="26.5" cy="47" r="11" fill="#EE6C35"/></g></svg>';
 const LOGO_SVG = SOLO ? LOGO_SVG0.replace(/#EE6C35/g, '#7F97AD') : LOGO_SVG0;   // 一人用はブルーグレー（質素に）
@@ -1860,7 +1862,7 @@ function render(force){
   const j = JSON.stringify(state) + '|' + Object.keys(photos).length + '|' + chatTo + '|' + (tab==='talk' ? store.get('kl_memos') + store.get('kl_lists') : '') + '|' + tab + '|' + view + '|' + [...collapsed].join(',') + '|' + me + '|' + (armed||'') + '|' + (store.get('kl_show')||'') + '|' + token + '|' + (shown().length > 1 ? JSON.stringify(others) : '') + '|' + (store.get('kl_outbox_' + token) || '');
   if (!force && j === lastJson) return;
   lastJson = j;
-  { const n = shown().length; $('title').textContent = ((tab === 'list' || tab === 'stock' || tab === 'hist') && n > 1 ? (n === getLists().length ? 'All' : n + ' groups') : ((state.household && state.household.name) || APP_NAME)) + ' ▾'; }
+  { const n = shown().length; $('title').textContent = (SOLO ? (((tab === 'list' || tab === 'stock' || tab === 'hist') && n > 1 ? (n === getLists().length ? 'All' : n + ' groups') : ((state.household && state.household.name) || APP_NAME))) : tr('Groups')) + ' ▾'; }   // .233：左上はいつでも「グループ」（グループ関係はここから。名前はリストの上に小さく出す）
   document.querySelectorAll('nav .tab').forEach(b => { b.classList.toggle('on', b.dataset.t === tab); if (b.dataset.t === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });   // .210：読み上げに今のタブを伝える
   $('main').dataset.tab = tab; $('app').dataset.tab = tab;
   $('title').style.visibility = tab === 'set' ? 'hidden' : '';   // Settings では左上のリスト切り替えを出さない（押すと別の画面に見えてしまう）。切り替えは「Manage lists」から
@@ -1997,7 +1999,7 @@ function listBody(){
   if (!GROUPED) {
     // 買ったものも場所は動かさない。その場で小さく・線つきになる（消すのは右下の Bought ボタン）
     const ci = k => CATS.findIndex(c=>c.k===k);
-    if (state.items.length > 1) h += `<div class="lsbar">${sortBtn(token)}</div>`;
+    if (state.items.length > 1 || !SOLO) h += `<div class="lsbar">${SOLO ? '' : `<span class="lsnm lhn">${esc(listName(token))}</span>`}${state.items.length > 1 ? sortBtn(token) : ''}</div>`;   // .233：1グループだけのときも、グループ名を小さく出す
     if (lSort === token) h += sortBlock(token, state.items);
     else { const a = itemSort(state.items); if (a.length) h += `<div class="sec flat">${a.map(rowHtml).join('')}</div>`; }
   } else if (view === 'cat') {
@@ -2083,6 +2085,7 @@ function evGroups(kind){
   }
   return groups;
 }
+const nameBar = () => SOLO ? '' : `<div class="lsbar"><span class="lsnm lhn">${esc(listName(token))}</span></div>`;   // .233：1グループだけのとき、どのグループかを小さく出す（左上はいつでも「グループ」）
 function histHtml(){
   // まとめ表示のときは、選んでいるリストの購入を1本の時間の流れに混ぜて、どのリストかを札で示す
   const sh = shown(), multi = sh.length > 1;
@@ -2092,8 +2095,8 @@ function histHtml(){
     for (const t of sh) { const g = withList(t, () => evGroups('bought')) || []; const nm = listName(t); for (const x of g) { x.list = nm; groups.push(x); } }
     groups.sort((a,b) => a.first < b.first ? -1 : a.first > b.first ? 1 : 0);
   } else groups = evGroups('bought');
-  if (!groups.length) return `<div class="empty"><div class="big">🕘</div><p>Your purchase history appears here.</p></div>`;
-  let h = '', day = '';
+  if (!groups.length) return (multi ? '' : nameBar()) + `<div class="empty"><div class="big">🕘</div><p>Your purchase history appears here.</p></div>`;
+  let h = multi ? '' : nameBar(), day = '';
   for (const g of groups) {
     const d = fmtDay(g.first);
     if (d !== day) { h += `<div class="day">${esc(d)}</div>`; day = d; }
@@ -2131,7 +2134,7 @@ function stockBody(){
 }
 function stockBody0(q, sh){
   if (sh.length > 1) return sh.map(t => `<div class="sgrp">` + lheadHtml(t, ((stateOf(t)||{}).stock||[]).length) + (lfold.has(t) ? '' : (withList(t, () => stockRows(q, true)) ?? `<p class="lempty">Loading…</p>`) + (q ? '' : saddHtml(t))) + `</div>`).join('');
-  return stockRows(q, false) + (q ? '' : saddHtml(token));
+  return nameBar() + stockRows(q, false) + (q ? '' : saddHtml(token));
 }
 // ＋の絵を押したとき：写真だけの小さい画面（撮る・選ぶ・ネットで探す）
 // .197：ネットで探す流れを、写真の画面にそのまま書く（Google の画面には書けないので）。ダウンロードを選ぶと iPhone の白い画面になる
