@@ -17,7 +17,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(saf
 .hd a{color:var(--accent);text-decoration:none;font-size:15px;padding:6px 4px}
 .hd h1{font-size:18px;margin:0;flex:1;text-align:center;padding-right:44px}
 .seg{display:flex;gap:4px;max-width:640px;margin:8px auto 0;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:3px}
-.seg button{flex:1;font:inherit;font-size:14px;font-weight:600;padding:8px 4px;border:0;border-radius:8px;background:transparent;color:var(--sub);cursor:pointer}
+.seg button{flex:1;min-width:0;overflow-wrap:anywhere;font:inherit;font-size:14px;font-weight:600;padding:8px 4px;border:0;border-radius:8px;background:transparent;color:var(--sub);cursor:pointer}
 .seg button.on{background:var(--accent);color:#fff}
 main{max-width:640px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bottom) + 60px)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
@@ -66,6 +66,7 @@ html:not([lang=ja]) .g3 select{font-size:15px;padding:9px 4px 9px 7px}
 .lst{list-style:none;margin:0;padding:0}
 .lst li{border-bottom:1px solid var(--line);padding:9px 2px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center}
 .lst li.old{opacity:.5}
+.lst .n,.lst .m{min-width:0;overflow-wrap:anywhere}
 .lst .n{font-weight:700;font-size:15px}
 .lst .m{color:var(--sub);font-size:12.5px;grid-column:2}
 .lst .p{text-align:right;font-variant-numeric:tabular-nums}
@@ -74,7 +75,7 @@ html:not([lang=ja]) .g3 select{font-size:15px;padding:9px 4px 9px 7px}
 .lst .rk{font-weight:800;font-size:14px;color:var(--sub);width:26px;text-align:center;grid-row:span 2}
 .lst li.top .rk{color:var(--good)}
 .lst .x{grid-column:3;justify-self:end;border:0;background:transparent;color:var(--sub);font-size:12px;padding:2px 0;cursor:pointer;text-decoration:underline}
-.gh{font-size:13px;font-weight:700;color:var(--accent);margin:14px 0 2px}
+.gh{overflow-wrap:anywhere;font-size:13px;font-weight:700;color:var(--accent);margin:14px 0 2px}
 .flt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .empty{color:var(--sub);text-align:center;padding:18px 0;font-size:14px}
 [hidden]{display:none!important}
@@ -302,12 +303,13 @@ function unitPrice(price, amt, unit, cnt){
 const L = 'ABCDEFGH';
 
 /* ---------- 切り替え ---------- */
-let page = LS.get('calc_page', 'cmp');
+const arr = (k, d) => { const v = LS.get(k, null); return Array.isArray(v) ? v : d; };   // 控えが壊れていても開けるように
+let page = LS.get('calc_page', 'cmp'); if (!['cmp','ratio','memo'].includes(page)) page = 'cmp';
 function show(p){ page = p; LS.set('calc_page', p); document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.p === p)); document.querySelectorAll('main > section').forEach(s => s.hidden = s.dataset.p !== p); if (p === 'memo') drawMemo(); }
 $('seg').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.p); };
 
 /* ---------- 値段を比べる ---------- */
-let cmp = LS.get('calc_cmp', null) || [{p:'',a:'',u:'ml',n:''},{p:'',a:'',u:'ml',n:''}];
+let cmp = arr('calc_cmp', null) || [{p:'',a:'',u:'ml',n:''},{p:'',a:'',u:'ml',n:''}];
 function drawCmp(){
   $('cmp_list').innerHTML = cmp.map((r, i) => `<div class="it" data-i="${i}"><span class="tag">${L[i]}</span>${cmp.length > 2 ? `<button class="del" data-del="${i}" type="button" aria-label="${T.del}">×</button>` : ''}
     <div class="g3"><div><label class="f">${T.price}</label><input data-k="p" inputmode="decimal" value="${esc(r.p)}" placeholder="198"></div>
@@ -354,7 +356,7 @@ function calcProp(){
 PK.forEach(k => $(k).addEventListener('input', calcProp));
 
 /* ---------- 何対何対何 ---------- */
-let rv = LS.get('calc_rv', ['2','3','5']), rmode = 'sum';
+let rv = arr('calc_rv', ['2','3','5']), rmode = 'sum';
 function drawR(){
   $('r_in').innerHTML = rv.map((x, i) => (i ? `<span>${T.colon}</span>` : '') + `<input data-i="${i}" inputmode="decimal" value="${esc(x)}" aria-label="${L[i]}">`).join('');
   $('r_which').innerHTML = rv.map((x, i) => `<option value="${i}">${L[i]}${par(esc(x) || '―')}</option>`).join('');
@@ -393,7 +395,7 @@ $('q_mode').onclick = e => { const b = e.target.closest('button'); if (!b) retur
 ['q_1','q_2'].forEach(k => $(k).addEventListener('input', calcQ));
 
 /* ---------- 価格メモ（この端末だけ） ---------- */
-let memo = LS.get('calc_memo', []), fview = 'rank';
+let memo = arr('calc_memo', []), fview = 'rank';
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 $('m_unit').innerHTML = unitOpts('ml'); $('m_date').value = today();
 function memoUP(){ const u = unitPrice(num($('m_price').value), num($('m_amt').value), $('m_unit').value, num($('m_cnt').value)); $('m_unitp').textContent = isFinite(u.v) ? `${PER[u.kind][1]} ${yen(u.v)}` : '―'; }
