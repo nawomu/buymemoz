@@ -80,7 +80,7 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:c
 .row .pri{color:var(--hi);font-weight:700;margin-right:4px}
 .row .ed{flex:none;width:38px;height:40px;border-radius:10px;color:var(--sub);font-size:17px}
 .row .ed.mm{width:auto;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink);background:var(--bg)}
-.row .ed.mo{box-sizing:border-box;flex:0 0 40px;width:40px;min-width:40px;height:40px;padding:0;border:0;background:none;color:var(--sub);font-size:10px;font-weight:400;letter-spacing:.3px;line-height:1.1;white-space:nowrap;margin:0;display:inline-flex;align-items:center;justify-content:center;text-align:center}   /* .253：丸と太字をやめ、細い1行の「MEMO」に（並ぶと目立ちすぎるため）。押せる所は 40px のまま */
+.row .ed.mo{position:relative;box-sizing:border-box;flex:0 0 32px;width:32px;min-width:32px;height:40px;padding:0;border:0;background:none;color:var(--sub);font-size:10px;font-weight:400;letter-spacing:.5px;line-height:1.15;margin:0 2px;display:inline-flex;align-items:center;justify-content:center;text-align:center}.row .ed.mo::after{content:'';position:absolute;inset:0 -4px}   /* .255：細い字の2行・丸なし。幅は32pxにして品名を広く、押せる所は左右に広げて40px */
 .row .ed.tr{box-sizing:border-box;flex:0 0 40px;width:40px;min-width:40px;height:40px;padding:0;border-radius:50%;border:1.5px solid rgba(255,138,128,.6);background:var(--bg);font-size:22px;line-height:1;margin:0 4px 0 -4px;display:inline-flex;align-items:center;justify-content:center}
 .row .ed.arm{width:auto;height:36px;padding:0 14px;margin:0 6px 0 6px;border-radius:999px;background:#b71c1c;color:#fff;font-size:13px;font-weight:700}
 .row.srow{cursor:default;gap:6px}
@@ -642,7 +642,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-16.254'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-16.255'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -2022,7 +2022,7 @@ function rowHtml(i){
     ${stk && !darm ? `<button class="stk" data-act="stk_open" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${stk.qty} in Stock. Change">${BOX_SVG}${stk.qty}</button>` : ''}
     ${darm
       ? `<button class="xbtn sm" data-act="unarm" aria-label="Cancel delete">✕</button><button class="ed arm" data-act="del" data-id="${i.id}" aria-label="${esc(i.name)}: delete">Delete</button>`
-      : `${i.done && !stock.some(x=>x.name===i.name) ? `<button class="ed mm" data-act="to_stock" data-id="${i.id}" aria-label="${esc(i.name)}: add to Stock">+Stock</button>` : `<button class="ed mo" data-act="edit" data-id="${i.id}" aria-label="${esc(i.name)}: memo and edit">MEMO</button>`}<button class="ed tr" data-act="del" data-id="${i.id}" aria-label="${esc(i.name)}: delete">${IC.trash}</button>`}</div>`;
+      : `${i.done && !stock.some(x=>x.name===i.name) ? `<button class="ed mm" data-act="to_stock" data-id="${i.id}" aria-label="${esc(i.name)}: add to Stock">+Stock</button>` : `<button class="ed mo" data-act="edit" data-id="${i.id}" aria-label="${esc(i.name)}: memo and edit">ME<br>MO</button>`}<button class="ed tr" data-act="del" data-id="${i.id}" aria-label="${esc(i.name)}: delete">${IC.trash}</button>`}</div>`;
 }
 function secHtml(key, title, arr, extra){
   const c = collapsed.has(key);
