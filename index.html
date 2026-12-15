@@ -396,15 +396,15 @@ html.solo #main .card h2{border-left-color:#9fb4c8}html.light.solo #main .card h
 @keyframes bt-hop{0%,100%{transform:translateY(0) scale(1)}.4%{transform:translateY(0) scale(1.08,.9)}2.07%{transform:translateY(-9px) scale(.96,1.06)}3.73%{transform:translateY(0) scale(1.06,.93)}4.53%{transform:translateY(0) scale(1)}5.37%{transform:translateY(0) scale(1.08,.9)}7.03%{transform:translateY(-9px) scale(.96,1.06)}8.67%{transform:translateY(0) scale(1.06,.93)}9.5%{transform:translateY(0) scale(1)}10.33%{transform:translateY(0) scale(1.08,.9)}12%{transform:translateY(-9px) scale(.96,1.06)}13.63%{transform:translateY(0) scale(1.06,.93)}14.47%{transform:translateY(0) scale(1)}}
 #bought.hide{display:none}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 150px);transform:translateX(-50%);z-index:20;background:#222;color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center;overflow-wrap:anywhere}
-#toast.mid{top:45%;bottom:auto;transform:translate(-50%,-50%);width:max-content;max-width:min(84%,340px);box-sizing:border-box;padding:14px 20px;border-radius:16px;font-size:16px;font-weight:600;line-height:1.45}#toast.on{opacity:.97}html:not(.light) #toast{background:#3a3734;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+#toast.mid{top:23%;bottom:auto;transform:translate(-50%,-50%);width:max-content;max-width:min(84%,340px);box-sizing:border-box;padding:14px 20px;border-radius:16px;font-size:16px;font-weight:600;line-height:1.45}#toast.on{opacity:.97}html:not(.light) #toast{background:#3a3734;box-shadow:0 2px 12px rgba(0,0,0,.5)}
 #toast.on.lim{pointer-events:auto;cursor:pointer;text-decoration:underline}
 #onb{position:relative;max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 36px) 18px 40px}
 #onb .logo{text-align:center}
 .dupt{margin-left:6px;font-size:12px;font-weight:400;color:var(--sub);font-family:ui-monospace,Menlo,monospace}   /* .214 */
 .steps{margin:0 0 12px;padding-left:1.3em;font-size:14px;line-height:1.6}.steps li{margin-bottom:4px}
 .dupq{border:1px solid var(--accent);border-radius:12px;padding:12px;margin-bottom:12px}.dupq p{margin:0 0 10px}.dqh{font-size:15px;margin:14px 0 4px}.dqn{font-size:13px;color:var(--sub)}.asking > p,.asking > [data-act=o_join]{display:none}
-#plans .plf{margin:4px 0 0;padding-left:20px;line-height:1.8}
-#plans .plt{width:100%;border-collapse:collapse;font-size:14px}#plans .plt th,#plans .plt td{padding:7px 4px;border-bottom:1px solid var(--line,#ddd);text-align:center}#plans .plt td:first-child{text-align:left}#plans .plt th{color:var(--sub);font-weight:600;font-size:13px}
+.plans .plf{margin:4px 0 0;padding-left:20px;line-height:1.8}
+.plans .plt{width:100%;border-collapse:collapse;font-size:14px}.plans .plt th,.plans .plt td{padding:7px 4px;border-bottom:1px solid var(--line,#ddd);text-align:center}.plans .plt td:first-child{text-align:left}.plans .plt th{color:var(--sub);font-weight:600;font-size:13px}
 .idimg{display:block;width:100%;max-width:380px;height:auto;margin:4px auto 6px;border-radius:12px;-webkit-touch-callout:default;user-select:auto}
 .idtxt{display:flex;gap:10px;justify-content:center;align-items:baseline;flex-wrap:wrap;margin:0 0 2px}.idtxt .lnm{font-weight:700}.idtxt .idc{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--accent);user-select:all;-webkit-user-select:all}
 .idhint{margin:0 0 8px;text-align:center;color:var(--sub);font-size:12px}
@@ -662,7 +662,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-16.263'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-16.264'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1455,14 +1455,17 @@ function boot(){
 }
 // .221：機能と上限・プラン（設定から、上限の知らせから開く）。数はデータベースの limits と同じにする（管理画面で変えたらここも）
 const PLAN_LIM = [['Groups per person', MAX_GROUPS, 10], ['Members per group', 20, 50], ['Items on a list', 99, 300], ['Items in Stock', 99, 300], ['Photos per group', 300, 300]];
-function plansSheet(){
+// .264：中身は1つ。設定からは「‹ 戻る」のあるページ、上限の知らせからは窓で開く（元の画面に戻れるように）
+function plansBody(){
   const feats = ['Share lists with family, live', 'Invite with a link or QR code', 'Stock: what you have at home', 'History of what was bought', 'Photos and memos for items', 'Voice input', 'Use on your phone and computer with your ID', 'Light and dark, list colors', 'English, Japanese and German'];
-  openSheet(`<div class="sh"><b>Features and limits</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
-    <div class="sb" id="plans"><div class="card"><h2>What you can do</h2><ul class="plf">${feats.map(f => `<li>${f}</li>`).join('')}</ul></div>
+  return `<div class="card"><h2>What you can do</h2><ul class="plf">${feats.map(f => `<li>${f}</li>`).join('')}</ul></div>
       <div class="card"><h2>How much you can use</h2><table class="plt"><thead><tr><th></th><th>Free</th><th>Paid (planned)</th></tr></thead><tbody>
         ${PLAN_LIM.map(([n, f, pd]) => `<tr><td>${n}</td><td>${f}</td><td>${pd}</td></tr>`).join('')}</tbody></table>
         <p>When you reach a limit, the app tells you. Nothing you already have is removed.</p></div>
-      <div class="card"><h2>Plans</h2><p>Everything is free now, with no ads.</p><p>Paid plans may come later: one without ads, and one with more room for big families and teams. The free plan will stay.</p></div></div>`);
+      <div class="card"><h2>Plans</h2><p>Everything is free now, with no ads.</p><p>Paid plans may come later: one without ads, and one with more room for big families and teams. The free plan will stay.</p></div>`;
+}
+function plansSheet(){
+  openSheet(`<div class="sh"><b>Features and limits</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div><div class="sb plans">${plansBody()}</div>`);
 }
 // .210：グループが上限のときに招待リンクを開いた。どれかを外せば、そのまま参加できる
 let fullJoin = null;
@@ -2429,13 +2432,14 @@ function setMenu(){
   const up = g([setRow('App update', {pg:'upd', v: newVer ? 'New version' : `<span class="ut">${BUILD}</span>`, hot: !!newVer, vid:'s_updv'})]);   // 新しい版があるときは、いちばん上に出す
   return (newVer ? up : '') + tellHtml() + g([SOLO ? setRow('Share with family', {pg:'share'}) : '', SOLO ? setRow('Your ID', {pg:'id', v:'For a new phone'}) : setRow('Name &amp; ID', {pg:'id', v:`<span class="ut">${esc(me)}</span>`})])
     + g([setRow('Appearance', {pg:'look', v:th}), setRow('Language', {pg:'lang', v:`<span class="ut">${({en:'English', ja:'日本語', de:'Deutsch'})[lang] || 'English'}</span>`}), setRow('Cart &amp; box', {pg:'cart'})])
-    + g([setRow('Features and limits', {act:'plans'}), setRow('Calculator (trial)', {href:'./calc.html'})])
+    + g([setRow('Features and limits', {pg:'plans'}), setRow('Calculator (trial)', {href:'./calc.html'})])
     + g([setRow('Use like an app on iPhone', {pg:'home'}), setRow('Good to know', {pg:'know'}), setRow('Terms &amp; privacy', {href:'terms.html', blank:true}), setRow('Feedback', {pg:'fb'})])
     + (newVer ? '' : up);
 }
 function setHtml(){
   if (!setPg) return setMenu();
   const pages = {
+    plans: () => `<div class="plans">${plansBody()}</div>`,
     share: () => `<div class="card"><h2>Share with family</h2><a class="btn ghost" href="${esc(sharedUrl())}" style="display:block;text-align:center;text-decoration:none">Open the shared version</a>
       <p>This is the simple version for one person. The shared version adds groups, invites and chat. Your list and stock stay as they are.</p></div>`,
     id: () => `${SOLO ? '' : `<div class="card"><h2>Your name</h2><div class="line"><input type="text" id="s_me" aria-label="Your name" maxlength="20" value="${esc(me)}" autocomplete="off"><button class="btn" data-act="s_name">Change</button></div>
