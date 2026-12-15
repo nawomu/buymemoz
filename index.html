@@ -564,7 +564,7 @@ html[data-acc] #bought svg.cart [fill="#EE6C35"],html[data-acc] #bought svg.cart
 .lsnm{display:block;padding:0 90px 0 6px;line-height:34px;font-size:calc(14px * var(--fs,1));font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* .234：セット */
 .lbtns{position:absolute;right:2px;top:0;z-index:2;display:flex;align-items:center}
-.lbtns .lsort{position:static}
+.lbtns .lsort{position:static}.lsort:disabled{color:var(--sub);opacity:.5;cursor:default}
 .lsetb{height:34px;padding:0 8px;border:0;background:transparent;color:var(--accent);font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:3px}
 .lsetb .ico{width:17px;height:17px}
 .sgrp .lbtns{height:36px}.sgrp .lhead{padding-right:170px}.lsnm{padding-right:170px!important}.sgrp .lsetb{height:36px}
@@ -648,7 +648,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-16.256'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-16.257'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -2127,7 +2127,8 @@ function sortRowHtml(i, t){
 function sortBlock(t, items){
   return `<p class="lshint"><span>Drag ≡ to reorder. Check Top to keep it at the very top.</span></p><div class="lsby"><span>Sort by</span><button data-act="l_sortreset" data-t="${t}">By category</button><button data-act="l_sortby" data-m="abc" data-t="${t}">A–Z</button><button data-act="l_sortby" data-m="pri" data-t="${t}">By priority</button></div><div class="sec flat">${itemSort(items).map(i => sortRowHtml(i, t)).join('')}</div>`;
 }
-function sortBtn(t){ return `<button class="lsort" data-act="l_sort" data-t="${t}" aria-pressed="${lSort===t}">${lSort===t ? 'Done' : 'Sort'}</button>`; }
+// .257：並べる物が1つ以下のときも消さず、グレーで同じ場所に残す（消えると「セット」が右へずれて、グループごとに位置がそろわない）。並べ替え中の「完了」はいつでも押せる
+function sortBtn(t, can){ return `<button class="lsort" data-act="l_sort" data-t="${t}"${can || lSort===t ? '' : ' disabled'} aria-pressed="${lSort===t}">${lSort===t ? 'Done' : 'Sort'}</button>`; }
 function listBody(){
   const todo = state.items.filter(i=>!i.done), done = state.items.filter(i=>i.done);
   const ord = (a,b)=> (subOf(a)-subOf(b)) || (a.priority-b.priority) || (a.created_at < b.created_at ? -1 : 1);
@@ -2501,7 +2502,7 @@ const SETS = {};                                     // token → [{id, name, it
 function loadSets(t){ t = t || token; return rpc('list_sets', {p_token: t}).then(x => { SETS[t] = Array.isArray(x) ? x : []; return SETS[t]; }).catch(() => SETS[t] || []); }
 let setT = '', setEd = null;                         // setEd = {id, name, items: []}
 function setBtn(t){ return `<button class="lsetb" data-act="set_open" data-t="${t}">${IC.stack}Sets</button>`; }
-function hdBtns(t, sort){ const b = (lSort === t ? '' : setBtn(t)) + (sort ? sortBtn(t) : ''); return b ? `<span class="lbtns">${b}</span>` : ''; }
+function hdBtns(t, sort){ return `<span class="lbtns">${lSort === t ? '' : setBtn(t)}${sortBtn(t, sort)}</span>`; }
 function setListHtml(ls){
   if (!ls.length) return `<p class="setnone">No sets yet.</p>`;
   return `<div class="sec">` + ls.map(x => `<div class="setrow"><button class="setnm" data-act="set_edit" data-id="${x.id}"><b class="ut">${esc(x.name)}</b><span class="ut">${esc(x.items.join('・'))}</span></button><button class="btn sm" data-act="set_add" data-id="${x.id}" data-t="${setT}">Add</button></div>`).join('') + `</div>`;
