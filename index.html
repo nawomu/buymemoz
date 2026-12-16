@@ -62,7 +62,7 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:c
 .row{display:flex;align-items:center;gap:10px;padding:3px 2px 3px 8px;border-top:1px solid var(--line);min-height:46px}
 .row .emo{font-size:23px;width:36px;height:36px;line-height:36px;border-radius:9px;background:var(--soft);text-align:center;flex:none}
 .row .body{flex:1;min-width:0}
-.row .emw{position:relative;flex:none;display:block}   /* .251：写真と、だれが入れたかの印 */
+.row .wn{flex:none;max-width:5.2em;height:22px;padding:0 7px;border-radius:11px;color:#fff;font:700 11.5px/22px -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;margin-right:-4px}@media (max-width:359px){.row .wn{max-width:calc(2.1em + 10px);padding:0 5px;text-overflow:clip}}   /* .290：だれが入れたか（MEMO の左に名前。長い名前は…で切り、押すと全部出る） */
 .row .wb{position:absolute;right:-6px;bottom:-6px;min-width:17px;height:17px;padding:0 3px;border-radius:9px;border:2px solid var(--card);box-sizing:content-box;color:#fff;font:700 10.5px/17px -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;text-align:center;cursor:pointer;z-index:1}
 .row .wb::before{content:"";position:absolute;inset:-8px}
 .row button.emo{padding:0;border:0;display:block;cursor:pointer}
@@ -689,7 +689,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-16.289'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-16.290'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -2162,7 +2162,7 @@ function whoBadge(i){
   const names = [...namesOf(state)].filter(n => n && n !== me).sort((x, y) => x.localeCompare(y)), k = Math.max(0, names.indexOf(b));
   let g = [...b][0] || '?'; try{ g = [...new Intl.Segmenter().segment(b)][0].segment; }catch(e){}   // 国旗・家族の絵文字を途中で切らない
   const up = g.toUpperCase(), ch = up.length === g.length ? up : g;
-  return `<button class="wb" data-act="who" data-w="${esc(b)}" style="background:${WHO_COL[k % WHO_COL.length]}" aria-label="Added by ${esc(b)}">${esc(ch)}</button>`;
+  return `<button class="wn" data-act="who" data-w="${esc(b)}" style="background:${WHO_COL[k % WHO_COL.length]}" aria-label="Added by ${esc(b)}">${esc(b)}</button>`;   // .290：写真の角の1文字をやめ、MEMO の左に名前（写真が隠れない）
 }
 function rowHtml(i){
   const meta = [];
@@ -2174,10 +2174,10 @@ function rowHtml(i){
   const darm = armed === 'del:' + i.id, pend = obWait(rowList || token, i.id);
   const wb = whoBadge(i);
   return `<div class="row${i.done?' done':''}${pend?' pend':''}" data-act="toggle" data-id="${i.id}"${rowList?` data-l="${rowList}"`:''}>
-    ${wb ? '<span class="emw">' : ''}${(p => `<button class="emo${p === NOEMO ? ' addpic' : ''}" data-act="pic_add" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${p === NOEMO ? 'add a picture' : 'change the picture'}">${p}</button>`)(picHtml(i.name, emoOf(i)))}${wb ? wb + '</span>' : ''}
+    ${(p => `<button class="emo${p === NOEMO ? ' addpic' : ''}" data-act="pic_add" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${p === NOEMO ? 'add a picture' : 'change the picture'}">${p}</button>`)(picHtml(i.name, emoOf(i)))}
     <span class="body" role="button" tabindex="0" aria-pressed="${i.done?'true':'false'}">${pend ? '<span class="vh">Not sent yet. </span>' : ''}<span class="nm">${i.pinned && !i.done ? '<span class="pinm" aria-label="Pinned">' + IC.pin + '</span>' : ''}${esc(i.name)}${i.qty?`<span class="qty">${esc(i.qty)}</span>`:''}</span>${memo}
     ${meta.length?`<span class="meta"><br>${meta.join(' ・ ')}</span>`:''}</span>
-    ${stk && !darm ? `<button class="stk" data-act="stk_open" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${stk.qty} in Stock. Change">${BOX_SVG}${stk.qty}</button>` : ''}
+    ${wb && !darm ? wb : ''}${stk && !darm ? `<button class="stk" data-act="stk_open" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${stk.qty} in Stock. Change">${BOX_SVG}${stk.qty}</button>` : ''}
     ${darm
       ? `<button class="xbtn sm" data-act="unarm" aria-label="Cancel delete">✕</button><button class="ed arm" data-act="del" data-id="${i.id}" aria-label="${esc(i.name)}: delete">Delete</button>`
       : `${i.done && !stock.some(x=>x.name===i.name) ? `<button class="ed mm" data-act="to_stock" data-id="${i.id}" aria-label="${esc(i.name)}: add to Stock">+Stock</button>` : `<button class="ed mo" data-act="edit" data-id="${i.id}" aria-label="${esc(i.name)}: memo and edit">ME<br>MO</button>`}<button class="ed tr" data-act="del" data-id="${i.id}" aria-label="${esc(i.name)}: delete">${IC.trash}</button>`}</div>`;
