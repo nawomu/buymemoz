@@ -682,7 +682,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-16.274'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-16.275'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1552,7 +1552,7 @@ function onboard(msg){
   if (!SOLO) goAct = '';   // .210：まだグループが無いときは、ショートカットでもふつうに開くだけ
   if (SOLO) { soloStart(); return; }
   $('app').classList.add('hide');
-  const o = $('onb'); o.classList.remove('hide');
+  const o = $('onb'); o.classList.remove('hide'); setTimeout(() => checkUpdate(), 0);   // .275：最初の画面でも新しい版を確かめる（グループに入るまで確かめず、古い版のまま残っていた）
   if (store.get('kl_lang') == null) {   // .212：はじめて開いたときは、まず言葉を選ぶ（そのあとグループ）。端末の言葉を先に・強く出す
     const LB = {ja:'日本語', en:'English', de:'Deutsch'}, ord = [lang].concat(['en','ja','de'].filter(x => x !== lang));   // .239：端末の言葉を先に
     o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1><div class="card" id="o_langpick"><h2>言語 / Language / Sprache</h2><p style="margin:0 0 12px;color:var(--sub);font-size:14px">あとから設定で変えられます。<br>You can change this later in Settings.<br>Du kannst das später in den Einstellungen ändern.</p>${ord.map((l, i) => `<button class="btn${i ? ' ghost' : ''}" data-act="o_lang" data-l2="${l}" style="width:100%;margin-bottom:10px">${LB[l]}</button>`).join('')}</div>`;
@@ -1805,7 +1805,8 @@ async function findUpdate(light){
   return newVer;
 }
 function updBusy(){   // 書きかけを消さない
-  const f = document.activeElement, v = id => $(id) && $(id).value;
+  const f = document.activeElement, v = id => $(id) && $(id).value, ob = $('onb');
+  if (ob && !ob.classList.contains('hide') && (!($('o_langpick') || $('o_q') || $('o_idhave')) || v('o_link'))) return true;   // .275：IDを作っている途中・入れかけは入れかえない
   return $('back').classList.contains('on') || !!v('msg') || !!v('fb_text') || !!lSort || !!armed || !!(f && /^(INPUT|TEXTAREA)$/.test(f.tagName) && f.type !== 'range');
 }
 async function checkUpdate(manual, poll){
@@ -3363,7 +3364,7 @@ document.addEventListener('keydown', ev => {
   else if (ev.target.id === 'msg') { ev.preventDefault(); sendMsg(); }
 });
 window.addEventListener('focus', () => { if (token && me && sb) { syncAndApply(false); if (Date.now() - lastPoll > 10000) { refresh(); refreshOthers(); } } });   // .210：パソコンで別の窓から戻ったときも、すぐ取り直す（直前に取っていれば取らない）   // .210：パソコンで画面に戻ったときも（20秒に1回まで）
-document.addEventListener('visibilitychange', () => { if (!document.hidden && token && me) { refresh(); refreshOthers(); checkUpdate(); syncAndApply(false); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('onb').classList.contains('hide')) checkUpdate(); if (!document.hidden && token && me) { refresh(); refreshOthers(); checkUpdate(); syncAndApply(false); } });
 window.addEventListener('online', () => { if (!sb) return; if (token && me) { refresh(); refreshOthers(); } });   // .210：ほかのグループも取り直す（送れていない印もここで送る）   // .210：ライブラリなしで開いていたら、つながったら開き直す
 /* ---------- 言語（English / 日本語） ----------
    画面を作る所は英語のまま。日本語を選んだときだけ、出来上がった画面の文字を下の表で置き換える。
