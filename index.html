@@ -609,9 +609,9 @@ html[data-acc] #bought svg.cart [fill="#EE6C35"],html[data-acc] #bought svg.cart
 #main .row{zoom:var(--fsz,1);--fs:1}#main .lhead,#main .lsnm{zoom:min(var(--fsz,1),1.2);--fs:1}
 #main .row.irow{zoom:var(--fszs,1);--fsx:var(--fsxs,1)}
 #main .row .nm{font-size:calc(17px * var(--fsx,1))}
-html.fsw #main .row:not(.irow),html.fsw3 #main .row.srow,html.fsw2 #main .row.irow{flex-wrap:wrap;row-gap:2px;padding-bottom:5px}
+html.fsw #main .row:not(.irow),html.fsw3 #main .row.srow{flex-wrap:wrap;row-gap:2px;padding-bottom:5px}
 html.fsw #main .row:not(.irow) .body,html.fsw3 #main .row.srow .body{flex:1 1 calc(100% - 64px)}html.fsw #main .row:not(.irow) .body + *,html.fsw3 #main .row.srow .body + *{margin-left:auto}
-html.fsw2 #main .row.irow .nm{flex:1 1 calc(100% - 110px)}
+
 html.cmp.fsw #main .row:not(.irow) .body,html.cmp.fsw3 #main .row.srow .body{flex-basis:100%}
 html.cmp #main .row .emo,html.cmp #main .row .emw,html.cmp #main .row .meta,html.cmp #main .row .body br,html.cmp #main .row .ed.mo,html.cmp #main .row .ed.tr{display:none}
 /* .266：簡易表示は MEMO とゴミ箱も出さない。メモがあれば、名前のすぐ後ろに小さく（入らないときは次の行に1行だけ） */
@@ -640,7 +640,7 @@ html.cmp #main .lhead{margin:4px 0 0}
 .irow .prs{flex:none;display:flex;gap:3px;margin-left:auto}.irow .prs button{position:relative;min-width:28px;height:30px;padding:0 5px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--sub);font:inherit;font-size:12px}.irow .prs button.on.p1{background:var(--hi);border-color:var(--hi);color:#fff}.irow .prs button::after{content:'';position:absolute;inset:-6px 0}html:not(.light) .irow .prs button.on.p1{color:#2a0f0c}.irow .prs button.on.p2{background:var(--soft);border-color:var(--ink);color:var(--ink);font-weight:700}.irow .prs button.on.p3{background:var(--soft);border-color:var(--ink);color:var(--ink);font-weight:700}
 /* .274：固定は画鋲の印。見出しの「優先度」「並べ替え」は行の右側と同じ幅 */
 .irow .pinck{font-size:11px}.irow .pinck i{width:26px;height:24px;border:0;background:none;color:var(--sub)}.irow .pinck i .ico{width:20px;height:20px;vertical-align:0;opacity:.65}.irow .pinck.on i{background:var(--accent);color:var(--accent-ink)}.irow .pinck.on i .ico{opacity:1}
-.irhd{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:6px 2px 3px 8px;font-size:12px;color:var(--sub);white-space:nowrap}.irhd .irp{display:grid;justify-items:center}.irhd .irp>*{grid-area:1/1}.irhd .prs{display:flex;gap:3px;height:0;visibility:hidden}.irhd .prs b{box-sizing:border-box;min-width:28px;padding:0 5px;border:1px solid;font-weight:400}.irhd .prs b:nth-child(2){font-weight:700}.irhd .irm{width:44px;display:flex;justify-content:center}.irhd .irt{flex:none}.irhd .irm .irt{font-size:11px}.greset{text-align:left}#main .irhd{zoom:var(--fszs,1);--fsx:var(--fsxs,1)}html.fsw2 .irhd{display:none}
+.irhd{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:6px 2px 3px 8px;font-size:12px;color:var(--sub);white-space:nowrap}.irhd .irp{display:grid;justify-items:center}.irhd .irp>*{grid-area:1/1}.irhd .prs{display:flex;gap:3px;height:0;visibility:hidden}.irhd .prs b{box-sizing:border-box;min-width:28px;padding:0 5px;border:1px solid;font-weight:400}.irhd .prs b:nth-child(2){font-weight:700}.irhd .irm{width:44px;display:flex;justify-content:center}.irhd .irt{flex:none}.irhd .irm .irt{font-size:11px}.greset{text-align:left}#main .irhd{zoom:var(--fszs,1);--fsx:var(--fsxs,1)}
 .row .pri.lo{color:var(--sub)}
 </style>
 <script>/* .259：下の帯の直し。iPhone のホーム画面から開いたときだけ。広がらない iPhone では3秒後に元の高さに戻す（画面全体が少し動いてしまうのを防ぐ） */(function(){if(navigator.standalone!==true)return;var h=document.documentElement;h.classList.add('ioshs');setTimeout(function(){if(innerHeight>innerWidth&&innerHeight+8<Math.max(screen.height,screen.width))h.classList.remove('ioshs')},3000)})()</script>
@@ -683,7 +683,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-16.277'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-16.278'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -2098,7 +2098,7 @@ function rowHtml(i){
   const wb = whoBadge(i);
   return `<div class="row${i.done?' done':''}${pend?' pend':''}" data-act="toggle" data-id="${i.id}"${rowList?` data-l="${rowList}"`:''}>
     ${wb ? '<span class="emw">' : ''}${(p => `<button class="emo${p === NOEMO ? ' addpic' : ''}" data-act="pic_add" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${p === NOEMO ? 'add a picture' : 'change the picture'}">${p}</button>`)(picHtml(i.name, emoOf(i)))}${wb ? wb + '</span>' : ''}
-    <span class="body" role="button" tabindex="0" aria-pressed="${i.done?'true':'false'}">${pend ? '<span class="vh">Not sent yet. </span>' : ''}<span class="nm">${i.pinned && !i.done ? '<span class="pinm" aria-label="Pinned">' + IC.pin + '</span>' : ''}${!i.done && i.priority===1?'<span class="pri" title="' + esc(tr('High priority')) + '">!</span>':!i.done && i.priority===3?'<span class="pri lo" title="' + esc(tr('Low priority')) + '">↓</span>':''}${esc(i.name)}${i.qty?`<span class="qty">${esc(i.qty)}</span>`:''}</span>${memo}
+    <span class="body" role="button" tabindex="0" aria-pressed="${i.done?'true':'false'}">${pend ? '<span class="vh">Not sent yet. </span>' : ''}<span class="nm">${i.pinned && !i.done ? '<span class="pinm" aria-label="Pinned">' + IC.pin + '</span>' : ''}${esc(i.name)}${i.qty?`<span class="qty">${esc(i.qty)}</span>`:''}</span>${memo}
     ${meta.length?`<span class="meta"><br>${meta.join(' ・ ')}</span>`:''}</span>
     ${stk && !darm ? `<button class="stk" data-act="stk_open" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${stk.qty} in Stock. Change">${BOX_SVG}${stk.qty}</button>` : ''}
     ${darm
@@ -2195,19 +2195,19 @@ const subOf = i => { const n = String(i.name || ''); const v = SUB_IX[n] ?? SUB_
 let lSort = '';   // 並べ替えモードのグループ（token）
 function itemSort(arr){
   const ci = k => CATS.findIndex(c=>c.k===k);
-  return arr.slice().sort((x,y)=> ((y.pinned?1:0)-(x.pinned?1:0)) || ((x.pos!=null && y.pos!=null) ? x.pos-y.pos : x.pos!=null ? -1 : y.pos!=null ? 1 : 0) || (ci(catOf(x))-ci(catOf(y))) || (subOf(x)-subOf(y)) || (x.priority-y.priority) || (x.created_at < y.created_at ? -1 : 1));
+  return arr.slice().sort((x,y)=> ((y.pinned?1:0)-(x.pinned?1:0)) || ((x.pos!=null && y.pos!=null) ? x.pos-y.pos : x.pos!=null ? -1 : y.pos!=null ? 1 : 0) || (ci(catOf(x))-ci(catOf(y))) || (subOf(x)-subOf(y)) || (x.created_at < y.created_at ? -1 : 1));
 }
 function sortRowHtml(i, t){
-  return `<div class="row irow" data-id="${i.id}" data-l="${t}"><button class="pinck${i.pinned?' on':''}" data-act="l_pin" data-id="${i.id}" data-t="${t}" aria-pressed="${!!i.pinned}" aria-label="${esc(i.name)}: pin to top"><i>${IC.pin}</i>Pin</button><span class="emo">${picHtml(i.name, emoOf(i))}</span><span class="nm">${esc(i.name)}</span><span class="prs" role="group" aria-label="${esc(i.name)}: priority">${[[3,'Low'],[2,'Mid'],[1,'High']].map(([v, l]) => `<button class="p${v}${i.priority===v?' on':''}" data-act="l_pri" data-id="${i.id}" data-t="${t}" data-p="${v}" aria-pressed="${i.priority===v}">${l}</button>`).join('')}</span><span class="drag idrag" aria-label="Drag to reorder">≡</span></div>`;
+  return `<div class="row irow" data-id="${i.id}" data-l="${t}"><button class="pinck${i.pinned?' on':''}" data-act="l_pin" data-id="${i.id}" data-t="${t}" aria-pressed="${!!i.pinned}" aria-label="${esc(i.name)}: pin to top"><i>${IC.pin}</i>Pin</button><span class="emo">${picHtml(i.name, emoOf(i))}</span><span class="nm">${esc(i.name)}</span><span class="drag idrag" aria-label="Drag to reorder">≡</span></div>`;
 }
 function sortBlock(t, items){
-  return `<p class="lshint"><span>Drag ≡ to reorder. Tap the pin to keep an item at the very top.<br>On the list, high shows “!” and low shows “↓”. “By priority” puts high items first.</span></p><div class="lsby"><span>Sort by</span><button data-act="l_sortreset" data-t="${t}">By category</button><button data-act="l_sortby" data-m="abc" data-t="${t}">A–Z</button><button data-act="l_sortby" data-m="pri" data-t="${t}">By priority</button></div><div class="sec flat"><div class="irhd" aria-hidden="true"><span class="irp"><span class="prs">${['Low', 'Mid', 'High'].map(l => `<b>${l}</b>`).join('')}</span><span class="irt">Priority</span></span><span class="irm"><span class="irt">Move</span></span></div>${itemSort(items).map(i => sortRowHtml(i, t)).join('')}</div>`;
+  return `<p class="lshint"><span>Drag ≡ to reorder. Tap the pin to keep an item at the very top.</span></p><div class="lsby"><span>Sort by</span><button data-act="l_sortreset" data-t="${t}">By category</button><button data-act="l_sortby" data-m="abc" data-t="${t}">A–Z</button></div><div class="sec flat"><div class="irhd" aria-hidden="true"><span class="irm"><span class="irt">Move</span></span></div>${itemSort(items).map(i => sortRowHtml(i, t)).join('')}</div>`;
 }
 // .257：並べる物が1つ以下のときも消さず、グレーで同じ場所に残す（消えると「セット」が右へずれて、グループごとに位置がそろわない）。並べ替え中の「完了」はいつでも押せる
 function sortBtn(t, can){ return `<button class="lsort" data-act="l_sort" data-t="${t}"${can || lSort===t ? '' : ' disabled'} aria-pressed="${lSort===t}">${lSort===t ? 'Done' : 'Sort'}</button>`; }
 function listBody(){
   const todo = state.items.filter(i=>!i.done), done = state.items.filter(i=>i.done);
-  const ord = (a,b)=> (subOf(a)-subOf(b)) || (a.priority-b.priority) || (a.created_at < b.created_at ? -1 : 1);
+  const ord = (a,b)=> (subOf(a)-subOf(b)) || (a.created_at < b.created_at ? -1 : 1);
   let h = '';
   const sh = shown();
   if (sh.length > 1) {                                  // まとめ表示：リストごとに見出しをつけて並べる
@@ -2804,7 +2804,6 @@ function editSheet(id){
           ${WEB_STEPS}</div>
         <input type="file" id="e_file" accept="image/*" hidden></div>
       <div class="f ebox"><label>Stock</label><div class="eskq"><span class="eski">${BOX_SVG}</span>${(q => `<button data-act="e_sk_dec" id="e_skm" aria-label="Stock minus 1"${q<=0?' disabled':''}>−</button><b id="e_stk">${q}</b>`)(((state.stock||[]).find(v => v.name === i.name)||{qty:0}).qty)}<button data-act="e_sk_inc" aria-label="Stock plus 1">＋</button><span>at home</span></div></div>
-      <div class="f"><label>Priority</label><div class="seg" id="e_pri" style="margin-top:0">${[[3,'Low'],[2,'Mid'],[1,'High']].map(([p,l])=>`<button data-act="e_pri" data-p="${p}" class="${i.priority===p?'on':''}" aria-pressed="${i.priority===p}">${l}</button>`).join('')}</div></div>
       <div class="f"><label for="e_cat">Category</label><select id="e_cat">${CATS.map(c=>`<option value="${c.k}"${c.k===catOf(i)?' selected':''}>${esc(c.n)}</option>`).join('')}</select></div>
     </div>`, true);
   editWas = {name: $('e_name').value, memo: $('e_note').value, cat: $('e_cat').value, pri: i.priority};   // .252：開いたときの中身。保存では変えた所だけ送る
@@ -3026,7 +3025,7 @@ document.addEventListener('click', async ev => {
   if (a === 'l_sort') { const t = el.dataset.t; lSort = lSort === t ? '' : t; armed = null; render(true); return; }
   if (a === 'l_pin') { ev.stopPropagation(); const t = el.dataset.t, st = stateOf(t), it = st && st.items.find(x => x.id === el.dataset.id); if (!it) return; it.pinned = !it.pinned; render(true); noteWrite(); rpc('set_item_pin', {p_token: t, p_id: it.id, p_pinned: it.pinned}).then(() => ping()).catch(e => { toast(errMsg(e)); refresh(); }); return; }
   if (a === 'l_sortby') { const t = el.dataset.t, st = stateOf(t); if (!st) return; const ci = k => CATS.findIndex(c=>c.k===k), yk = n => YOMI[n] || kana(n);   // .242：あいうえお順／優先度順。指で並べた順として残す
-    const arr = st.items.slice().sort(el.dataset.m === 'abc' ? (x,y) => yk(x.name).localeCompare(yk(y.name), CAT_LANG) : (x,y) => (x.priority-y.priority) || (ci(catOf(x))-ci(catOf(y))) || (subOf(x)-subOf(y)) || (x.created_at < y.created_at ? -1 : 1));
+    const arr = st.items.slice().sort(el.dataset.m === 'abc' ? (x,y) => yk(x.name).localeCompare(yk(y.name), CAT_LANG) : (x,y) => (ci(catOf(x))-ci(catOf(y))) || (subOf(x)-subOf(y)) || (x.created_at < y.created_at ? -1 : 1));
     arr.forEach((x, n) => x.pos = n + 1); render(true); noteWrite(); rpc('set_item_order', {p_token: t, p_ids: arr.map(x => x.id).slice(0, 500)}).then(() => ping()).catch(e => toast(errMsg(e))); return; }
   if (a === 'l_pri') { ev.stopPropagation(); const t = el.dataset.t, st = stateOf(t), it = st && st.items.find(x => x.id === el.dataset.id), v = +el.dataset.p; if (!it || it.priority === v) return; it.priority = v; render(true); noteWrite(); rpc('update_item', {p_token: t, p_id: it.id, p_priority: v}).then(() => ping()).catch(e => toast(errMsg(e))); return; }
   if (a === 'l_sortreset') { const t = el.dataset.t, st = stateOf(t); if (st) for (const x of st.items) x.pos = null; render(true); noteWrite(); rpc('set_item_order', {p_token: t, p_ids: []}).then(() => ping()).catch(e => toast(errMsg(e))); return; }
@@ -3263,12 +3262,11 @@ document.addEventListener('click', async ev => {
     let note = $('e_note').value.trim(); const um = note.match(/https?:\/\/[^\s　]+/i); const url = um ? um[0].slice(0, 500) : '';
     if (um) note = (note.slice(0, um.index) + note.slice(um.index + um[0].length)).replace(/\s+/g, ' ').trim();
     if (note.length > 200) { toast('Memo is up to 200 characters'); return; }   // .210：黙って切らない
-    const p = Number(($('e_pri').querySelector('.on')||{dataset:{p:2}}).dataset.p);
     el.disabled = true;
     // .252：変えていない所は null（＝そのまま）。別の人が同時に直した所を、古い中身で上書きしない
     const w = editWas || {}, mc = $('e_note').value !== w.memo;
     const r = await act('update_item', {p_id:id, p_name: nm !== w.name ? nm : null, p_category: $('e_cat').value !== w.cat ? $('e_cat').value : null,
-      p_qty: mc ? '' : null, p_note: mc ? note.slice(0,200) : null, p_url: mc ? url : null, p_priority: p !== w.pri ? p : null}, 'Saved');
+      p_qty: mc ? '' : null, p_note: mc ? note.slice(0,200) : null, p_url: mc ? url : null, p_priority: null}, 'Saved');
     el.disabled = false; if (r) { closeSheet(); return; }
     await refresh(); if (editId === id && $('e_name') && !state.items.some(i => i.id === id)) closeSheet(); return;   // もう消された品物なら閉じる
   }
