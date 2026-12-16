@@ -411,7 +411,7 @@ html:not(.kbd) .smenu button:focus-visible,html:not(.kbd) nav .tab:focus-visible
 #toast.on.lim{pointer-events:auto;cursor:pointer;text-decoration:underline}
 #onb{position:relative;max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 36px) 18px 40px}
 #onb .logo{text-align:center}
-.lhd{display:flex;justify-content:flex-end;gap:2px;padding:6px 0 2px;font-size:11px;color:var(--sub);line-height:1.2}.lhd{font-size:10px}.lhd span{width:44px;display:flex;justify-content:center;white-space:nowrap;overflow:visible}.lhd span+span{width:48px}.gdel{width:100%;min-height:44px;border-radius:12px;border:1.5px solid #c62828;color:#c62828;background:none;font-weight:700;font-size:14px;padding:8px 12px}html:not(.light) .gdel{color:#ff8a80;border-color:#ff8a80}.gdelbox{border:1.5px solid #c62828;border-radius:12px;padding:12px 14px;background:#fff;color:#c62828}.gdelbox b{display:block;font-size:15px;margin-bottom:4px}.gdelbox b::before{content:'⚠ '}.gdelbox p{color:#c62828;margin:0 0 10px;font-size:13.5px;line-height:1.45}html:not(.light) .gdelbox{background:#2a1513;border-color:#ff8a80;color:#ff8a80}html:not(.light) .gdelbox p{color:#ff8a80}.gdelrow{display:flex;gap:8px;justify-content:flex-end}.gdelrow .btn{flex:none;width:auto;min-height:40px;padding:8px 18px;font-size:15px}.gdelno,html:not(.light) .gdelno{background:none;color:var(--sub);border:1.5px solid var(--sub)}.line .btn.grn{flex:none;width:auto;padding:8px 14px}.gdelgo,html:not(.light) .gdelgo{background:#c62828;color:#fff;border-color:#c62828}
+.lhd{display:flex;justify-content:flex-end;gap:2px;padding:6px 0 2px;font-size:11px;color:var(--sub);line-height:1.2}.lhd{font-size:10px}.lhd span{width:44px;display:flex;justify-content:center;white-space:nowrap;overflow:visible}.lhd span+span{width:48px}.gdel{width:100%;min-height:44px;border-radius:12px;border:1.5px solid #c62828;color:#c62828;background:none;font-weight:700;font-size:14px;padding:8px 12px}html:not(.light) .gdel{color:#ff8a80;border-color:#ff8a80}#gdeldlg{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}#gdeldlg .gdelbox{width:100%;max-width:360px;padding:18px 18px 14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}.gdelbox{border:1.5px solid #c62828;border-radius:14px;padding:12px 14px;background:#fff;color:#c62828}.gdelbox b{display:block;font-size:15px;margin-bottom:4px}.gdelbox p{color:#c62828;margin:0 0 10px;font-size:13.5px;line-height:1.45}html:not(.light) .gdelbox{background:#2a1513;border-color:#ff8a80;color:#ff8a80}html:not(.light) .gdelbox p{color:#ff8a80}.gdelrow{display:flex;gap:8px;justify-content:flex-end}.gdelrow .btn{flex:none;width:auto;min-height:40px;padding:8px 18px;font-size:15px}.gdelno,html:not(.light) .gdelno{background:none;color:var(--sub);border:1.5px solid var(--sub)}.line .btn.grn{flex:none;width:auto;padding:8px 14px}.gdelgo,html:not(.light) .gdelgo{background:#c62828;color:#fff;border-color:#c62828}
 .lsend{margin:4px 0 14px}.lsend h2{margin:0 0 4px}.lsend p{margin:0 0 10px;color:var(--sub);font-size:13px}.lsend .line{display:flex;gap:8px}.lsend .line .btn{flex:1}
 .invbg{position:fixed;inset:0;padding:calc(env(safe-area-inset-top) + 18px) 16px 0;filter:blur(3px);opacity:.75;pointer-events:none;overflow:hidden;background:var(--bg)}.invhd{font-weight:700;font-size:18px;margin:4px 4px 12px;min-height:22px}.invrow{display:flex;align-items:center;gap:12px;padding:8px 6px;border-bottom:1px solid var(--line);font-size:17px}.invrow .emo{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;font-size:24px}.invrow .emo img{width:36px;height:36px;object-fit:cover;border-radius:8px}.invrow.sk{height:36px;margin:6px 0;border-radius:8px;background:var(--line);border:0}
 .invbg::after{content:'';position:fixed;inset:0;background:rgba(0,0,0,.45)}html.light .invbg::after{background:rgba(20,18,16,.28)}
@@ -689,7 +689,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-16.286'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-16.287'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1293,13 +1293,20 @@ let lEdit = false;   // My groups の Edit（名前の変更・並び替え・�
 let resetArm = '';   // Reset invite link を1回押した状態のグループ
 let delArm = '';   // .284：グループを削除を1回押した状態
 const ownCache = {};   // .284：自分が作ったグループか（サーバーに聞いた答え）
-function delBoxHtml(t){   // .286：1回目でボタンの下に「注意」の囲みと「やめる」「削除する」を出す（前は同じボタンが赤くなって、もう一度押す形だった）
+function delBoxHtml(t){   // .287：削除の確かめは、ボタンを押したときだけ画面の上に出す（前はこの場所に囲みが出て、開いただけで驚く）
   const o = ownOf(t);
   if (o !== true) return `<p style="margin-top:2px">${o === false ? 'Only the person who made this group can delete it for everyone. After they remove it from their list, any member can. You can remove it from your devices with Remove.' : '…'}</p>`;
-  if (delArm !== t) return `<button class="gdel" data-act="g_del" data-t="${t}">Delete this group for everyone</button>`;
-  return `<div class="gdelbox" role="alert"><b>Warning</b><p>The list, stock, history and photos are deleted for every member. This cannot be undone.</p>
-    <div class="gdelrow"><button class="btn gdelno" data-act="g_delno">Cancel</button><button class="btn gdelgo" data-act="g_del" data-t="${t}">Delete</button></div></div>`;
+  return `<button class="gdel" data-act="g_del" data-t="${t}">Delete this group for everyone</button>`;
 }
+function delAsk(t){
+  delArm = t; delDlgClose(false);
+  const d = document.createElement('div'); d.id = 'gdeldlg'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'gdeldlg_h');
+  d.innerHTML = `<div class="gdelbox"><b id="gdeldlg_h">${esc(tr('Delete this group for everyone'))}</b><p><span class="ut">⚠ </span>${esc(tr('The list, stock, history and photos are deleted for every member. This cannot be undone.'))}</p>
+    <div class="gdelrow"><button class="btn gdelno" data-act="g_delno">${esc(tr('Cancel'))}</button><button class="btn gdelgo" data-act="g_del" data-t="${t}">${esc(tr('Delete'))}</button></div></div>`;
+  d.addEventListener('click', ev => { if (ev.target === d) delDlgClose(true); });
+  document.body.appendChild(d); $('sheet').inert = true; d.querySelector('.gdelno').focus();
+}
+function delDlgClose(back){ const d = $('gdeldlg'); if (!d) return; d.remove(); $('sheet').inert = false; delArm = ''; if (back) { const b = document.querySelector('#g_delbox .gdel'); if (b) b.focus(); } }
 function ownOf(t){ if (!(t in ownCache)) { ownCache[t] = null; if (pid()) rpc('is_group_owner', {p_token: t, p_code: pid()}).then(x => { ownCache[t] = x === true; }).catch(() => { ownCache[t] = false; }).then(() => { const c = $('g_delbox'); if (c && invTo === t) c.innerHTML = delBoxHtml(t); }); else ownCache[t] = false; } return ownCache[t]; }
 let invTo = null;   // My lists の「Invite to」で選んでいるリスト
 // My groups の下の「グループのこと」：選んだグループの名前・メンバー・招待を1か所で
@@ -2641,7 +2648,7 @@ function fitSheet(){
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitSheet); visualViewport.addEventListener('scroll', fitSheet); }
 let sheetFrom = null;   // .252：開いている間は後ろを操作できなくし、閉じたら元のボタンへ戻る
 function openSheet(html, full){ if (!$('back').classList.contains('on')) sheetFrom = document.activeElement; $('app').inert = true; $('sheet').removeAttribute('data-tab'); $('sheet').classList.remove('tall', 'top'); $('back').classList.remove('top'); $('sheet').classList.toggle('full', !!full); $('sheet').innerHTML = html; $('back').classList.add('on'); $('main').style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; fitSheet(); setTimeout(fitSheet, 350); }
-function closeSheet(){ $('app').inert = false; { const f = sheetFrom; sheetFrom = null; if (f && f.isConnected && f !== document.body && !/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) f.focus({preventScroll: true}); } fitSheet._h = 0; if (mic) stopMic(); const b = $('back'); b.classList.remove('on'); $('main').style.overflow = ''; b.style.top = ''; b.style.height = ''; b.style.bottom = ''; document.documentElement.style.overflow = ''; $('sheet').innerHTML = ''; $('sheet').classList.remove('full'); $('sheet').classList.remove('tall'); }
+function closeSheet(){ delDlgClose(false); $('app').inert = false; { const f = sheetFrom; sheetFrom = null; if (f && f.isConnected && f !== document.body && !/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) f.focus({preventScroll: true}); } fitSheet._h = 0; if (mic) stopMic(); const b = $('back'); b.classList.remove('on'); $('main').style.overflow = ''; b.style.top = ''; b.style.height = ''; b.style.bottom = ''; document.documentElement.style.overflow = ''; $('sheet').innerHTML = ''; $('sheet').classList.remove('full'); $('sheet').classList.remove('tall'); }
 // シートが開いている間は、後ろの画面を指で動かせないようにする（動かせるのは、シートの中の長い部分だけ）
 document.addEventListener('touchmove', ev => {
   if (!$('back').classList.contains('on')) return;
@@ -3391,10 +3398,11 @@ document.addEventListener('click', async ev => {
   if (a === 'acc') { setAcc(el.dataset.ac); render(true); return; }   // .210：リストの色
   if (a === 'lang') { if (el.dataset.l2 !== lang) setLang(el.dataset.l2); return; }
   if (a === 'region') { if (el.dataset.r !== EN_REG) setRegion(el.dataset.r); return; }   // .239
-  if (a === 'g_delno') { const t = delArm; delArm = ''; const c = $('g_delbox'); if (c && t) c.innerHTML = delBoxHtml(t); return; }
+  if (a === 'g_delno') { delDlgClose(true); return; }
   if (a === 'g_del') {                                   // .284：グループを全員から削除（作った人だけ。2回押し）
     const t = el.dataset.t;
-    if (delArm !== t) { delArm = t; const c = $('g_delbox'); if (c) c.innerHTML = delBoxHtml(t); return; }
+    if (delArm !== t || !el.closest('#gdeldlg')) { delAsk(t); return; }
+    delDlgClose(false);
     delArm = ''; el.disabled = true;
     try{ await rpc('delete_group', {p_token: t, p_code: pid() || ''}); }
     catch(e){ toast(errMsg(e)); el.disabled = false; const c = $('inv_card'); if (c) c.innerHTML = invCardHtml(); return; }
@@ -3436,6 +3444,7 @@ async function sendMsg(){
 document.addEventListener('input', ev => { if (ev.target.id === 'fs_range') { store.set('kl_fs', ev.target.value); applyFs(); ev.target.parentElement.style.setProperty('--p', fsPos(fsNow())); const t = $('fs_pct'); if (t) t.textContent = Math.round(fsNow()*100) + '%'; return; }   // 動かしている間、下の見本の大きさがそのまま変わる
   if (ev.target.id === 'a_name') drawAdd(); else if (ev.target.id === 'st_name') { if ($('st_body')) { $('st_body').innerHTML = stockBody(); placeCaps(); } } else if (ev.target.id === 'sa_name') drawStockAdd(); });
 document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && $('gdeldlg')) { ev.preventDefault(); delDlgClose(true); return; }
   if (ev.key === 'Escape' && !ev.isComposing && ev.keyCode !== 229) { const x = document.querySelector('#fs_pop [data-act=fs_cancel]') || ($('back').classList.contains('on') && document.querySelector('#sheet [data-act=close]')); if (x) { ev.preventDefault(); x.click(); } return; }   // .252：Esc で閉じる
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('.row .body[role="button"], #title')) { ev.preventDefault(); ev.target.click(); return; }   // .210：キーボードでも「買った」を切り替えられる
   if (ev.key !== 'Enter' || ev.isComposing || ev.keyCode === 229) return;
