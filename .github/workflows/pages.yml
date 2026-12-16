@@ -17,12 +17,19 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.d.outputs.page_url }}
+      url: ${{ steps.d.outputs.page_url || steps.d1.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - run: rm -rf .git .github
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # .300：出したばかりの写しを、すぐには見つけられずに失敗することがある。少し待って、もう1回
+      - id: d1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.d1.outcome == 'failure'
+        run: sleep 30
       - id: d
+        if: steps.d1.outcome == 'failure'
         uses: actions/deploy-pages@v4
