@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex,nofollow">
+<script>/* .305：検索に載せるのは buymemoz.com のトップだけ。招待（?t=）・ID（?p=）・Solo・管理など、? や # の付いた住所と古い住所は載せない */(function(){if(location.search||location.hash||location.hostname!=="buymemoz.com"){var m=document.createElement("meta");m.name="robots";m.content="noindex,nofollow";document.head.appendChild(m)}})();</script>
+<link rel="canonical" href="https://buymemoz.com/">
+<meta name="description" content="BuyMemoZ は、家族でひとつの買い物リストを共有するウェブアプリです。登録なし。リンクか QR コードで家族を招待。スマホでもパソコンでも使えます。A shared shopping list for your family. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BuyMemoZ">
+<meta property="og:title" content="BuyMemoZ — 家族で共有の買い物リスト">
+<meta property="og:description" content="家族でひとつの買い物リスト。登録なし。スマホでもパソコンでも。">
+<meta property="og:url" content="https://buymemoz.com/">
+<meta property="og:image" content="https://buymemoz.com/about/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BuyMemoZ">
@@ -19,7 +28,7 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=10">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=10">
 <link rel="alternate icon" type="image/png" sizes="64x64" href="favicon-64.png?v=10">
-<title>BuyMemoZ</title>
+<title>BuyMemoZ — 家族で共有の買い物リスト</title>
 <style>
 :root{
   color-scheme:dark;
@@ -433,6 +442,7 @@ html:not(.kbd) .smenu button:focus-visible,html:not(.kbd) nav .tab:focus-visible
 .idimg{display:block;width:100%;max-width:380px;height:auto;margin:4px auto 6px;border-radius:12px;-webkit-touch-callout:default;user-select:auto}
 .idtxt{display:flex;gap:10px;justify-content:center;align-items:center;margin:4px 0 6px}.idtxt .idc{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--accent);user-select:all;-webkit-user-select:all}
 .idkeep{margin:0 0 10px;padding:10px 12px;border:1.5px solid #e5604f;border-radius:6px;font-size:14px;line-height:1.55}.idkeep b{display:block;color:#ef6b5a;font-size:15px}.idkeep span{display:block;margin-top:4px;color:var(--sub)}html.light .idkeep{border-color:#b3201a}html.light .idkeep b{color:#b3201a}   /* .299：QRコードの上に「人に見せない」。家族との共有は招待で */
+.obab{text-align:center;margin:14px 0 0;font-size:14px}.obab a{color:var(--sub)}
 .icglobe{vertical-align:-4px;margin-right:6px;flex:none}
 .idhint{margin:0 0 8px;text-align:center;color:var(--sub);font-size:12px}
 .idwarn{position:relative;padding:12px 14px 12px 44px;border-radius:6px;background:#f0e2c4}   /* .273：薄いベージュの付箋。赤い地に赤い太字はぼやけて読みにくかった */
@@ -677,6 +687,7 @@ html.cmp #main .lhead{margin:4px 0 0}
 <script>/* .259：下の帯の直し。iPhone のホーム画面から開いたときだけ。広がらない iPhone では3秒後に元の高さに戻す（画面全体が少し動いてしまうのを防ぐ） */(function(){if(navigator.standalone!==true)return;var h=document.documentElement;h.classList.add('ioshs');setTimeout(function(){if(innerHeight>innerWidth&&innerHeight+8<Math.max(screen.height,screen.width))h.classList.remove('ioshs')},3000)})()</script>
 </head>
 <body>
+<noscript><p style="padding:24px;font:16px/1.7 sans-serif">BuyMemoZ は、家族でひとつの買い物リストを共有するウェブアプリです。使うには JavaScript をオンにしてください。<br>BuyMemoZ is a shared shopping list for your family. Please turn on JavaScript. <a href="about.html">BuyMemoZ について / About</a></p></noscript>
 <div id="onb" class="hide"></div>
 <div id="app" class="hide">
   <header>
@@ -714,7 +725,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-17.304'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-17.305'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1663,7 +1674,7 @@ function onboard(msg){
   const o = $('onb'); o.classList.remove('hide'); setTimeout(() => checkUpdate(), 0);   // .275：最初の画面でも新しい版を確かめる（グループに入るまで確かめず、古い版のまま残っていた）
   if (store.get('kl_lang') == null) {   // .212：はじめて開いたときは、まず言葉を選ぶ（そのあとグループ）。端末の言葉を先に・強く出す
     const LB = {ja:'日本語', en:'English', de:'Deutsch'}, ord = [lang].concat(['en','ja','de'].filter(x => x !== lang));   // .239：端末の言葉を先に
-    o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1><div class="card" id="o_langpick"><h2>${IC_GLOBE}<span class="ut">言語 / Language / Sprache</span></h2><p style="margin:0 0 12px;color:var(--sub);font-size:14px">あとから設定で変えられます。<br>You can change this later in Settings.<br>Du kannst das später in den Einstellungen ändern.</p>${ord.map((l, i) => `<button class="btn${i ? ' ghost' : ''}" data-act="o_lang" data-l2="${l}" style="width:100%;margin-bottom:10px">${LB[l]}</button>`).join('')}</div>`;
+    o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1><div class="card" id="o_langpick"><h2>${IC_GLOBE}<span class="ut">言語 / Language / Sprache</span></h2><p style="margin:0 0 12px;color:var(--sub);font-size:14px">あとから設定で変えられます。<br>You can change this later in Settings.<br>Du kannst das später in den Einstellungen ändern.</p>${ord.map((l, i) => `<button class="btn${i ? ' ghost' : ''}" data-act="o_lang" data-l2="${l}" style="width:100%;margin-bottom:10px">${LB[l]}</button>`).join('')}</div><p class="lead obab"><a href="about.html"><span class="ut">BuyMemoZ について / About</span></a></p>`;   // .305：紹介のページへ
     return;
   }
   const idst = store.get('kl_idok');

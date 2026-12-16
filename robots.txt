@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /calc.html
+Disallow: /iconsim.html
+Disallow: /logo.html
+Disallow: /sim/
+Sitemap: https://buymemoz.com/sitemap.xml
