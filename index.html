@@ -151,11 +151,11 @@ input[type=text],input[type=search],input[type=url],select,textarea{width:100%;p
 .btn.danger{background:var(--card);color:var(--warn);border:1px solid var(--warn);font-weight:500}
 .btn.danger.arm{background:#b71c1c;border-color:#b71c1c;color:#fff}
 .btn:disabled{opacity:.5}
-#back{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
-#back.on{display:flex}
+#back{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.82);display:none;align-items:flex-end;justify-content:center}
+#back.on{display:flex;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #sheet{background:var(--bg);width:100%;max-width:640px;max-height:92%;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
 #sheet.tall{height:88%}
-#back.top{align-items:flex-start;background:rgba(0,0,0,.38)}
+#back.top{align-items:flex-start;background:rgba(0,0,0,.8)}html.light #back{background:rgba(20,18,16,.62)}   /* .276：後ろの「グループ」「Aa」が読めて、押せそうに見えていた */
 #back.kb #sheet.top{max-height:calc(100% - 14px)}
 #sheet.top{height:auto;max-height:72%;border-radius:0 0 18px 18px;padding-top:calc(env(safe-area-inset-top) + 14px);padding-bottom:4px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #sheet.full{height:100%;max-height:100%;border-radius:0;padding-top:env(safe-area-inset-top)}
@@ -516,7 +516,7 @@ html:not(.light) #kaboom .sm{background:radial-gradient(circle,rgba(92,84,78,.95
 @keyframes kb-bang{0%{opacity:0;transform:scale(.2) rotate(-20deg)}30%{opacity:1;transform:scale(2.2) rotate(6deg)}70%{opacity:1;transform:scale(2.4) rotate(-4deg)}100%{opacity:0;transform:scale(2.9)}}
 body.kb-shake{animation:kb-shake .32s linear}
 @keyframes kb-shake{0%{transform:translate(0,0)}12%{transform:translate(-11px,7px)}25%{transform:translate(10px,-8px)}38%{transform:translate(-8px,-5px)}50%{transform:translate(7px,6px)}64%{transform:translate(-4px,3px)}80%{transform:translate(3px,-2px)}100%{transform:none}}
-@media (prefers-reduced-motion: reduce){#kaboom .fl{display:none}body.kb-shake{animation:none}.mascot .cart,.mascot .wh,.mcart .cart,.mcart .wh,.sbox:not(.boom):not(.go):not(.back):not(.drop):not(.pop) .bx{animation:none}}
+@media (prefers-reduced-motion: reduce){#kaboom .fl{display:none}body.kb-shake{animation:none}.mascot:not(.go):not(.back):not(.idle) .wh,.mcart .wh{animation-duration:1.4s}.mascot:not(.go):not(.back):not(.idle) .wh.w2,.mcart .wh.w2{animation-delay:-.7s}.mascot .cart,.mcart .cart,.sbox:not(.boom):not(.go):not(.back):not(.drop):not(.pop) .bx{animation:none}}
 .sbox.drop .bx{animation:b-drop .6s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes b-burst{0%{transform:none;opacity:.92}60%{transform:scale(1.5) rotate(8deg);opacity:.9}100%{transform:scale(2.1);opacity:0}}
 @keyframes b-drop{0%{opacity:0;transform:translateY(-120px) rotate(-14deg)}60%{opacity:.92;transform:translateY(0) rotate(4deg)}80%{transform:translateY(-8px) rotate(-2deg)}100%{opacity:.92;transform:none}}
@@ -682,7 +682,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-16.275'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-16.276'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
