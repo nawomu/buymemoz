@@ -241,6 +241,7 @@ const W = {
   needMemo: ['商品名・1つの量・値段を入れてください。', 'Enter item, amount and price.', 'Gib Artikel, Menge und Preis ein.'],
   saved: [(n, s) => `残しました：${n}（${s}）`, (n, s) => `Saved: ${n} (${s})`, (n, s) => `Gespeichert: ${n} (${s})`],
   noShop: ['お店なし', 'No store', 'Kein Geschäft'],
+ full: ['端末の空きが足りず、残せませんでした。', 'Not enough space on this device. Not saved.', 'Nicht genug Speicher auf dem Gerät. Nicht gespeichert.'],
   lH: ['残した値段', 'Saved prices', 'Gespeicherte Preise'],
   search: ['商品名で探す', 'Search by item', 'Nach Artikel suchen'],
   allShops: ['全部のお店', 'All stores', 'Alle Geschäfte'],
@@ -280,7 +281,7 @@ const ok = n => isFinite(n) && n > 0;
 const fmt = (n, d = 2) => isFinite(n) ? (+n.toFixed(d)).toLocaleString(LOC, {maximumFractionDigits: d}) : '―';
 const yen = (n, d = 2) => isFinite(n) ? fmt(n, d) + (JA ? '円' : '') : '―';   // 円は日本語だけ（ほかの国の通貨は決めつけない）
 const pct = s => DE ? `${s} %` : `${s}%`;
-const LS = {get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }};
+const LS = {get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }};
 // 単位：g と ml は 100 あたり、個・枚は 1 あたりで比べる
 const UNITS = [['g','g',1,'w'],['kg','kg',1000,'w'],['ml','ml',1,'v'],['L','L',1000,'v'],['個','個',1,'c'],['枚','枚',1,'c'],['本','本',1,'c'],['袋','袋',1,'c']].map(u => [u[0], T.units[u[0]] || u[1], u[2], u[3]]);
 const U = Object.fromEntries(UNITS.map(u => [u[0], u]));
@@ -405,7 +406,7 @@ $('m_save').onclick = () => {
     amt: num($('m_amt').value), unit: $('m_unit').value, cnt: num($('m_cnt').value) || 1, price: num($('m_price').value), shop: $('m_shop').value.trim(), place: $('m_place').value.trim()};
   const msg = $('m_msg');
   if (!r.name || !ok(r.price) || !ok(r.amt)) { msg.textContent = T.needMemo; return; }
-  memo.push(r); LS.set('calc_memo', memo);
+  memo.push(r); if (!LS.set('calc_memo', memo)) { memo.pop(); msg.textContent = T.full; return; }
   msg.textContent = T.saved(r.name, r.shop || T.noShop);
   ['m_price','m_note'].forEach(k => $(k).value = ''); memoUP(); drawMemo();
 };
