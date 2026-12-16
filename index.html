@@ -62,11 +62,10 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:c
 .row{display:flex;align-items:center;gap:10px;padding:3px 2px 3px 8px;border-top:1px solid var(--line);min-height:46px}
 .row .emo{font-size:23px;width:36px;height:36px;line-height:36px;border-radius:9px;background:var(--soft);text-align:center;flex:none}
 .row .body{flex:1;min-width:0}
-.row .whos{display:inline-block;max-width:6.5em;margin:0 0 0 6px;padding:0;border:0;background:none;font:600 calc(12px * var(--fsx,1))/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:1px;cursor:pointer;text-decoration:none}@media (max-width:359px){.row .whos{max-width:4.5em}}   /* .291：だれが入れたか（品名の後ろに小さい字で、人ごとの色。長い名前は…で切り、押すと全部出る） */
-.wc0{color:#ff7b6e}.wc1{color:#6cb2ff}.wc2{color:#5fd18f}.wc3{color:#b899ff}.wc4{color:#ffa25c}.wc5{color:#4fd2d4}.wc6{color:#ff7fb8}.wc7{color:#b4bcc5}.wc8{color:#e8c54a}.wc9{color:#9aa8ff}.wc10{color:#e09a74}.wc11{color:#a8d46a}html.light .wc0{color:#c0392b}html.light .wc1{color:#1f6fc0}html.light .wc2{color:#1e7d45}html.light .wc3{color:#7b4fc4}html.light .wc4{color:#b3530a}html.light .wc5{color:#0f7a7c}html.light .wc6{color:#b0336f}html.light .wc7{color:#5d6670}html.light .wc8{color:#8a6d00}html.light .wc9{color:#3f51b5}html.light .wc10{color:#a0522d}html.light .wc11{color:#557a1f}
-.wbg0{background:#c0392b}.wbg1{background:#1f6fc0}.wbg2{background:#1e7d45}.wbg3{background:#7b4fc4}.wbg4{background:#b3530a}.wbg5{background:#0f7a7c}.wbg6{background:#b0336f}.wbg7{background:#5d6670}.wbg8{background:#8a6d00}.wbg9{background:#3f51b5}.wbg10{background:#a0522d}.wbg11{background:#557a1f}   /* 色の丸（メンバーの色を選ぶ・押したときの名前） */
-.whopop{position:fixed;z-index:60;max-width:calc(100vw - 24px);padding:9px 15px;border-radius:12px;color:#fff;font:700 18px/1.35 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28);word-break:break-word;pointer-events:none}
-#g_members .wpal{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}#g_members .wpal button{flex:none;width:36px;height:36px;min-width:0;margin:0;border-radius:50%;border:3px solid transparent;box-shadow:none;padding:0;color:#fff;font-size:17px;font-weight:700;line-height:30px;text-align:center;cursor:pointer}#g_members .wpal button.on{border-color:var(--ink)}#g_members .wpal button:disabled{opacity:.18;cursor:default}
+.row .whos{display:inline-block;max-width:6.5em;margin:0 0 0 6px;padding:0;border:0;background:none;font:600 calc(12px * var(--fsx,1))/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:1px;text-decoration:none}@media (max-width:359px){.row .whos{max-width:4.5em}}   /* .291：だれが入れたか（品名の後ろに小さい字で、人ごとの色。長い名前は…で切る。.292：押す仕組みはなし） */
+.wc0{color:#ffa06a}.wc1{color:#ff8580}.wc2{color:#f59cc0}.wc3{color:#b9a0f5}.wc4{color:#7db9f2}.wc5{color:#86cf8a}.wc6{color:#f7d264}.wc7{color:#72d9c0}.wc8{color:#78d3ec}.wc9{color:#e895e8}.wc10{color:#cfa68a}.wc11{color:#b3bcc5}html.light .wc0{color:#c9541c}html.light .wc1{color:#d23c36}html.light .wc2{color:#c8416f}html.light .wc3{color:#7553cc}html.light .wc4{color:#2f73c0}html.light .wc5{color:#2e8540}html.light .wc6{color:#946f00}html.light .wc7{color:#13836b}html.light .wc8{color:#13809c}html.light .wc9{color:#a23ba2}html.light .wc10{color:#8b5a3c}html.light .wc11{color:#5d6872}   /* .292：名前の字。黒い画面はパステル、白い画面は同じ色の濃い方（小さい字が読めるように） */
+.wbg0{background:#ffa06a}.wbg1{background:#ff8580}.wbg2{background:#f59cc0}.wbg3{background:#b9a0f5}.wbg4{background:#7db9f2}.wbg5{background:#86cf8a}.wbg6{background:#f7d264}.wbg7{background:#72d9c0}.wbg8{background:#78d3ec}.wbg9{background:#e895e8}.wbg10{background:#cfa68a}.wbg11{background:#b3bcc5}   /* 色の丸（パステル。0〜6 はリストの色と同じ） */
+#g_members .wpal{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}#g_members .wpal button{flex:none;width:36px;height:36px;min-width:0;margin:0;border-radius:50%;border:3px solid transparent;box-shadow:none;padding:0;color:#1f1c19;font-size:17px;font-weight:700;line-height:30px;text-align:center;cursor:pointer}#g_members .wpal button.on{border-color:var(--ink)}#g_members .wpal button:disabled{opacity:.22;cursor:default;background-image:linear-gradient(135deg,transparent 46%,var(--sub) 46%,var(--sub) 54%,transparent 54%)}
 #g_members .wme{cursor:pointer}#g_members .wdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
 .row .wb{position:absolute;right:-6px;bottom:-6px;min-width:17px;height:17px;padding:0 3px;border-radius:9px;border:2px solid var(--card);box-sizing:content-box;color:#fff;font:700 10.5px/17px -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;text-align:center;cursor:pointer;z-index:1}
 .row .wb::before{content:"";position:absolute;inset:-8px}
@@ -694,7 +693,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-16.291'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-16.292'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -2168,7 +2167,7 @@ function render(force){
 let rowStock = null, rowList = '';
 // .251：だれが入れたかの印（阿部さん「あれ自分だっけ？と消してしまう」）。自分が入れた物・買った物・Solo には付けない
 // .291：品名の後ろに小さい字で名前。色はグループの名簿の色（入ったときに空いている色からランダム、かぶらない。グループの画面で自分の色を変えられる）
-const WHO_N = 12, WHO_BG = ['#c0392b','#1f6fc0','#1e7d45','#7b4fc4','#b3530a','#0f7a7c','#b0336f','#5d6670','#8a6d00','#3f51b5','#a0522d','#557a1f'];   // CSS の .wbg0〜11 と同じ
+const WHO_N = 12, WHO_BG = ['#ffa06a','#ff8580','#f59cc0','#b9a0f5','#7db9f2','#86cf8a','#f7d264','#72d9c0','#78d3ec','#e895e8','#cfa68a','#b3bcc5'];   // CSS の .wbg0〜11 と同じ（パステル）
 function whoIdx(t, b){
   const ros = memCache[t] || [], hit = ros.find(m => m && m.name === b && Number.isInteger(m.color));
   if (hit) return hit.color % WHO_N;
@@ -2180,18 +2179,8 @@ function whoIdx(t, b){
 function whoBadge(i){
   const b = i.added_by; if (!b || b === me || i.done || SOLO) return '';
   const t = rowList || token; fetchMembers(t);
-  return `<button class="whos wc${whoIdx(t, b)}" data-act="who" data-w="${esc(b)}" data-c="${whoIdx(t, b)}" aria-label="${esc(tr('Added by ' + b))}">${esc(b)}</button>`;
+  return `<span class="whos wc${whoIdx(t, b)}"><span class="vh">${esc(tr('Added by ' + b))}</span><span aria-hidden="true">${esc(b)}</span></span>`;   // .292：押す仕組みはなし（名前の上を押しても、ほかの所と同じく「買った」になる）
 }
-function whoPop(el){
-  const old = $('whopop'); if (old) { clearTimeout(old._t); old.remove(); }
-  const d = document.createElement('div'); d.id = 'whopop'; d.className = 'whopop wbg' + (+el.dataset.c || 0); d.setAttribute('role', 'status');
-  d.textContent = tr('Added by ' + el.dataset.w); document.body.appendChild(d);
-  const r = el.getBoundingClientRect(), w = d.offsetWidth, h = d.offsetHeight;
-  d.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px';
-  d.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px';
-  d._t = setTimeout(() => d.remove(), 2600);
-}
-addEventListener('scroll', () => { const d = $('whopop'); if (d) d.remove(); }, true);
 function rowHtml(i){
   const meta = [];
   if (i.done && i.note) meta.push(esc(i.note));
@@ -3345,7 +3334,6 @@ document.addEventListener('click', async ev => {
     catch(e){ toast(String(e && e.message).includes('color_taken') ? 'Another member uses this color' : 'Could not change. Try again'); memAt[t] = 0; fetchMembers(t); }
     const c = $('g_members'); if (c) c.innerHTML = withList(t, membersHtml); render(true); return;
   }
-  if (a === 'who') { whoPop(el); return; }   // .251 .291：押すと、その人の色で名前を大きく
   if (a === 'm_toggle') { store.set('kl_mascot', mascotOn() ? '0' : '1'); render(true); toast(mascotOn() ? 'Cart is back on the List' : 'Cart hidden'); return; }
   if (a === 'e_sk_inc' || a === 'e_sk_dec') {            // MEMO の画面で Stock の数を直す
     const nm = editName; if (!nm) return; const d = a === 'e_sk_inc' ? 1 : -1;
