@@ -30,7 +30,21 @@ label.f{display:block;font-size:12px;color:var(--sub);margin:0 0 3px}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500}
 .btn.sm{font-size:13px;padding:7px 11px}
 .row{display:grid;gap:8px}
-/* 値段を比べる */
+/* 値段を比べる：表の形（見出しは上に1つ、1行に1つの品物、右に答え） */
+.ct{margin:6px 0 10px}
+/* 答えの欄を広めに */
+.cr{display:grid;grid-template-columns:16px minmax(0,1fr) minmax(0,.9fr) 56px 34px minmax(78px,1.3fr) 16px;gap:5px;align-items:center;padding:5px 4px;border-radius:9px}
+.cr.h{font-size:11px;color:var(--sub);padding-top:0;padding-bottom:2px}
+.cr .tg{font-weight:800;font-size:13px;color:var(--sub);text-align:center}
+.cr input,.cr select{width:100%;min-width:0;padding:8px 5px;font-size:15px}
+.cr select{padding-left:4px;padding-right:2px}
+.cr .an{font-size:11px;line-height:1.25;color:var(--sub);text-align:right;white-space:nowrap}
+.cr .an b{display:block;font-size:15px;color:var(--ink)}
+.cr .an .rk{font-weight:700}
+.cr.best{background:var(--goodbg)}.cr.best .tg,.cr.best .an .rk{color:var(--good)}
+.cr .del{border:0;background:transparent;color:var(--sub);font-size:17px;padding:0;cursor:pointer}
+html:not([lang=ja]) .cr{grid-template-columns:16px minmax(0,1fr) minmax(0,1fr) 58px 34px minmax(78px,1.3fr) 16px}
+
 .it{border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px;position:relative}
 .it.best{border-color:var(--good);background:var(--goodbg)}
 .it .tag{position:absolute;top:-1px;left:-1px;background:var(--line);color:var(--ink);font-weight:800;font-size:13px;border-radius:12px 0 10px 0;padding:3px 9px}
@@ -157,8 +171,8 @@ const LOC = JA ? 'ja-JP' : DE ? 'de-DE' : 'en-US';
 const W = {
   title: ['BuyMemoZ 計算', 'BuyMemoZ Calculator', 'BuyMemoZ Rechner'],
   back: ['‹ もどる', '‹ Back', '‹ Zurück'],
-  h1: ['計算', 'Calculator', 'Rechner'],
-  tCmp: ['値段を比べる', 'Compare prices', 'Preisvergleich'],
+  h1: ['買い物電卓', 'Shopping calculator', 'Einkaufsrechner'],
+  tCmp: ['単価くらべ', 'Unit prices', 'Preisvergleich'],
   tRatio: ['対比', 'Ratios', 'Verhältnisse'],
   tMemo: ['価格メモ', 'Price memo', 'Preisnotizen'],
   cmpH: ['どれがお得？', 'Which is cheaper?', 'Was ist günstiger?'],
@@ -179,7 +193,9 @@ const W = {
   per_v: ['100mlあたり', 'per 100 ml', 'pro 100 ml'],
   per_c: ['1つあたり', 'per piece', 'pro Stück'],
   needPA: ['値段と量を入れてください', 'Enter price and amount', 'Gib Preis und Menge ein'],
+  perUnit: ['＝単価', '= Unit price', '= Stückpreis'],
   cheapest: ['いちばん安い', 'Cheapest', 'Am günstigsten'],
+  cheapShort: ['最安', 'Best', 'Bester'],
   pricier: [p => `${p} 高い`, p => `${p} more expensive`, p => `${p} teurer`],
   propH: ['a：b ＝ c：X', 'a : b = c : X', 'a : b = c : X'],
   propSub: ['4つのうち3つを入れると、空いている所が出ます。', 'Enter 3 of the 4 values to get the empty one.', 'Gib 3 der 4 Werte ein, um den leeren Wert zu berechnen.'],
@@ -310,15 +326,18 @@ function show(p){ page = p; LS.set('calc_page', p); document.querySelectorAll('#
 $('seg').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.p); };
 
 /* ---------- 値段を比べる ---------- */
-let cmp = arr('calc_cmp', null) || [{p:'',a:'',u:'ml',n:''},{p:'',a:'',u:'ml',n:''}];
+const CMP_N = 5, CMP_MAX = 20, blank = u => ({p:'', a:'', u:u || 'ml', n:''});
+let cmp = arr('calc_cmp', null) || []; while (cmp.length < CMP_N) cmp.push(blank((cmp[cmp.length - 1] || {}).u));   // .313：はじめから5行。足せば20行まで
 function drawCmp(){
-  $('cmp_list').innerHTML = cmp.map((r, i) => `<div class="it" data-i="${i}"><span class="tag">${L[i]}</span>${cmp.length > 2 ? `<button class="del" data-del="${i}" type="button" aria-label="${T.del}">×</button>` : ''}
-    <div class="g3"><div><label class="f">${T.price}</label><input data-k="p" inputmode="decimal" value="${esc(r.p)}" placeholder="198"></div>
-    <div><label class="f">${T.amt}</label><input data-k="a" inputmode="decimal" value="${esc(r.a)}" placeholder="500"></div>
-    <div><label class="f">${T.unit}</label><select data-k="u">${unitOpts(r.u)}</select></div>
-    <div><label class="f">${T.cnt}</label><input data-k="n" inputmode="numeric" value="${esc(r.n)}" placeholder="1"></div></div>
-    <div class="res"><span class="up"></span><span class="rk"></span></div></div>`).join('');
-  $('cmp_add').hidden = cmp.length >= 5;
+  const head = `<div class="cr h"><span></span><span>${T.price}</span><span>${T.amt}</span><span>${T.unit}</span><span>${T.cnt}</span><span style="text-align:right">${T.perUnit}</span><span></span></div>`;
+  $('cmp_list').innerHTML = `<div class="ct">${head}` + cmp.map((r, i) => `<div class="cr" data-i="${i}"><span class="tg">${i + 1}</span>
+    <input data-k="p" inputmode="decimal" value="${esc(r.p)}" placeholder="${i ? '' : '198'}" aria-label="${T.price} ${i + 1}">
+    <input data-k="a" inputmode="decimal" value="${esc(r.a)}" placeholder="${i ? '' : '500'}" aria-label="${T.amt} ${i + 1}">
+    <select data-k="u" aria-label="${T.unit} ${i + 1}">${unitOpts(r.u)}</select>
+    <input data-k="n" inputmode="numeric" value="${esc(r.n)}" placeholder="1" aria-label="${T.cnt} ${i + 1}">
+    <span class="an" aria-live="polite"></span>
+    ${cmp.length > 2 ? `<button class="del" data-del="${i}" type="button" aria-label="${T.del}">×</button>` : '<span></span>'}</div>`).join('') + '</div>';
+  $('cmp_add').hidden = cmp.length >= CMP_MAX;
   calcCmp();
 }
 function calcCmp(){
@@ -326,18 +345,19 @@ function calcCmp(){
   const kinds = new Set(rs.filter(r => isFinite(r.v)).map(r => r.kind));
   const w = $('cmp_warn'); w.hidden = kinds.size <= 1; w.textContent = T.mixWarn;
   const vals = rs.map(r => r.v).filter(v => isFinite(v)), best = vals.length ? Math.min(...vals) : NaN, cmpOk = kinds.size === 1 && vals.length >= 2;
-  document.querySelectorAll('#cmp_list .it').forEach((el, i) => {
+  document.querySelectorAll('#cmp_list .cr[data-i]').forEach((el, i) => {
     const r = rs[i]; el.classList.toggle('best', cmpOk && r.v === best);
-    el.querySelector('.up').innerHTML = isFinite(r.v) ? `${PER[r.kind][1]} <b>${yen(r.v)}</b>` : `<span class="sub" style="margin:0">${T.needPA}</span>`;
-    el.querySelector('.rk').textContent = !cmpOk || !isFinite(r.v) ? '' : r.v === best ? T.cheapest : T.pricier(pct(fmt((r.v / best - 1) * 100, 1)));
+    const rk = !cmpOk || !isFinite(r.v) ? '' : r.v === best ? T.cheapest : T.pricier(pct(fmt((r.v / best - 1) * 100, 1)));
+    const per = r.kind === 'c' ? '/' + uLabel('個') : r.kind === 'v' ? '/100ml' : '/100g', rk2 = !cmpOk || !isFinite(r.v) ? '' : r.v === best ? T.cheapShort : '+' + fmt((r.v / best - 1) * 100, 0) + '%';
+    el.querySelector('.an').innerHTML = isFinite(r.v) ? `<b>${yen(r.v)}</b>${per}${rk2 ? ` <span class="rk">${rk2}</span>` : ''}` : '';   // .313：短く（39.6円 /100ml 最安）
   });
   LS.set('calc_cmp', cmp);
 }
-$('cmp_list').addEventListener('input', e => { const it = e.target.closest('.it'), k = e.target.dataset.k; if (!it || !k) return; cmp[+it.dataset.i][k] = e.target.value; calcCmp(); });
-$('cmp_list').addEventListener('change', e => { const it = e.target.closest('.it'), k = e.target.dataset.k; if (!it || !k) return; cmp[+it.dataset.i][k] = e.target.value; calcCmp(); });
+$('cmp_list').addEventListener('input', e => { const it = e.target.closest('.cr[data-i]'), k = e.target.dataset.k; if (!it || !k) return; cmp[+it.dataset.i][k] = e.target.value; calcCmp(); });
+$('cmp_list').addEventListener('change', e => { const it = e.target.closest('.cr[data-i]'), k = e.target.dataset.k; if (!it || !k) return; cmp[+it.dataset.i][k] = e.target.value; calcCmp(); });
 $('cmp_list').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; cmp.splice(+b.dataset.del, 1); drawCmp(); });
-$('cmp_add').onclick = () => { if (cmp.length < 5) { cmp.push({p:'', a:'', u:(cmp[cmp.length - 1] || {}).u || 'g', n:''}); drawCmp(); } };
-$('cmp_clr').onclick = () => { cmp = [{p:'',a:'',u:'ml',n:''},{p:'',a:'',u:'ml',n:''}]; drawCmp(); };
+$('cmp_add').onclick = () => { if (cmp.length < CMP_MAX) { cmp.push(blank((cmp[cmp.length - 1] || {}).u)); drawCmp(); } };
+$('cmp_clr').onclick = () => { cmp = Array.from({length: CMP_N}, () => blank()); drawCmp(); };
 
 /* ---------- 対比 a：b ＝ c：X ---------- */
 const PK = ['p_a','p_b','p_c','p_d'];
