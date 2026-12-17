@@ -122,7 +122,8 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:c
 .row .sq.q1{color:#ff5a4f}
 .row .sq.q0{color:#ff6fa5}
 .row .ed.mm.onl{opacity:.8;border-style:dashed}
-.row.srow .ed.mm:not(.onl){border-color:var(--lacc);color:var(--lacc)}   /* .204：「＋リスト」はリストの色（オレンジ）。リストに入ると分かるように */
+.row.srow .ed.mm:not(.onl){border-color:var(--lacc);color:var(--lacc)}
+.row.srow .ed.mm,.row.srow .ed.mm:not(.onl){border-color:transparent;background:none;color:var(--sub)}.row.srow .ed.mm.onl{opacity:1;border-color:transparent;color:var(--accent)}   /* 12/17 .332：ストックの「＋リスト」は下のメニューと同じ灰色・囲みなし。リストに入っている時だけ色（阿部さん） */   /* .204：「＋リスト」はリストの色（オレンジ）。リストに入ると分かるように */
 .row.done .nm{text-decoration:line-through;color:var(--sub);font-size:14px}
 .row.done{min-height:34px;padding-top:1px;padding-bottom:1px}
 .row.done .emo{width:26px;height:26px;line-height:26px;font-size:16px;border-radius:7px;margin:0 5px}
@@ -257,6 +258,7 @@ body:has(#back.on) #app{opacity:.25;filter:blur(2px)}   /* 12/17 .331：窓を�
 .lrow .ckb.on::after{content:'';position:absolute;left:20px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
 .lrow .lnm{flex:1;min-width:0;text-align:left;padding:13px 12px 13px 2px;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lrow .ltr{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,138,128,.5);font-size:17px;line-height:1;margin:0 4px}
+.lrow .ltr{border:0;background:none;color:var(--sub)}   /* 12/17 .332：ごみ箱はリストの行と同じく、囲みなしの灰色の線の絵（阿部さん） */
 .lrow .drag{flex:none;width:48px;height:50px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--sub);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .lrow{scale:1;transition:scale .16s ease, box-shadow .16s ease, background .16s ease}
 .sorting .lrow{transition:transform .18s ease, scale .16s ease, box-shadow .16s ease, background .16s ease}
@@ -411,6 +413,8 @@ html.solo #main .card h2{border-left-color:#9fb4c8}html.light.solo #main .card h
 .smt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.smv{flex:0 1 auto;min-width:0;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub);font-size:14px}.smv.hot{color:var(--accent);font-weight:700}.smc{flex:none;color:var(--sub);font-size:20px;line-height:1}
 #main .smc{transition:none}.smc.dn{transform:rotate(90deg)}
 .tellb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:2px 14px 12px}#main .tellb .qr{flex:none;width:92px;max-width:none;min-height:0;margin:0;padding:6px;box-sizing:border-box}.tellr{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}.tellr .btn{box-sizing:border-box;width:100%;min-height:42px;padding:8px 6px;font-size:15px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}.tellr .line{display:flex;gap:8px}.tellr .line .btn{flex:1;min-width:0}.tellb p{flex:1 0 100%;margin:0;color:var(--sub);font-size:13px;line-height:1.45}
+.tellr .line{flex-direction:column}.tellr .btn.bic,.invbtns .btn.bic{gap:8px;white-space:nowrap}
+#inv_card .invq{justify-content:flex-start;align-items:center;gap:14px;margin:0 0 12px}#inv_card .invq .qr{width:120px!important;padding:6px!important}.invbtns{flex:1;min-width:0}.invbtns .line{flex-direction:column;gap:8px!important}#inv_card .invbtns .line .btn{flex:none!important;width:100%;min-height:42px}   /* 12/17 .332：QRは小さく左、共有・メール・リンクをコピーは右に縦に同じ大きさで並べる（設定の「友だちに教える」も同じ）。阿部さん */
 /* .270：設定の奥のページの「戻る」。囲みは強すぎたので、「く」の形の線と少し大きい字だけ。上の段の左（「グループ」と同じ所）。奥のページでは ✕ を出さない */
 .sback{position:relative;flex:none;display:inline-flex;align-items:center;gap:10px;height:40px;margin:0 auto 0 0;padding:0 8px 0 0;border:0;background:none;color:var(--ink);font-size:19px;font-weight:700;white-space:nowrap}   /* .273：左上の「グループ」と同じ大きさ・太さ */
 .sback svg{flex:none;width:12px;height:20px;display:block}.sback span{position:relative;top:.5px;line-height:20px}html:lang(ja) .sback span{top:1px}   /* .273：字の見た目の中心を矢印にそろえる（日本語の字は少し上に出る） */
@@ -758,7 +762,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-17.331'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-17.332'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1324,6 +1328,7 @@ new MutationObserver(drawIdImgs).observe(document.documentElement, {childList: t
 const IC_PIC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="M21 16l-5-5-9 9"/></svg>', IC_MAIL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7.500L12 13.500l8.500-6"/></svg>';   // .273
 // 12/17：ピン止めの印。今のピンの形を赤（固定＝注意の色）に、白い細いふち。.326 から名前の後ろに置く（品名の頭がそろう）
 const PIN_RED = (d => `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#fff" stroke-width="3.4"/><path d="${d}" stroke="#e53935" stroke-width="2"/></svg>`)('M9 3.5h6M10 3.5v5.5L7 12.5h10L14 9V3.5M12 12.5V20');
+const IC_COPY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>';   // .332：メール・コピーの線の絵
 const IC_SHARE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';   // .311：共有
 const IC_GLOBE = '<svg class="icglobe" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.8" ry="9"/><path d="M3.500 9h17M3.500 15h17"/></svg>';   // .301：言語の見出しに、線だけの地球
 const idCardHtml = () => `<img class="idimg" data-idimg alt="${esc(String(me || '') + ' ' + fmtId(pid()))}" width="960" height="440">
@@ -1409,8 +1414,7 @@ function invCardHtml(){
         <label class="glab" style="margin-top:0">${gHead('Members of “{g}”', nm(cur))}</label>
         <div class="chips" id="g_members" style="flex-wrap:wrap;overflow:visible;margin-bottom:12px">${st ? withList(invTo, membersHtml) : '<span style="color:var(--sub)">…</span>'}</div>
         <div class="invqh"><b>${gHead('Let’s invite people to “{g}”!', nm(cur))}</b></div>
-        <div class="invq"><div class="qr" data-qr="${esc(inviteUrl(invTo))}"></div></div>
-        ${inviteBtns(invTo)}
+        <div class="invq"><div class="qr" data-qr="${esc(inviteUrl(invTo))}"></div><div class="invbtns">${inviteBtns(invTo)}</div></div>
         <p class="invnote">Family scan this code, or you send them the link. They join this list.</p>
         <p class="invnote">Your own login ID is in Settings → “Name &amp; ID”. Don't show that one.</p>`;   // .304：見出し → QR → ボタン → 短い説明（個人のIDとまちがえないように）
 }
@@ -1419,7 +1423,7 @@ function invMsg(t){ const g = listName(t || token); return (me ? tr('{n} invites
 function gHead(key, g){ let [a, b = ''] = esc(tr(key)).split('{g}'); const q1 = (a.match(/[“„«「]\s?$/) || [''])[0], q2 = (b.match(/^\s?[”“»」]/) || [''])[0]; a = a.slice(0, a.length - q1.length); b = b.slice(q2.length); return a + '<span class="gq">' + q1 + '<span class="ut">' + g + '</span>' + q2 + '</span>' + (b ? '<span class="nw">' + b + '</span>' : ''); }   // 後ろの「に招待しましょう！」は途中で折り返さない   // 12/17：「グループ“あべさんち”のメンバー」など。グループ名は訳さない
 function inviteBtns(t){
   const mail = 'mailto:?subject=' + encodeURIComponent(APP_NAME + ': ' + tr('join my shopping group')) + '&body=' + encodeURIComponent(invMsg(t) + '\n' + inviteUrl(t));   // .210：メールの文も日本語に
-  return `<div class="line">${navigator.share?`<button class="btn sec" data-act="s_share" data-t="${t||token}" style="flex:1">Share</button>`:''}<a class="btn sec" href="${esc(mail)}" style="flex:1;text-align:center;text-decoration:none">Email</a><button class="btn sec" data-act="s_copy" data-t="${t||token}" style="flex:1">Copy link</button></div>`;   // .313：共有・メール・コピーの順（どこも同じ）
+  return `<div class="line">${navigator.share?`<button class="btn ghost bic" data-act="s_share" data-t="${t||token}" style="flex:1">${IC_SHARE}<span>Share</span></button>`:''}<a class="btn ghost bic" href="${esc(mail)}" style="flex:1">${IC_MAIL}<span>Email</span></a><button class="btn ghost bic" data-act="s_copy" data-t="${t||token}" style="flex:1">${IC_COPY}<span>Copy link</span></button></div>`;   // .313：共有・メール・コピーの順（どこも同じ）
 }
 function appUrl(){ const u = new URL(location.href); u.search=''; u.hash=''; if (SOLO) u.searchParams.set('solo', '1'); return u.toString(); }   // アプリそのもののリンク（リストの鍵は入れない）
 function inviteUrl(t){ const u = new URL(location.href); u.search=''; u.hash=''; u.searchParams.set('t', t || token); if (me) u.searchParams.set('f', me.slice(0, 20)); return u.toString(); }   // .280：招待の画面に「○○さんから」と出す
@@ -2726,7 +2730,7 @@ function setRow(t, o){
 // .261：「友だちに教える」はいちばん上で、最初から開いている。見出しを押すか、ほかの行を選ぶと閉じる（設定を開き直すとまた開く）
 let tellOn = true;
 function tellHtml(){
-  return `<div class="smenu" id="s_tell"><button class="smr" data-act="set_tell" aria-expanded="${tellOn}"><span class="smt">Share BuyMemoZ with friends</span><span class="smc${tellOn ? ' dn' : ''}" aria-hidden="true">›</span></button>${!tellOn ? '' : `<div class="tellb"><div class="qr" data-qr="${esc(appUrl())}"></div><div class="tellr"><div class="line">${navigator.share ? '<button class="btn sec" data-act="t_share">Share</button>' : ''}<a class="btn sec" href="${esc('mailto:?subject=' + encodeURIComponent(APP_NAME + ': ' + tr('a simple shopping memo')) + '&body=' + encodeURIComponent(tr('Try this simple shopping memo app. Free, no sign-up:') + '\n' + appUrl()))}">Email</a></div><button class="btn sec" data-act="t_copy">Copy link</button></div><p>Recommend BuyMemoZ to your friends. To use a list together, invite them from “Groups” at the top left.</p></div>`}</div>`;
+  return `<div class="smenu" id="s_tell"><button class="smr" data-act="set_tell" aria-expanded="${tellOn}"><span class="smt">Share BuyMemoZ with friends</span><span class="smc${tellOn ? ' dn' : ''}" aria-hidden="true">›</span></button>${!tellOn ? '' : `<div class="tellb"><div class="qr" data-qr="${esc(appUrl())}"></div><div class="tellr"><div class="line">${navigator.share ? `<button class="btn ghost bic" data-act="t_share">${IC_SHARE}<span>Share</span></button>` : ''}<a class="btn ghost bic" href="${esc('mailto:?subject=' + encodeURIComponent(APP_NAME + ': ' + tr('a simple shopping memo')) + '&body=' + encodeURIComponent(tr('Try this simple shopping memo app. Free, no sign-up:') + '\n' + appUrl()))}">${IC_MAIL}<span>Email</span></a><button class="btn ghost bic" data-act="t_copy">${IC_COPY}<span>Copy link</span></button></div></div><p>Recommend BuyMemoZ to your friends. To use a list together, invite them from “Groups” at the top left.</p></div>`}</div>`;
 }
 document.addEventListener('click', ev => { const e = ev.target.closest && ev.target.closest('.smenu .smr'); if (!e || e.dataset.act === 'set_tell' || !tellOn) return; tellOn = false; const b = $('s_tell'); setTop = Math.max(0, $('main').scrollTop - (b ? b.offsetHeight - 46 : 0)); if (!setPg && e.dataset.act !== 'set_go') setTimeout(() => { if (tab === 'set' && !setPg) render(true); }, 0); }, true);
 function setMenu(){
