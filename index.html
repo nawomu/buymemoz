@@ -683,6 +683,15 @@ html.cmp #main .lhead{margin:4px 0 0}
 .irow .pinck{font-size:11px}.irow .pinck i{width:26px;height:24px;border:0;background:none;color:var(--sub)}.irow .pinck i .ico{width:20px;height:20px;vertical-align:0;opacity:.65}.irow .pinck.on i{background:var(--accent);color:var(--accent-ink)}.irow .pinck.on i .ico{opacity:1}
 .irhd{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:6px 2px 3px 8px;font-size:12px;color:var(--sub);white-space:nowrap}.irhd .irp{display:grid;justify-items:center}.irhd .irp>*{grid-area:1/1}.irhd .prs{display:flex;gap:3px;height:0;visibility:hidden}.irhd .prs b{box-sizing:border-box;min-width:28px;padding:0 5px;border:1px solid;font-weight:400}.irhd .prs b:nth-child(2){font-weight:700}.irhd .irm{width:44px;display:flex;justify-content:center}.irhd .irt{flex:none}.irhd .irm .irt{font-size:11px}.greset{text-align:left}#main .irhd{zoom:var(--fszs,1);--fsx:var(--fsxs,1)}
 .row .pri.lo{color:var(--sub)}
+/* .310：閉じる（✕）は、どの画面でも同じ大きさ・同じ見た目。丸をぬって、まわりより濃くして目立たせる（歯車は別） */
+.xbtn:not(.gear),.xbtn.sm,.sh > .xbtn,#xbtn,#fs_pop .xbtn{width:42px;height:42px;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 17%,var(--bg));color:var(--ink);font-size:19px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}
+.xbtn:not(.gear):active{background:color-mix(in srgb,var(--ink) 30%,var(--bg))}
+.xbtn.hide,#xbtn.hide{display:none}
+/* .310：下から出る画面の縁をはっきり（地と同じ色で境目が見えにくかった） */
+#sheet{border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(0,0,0,.45)}
+html.light #sheet{box-shadow:0 -8px 28px rgba(0,0,0,.16)}
+/* .310：横に並ぶボタンは、言葉が長いと折り返す（どの言語でも文字が切れない） */
+.line{flex-wrap:wrap}.line>.btn{min-width:max-content}
 </style>
 <script>/* .259：下の帯の直し。iPhone のホーム画面から開いたときだけ。広がらない iPhone では3秒後に元の高さに戻す（画面全体が少し動いてしまうのを防ぐ） */(function(){if(navigator.standalone!==true)return;var h=document.documentElement;h.classList.add('ioshs');setTimeout(function(){if(innerHeight>innerWidth&&innerHeight+8<Math.max(screen.height,screen.width))h.classList.remove('ioshs')},3000)})()</script>
 </head>
@@ -726,7 +735,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-17.309'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-17.310'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -2664,7 +2673,7 @@ function setMenu(){
   const g = rows => `<div class="smenu">${rows.filter(Boolean).join('')}</div>`, th = {auto:'Auto', light:'Light', dark:'Dark'}[themeMode()] || 'Auto';
   const up = g([setRow('App update', {pg:'upd', v: newVer ? 'New version' : `<span class="ut">${BUILD}</span>`, hot: !!newVer, vid:'s_updv'})]);   // 新しい版があるときは、いちばん上に出す
   return (newVer ? up : '') + tellHtml() + g([SOLO ? setRow('Share with family', {pg:'share'}) : '', SOLO ? setRow('Your ID', {pg:'id', v:'For a new phone'}) : setRow('Name &amp; ID', {pg:'id', v:`<span class="ut">${esc(me)}</span>`})])
-    + g([setRow('Appearance', {pg:'look', v:th}), setRow('Language', {pg:'lang', v:`<span class="ut">${({en:'English', ja:'日本語', de:'Deutsch'})[lang] || 'English'}</span>`}), setRow('Cart &amp; box', {pg:'cart'})])
+    + g([setRow('Appearance', {pg:'look', v:th}), setRow('Language', {pg:'lang', v:`<span class="ut">${Object.assign({en:'English', ja:'日本語', de:'Deutsch'}, Object.fromEntries(X_LANGS))[lang] || 'English'}</span>`}), setRow('Cart &amp; box', {pg:'cart'})])
     + g([setRow('Features and limits', {pg:'plans'}), setRow('Calculator (trial)', {href:'./calc.html'})])
     + g([setRow('Use like an app on iPhone', {pg:'home'}), setRow('Good to know', {pg:'know'}), setRow('Terms &amp; privacy', {href:'terms.html', blank:true}), setRow('Feedback', {pg:'fb'})])
     + (newVer ? '' : up);
