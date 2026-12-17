@@ -137,6 +137,7 @@ html:not(.whonm) .row .whos{display:inline;max-width:none;margin-left:6px}html:n
 .row.done .ed.mo,.row.done .ed.tr{flex:0 0 30px;width:30px;min-width:30px;height:30px}
 .row.done .ed.mo{font-size:8px;margin:0 5px}
 .row.done .ed.tr{font-size:16px;margin:0 9px 0 1px}
+.row.done .ed.mo{flex:0 0 32px!important;width:32px!important;min-width:32px!important;margin:0 2px!important;height:30px}.row.done .ed.tr{flex:0 0 34px!important;width:34px!important;min-width:34px!important;margin:0 2px 0 -2px!important;height:30px}   /* .351：買った行も MEMO・ゴミ箱の縦の中心をふつうの行とそろえる（阿部さん） */
 .row.done .ed.mm{height:24px;font-size:11px;padding:0 8px}
 .row.done .emo{opacity:.45}
 .mini{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;background:var(--bg);margin-left:auto}
@@ -280,7 +281,7 @@ main::-webkit-scrollbar,.sb::-webkit-scrollbar{display:none}
 #lb img{width:min(86vw,420px);height:auto;border-radius:22px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 #main .row .emo img[src^="data:"]{cursor:zoom-in}
 .shint{display:flex;align-items:center;gap:8px;margin:0 2px 10px;color:var(--sub);font-size:13px}
-#st_body{position:relative}#st_body .sedit.stop{position:absolute;right:2px;top:0;z-index:2;height:36px;padding:0 6px}#st_body:not(:has(.sgrp)) > .scap{height:36px;line-height:36px;margin:0 0 2px}#st_body > .sgrp:first-of-type .lhead{padding-right:64px}.stl.ed{display:none}   /* .206：編集はカードのすぐ上の行の右端。編集中は探す欄を隠す */
+#st_body{position:relative}#st_body .sedit.stop{position:absolute;right:2px;top:0;z-index:2;height:36px;padding:0 6px}#st_body:not(:has(.sgrp)) > .scap{height:36px;line-height:36px;margin:0 0 2px}#st_body > .sgrp:first-of-type .lhead{padding-right:64px}.stl2{display:flex;align-items:center;gap:10px;margin:0 0 8px}.stl2 .stq{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--sub)}.stl2 .stq svg{width:18px;height:18px;flex:none}.stl2 .stq input{flex:1;min-width:0;border:0!important;background:none!important;padding:0!important;height:38px;font:inherit;font-size:16px;color:var(--ink);outline:none;box-shadow:none!important}.stl2.ed .stq{visibility:hidden}.sedit2{flex:none;min-width:64px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:500}.stl2.ed .sedit2{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}   /* .351：探す欄に虫眼鏡、右に編集。編集中は欄を見えなくして場所は残す（下が動かない）。説明の文はなし（阿部さん） */   /* .206：編集はカードのすぐ上の行の右端。編集中は探す欄を隠す */
 .shint span{font-size:22px;line-height:1}
 /* 画面ごとの差し色：List＝オレンジ、Stock＝青緑、History＝茶、Chat＝ベージュ。背景は変えない。下の＋はいつもオレンジ */
 #app[data-tab=stock]{--accent:#2fa7a0;--soft:#1c3533}
@@ -2314,7 +2315,7 @@ function render(force){
   if (tab === 'list') m.innerHTML = listHtml();
   else if (tab === 'talk' || tab === 'hist') { const n = state.events.length + (chatTo==='me' ? 1000 + getMemos().length : 0); m.innerHTML = tab === 'talk' ? chatHtml() : histHtml(); if (render._n !== n || render._tab !== tab) m.scrollTop = m.scrollHeight; render._n = n; }
   else if (tab === 'stock') {
-    if ($('st_body')) $('st_body').innerHTML = stockBody(); else m.innerHTML = stockHtml();
+    if ($('st_body') && !!document.querySelector('.sedit2') === (shown().some(t => ((stateOf(t)||{}).stock||[]).length) || stEdit)) $('st_body').innerHTML = stockBody(); else m.innerHTML = stockHtml();   // .351：編集の出る・出ないが変わる時だけ上も作り直す
     placeCaps();
   }
   else if (render._tab !== 'set') { setPg = ''; tellOn = true; setTop = 0; m.innerHTML = setHtml(); }
@@ -2615,7 +2616,8 @@ function chatHtml(){
 // 入力欄は作り直さない（作り直すと、日本語入力の変換中の文字が切れて濁点が打てなくなる）。下の #st_body だけ書き換える
 let stEdit = false;   // Stock の Edit（並び替え・外す）を開いているか
 function stockHtml(){
-  return `${stEdit ? `<p class="shint"><span class="shtx">Drag ≡ to reorder. The trash button removes an item.</span></p>` : ''}<div class="line f stl${stEdit ? ' ed' : ''}"><input type="search" id="st_name" placeholder="Search Stock" maxlength="80" enterkeyhint="search" autocomplete="off"></div><div id="st_body" class="${stEdit ? 'smode' : ''}">${stockBody()}</div>${boxHtml()}`;
+  const anyS = shown().some(t => ((stateOf(t)||{}).stock||[]).length);
+  return `<div class="stl2${stEdit ? ' ed' : ''}"><label class="stq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="st_name" placeholder="Search Stock" maxlength="80" enterkeyhint="search" autocomplete="off"${stEdit ? ' tabindex="-1"' : ''}></label>${anyS || stEdit ? `<button class="sedit2" data-act="st_edit" aria-pressed="${stEdit}">${stEdit ? 'Done' : 'Edit'}</button>` : ''}</div><div id="st_body" class="${stEdit ? 'smode' : ''}">${stockBody()}</div>${boxHtml()}`;
 }
 // 足すのは、グループごとの「＋ Add」から（押すと入力の画面が開く）。上の欄は探すだけ
 const saddHtml = t => `<button class="sadd" data-act="st_addrow" data-t="${t}"><span class="pl">＋</span>Add</button>`;
@@ -2623,8 +2625,7 @@ const saddHtml = t => `<button class="sadd" data-act="st_addrow" data-t="${t}"><
 function stockBody(){
   const q = kana(($('st_name') || {}).value || '');
   const sh = shown(), any = sh.some(t => ((stateOf(t)||{}).stock||[]).length);
-  const eb = any || stEdit ? `<button class="sedit stop" data-act="st_edit" aria-pressed="${stEdit}">${stEdit ? 'Done' : 'Edit'}</button>` : '';
-  return eb + stockBody0(q, sh);
+  return stockBody0(q, sh);   // .351：編集・完了は上の「ストックを探す」の右（阿部さん）
 }
 function stockBody0(q, sh){
   if (sh.length > 1) return sh.map(t => `<div class="sgrp">` + lheadHtml(t, ((stateOf(t)||{}).stock||[]).length) + (lfold.has(t) ? '' : (withList(t, () => stockRows(q, true)) ?? `<p class="lempty">Loading…</p>`) + (q ? '' : saddHtml(t))) + `</div>`).join('');
