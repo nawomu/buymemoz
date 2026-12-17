@@ -346,7 +346,7 @@ nav button.tab[data-t=talk].on{color:#ebd296}
 .sorting .irow{transition:transform .18s ease, scale .16s ease}.sorting .irow.dragging{transition:scale .16s ease, box-shadow .16s ease}.irow.dragging{background:var(--soft);position:relative;z-index:2;scale:1.03;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.6)}
 .pinm{font-size:.8em;margin-right:4px}
 .row .pinb{display:inline-block;margin-left:6px;vertical-align:-.1em;line-height:1}.row .pinb svg{width:.95em;height:.95em;display:block}
-.row:has(.pinl){position:relative}.row .pinl{position:absolute;left:2px;top:50%;transform:translateY(-50%);z-index:2;line-height:0;pointer-events:none}.row .pinl svg{width:15px;height:15px;display:block}   /* 12/17 .336：ピンは写真の左端の真ん中（スマホだと名前の横は狭い。阿部さん） */   /* 12/17 .326：ピンは名前（入れた人）の後ろ。名前が無ければ品名の後ろ（左の帯の上は小さくて見えなかった） */
+.row .emo:has(.pinl){position:relative}.row .pinl{position:absolute;left:2px;top:2px;z-index:2;line-height:0;pointer-events:none}.row .pinl svg{width:14px;height:14px;display:block}   /* 12/17 .339：ピンは写真の中の左上（はみ出さない。阿部さん） */   /* 12/17 .326：ピンは名前（入れた人）の後ろ。名前が無ければ品名の後ろ（左の帯の上は小さくて見えなかった） */
 .sgrp .lhead{color:var(--ink)}
 .sgrp .lhead.shut{margin-bottom:0}
 .sadd{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:46px;margin:6px 0 4px;border:1px dashed var(--line);border-radius:14px;background:transparent;color:var(--accent);font:inherit;font-size:15px;font-weight:700}
@@ -766,7 +766,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-17.338'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-17.339'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1415,7 +1415,7 @@ function invCardHtml(){
         <button class="greset${resetArm === invTo ? ' arm' : ''}" data-act="g_reset" data-t="${invTo}">${resetArm === invTo ? 'Tap again. Everyone but you is removed and the link changes. The list stays' : 'Remove everyone else'}</button>
         <div id="g_delbox">${delBoxHtml(invTo)}</div>`;
   return `
-        <label class="glab" style="margin-top:0">${gHead('Members of “{g}”', nm(cur))}<span class="glhint">※ ${esc(tr('Tap a name to change its color.'))}</span></label>
+        <p class="glhint" style="margin:0 0 6px">※ ${esc(tr('Tap a name to change its color.'))}</p>
         <div class="chips" id="g_members" style="flex-wrap:wrap;overflow:visible;margin-bottom:12px">${st ? withList(invTo, membersHtml) : '<span style="color:var(--sub)">…</span>'}</div>
         <div class="invqh"><b>${gHead('Let’s invite people to “{g}”!', nm(cur))}</b></div>
         <div class="invq"><div class="qr" data-qr="${esc(inviteUrl(invTo))}"></div></div>
@@ -2335,8 +2335,8 @@ function rowHtml(i){
   const stk = stock.find(x=>x.name===i.name);
   const darm = armed === 'del:' + i.id, pend = obWait(rowList || token, i.id);
   const wb = whoBadge(i), wk = wb ? whoIdx(rowList || token, i.added_by) : -1, pinb = i.pinned && !i.done;
-  return `<div class="row${i.done?' done':''}${pend?' pend':''}${wb ? ' wtag' : ''}"${wb ? ` style="--wcol:${WHO_BG[wk]}"` : ''} data-act="toggle" data-id="${i.id}"${rowList?` data-l="${rowList}"`:''}>${pinb ? '<span class="pinl" role="img" aria-label="Pinned.">' + PIN_RED + '</span>' : ''}
-    ${(p => `<button class="emo${p === NOEMO ? ' addpic' : ''}" data-act="pic_add" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${p === NOEMO ? 'add a picture' : 'change the picture'}">${p}</button>`)(picHtml(i.name, emoOf(i)))}
+  return `<div class="row${i.done?' done':''}${pend?' pend':''}${wb ? ' wtag' : ''}"${wb ? ` style="--wcol:${WHO_BG[wk]}"` : ''} data-act="toggle" data-id="${i.id}"${rowList?` data-l="${rowList}"`:''}>
+    ${(p => `<button class="emo${p === NOEMO ? ' addpic' : ''}" data-act="pic_add" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${p === NOEMO ? 'add a picture' : 'change the picture'}">${p}${pinb ? '<span class="pinl" role="img" aria-label="Pinned.">' + PIN_RED + '</span>' : ''}</button>`)(picHtml(i.name, emoOf(i)))}
     <span class="body" role="button" tabindex="0" aria-pressed="${i.done?'true':'false'}">${pend ? '<span class="vh">Not sent yet. </span>' : ''}<span class="nm">${esc(i.name)}${wb}${i.qty?`<span class="qty">${esc(i.qty)}</span>`:''}</span>${memo}
     ${meta.length?`<span class="meta"><br>${meta.join(' ・ ')}</span>`:''}</span>
     ${stk && !darm ? `<button class="stk" data-act="stk_open" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${stk.qty} in Stock. Change">${BOX_SVG}${stk.qty}</button>` : ''}
