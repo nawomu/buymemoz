@@ -42,7 +42,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 #app{max-width:640px;margin:0 auto;height:100%;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
-header{flex:none;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;border-bottom:1px solid var(--line)}
+header{flex:none;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px + min(env(safe-area-inset-top), 8px)) 14px 8px;border-bottom:1px solid var(--line)}
 .hrow{display:flex;align-items:center;gap:8px}
 h1{font-size:19px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dot{display:none}
@@ -725,7 +725,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-17.307'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-17.308'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1683,7 +1683,9 @@ function onboard(msg){
     o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1>${msg ? `<div class="card" style="border-color:var(--warn)">${esc(tr(msg))}</div>` : ''}
       <div class="card" id="o_q"><div role="radiogroup" aria-label="BuyMemoZ">
         ${[['o_first', 'First time', 'Make a new ID.'], ['o_have', 'I already have an ID', 'For a new phone, a computer or a new icon.']].map(([v, t, d]) => `<button class="oq" role="radio" aria-checked="false" data-act="o_sel" data-v="${v}"><span class="oqc" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span><span class="oqt"><span>${t}</span><small>${d}</small></span></button>`).join('')}</div>
-        <button class="btn" id="o_go" data-act="" disabled><span>Get started</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
+        <button class="btn" id="o_go" data-act="" disabled><span>Get started</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <p class="lead"><button data-act="o_langs" style="text-decoration:underline;color:var(--sub)">Back</button></p>`;   // .308：言語を選び間違えたとき
+    if (!(history.state && history.state.obq)) history.pushState({obq: 1}, '');   // .308：ブラウザの戻るでも言語の選択へ
     return;
   }
   if (!pid() && !getLists().length && idst === 'have') {   // .214：ほかの端末で使っている人：前の端末からIDを送ってもらう
@@ -3767,6 +3769,7 @@ try{ matchMedia('(prefers-color-scheme: light)').addEventListener('change', appl
   const mount = () => { document.body.appendChild(box); document.body.appendChild(tg); apply(); };
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 })();
+window.addEventListener('popstate', () => { if ($('o_q') && !SOLO) { store.del('kl_lang'); location.reload(); } });   // .308
 function setLang(l){ store.set('kl_lang', l === 'ja' || l === 'de' ? l : 'en'); location.reload(); }
 function setRegion(r){ store.set('kl_region', ['us','gb','au','in'].includes(r) ? r : 'us'); location.reload(); }   // .239   // 英語に戻すときは元の文が要るので、読み込み直す
 if (TRM) {
