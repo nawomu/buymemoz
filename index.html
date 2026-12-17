@@ -652,7 +652,7 @@ html[data-acc] #bought svg.cart [fill="#EE6C35"],html[data-acc] #bought svg.cart
 .tile.set{border-color:var(--accent)}
 .tile.set .e{display:flex;justify-content:center;color:var(--accent)}.tile.set .e .ico{width:30px;height:30px;margin:6px 0 4px}
 .tile.set .ts{display:block;font-size:11px;color:var(--sub);margin-top:1px}
-.setcamp{margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px solid var(--accent);background:var(--soft);font-size:13px;line-height:1.5;color:var(--ink)}.setcamp b{display:block;color:var(--accent);margin-bottom:2px}.setcamp.sm{margin:4px 0 0;padding:6px 10px;font-size:12.5px;color:var(--sub);border-color:var(--line);background:transparent}
+.setcamp{margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px solid var(--accent);background:var(--soft);font-size:13px;line-height:1.5;color:var(--ink)}.setcamp b{display:block;color:var(--accent);margin-bottom:2px}.setcamp.sm{margin:10px 0 0;padding:0;font-size:12px;color:var(--sub);border:0;background:transparent;text-align:center}
 .lreg{margin:12px 0 6px;font-size:13px;color:var(--sub)}.langs{flex-wrap:wrap}.lnglist{display:flex;flex-direction:column;gap:8px}.lnglist .oq{min-height:50px;margin:0}   /* .313：言語は縦の一覧 */
 /* .240：表示の大きさ。一覧（#main）の行は、文字だけでなく行ぜんぶを同じ割合で縮める・広げる */
 #main .row{zoom:var(--fsz,1);--fs:1}#main .lhead,#main .lsnm{zoom:min(var(--fsz,1),1.2);--fs:1}
@@ -744,7 +744,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-17.319'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-17.320'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -2811,10 +2811,10 @@ function setSheet(t){
   setT = t || setT || token; setEd = null; const ls = SETS[setT];
   openSheet(`<div class="sh"><b>Sets</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
     <div class="sb">${SOLO ? '' : `<p class="setfor"><span class="ut">${esc(listName(setT))}</span></p>`}
-      <div class="setcamp"><b>Start-dash campaign</b><span>Open during the campaign: Sets, up to 50 per group. The campaign may end without notice. After that, the free amount may go down and more may need a paid plan. Sets you already made will stay.</span></div>
       <div id="set_list">${ls ? setListHtml(ls) : '<p class="lempty">Loading…</p>'}</div>
-      <div class="setmk"><button class="btn" data-act="set_new" data-m="list">Make from the list</button><button class="btn ghost" data-act="set_new" data-m="pick">Pick items</button></div>
+      <div class="setmk"><button class="btn sec" data-act="set_new" data-m="list">Make from the list</button><button class="btn sec" data-act="set_new" data-m="pick">Pick items</button></div>
       <ul class="lhelp setfoot"><li>A set is things you often buy together, like the ingredients for a hot pot.</li><li>Tap Add to put the whole set on the list. Things already on the list are skipped.</li><li>On the ＋ screen, type or say the set name to find it.</li><li>Tap a set's name to change or delete it.</li></ul>
+      <p class="setcamp sm">Start-dash campaign: up to 50 sets per group for now.</p>   <!-- .320：キャンペーンは一番下に小さく -->
     </div>`);
   const t0 = setT; loadSets(t0).then(x => { const el = $('set_list'); if (el && setT === t0 && !setEd) el.innerHTML = setListHtml(x); });
 }
@@ -2828,7 +2828,6 @@ function setEditSheet(id, mode){
       <label class="glab">In this set</label><div class="chips setin" id="set_in"></div>
       <div class="line"><input type="text" id="set_q" maxlength="80" placeholder="Add a thing" autocomplete="off" enterkeyhint="done"><button class="btn ghost" data-act="set_put_q">Add</button></div>
       <div id="set_fromw"><label class="glab">From the list (tap to add)</label><div class="chips setfrom" id="set_from"></div></div>
-      <p class="setcamp sm">Start-dash campaign: up to 50 sets per group for now.</p>
       <div class="setmk"><button class="btn" data-act="set_save">${id ? 'Save' : 'Make set'}</button>${id ? `<button class="btn ghost danger" data-act="set_del">Delete set</button>` : ''}</div>
     </div>`, true);
   drawSetEd();
