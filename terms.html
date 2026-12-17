@@ -6,6 +6,7 @@ body{margin:0;background:#14171c;color:#e9edf2;font:16px/1.75 -apple-system,Blin
 main{max-width:680px;margin:0 auto;padding:22px 18px 60px}
 h1{font-size:22px;margin:6px 0 2px}h2{font-size:17px;margin:30px 0 6px;padding-left:10px;border-left:4px solid #ff7a3d}
 p,li{color:#cfd6de}ul{padding-left:20px;margin:6px 0}a{color:#5fd0c4}.sub{color:#8f9aa6;font-size:13px}
+p.trnote{margin:4px 0 14px;padding:10px 12px;border:1px solid #2a3038;border-radius:10px;font-size:14px}html.light p.trnote{border-color:#e3ded7}
 hr{border:0;border-top:1px solid #2a3038;margin:36px 0}.back{display:inline-block;margin-bottom:10px;font-size:14px}
 /* .210：アプリで白い見た目を選んでいるときは、このページも白く（色はアプリの html.light に合わせる） */
 html.light{color-scheme:light}html.light body{background:#f5f3f0;color:#1f1c19}html.light h2{border-left-color:#e25a20}
@@ -13,8 +14,10 @@ html.light p,html.light li{color:#3a3530}html.light a{color:#1f8f88}html.light .
 </style>
 <script>/* .210：アプリと同じ kl_theme（light／dark／auto）を読む。auto は端末に合わせる */(function(){var t="";try{t=localStorage.getItem("kl_theme")||""}catch(e){}if(t!=="light"&&t!=="dark")t="auto";if(t==="light"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.classList.add("light")})();</script></head><body><main>
 <a class="back" href="./">‹ BuyMemoZ</a>
+<p id="trnote" class="trnote" hidden></p>
+<div id="ja" lang="ja">
 <h1>利用のきまりとデータの扱い</h1>
-<p class="sub">最終更新 2026-12-16 ／ <a href="#en">English</a></p>
+<p class="sub">最終更新 2026-12-17 ／ <a href="#en">English</a></p>
 
 <h2>BuyMemoZ とは</h2>
 <p>家族などの小さなグループで使う、買い物メモと家の在庫メモです。個人が作って無料で公開しています。広告はありません。</p>
@@ -22,7 +25,8 @@ html.light p,html.light li{color:#3a3530}html.light a{color:#1f8f88}html.light .
 <h2>預かるデータ</h2>
 <ul>
 <li>グループの名前、あなたが入れた表示名</li>
-<li>品物の名前・メモ・数、買った記録などの履歴</li>
+<li>品物の名前・メモ・数、買った記録などの履歴（りれきは半年たつと自動で消えます）</li>
+<li>グループで作った分類の名前と、「品物の名前 → 分類」の覚え書き（次に同じ物を足したとき、その分類に入れるため）</li>
 <li>あなたが作ったセット（セットの名前と、入っている品物の名前）</li>
 <li>あなたが入れた品物の写真（小さくしてから保存します）</li>
 <li>一覧に無い品物・写真の無い品物の「名前と回数」だけ（次に足す品物を決めるため。どのグループ・誰かは残しません）</li>
@@ -66,15 +70,18 @@ html.light p,html.light li{color:#3a3530}html.light a{color:#1f8f88}html.light .
 <h2>連絡先</h2>
 <p><a href="https://github.com/nawomu/buymemoz/issues">GitHub の Issues</a> に書いてください（公開の場所なので、招待リンクは貼らないでください）。</p>
 
-<hr>
-<h1 id="en">Terms &amp; privacy</h1>
-<p class="sub">Last updated 2026-12-16</p>
+</div>
+<hr id="sep">
+<div id="en" lang="en">
+<h1>Terms &amp; privacy</h1>
+<p class="sub">Last updated 2026-12-17 ／ <a href="#ja">日本語（正）</a></p>
 <h2>What this is</h2>
 <p>BuyMemoZ is a shared shopping memo with simple stock counts for a family or a small group. It is made by an individual, free, with no ads.</p>
 <h2>What we store</h2>
 <ul>
 <li>Your group name and the display name you enter</li>
-<li>Item names, memos, counts and a short history</li>
+<li>Item names, memos, counts and a short history (history is deleted automatically after six months)</li>
+<li>Categories your group makes, and which category each item name goes in (so the same item goes there next time)</li>
 <li>Sets you make (the set name and the item names in it)</li>
 <li>Photos you add (shrunk before saving)</li>
 <li>For items that are not in the built-in list or have no picture: the name and a count only, with no link to your group or to you</li>
@@ -100,4 +107,6 @@ html.light p,html.light li{color:#3a3530}html.light a{color:#1f8f88}html.light .
 <p>The service is free and provided as is. It may stop, lose data or end without notice; keep your own copy of anything important. Liability for damage follows the applicable law. Do not misuse it or try to break it. A group may be paused, and is paused automatically after a very large number of writes in a short time. To prevent abuse, the operator may look at group names and counts, not at your items. Limits: up to 2 groups per person, up to 99 list items and 99 stock items per group, and up to 50 sets per group (these may change). Start-dash campaign: Sets are open up to 50 per group. The campaign may end without notice; after that the free amount may go down and more may need a paid plan. If that happens, sets you already made stay; only how many new ones you can make changes. This page may change.</p>
 <h2>Contact</h2>
 <p><a href="https://github.com/nawomu/buymemoz/issues">GitHub Issues</a> (public, so do not paste invite links there).</p>
+</div>
+<script>/* .362：アプリの言葉に合わせて、日本語以外は英語を先に。ほかの言葉は、ブラウザの翻訳を使うよう一言（訳は持たない。正は日本語版） */(function(){var l='';try{l=localStorage.getItem('kl_lang')||''}catch(e){}if(!l){var n=(navigator.language||'').toLowerCase();l=n.indexOf('ja')===0?'ja':n.indexOf('zh')===0?(/tw|hk|hant/.test(n)?'zh-Hant':'zh-Hans'):n.slice(0,2)}var N={"de": "Diese Seite gibt es auf Englisch und Japanisch. Für Deutsch nutze bitte die Übersetzen-Funktion deines Browsers. Verbindlich ist die japanische Fassung.", "es": "Esta página está en inglés y japonés. Para leerla en español, usa la función de traducir de tu navegador. La versión oficial es la japonesa.", "fr": "Cette page existe en anglais et en japonais. Pour la lire en français, utilisez la traduction de votre navigateur. La version japonaise fait foi.", "ko": "이 페이지는 영어와 일본어로 되어 있어요. 한국어로 보려면 브라우저의 번역 기능을 써 주세요. 정식 버전은 일본어판이에요.", "pt": "Esta página está em inglês e japonês. Para ler em português, use a tradução do seu navegador. A versão oficial é a japonesa.", "zh-Hans": "本页面有英文和日文版本。如需中文，请使用浏览器的翻译功能。以日文版为准。", "zh-Hant": "本頁面有英文和日文版本。如需中文，請使用瀏覽器的翻譯功能。以日文版為準。", "en": "The Japanese version is the official one."};if(l==='ja')return;var m=document.querySelector('main'),ja=document.getElementById('ja'),en=document.getElementById('en'),sep=document.getElementById('sep');m.insertBefore(en,ja);m.insertBefore(sep,ja);document.documentElement.lang='en';var t=document.getElementById('trnote');t.textContent=N[l]||N.en;if(N[l])t.lang=l;t.hidden=false;})();</script>
 </main></body></html>
