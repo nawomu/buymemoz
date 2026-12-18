@@ -479,7 +479,7 @@ html:not(.kbd) .smenu button:focus-visible,html:not(.kbd) nav .tab:focus-visible
 .ubd{padding:12px 14px 14px;border-top:1px solid var(--line);background:var(--bg)}
 .ubd:first-child{border-top:0}
 .ubd .btn.ghost,.ubd .btn.sec{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--ink);font-weight:500}
-.tellb.ubd{padding:12px 14px 14px}.pkb{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.pkb b{font-size:15px}.tellb.ubd .pkb p{margin:6px 0 0;color:var(--ink);font-size:14px}.tellb.ubd .pkb .pks,.relc .pks{color:var(--sub);font-size:12.5px}.tellb.ubd .pkb .pkn{font-weight:600}.relc .btn{margin:4px 0 2px}.mzin{min-height:44px;padding:8px 18px;border:0;background:transparent;color:var(--sub);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#mz_login input{box-sizing:border-box;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}#adm_login input[type=email],#adm_login input[type=password]{flex:1 1 200px;max-width:none;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}#perk_sheet p{font-size:15px;line-height:1.6;color:var(--ink)}
+.tellb.ubd{padding:12px 14px 14px}.pkb{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.pkb b{font-size:15px}.tellb.ubd .pkb p{margin:6px 0 0;color:var(--ink);font-size:14px}.tellb.ubd .pkb .pks,.relc .pks{color:var(--sub);font-size:12.5px}.tellb.ubd .pkb .pkn{font-weight:600}.relc .btn{margin:4px 0 2px}#adm_login #adm_mid,#adm_login input[type=email],#adm_login input[type=password]{flex:1 1 200px;max-width:none;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}#perk_sheet p{font-size:15px;line-height:1.6;color:var(--ink)}
 .setcard .uhd.setfor{margin:0;font-weight:400}.setcard .setmk .btn{font-weight:500!important;font-size:15px;padding-left:6px;padding-right:6px;white-space:nowrap}.setcard .setmk{margin:0}.setcard #set_list:has(.setnone){margin-bottom:10px}.setcard .setnone{margin:0}
 .setcard .setext{background:var(--bg)}.setcard .setex{margin:14px 0 0}
 .setcard #set_list > .lhelp{margin-top:0}.setcard #set_list > .sec{margin-bottom:12px}.lsend p{margin:0 0 10px;color:var(--sub);font-size:13px}.lsend .line{display:flex;gap:8px}.lsend .line .btn{flex:1}.lsend .line .btn.bic{background:var(--bg);min-height:42px;gap:6px}.lsend{margin:28px 0 36px!important}   /* .357：上の小さな説明とくっついて見えないよう間を空け、下にも余白 */   /* .333：招待のボタンと同じ見た目（暗い地・灰色の線・絵つき） */
@@ -795,7 +795,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-18.380'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-18.381'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1444,36 +1444,11 @@ function mzDraw(){
 }
 // .379：ログイン。パスワードはこの場で送るだけで、端末には残さない
 const LOGIN_BAD = e => { const m = String(e && (e.code || '') + ' ' + (e.message || e)); return /rate|429|too many/i.test(m) ? '間違いが続いたので、少し待ってからもう一度どうぞ。' : /fetch|network/i.test(m) ? 'つながりませんでした。電波を確かめてください。' : 'メールアドレスかパスワードが違います。'; };
-// .380：入り口は「バージョン情報」の下の「管理者用」。まだ決まっていないときは、今の合言葉を入れて、自分のメールアドレスとパスワードを決める（1回だけ）
+// .381：はじめの設定。今の合言葉と、自分で決めたメールアドレス・パスワードを送る（1回だけ）
 const SETUP_MSG = {locked: '間違いが続いたので、15分〜1時間ほど止めています。', denied: '今の合言葉が違います。', short: 'パスワードは12文字以上（72文字まで）にしてください。', bad: 'メールアドレスを確かめてください。', exists: 'このメールアドレスはもう使われています。そのときのパスワードを入れてください。', done: 'もう設定が済んでいます。開き直してログインしてください。'};
 async function masterSetup(key, email, password){
   try{ const q = await fetch(SUPABASE_URL + '/functions/v1/master-setup', {method: 'POST', headers: {'content-type': 'application/json', apikey: SUPABASE_KEY}, body: JSON.stringify({key, email, password})});
     const x = await q.json(); return x.r === 'ok' ? '' : SETUP_MSG[x.r] || 'できませんでした。少し待ってからもう一度どうぞ。'; }catch(e){ return 'つながりませんでした。電波を確かめてください。'; }
-}
-async function mzLogin(){
-  if (SOLO || !pid()) { toast('先に、名前を決めて使い始めてください'); return; }
-  let first = false; try{ first = (await rpc('admin_mode', {})) !== 'mail'; }catch(e){ toast('つながりませんでした。電波を確かめてください。'); return; }
-  const on = mzOn();
-  openSheet(`<div class="sh"><b>${first ? '管理者用（はじめの設定）' : '管理者用'}</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div><div class="sb" id="mz_login"><form class="card" id="mz_f">
-    ${first ? `<p>1回だけの設定です。自分で決めたメールアドレスとパスワードで、次から入ります。</p><div class="f"><label for="mz_k">今の合言葉（管理画面に入るときの物）</label><input type="password" id="mz_k" autocomplete="off" required></div>` : ''}
-    <div class="f"><label for="mz_m">メールアドレス</label><input type="email" id="mz_m" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required></div>
-    <div class="f"><label for="mz_p">${first ? '新しいパスワード（12文字以上）' : 'パスワード'}</label><input type="password" id="mz_p" name="password" autocomplete="${first ? 'new-password' : 'current-password'}" required></div>
-    ${first ? `<div class="f"><label for="mz_q">新しいパスワード（もう一度）</label><input type="password" id="mz_q" autocomplete="new-password" required></div>` : ''}
-    <button class="btn" type="submit" id="mz_go" style="width:100%">${first ? '決めてログイン' : 'ログイン'}</button><p id="mz_msg" role="status" style="margin:10px 0 0"></p>
-    <p style="margin:14px 0 0"><a class="tlink" href="?admin=1" target="_blank" rel="noopener">管理画面を開く</a></p></form></div>`);
-  $('mz_f').onsubmit = async ev => { ev.preventDefault(); const b = $('mz_go'), mm = $('mz_msg'); if (b.disabled) return;
-    const em = $('mz_m').value.trim(), pw = $('mz_p').value; let c = null, clr = true;
-    if (first) { if (pw.length < 12) { mm.textContent = SETUP_MSG.short; return; } if (pw !== $('mz_q').value) { mm.textContent = '2つのパスワードが同じではありません。'; return; } }
-    b.disabled = true; mm.textContent = '確かめています…';
-    try{
-      if (first) { const m = await masterSetup($('mz_k').value, em, pw); if (m) { mm.textContent = m; clr = false; return; } first = false; }
-      c = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth: Object.assign({storageKey: 'mz'}, SB_OPT.auth), global: SB_OPT.global});
-      const {error} = await c.auth.signInWithPassword({email: em, password: pw}); if (error) throw error;
-      const x = await c.rpc('master_here', {p_code: pid(), p_on: true}); if (x.error) throw x.error;
-      if (!x.data || !x.data.ok) { mm.textContent = 'このアカウントでは使えません。'; }
-      else { store.set('kz_on', '1'); closeSheet(); mzDraw(); toast('ログインしました'); }
-    }catch(e){ if ($('mz_msg')) mm.textContent = LOGIN_BAD(e); }
-    finally{ try{ if (c) await c.auth.signOut({scope: 'local'}); }catch(e){} b.disabled = false; if (clr && $('mz_p')) $('mz_p').value = ''; } };
 }
 let mzT = null;   // 横スライド：題のあたりと、品物の行の外だけ。画面の端から始まるものは「戻る」なので見ない
 document.addEventListener('touchstart', ev => { mzT = null; if (!mzOn() || ev.touches.length !== 1 || $('back').classList.contains('on')) return;
@@ -1677,9 +1652,9 @@ function adminPage(){
       <h3>一覧に無かった品物（多い順）— 足すかどうかの判断</h3>${table(['品名', '回数', '最後', '今の状態'], (d.missing_item || []).map(x => [esc(x.name), x.n, dt(x.last_at), known(x.name) ? '一覧に追加済み' : (x.n >= 3 ? '<b style="color:var(--accent)">足す候補</b>' : '様子見')]))}
       <h3>絵の無かった品物（多い順）— 絵を作る順番</h3>${table(['品名', '回数', '最後', '今の状態'], (d.missing_photo || []).map(x => [esc(x.name), x.n, dt(x.last_at), hasP(x.name) ? '絵あり' : '絵なし']))}
       <h3>要望・感想（新しい順、100件まで）</h3>${table(['日時', '内容', '環境'], (d.feedback || []).map(x => [dt(x.at), `<span style="white-space:pre-wrap;display:block;min-width:240px;max-width:560px">${esc(x.body)}</span>`, esc(x.meta)]))}
-      <div id="adm_mas"><h3>端末の使い分け</h3><p class="sub">使う端末でアプリを開き、「設定」→「バージョン情報」の下の「管理者用」からログインします。なくした端末があるときは、ここで全部の端末から外せます。</p><div class="bar" style="position:static"><button id="adm_mof">全部の端末から外す</button></div><p class="sub" id="adm_mmsg"></p></div><div id="adm_chgbox"><h3>合言葉を変える</h3><div class="bar" style="position:static"><input type="password" id="adm_o" placeholder="今の合言葉" autocomplete="current-password"><input type="password" id="adm_n1" placeholder="新しい合言葉（10文字以上）" autocomplete="new-password"><input type="password" id="adm_n2" placeholder="もう一度" autocomplete="new-password"><button id="adm_chg">変える</button></div><p class="sub" id="adm_cmsg"></p></div>`;
+      <div id="adm_mas"><h3>端末の使い分け</h3><p class="sub">ホームの「アプリをマスターにする」で、使うアプリの ID に印を付けます。なくした端末があるときは、ここで全部の端末から外せます。</p><div class="bar" style="position:static"><button id="adm_mof">全部の端末から外す</button></div><p class="sub" id="adm_mmsg"></p></div><div id="adm_chgbox"><h3>合言葉を変える</h3><div class="bar" style="position:static"><input type="password" id="adm_o" placeholder="今の合言葉" autocomplete="current-password"><input type="password" id="adm_n1" placeholder="新しい合言葉（10文字以上）" autocomplete="new-password"><input type="password" id="adm_n2" placeholder="もう一度" autocomplete="new-password"><button id="adm_chg">変える</button></div><p class="sub" id="adm_cmsg"></p></div>`;
     const pw = $('adm_pw'); pw.innerHTML = ''; pw.appendChild($('adm_watch')); pw.appendChild($('adm_mas')); pw.appendChild($('adm_chgbox'));      // 見張り・上限・停止・プラン・合言葉の変更は「管理」のページへ
-    lg.innerHTML = mode === 'mail' ? '<p class="sub">ログインしています。ページを読み込み直すと、もう一度聞かれます。</p>' : `<p class="sub">合言葉で入っています。ページを読み込み直すと、もう一度聞かれます。</p><div class="admbox"><b>メールアドレスとパスワードのログインに切り替える</b><p class="sub" style="margin:6px 0 0">使うメールアドレスと、新しいパスワード（12文字以上）を決めて入れてください。切り替えると、合言葉だけでは入れなくなります。</p>${mailBox('adm_men', '切り替える', 'adm_emsg').replace('current-password', 'new-password')}</div>`;
+    lg.innerHTML = mode === 'mail' ? `<p class="sub">ログインしています。ページを読み込み直すと、もう一度聞かれます。</p><div class="admbox"><b>アプリをマスターにする</b><p class="sub" style="margin:6px 0 0">アプリの「設定」→「あなたの名前とID」で ID をコピーして、ここに貼ってください。1回だけで済みます。アプリを開き直すと、題の下に「メイン」が出ます。</p><div class="bar" style="position:static"><input type="text" id="adm_mid" placeholder="BMZ-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="adm_mon">マスターにする</button></div><p class="sub" id="adm_mimsg" style="margin:0"></p></div>` : `<p class="sub">合言葉で入っています。ページを読み込み直すと、もう一度聞かれます。</p><div class="admbox"><b>メールアドレスとパスワードのログインに切り替える</b><p class="sub" style="margin:6px 0 0">使うメールアドレスと、新しいパスワード（12文字以上）を決めて入れてください。切り替えると、合言葉だけでは入れなくなります。</p>${mailBox('adm_men', '切り替える', 'adm_emsg').replace('current-password', 'new-password')}</div>`;
     if (mode === 'mail') $('adm_chgbox').remove();
     $('adm_home').innerHTML = `<div class="admk">${[['使われたことのあるグループ', d.groups_used], ['今日動いたグループ', d.groups_active_today], ['この7日に動いたグループ', d.groups_active7], ['データベース', mb(d.db_bytes) + ' / 500 MB'], ['要望', d.feedback_n]].map(([k, v]) => `<div><b>${esc(String(v == null ? '-' : v))}</b>${k}</div>`).join('')}</div>`;
   };
@@ -1757,6 +1732,10 @@ function adminPage(){
       try{ const r = await rpc('admin_change', {p_old: o, p_new: n1}); if (r && r.ok) { key = n1; for (const i of ['adm_o', 'adm_n1', 'adm_n2']) $(i).value = ''; cm.textContent = '変えました。次からは新しい合言葉で入ります。'; } else cm.textContent = r && r.locked ? '間違いが続いたので、15分〜1時間ほど止めています。' : r && r.short ? '新しい合言葉は10文字以上にしてください。' : '今の合言葉が違います。'; }
       catch(e){ cm.textContent = '変えられませんでした。'; }
       return; }
+    if (id === 'adm_mon') { const v = $('adm_mid').value.trim(), mm = $('adm_mimsg'), q = v.match(/[?&]p=([0-9A-Za-z-]{16,24})/) || v.match(/BMZ-((?:[0-9A-Za-z]{4}-?){4,6})/i) || v.match(/^([0-9A-Za-z-]{16,24})$/);   // 共有で貼った文ごとでもよい
+      if (!q) { mm.textContent = 'ID が見つかりませんでした。もう一度コピーして貼ってください。'; return; }
+      ev.target.disabled = true; let x = null, er = ''; try{ x = await rpc('master_here', {p_code: q[1], p_on: true}); }catch(e){ er = String(e && e.message); } ev.target.disabled = false;
+      if (x && x.ok) { $('adm_mid').value = ''; mm.textContent = 'マスターにしました。アプリを閉じて、開き直してください。'; } else mm.textContent = er.includes('invalid_code') ? 'この ID は見つかりませんでした。' : 'できませんでした。ページを読み込み直して、もう一度ログインしてください。'; return; }
     if (id === 'adm_mof') { let x = null; try{ x = await rpc('admin_master_clear', {p_key: key}); }catch(e){} $('adm_mmsg').textContent = x && x.ok ? x.n + '個の ID から外しました。' : 'できませんでした。'; return; }
     if (id === 'adm_mgo' || id === 'adm_men') { const en = id === 'adm_men', mm = $(en ? 'adm_emsg' : 'adm_msg'), bt2 = ev.target; if (bt2.disabled) return; bt2.disabled = true; mm.textContent = '確かめています…';
       try{ if (en) { const m = $('adm_mpw').value.length < 12 ? SETUP_MSG.short : await masterSetup(key, $('adm_mail').value.trim(), $('adm_mpw').value); if (m) { mm.textContent = m; bt2.disabled = false; return; } }
@@ -2988,7 +2967,7 @@ function setHtml(){
     home: () => `<div class="card"><h2>Use like an app on your phone</h2><p style="margin-top:0"><b class="ut">iPhone</b><br>Open this page in Safari, tap Share, then “Add to Home Screen”.</p><p><b class="ut">Android</b><br>Open this page in Chrome, tap ⋮ at the top right, then “Add to Home screen” (or “Install app”).</p>${SOLO ? `<p>Enter your name again when you open it from the new icon.</p>` : `<p>The new icon may start from the first screen. Then choose “I already have an ID” and enter your ID. If you make a new ID, you start as a different person.</p><p>Save your ID before you delete an icon. It is in Settings → Name &amp; ID.</p>`}</div>`,
     upd: () => `<div class="card"><h2>Version</h2><p id="s_ver" style="margin:0 0 8px">Version: ${BUILD}</p>
       <button class="btn${newVer ? '' : ' ghost'}" data-act="s_update" style="width:100%">Update to the latest version</button>
-      <p id="s_upd">${updText()}</p></div>${SOLO || mzCur() !== 0 ? '' : `<p style="text-align:center;margin:22px 0"><button class="mzin" data-act="mz_in">管理者用</button></p>`}`,
+      <p id="s_upd">${updText()}</p></div>`,
   };
   return (pages[setPg] || pages.know)();
 }
@@ -3489,7 +3468,6 @@ document.addEventListener('click', async ev => {
   { const lr = el.closest('[data-l]'); if (lr && lr.dataset.l && lr.dataset.l !== token) activate(lr.dataset.l); }   // ほかのリストの行や見出しをさわった
   if (a === 'l_focus') return;
   if (a.startsWith('o_')) { onbAct(a, el); return; }
-  if (a === 'mz_in') { mzLogin(); return; }
   if (a === 'p_tell') { closeSheet(); tab = 'set'; setPg = ''; tellOn = true; render(); perkGo(true); setTimeout(() => { const h = $('s_tell'); if (h) h.scrollIntoView({block: 'start'}); }, 60); return; }
   if (a === 'set_tell') { tellOn = !tellOn; if (tellOn) perkGo(true); render(true); const h = document.querySelector('[data-act=set_tell]'); if (h) h.focus({preventScroll:true}); return; }   // .261
   if (a === 'set_go') { if (document.activeElement) document.activeElement.blur(); if (!el.dataset.pg && $('fb_text')) $('fb_text').value = ''; setGo(el.dataset.pg || ''); return; }   // .256
