@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>品物を追加する — BuyMemoZ</title>
+<meta name="description" content="BuyMemoZ の使い方：品物を追加する。2〜3文字打つだけ。写真つきの候補から選べます。 Adding items: Type a few letters and pick from suggestions with pictures.">
+<link rel="canonical" href="https://buymemoz.com/guide/add.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
+<link rel="apple-touch-icon" href="../icon-180.png?v=10">
+<meta name="theme-color" content="#171615">
+<style>
+:root{color-scheme:light dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee6c35}
+@media (prefers-color-scheme: light){:root{--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#e2541b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 20px 48px}
+.top{display:flex;align-items:center;gap:6px;margin-bottom:12px}.top .home{margin-right:auto;color:var(--sub);text-decoration:none;font-size:14px}
+.top button{font:inherit;font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer}
+.top button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
+h1{font-size:28px;margin:6px 0 4px;line-height:1.35}
+.lead{color:var(--sub);margin:0 0 20px}
+h2{font-size:19px;margin:26px 0 6px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;color:var(--ink);text-decoration:none}
+.grid img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;aspect-ratio:390/760;object-fit:contain;background:var(--bg)}
+.grid b{display:block;margin:8px 2px 0;font-size:16px}.grid span{display:block;margin:2px 2px 0;color:var(--sub);font-size:13px;line-height:1.5}
+.pg{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.pics{flex:0 0 auto;display:flex;gap:12px;flex-wrap:wrap}
+.pics img{width:260px;max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}
+.pics img.wide{width:520px}
+.txt{flex:1 1 300px;min-width:0}
+ol{margin:6px 0 0;padding-left:1.4em}li{margin:6px 0}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:18px}
+.tip b{color:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
+.nav a{color:var(--accent);text-decoration:none;font-weight:700}
+.go{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px;margin-top:22px}
+footer{margin-top:32px;color:var(--sub);font-size:14px;text-align:center}footer a{color:var(--sub)}
+a{color:var(--accent)}[hidden]{display:none!important}
+.anims{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 22px}.anims figure{margin:0;width:260px;max-width:100%}.anims img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}.anims figcaption{font-weight:700;margin:6px 2px 0;font-size:15px}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin:8px 0 26px}.pts a{color:var(--ink);text-decoration:none}.pts img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.pts b{display:block;margin:6px 2px 0}
+@media(max-width:600px){.pics img{width:100%}.pics img.wide{width:100%}.pics{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
+<section lang="ja" data-sec="ja">
+<p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
+<h1>品物を追加する</h1>
+<p class="lead">2〜3文字打つだけ。写真つきの候補から選べます。</p>
+<div class="pg"><div class="pics"><img src="img/ja_add.jpg" alt="品物を追加する" loading="lazy"></div>
+<div class="txt"><ol><li>下の真ん中の「＋」を押します。</li><li>名前を2〜3文字打つと、写真つきの候補が出ます。押すと追加されます（いくつでも続けて選べます）。</li><li>濁点や小さい字を打たなくても見つかります（「こほ」→ ごぼう）。</li><li>マイクの印を押すと、声でも入れられます（対応している端末・ブラウザで）。</li><li>候補に無い物は、打った名前のまま「追加」で入ります。</li><li>セットの名前を打つ・言うと、セットも候補に出ます。</li></ol><div class="tip"><b>ヒント</b>　よく買う物ほど、候補の前のほうに出ます。</div></div></div>
+<div class="nav"><a data-k="list.html" href="list.html">← 買い物リスト</a><a data-k="sets.html" href="sets.html">セット →</a></div>
+</section>
+<section lang="en" data-sec="en" hidden>
+<p style="margin:0"><a data-k="./" href="./">User guide</a></p>
+<h1>Adding items</h1>
+<p class="lead">Type a few letters and pick from suggestions with pictures.</p>
+<div class="pg"><div class="pics"><img src="img/en_add.jpg" alt="Adding items" loading="lazy"></div>
+<div class="txt"><ol><li>Tap the + button at the bottom.</li><li>Type 2–3 letters and suggestions with pictures appear. Tap to add (you can pick several in a row).</li><li>Tap the microphone to add by voice (on supported devices and browsers).</li><li>If an item is not in the suggestions, tap Add to put in the name you typed.</li><li>Type or say the name of a set to see the set in the suggestions too.</li></ol><div class="tip"><b>Tip</b>　Things you buy often come first.</div></div></div>
+<div class="nav"><a data-k="list.html" href="list.html">← Shopping list</a><a data-k="sets.html" href="sets.html">Sets →</a></div>
+</section>
+<footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
+</main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
+  function set(x){
+    document.documentElement.lang = x;
+    document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });
+    document.querySelectorAll('.top button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l === x); });
+    document.querySelectorAll('a[data-k]').forEach(function(a){ a.href = a.dataset.k + '?lang=' + x; });
+    document.title = document.querySelector('[data-sec="' + x + '"] h1').textContent + ' — BuyMemoZ';
+  }
+  document.querySelectorAll('.top button').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.l); history.replaceState(null, '', '?lang=' + b.dataset.l); }); });
+  set(l);
+})();
+</script>
+</body>
+</html>

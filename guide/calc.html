@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>かんたん計算 — BuyMemoZ</title>
+<meta name="description" content="BuyMemoZ の使い方：かんたん計算。お店で「どっちがお得？」をさっと計算。 Quick calculations: Which one is the better deal? Work it out in the shop.">
+<link rel="canonical" href="https://buymemoz.com/guide/calc.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
+<link rel="apple-touch-icon" href="../icon-180.png?v=10">
+<meta name="theme-color" content="#171615">
+<style>
+:root{color-scheme:light dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee6c35}
+@media (prefers-color-scheme: light){:root{--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#e2541b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 20px 48px}
+.top{display:flex;align-items:center;gap:6px;margin-bottom:12px}.top .home{margin-right:auto;color:var(--sub);text-decoration:none;font-size:14px}
+.top button{font:inherit;font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer}
+.top button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
+h1{font-size:28px;margin:6px 0 4px;line-height:1.35}
+.lead{color:var(--sub);margin:0 0 20px}
+h2{font-size:19px;margin:26px 0 6px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;color:var(--ink);text-decoration:none}
+.grid img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;aspect-ratio:390/760;object-fit:contain;background:var(--bg)}
+.grid b{display:block;margin:8px 2px 0;font-size:16px}.grid span{display:block;margin:2px 2px 0;color:var(--sub);font-size:13px;line-height:1.5}
+.pg{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.pics{flex:0 0 auto;display:flex;gap:12px;flex-wrap:wrap}
+.pics img{width:260px;max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}
+.pics img.wide{width:520px}
+.txt{flex:1 1 300px;min-width:0}
+ol{margin:6px 0 0;padding-left:1.4em}li{margin:6px 0}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:18px}
+.tip b{color:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
+.nav a{color:var(--accent);text-decoration:none;font-weight:700}
+.go{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px;margin-top:22px}
+footer{margin-top:32px;color:var(--sub);font-size:14px;text-align:center}footer a{color:var(--sub)}
+a{color:var(--accent)}[hidden]{display:none!important}
+.anims{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 22px}.anims figure{margin:0;width:260px;max-width:100%}.anims img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}.anims figcaption{font-weight:700;margin:6px 2px 0;font-size:15px}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin:8px 0 26px}.pts a{color:var(--ink);text-decoration:none}.pts img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.pts b{display:block;margin:6px 2px 0}
+@media(max-width:600px){.pics img{width:100%}.pics img.wide{width:100%}.pics{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
+<section lang="ja" data-sec="ja">
+<p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
+<h1>かんたん計算</h1>
+<p class="lead">お店で「どっちがお得？」をさっと計算。</p>
+<div class="pg"><div class="pics"><img src="img/ja_calc.jpg" alt="かんたん計算" loading="lazy"></div>
+<div class="txt"><ol><li>設定の「かんたん計算」から開きます。</li><li>「どれがお得？」：値段と量を入れると、100g あたりなどの値段で比べられます。</li><li>比の計算（a：b ＝ c：X）や割合、値段のメモもあります。</li><li>ここで入れたものは、この端末の中だけに残ります。</li></ol></div></div>
+<div class="nav"><a data-k="settings.html" href="settings.html">← 設定</a><a data-k="pc.html" href="pc.html">パソコンとホーム画面 →</a></div>
+</section>
+<section lang="en" data-sec="en" hidden>
+<p style="margin:0"><a data-k="./" href="./">User guide</a></p>
+<h1>Quick calculations</h1>
+<p class="lead">Which one is the better deal? Work it out in the shop.</p>
+<div class="pg"><div class="pics"><img src="img/en_calc.jpg" alt="Quick calculations" loading="lazy"></div>
+<div class="txt"><ol><li>Open it from Settings → Quick calculations.</li><li>Enter prices and amounts to compare the price per 100 g and more.</li><li>There are also ratios (a : b = c : X), percentages and price notes.</li><li>What you enter stays on this device only.</li></ol></div></div>
+<div class="nav"><a data-k="settings.html" href="settings.html">← Settings</a><a data-k="pc.html" href="pc.html">Computer and home screen →</a></div>
+</section>
+<footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
+</main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
+  function set(x){
+    document.documentElement.lang = x;
+    document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });
+    document.querySelectorAll('.top button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l === x); });
+    document.querySelectorAll('a[data-k]').forEach(function(a){ a.href = a.dataset.k + '?lang=' + x; });
+    document.title = document.querySelector('[data-sec="' + x + '"] h1').textContent + ' — BuyMemoZ';
+  }
+  document.querySelectorAll('.top button').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.l); history.replaceState(null, '', '?lang=' + b.dataset.l); }); });
+  set(l);
+})();
+</script>
+</body>
+</html>

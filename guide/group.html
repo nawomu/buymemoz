@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>グループと招待 — BuyMemoZ</title>
+<meta name="description" content="BuyMemoZ の使い方：グループと招待。リンクか QR コードを送るだけで、家族と同じリストを使えます。 Groups and invites: Send a link or QR code, and your family uses the same list.">
+<link rel="canonical" href="https://buymemoz.com/guide/group.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
+<link rel="apple-touch-icon" href="../icon-180.png?v=10">
+<meta name="theme-color" content="#171615">
+<style>
+:root{color-scheme:light dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee6c35}
+@media (prefers-color-scheme: light){:root{--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#e2541b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 20px 48px}
+.top{display:flex;align-items:center;gap:6px;margin-bottom:12px}.top .home{margin-right:auto;color:var(--sub);text-decoration:none;font-size:14px}
+.top button{font:inherit;font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer}
+.top button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
+h1{font-size:28px;margin:6px 0 4px;line-height:1.35}
+.lead{color:var(--sub);margin:0 0 20px}
+h2{font-size:19px;margin:26px 0 6px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;color:var(--ink);text-decoration:none}
+.grid img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;aspect-ratio:390/760;object-fit:contain;background:var(--bg)}
+.grid b{display:block;margin:8px 2px 0;font-size:16px}.grid span{display:block;margin:2px 2px 0;color:var(--sub);font-size:13px;line-height:1.5}
+.pg{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.pics{flex:0 0 auto;display:flex;gap:12px;flex-wrap:wrap}
+.pics img{width:260px;max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}
+.pics img.wide{width:520px}
+.txt{flex:1 1 300px;min-width:0}
+ol{margin:6px 0 0;padding-left:1.4em}li{margin:6px 0}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:18px}
+.tip b{color:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
+.nav a{color:var(--accent);text-decoration:none;font-weight:700}
+.go{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px;margin-top:22px}
+footer{margin-top:32px;color:var(--sub);font-size:14px;text-align:center}footer a{color:var(--sub)}
+a{color:var(--accent)}[hidden]{display:none!important}
+.anims{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 22px}.anims figure{margin:0;width:260px;max-width:100%}.anims img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}.anims figcaption{font-weight:700;margin:6px 2px 0;font-size:15px}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin:8px 0 26px}.pts a{color:var(--ink);text-decoration:none}.pts img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.pts b{display:block;margin:6px 2px 0}
+@media(max-width:600px){.pics img{width:100%}.pics img.wide{width:100%}.pics{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
+<section lang="ja" data-sec="ja">
+<p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
+<h1>グループと招待</h1>
+<p class="lead">リンクか QR コードを送るだけで、家族と同じリストを使えます。</p>
+<div class="anims"><figure><img src="anim/ja_invite.gif" alt="家族を招待する" loading="lazy"><figcaption>家族を招待する</figcaption></figure></div><div class="pg"><div class="pics"><img src="img/ja_group.jpg" alt="グループと招待" loading="lazy"></div>
+<div class="txt"><ol><li>左上の「グループ ▾」を押すと、グループの画面が開きます。</li><li>「招待」を押すと QR コードが出ます。家族に読んでもらうか、「共有」「メール」「リンクをコピー」で送ります。メールアドレスもパスワードもいりません。</li><li>メンバーの名前を押すと、その人の色を変えられます。</li><li>「編集」でグループの名前を変えられます。グループは1人2つまで作ったり入ったりできます。</li><li>グループを全員から消せるのは、作った人です。ほかの人は「外す」で自分の端末から外せます。</li></ol><div class="tip"><b>ヒント</b>　招待リンクを知っている人は、そのグループを使えます。家族や仲間にだけ送りましょう。リンクはいつでも作り直せます。</div></div></div>
+<div class="nav"><a data-k="hist.html" href="hist.html">← りれき</a><a data-k="settings.html" href="settings.html">設定 →</a></div>
+</section>
+<section lang="en" data-sec="en" hidden>
+<p style="margin:0"><a data-k="./" href="./">User guide</a></p>
+<h1>Groups and invites</h1>
+<p class="lead">Send a link or QR code, and your family uses the same list.</p>
+<div class="anims"><figure><img src="anim/en_invite.gif" alt="Invite your family" loading="lazy"><figcaption>Invite your family</figcaption></figure></div><div class="pg"><div class="pics"><img src="img/en_group.jpg" alt="Groups and invites" loading="lazy"></div>
+<div class="txt"><ol><li>Tap Groups ▾ at the top left to open the group screen.</li><li>Tap Invite to show a QR code. Have your family scan it, or send it with Share, Email or Copy link. No email or password needed.</li><li>Tap a member&#x27;s name to change their color.</li><li>Tap Edit to rename the group. Each person can make or join up to 2 groups.</li><li>Only the person who made a group can delete it for everyone. Others can leave it on their own device.</li></ol><div class="tip"><b>Tip</b>　Anyone with the invite link can use the group. Send it only to family or friends. You can reset the link at any time.</div></div></div>
+<div class="nav"><a data-k="hist.html" href="hist.html">← History</a><a data-k="settings.html" href="settings.html">Settings →</a></div>
+</section>
+<footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
+</main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
+  function set(x){
+    document.documentElement.lang = x;
+    document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });
+    document.querySelectorAll('.top button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l === x); });
+    document.querySelectorAll('a[data-k]').forEach(function(a){ a.href = a.dataset.k + '?lang=' + x; });
+    document.title = document.querySelector('[data-sec="' + x + '"] h1').textContent + ' — BuyMemoZ';
+  }
+  document.querySelectorAll('.top button').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.l); history.replaceState(null, '', '?lang=' + b.dataset.l); }); });
+  set(l);
+})();
+</script>
+</body>
+</html>
