@@ -25,6 +25,7 @@ h1{font-size:17px;margin:8px 0 2px} p.sub{color:var(--sub);font-size:12.5px;marg
 .row button{font:inherit;font-size:18px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .row input[type=range]{width:100%;accent-color:var(--acc)}
 .row output{font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+#rows .row[hidden]{display:none}#rows .row[data-tip]{padding-left:10px;border-left:3px solid var(--acc)}
 #rows .row.cap{grid-template-columns:96px 1fr}.row.cap span{display:flex;gap:6px}
 .row.cap button{flex:1 1 auto;font-size:13px;padding:0 4px;white-space:nowrap}.row.cap button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #big{display:flex;gap:14px;align-items:center;margin:14px 0}
@@ -89,7 +90,13 @@ const P = [   // [名前, 見出し, 説明, 最小, 最大, 刻み, 小数]。�
   ['c1x','左 左右', 'この線だけ右へ', -15, 15, .5, 1],
   ['c1y','左 上下', 'この線だけ下へ', -15, 15, .5, 1],
   ['c1e','左 先の形', '外側の端', 'cap'],
+  ['c1eq','左 先 頂点', '直角三角形にする', 'tip'],
+  ['c1et','左 先 三角のび', '頂点までの長さ（太さの何倍）', 0, 3, .05, 2],
+  ['c1eo','左 先 頂点の寄り', '−1で上の線、＋1で下の線にそろう', -1.5, 1.5, .05, 2],
   ['c1i','左 根もとの形', '角の側の端', 'cap'],
+  ['c1iq','左 根もと 頂点', '直角三角形にする', 'tip'],
+  ['c1it','左 根もと 三角のび', '頂点までの長さ（太さの何倍）', 0, 3, .05, 2],
+  ['c1io','左 根もと 頂点の寄り', '−1で上の線、＋1で下の線にそろう', -1.5, 1.5, .05, 2],
   'チェックの右の線（長いほう）',
   ['c2l','右 長さ', '倍', .30, 2.0, .05, 2],
   ['c2w','右 太さ', '倍', .40, 2.0, .05, 2],
@@ -97,7 +104,13 @@ const P = [   // [名前, 見出し, 説明, 最小, 最大, 刻み, 小数]。�
   ['c2x','右 左右', 'この線だけ右へ', -15, 15, .5, 1],
   ['c2y','右 上下', 'この線だけ下へ', -15, 15, .5, 1],
   ['c2e','右 先の形', '外側の端', 'cap'],
+  ['c2eq','右 先 頂点', '直角三角形にする', 'tip'],
+  ['c2et','右 先 三角のび', '頂点までの長さ（太さの何倍）', 0, 3, .05, 2],
+  ['c2eo','右 先 頂点の寄り', '−1で上の線、＋1で下の線にそろう', -1.5, 1.5, .05, 2],
   ['c2i','右 根もとの形', '角の側の端', 'cap'],
+  ['c2iq','右 根もと 頂点', '直角三角形にする', 'tip'],
+  ['c2it','右 根もと 三角のび', '頂点までの長さ（太さの何倍）', 0, 3, .05, 2],
+  ['c2io','右 根もと 頂点の寄り', '−1で上の線、＋1で下の線にそろう', -1.5, 1.5, .05, 2],
   'タイヤ',
   ['wr', 'タイヤ', '大きさ 今の何倍', .50, 1.60, .05, 2],
   ['wg', 'タイヤの間', '今の何倍（小さいと近づく）', .50, 1.60, .02, 2],
@@ -110,9 +123,9 @@ const P = [   // [名前, 見出し, 説明, 最小, 最大, 刻み, 小数]。�
   ['hx', '取っ手 左右', '右へ（180の中）', -15, 15, .5, 1],
   ['hy', '取っ手 上下', '下へ（180の中）', -15, 15, .5, 1],
 ];
-const PA = P.filter(p => typeof p !== 'string'), PK = PA.filter(p => p[3] !== 'cap'), PC = PA.filter(p => p[3] === 'cap');
+const PA = P.filter(p => typeof p !== 'string' && p[3] !== 'tip'), PK = PA.filter(p => p[3] !== 'cap'), PC = PA.filter(p => p[3] === 'cap');
 const CAPS = [['maru','丸'], ['shikaku','四角'], ['sankaku','三角'], ['taira','切りっぱなし']], CN = Object.fromEntries(CAPS);
-const DEF = {k:1, w:1, t:1, tl:0, tr:0, bl:0, br:0, ck:1, ckw:1, cky:0, ckx:0, c1l:1, c1w:1, c1a:0, c1x:0, c1y:0, c1e:'maru', c1i:'maru', c2l:1, c2w:1, c2a:0, c2x:0, c2y:0, c2e:'maru', c2i:'maru', wr:1, wg:1, wy:0, wx:0, h:1, hg:1, hw:1, hx:0, hy:0, dy:0, dx:0};
+const DEF = {k:1, w:1, t:1, tl:0, tr:0, bl:0, br:0, ck:1, ckw:1, cky:0, ckx:0, c1l:1, c1w:1, c1a:0, c1x:0, c1y:0, c1e:'maru', c1i:'maru', c2l:1, c2w:1, c2a:0, c2x:0, c2y:0, c2e:'maru', c2i:'maru', c1et:.7, c1eo:0, c1it:.7, c1io:0, c2et:.7, c2eo:0, c2it:.7, c2io:0, wr:1, wg:1, wy:0, wx:0, h:1, hg:1, hw:1, hx:0, hy:0, dy:0, dx:0};
 // 前のアイコン（.245まで）：scale 1.02・translate(0 -3.5)。かごの中心(y=-5)はアイコンの 90+1.02×(-8.5)=81.3 → dy=-8.7
 const OLD = Object.assign({}, DEF, {dy:-8.7});
 // 今のアイコン（.246〜、候補B。tools/build_icons.py の ICON と同じ数字）
@@ -144,11 +157,12 @@ const save = () => { try { localStorage.setItem('iconsim', JSON.stringify({S: SS
 const f = (x, d = 1) => (+x).toFixed(d).replace(/\.?0+$/, '') || '0';
 
 // チェックの線1本。角（cx,cy）から (dx,dy) の向きへ。端の形は 丸・四角・三角・切りっぱなし（build_icons.py の check_line と同じ）
-function line(cx, cy, dx, dy, w, inn, out) {
+// 三角の頂点：it・ot＝のび（太さの何倍）、io・oo＝寄り（0 まん中、±1 で線のふちにそろって直角三角形。＋が下）。sd は、その線で下側がどちらか
+function line(cx, cy, dx, dy, w, inn, out, sd, it, io, ot, oo) {
   const L = Math.hypot(dx, dy), ux = dx/L, uy = dy/L, h = w/2, at = (l, n) => `${f(cx + ux*l - uy*n, 2)} ${f(cy + uy*l + ux*n, 2)}`;
   const a = inn === 'shikaku' ? -h : 0, b = out === 'shikaku' ? L + h : L, p = [at(a, h)];
-  if (inn === 'sankaku') p.push(at(-.7*w, 0));
-  p.push(at(a, -h), at(b, -h)); if (out === 'sankaku') p.push(at(L + .7*w, 0)); p.push(at(b, h));
+  if (inn === 'sankaku') p.push(at(-it*w, io*h*sd));
+  p.push(at(a, -h), at(b, -h)); if (out === 'sankaku') p.push(at(L + ot*w, oo*h*sd)); p.push(at(b, h));
   const c = l => { const [x, y] = at(l, 0).split(' '); return `<circle cx="${x}" cy="${y}" r="${f(h, 2)}" fill="#fff"/>`; };
   return `<path d="M${p.join('L')}Z" fill="#fff"/>` + (inn === 'maru' ? c(0) : '') + (out === 'maru' ? c(L) : '');
 }
@@ -156,7 +170,7 @@ function checkArt(s, sc) {
   const kx = -6*s.ck + s.ckx/sc, ky = -6 + 13*s.ck + s.cky/sc, W = 9.5 * s.ckw;
   const rot = (x, y, d) => { const a = d * Math.PI/180; return [x*Math.cos(a) - y*Math.sin(a), x*Math.sin(a) + y*Math.cos(a)]; };
   const [ax, ay] = rot(-13*s.ck*s.c1l, -14*s.ck*s.c1l, s.c1a), [bx, by] = rot(25*s.ck*s.c2l, -26*s.ck*s.c2l, -s.c2a);
-  return line(kx + s.c1x/sc, ky + s.c1y/sc, ax, ay, W*s.c1w, s.c1i, s.c1e) + line(kx + s.c2x/sc, ky + s.c2y/sc, bx, by, W*s.c2w, s.c2i, s.c2e);
+  return line(kx + s.c1x/sc, ky + s.c1y/sc, ax, ay, W*s.c1w, s.c1i, s.c1e, -1, s.c1it, s.c1io, s.c1et, s.c1eo) + line(kx + s.c2x/sc, ky + s.c2y/sc, bx, by, W*s.c2w, s.c2i, s.c2e, 1, s.c2it, s.c2io, s.c2et, s.c2eo);
 }
 function art(s) {          // アイコン 180×180 の中身（白い地なし）。設計座標は build_icons.py と同じ
   const sc = 1.02 * s.k, w = s.w, t = s.t, P2 = a => a.map(([x, y]) => `${f(x,2)} ${f(y,2)}`).join('L');
@@ -180,6 +194,7 @@ const HOME = 'sim/home.jpg';   // 阿部さんのホーム画面（本人の了�
 
 // iPhone（幅1179の画面写真）のホーム画面の並び：4列×6段、アイコン 190
 const GX = [86, 358, 631, 903], GY = [241, 537, 833, 1129, 1425, 1721], IS = 190;
+const tipOf = k => /^c[12][ei][qto]$/.test(k) ? k.slice(0, 3) : '';   // 三角のときだけ出す行
 function draw() {
   const x = GX[slot.c], y = GY[slot.r];
   const bg = `<rect width="1179" height="2556" fill="#3b1d33"/><image href="${photo || HOME}" x="0" y="0" width="1179" height="2556" preserveAspectRatio="none"/>`;
@@ -195,7 +210,9 @@ function draw() {
   home.setAttribute('viewBox', view === 'all' ? '0 0 1179 2556' : view === 'big' ? `${x - 55} ${y - 15} ${IS + 110} ${IS + 30}` : `0 ${y - 296 - 40} 1179 ${296*2 + 270}`);
   const one = document.getElementById('one'); one.setAttribute('viewBox', VB); one.classList.toggle('rd', rd);
   one.innerHTML = '<rect width="180" height="180" fill="#fff"/>' + (grid ? GR : '') + art(S) + (lines ? LN : '');
-  document.getElementById('out').value = (rd ? '丸アイコン ' : 'アイコン ') + PA.map(([k, n]) => `${n}=${CN[S[k]] || f(S[k], 2)}`).join(' ');
+  document.getElementById('out').value = (rd ? '丸アイコン ' : 'アイコン ') + PA.filter(([k]) => !tipOf(k) || S[tipOf(k)] === 'sankaku').map(([k, n]) => `${n}=${CN[S[k]] || f(S[k], 2)}`).join(' ');
+  document.querySelectorAll('#rows [data-tip]').forEach(x => x.hidden = S[x.dataset.tip] !== 'sankaku');
+  document.querySelectorAll('#rows [data-o]').forEach(b => b.classList.toggle('on', S[b.dataset.o] === +b.dataset.v));
   PC.forEach(([k]) => document.querySelectorAll(`[data-c=${k}]`).forEach(b => b.classList.toggle('on', b.dataset.v === S[k])));
   PK.forEach(([k,, , , , , d]) => { const i = document.getElementById('r_' + k), o = document.getElementById('o_' + k); if (i) { i.value = S[k]; o.textContent = f(S[k], d); } });
   document.getElementById('v_sq').classList.toggle('on', !rd);
@@ -209,14 +226,15 @@ function draw() {
   save();
 }
 // つまみ
-document.getElementById('rows').innerHTML = P.map(p => typeof p === 'string' ? `<h2>${p}</h2>` : p[3] === 'cap' ? `<div class="row cap"><b>${p[1]}<small>${p[2]}</small></b><span>${CAPS.map(([v, n]) => `<button type="button" data-c="${p[0]}" data-v="${v}">${n}</button>`).join('')}</span></div>` : (([k, n, u, mn, mx, st]) =>
-  `<div class="row"><b>${n}<small>${u}</small></b><button type="button" data-k="${k}" data-d="-1">−</button>`
+document.getElementById('rows').innerHTML = P.map(p => typeof p === 'string' ? `<h2>${p}</h2>` : p[3] === 'cap' ? `<div class="row cap"><b>${p[1]}<small>${p[2]}</small></b><span>${CAPS.map(([v, n]) => `<button type="button" data-c="${p[0]}" data-v="${v}">${n}</button>`).join('')}</span></div>` : p[3] === 'tip' ? `<div class="row cap" data-tip="${tipOf(p[0])}"><b>${p[1]}<small>${p[2]}</small></b><span>${[[-1, '上そろえ'], [0, 'まん中'], [1, '下そろえ']].map(([v, n]) => `<button type="button" data-o="${tipOf(p[0])}o" data-v="${v}">${n}</button>`).join('')}</span></div>` : (([k, n, u, mn, mx, st]) =>
+  `<div class="row"${tipOf(k) ? ` data-tip="${tipOf(k)}"` : ''}><b>${n}<small>${u}</small></b><button type="button" data-k="${k}" data-d="-1">−</button>`
   + `<input type="range" id="r_${k}" min="${mn}" max="${mx}" step="${st}"><button type="button" data-k="${k}" data-d="1">＋</button><output id="o_${k}"></output></div>`)(p)).join('');
 PK.forEach(([k, , , mn, mx, st]) => {
   document.getElementById('r_' + k).addEventListener('input', e => { S[k] = +e.target.value; draw(); });
 });
 document.getElementById('rows').addEventListener('click', e => {
   const c = e.target.closest('button[data-c]'); if (c) { S[c.dataset.c] = c.dataset.v; draw(); return; }
+  const o = e.target.closest('button[data-o]'); if (o) { S[o.dataset.o] = +o.dataset.v; draw(); return; }
   const b = e.target.closest('button[data-k]'); if (!b) return;
   const p = PK.find(q => q[0] === b.dataset.k);
   S[p[0]] = Math.min(p[4], Math.max(p[3], Math.round((S[p[0]] + p[5] * b.dataset.d) * 1000) / 1000)); draw();

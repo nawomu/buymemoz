@@ -114,15 +114,16 @@ def _down(d, dy):
 
 
 # チェックの2本の線を別々に決める数字（iconsim.html と同じ意味）。ICON・MASK に無ければ、この値＝前からのチェック
-CHECK_DEF = dict(ckx=0, c1l=1, c1w=1, c1a=0, c1x=0, c1y=0, c1e="maru", c1i="maru", c2l=1, c2w=1, c2a=0, c2x=0, c2y=0, c2e="maru", c2i="maru")
+CHECK_DEF = dict(ckx=0, c1l=1, c1w=1, c1a=0, c1x=0, c1y=0, c1e="maru", c1i="maru", c2l=1, c2w=1, c2a=0, c2x=0, c2y=0, c2e="maru", c2i="maru",
+                 c1et=.7, c1eo=0, c1it=.7, c1io=0, c2et=.7, c2eo=0, c2it=.7, c2io=0)
 
 
-def check_line(cx, cy, dx, dy, w, inn, out):
-    """チェックの線1本。角 (cx,cy) から (dx,dy) の向きへ。端は maru・shikaku・sankaku・taira。"""
+def check_line(cx, cy, dx, dy, w, inn, out, sd, it, io, ot, oo):
+    """チェックの線1本。角 (cx,cy) から (dx,dy) の向きへ。端は maru・shikaku・sankaku・taira。三角の頂点は、it・ot＝のび、io・oo＝寄り（＋が下）。"""
     ln = math.hypot(dx, dy); ux, uy, h = dx / ln, dy / ln, w / 2
     at = lambda l, n: (cx + ux * l - uy * n, cy + uy * l + ux * n)
     a, b = (-h if inn == "shikaku" else 0), (ln + h if out == "shikaku" else ln)
-    p = [at(a, h)] + ([at(-.7 * w, 0)] if inn == "sankaku" else []) + [at(a, -h), at(b, -h)] + ([at(ln + .7 * w, 0)] if out == "sankaku" else []) + [at(b, h)]
+    p = [at(a, h)] + ([at(-it * w, io * h * sd)] if inn == "sankaku" else []) + [at(a, -h), at(b, -h)] + ([at(ln + ot * w, oo * h * sd)] if out == "sankaku" else []) + [at(b, h)]
     c = lambda l: '<circle cx="{}" cy="{}" r="{}" fill="{}"/>'.format(_f(at(l, 0)[0]), _f(at(l, 0)[1]), _f(h), WHITE)
     return ('<path d="M' + "L".join(f"{_f(x)} {_f(y)}" for x, y in p) + f'Z" fill="{WHITE}"/>'
             + (c(0) if inn == "maru" else "") + (c(ln) if out == "maru" else ""))
@@ -136,8 +137,8 @@ def check_art(p, sc, down):
         a = math.radians(d)
         return x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
     a = rot(-13 * k * q["c1l"], -14 * k * q["c1l"], q["c1a"]); b = rot(25 * k * q["c2l"], -26 * k * q["c2l"], -q["c2a"])
-    return (check_line(kx + q["c1x"] / sc, ky + q["c1y"] / sc, *a, w * q["c1w"], q["c1i"], q["c1e"])
-            + check_line(kx + q["c2x"] / sc, ky + q["c2y"] / sc, *b, w * q["c2w"], q["c2i"], q["c2e"]))
+    return (check_line(kx + q["c1x"] / sc, ky + q["c1y"] / sc, *a, w * q["c1w"], q["c1i"], q["c1e"], -1, q["c1it"], q["c1io"], q["c1et"], q["c1eo"])
+            + check_line(kx + q["c2x"] / sc, ky + q["c2y"] / sc, *b, w * q["c2w"], q["c2i"], q["c2e"], 1, q["c2it"], q["c2io"], q["c2et"], q["c2eo"]))
 
 
 def icon_parts(color=ORANGE, p=ICON, mark="check", animated=False, wheel_offset=0.0):
