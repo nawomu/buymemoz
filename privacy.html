@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>(function(){var A={"en": "en/privacy.html", "de": "en/privacy.html"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
 if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
-if(t&&!/^ja/i.test(t))location.replace(/^de/i.test(t)?A.de:A.en)})();</script>
+if(t&&!/^ja/i.test(t))location.replace((/^de/i.test(t)?A.de:A.en)+(location.hash==='#en'?'':location.hash))})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>プライバシー（データの扱い）— BuyMemoZ</title>
 <meta name="description" content="BuyMemoZ が預かるデータ、置き場所、消し方の説明です。アカウント登録はなく、広告用の識別子や外部のアクセス解析も使っていません。">
@@ -61,7 +61,7 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <header><a class="brand" href="about.html"><img src="icon-180.png?v=10" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="サイトの案内"><a href="about.html">紹介</a><a href="guide/">使い方</a><a href="guide/faq.html">よくある質問</a></nav><nav class="langs" aria-label="言葉"><a href="privacy.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="en/privacy.html" lang="en" hreflang="en">English</a></nav></header>
 <main class="doc">
 <h1>プライバシー（データの扱い）</h1>
-<p class="note">最終更新 2026-12-18</p>
+<p class="note">最終更新 2026-12-19</p>
 <p>BuyMemoZ を使うときの「<a href="terms.html">利用のきまり</a>」もご覧ください。</p>
 <h2>預かるデータ</h2>
 <ul>
@@ -94,8 +94,14 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <li>マイク入力は、お使いのブラウザや端末の音声認識の仕組みを使います。</li>
 <li>「ネットで探す」は Google の画像検索を、「買う」は Amazon・楽天の検索やあなたが貼ったリンクを、新しい画面で開きます。開いた先はそれぞれのサービスのきまりに従います。紹介料の付くリンクは使っていません。</li>
 </ul>
-<h2>データを消す</h2>
-<p>品物・写真・在庫は画面からいつでも消せます。グループは、作った人が画面から消せます。消せないときは、下の連絡先に知らせてください（招待リンクを持っていることを確認します）。</p>
+<h2 id="delete">BuyMemoZ のデータを消す</h2>
+<ul>
+<li>品物・写真・在庫は、画面からいつでも消せます。グループは、作った人が画面から消せます。</li>
+<li>あなたのデータ（ID と名前）を全部消すとき：アプリの「設定」→「あなたの名前とID」→「自分のデータを消す」。すぐに消えて、元に戻せません。</li>
+<li>消える物：ID、名前、紹介の記録、あなただけのグループ（品物・ストック・写真・セット・りれき）。</li>
+<li>残る物：ほかの人と使っているグループの品物やりれき。あなたの名前は消えます（チャットなどの文の中に書いた名前は残ります）。</li>
+<li>アプリを開けないときは、下のお問い合わせフォームに「データを消したい」と書いて、ID か招待リンクを添えて送ってください。確かめてから消します。</li>
+</ul>
 <h2>連絡先</h2>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScSVP4qHo1P-wqP1tv_u2Hi_Glfrt5ZchFy4pVWaXEf5iZNhg/viewform">お問い合わせフォーム</a>（Google フォーム。Google へのログインが要ります。スクリーンショットも送れます）。お返事や対応はお約束できません。アプリの「設定」→「要望・感想」からも開けます。</p>
 </main>

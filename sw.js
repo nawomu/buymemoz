@@ -23,6 +23,7 @@ self.addEventListener('fetch', e => {
     const old = () => caches.match(key, {ignoreSearch: nav});
     const wait = (nav || lib) && !u.searchParams.has('v') ? new Promise(ok => setTimeout(ok, 2500)).then(old).then(h => h || net) : net;
     try{ return await Promise.race([net, wait]); }
-    catch(err){ const hit = await old(); if (hit) return hit; throw err; }
+    catch(err){ const hit = await old(); if (hit) return hit; if (nav) { const top = await caches.match('./'); if (top) return top; }   // .386：控えの無いページを圏外で開いたら、アプリを出す（ストア版は、ここで失敗すると落ちた扱いになる）
+      throw err; }
   })());
 });

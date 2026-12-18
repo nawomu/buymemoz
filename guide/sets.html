@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>(function(){var A={"en": "../en/guide/sets.html", "de": "../de/guide/sets.html"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
 if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
-if(t&&!/^ja/i.test(t))location.replace(/^de/i.test(t)?A.de:A.en)})();</script>
+if(t&&!/^ja/i.test(t))location.replace((/^de/i.test(t)?A.de:A.en)+(location.hash==='#en'?'':location.hash))})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>セットの使い方 — BuyMemoZ</title>
 <meta name="description" content="BuyMemoZ の「セット」の使い方。よく作る料理の材料を、ボタン1つでまとめてリストへ。リスト画面の「セット」を押すと、セットの一覧が出ます。">

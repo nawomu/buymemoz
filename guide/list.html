@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>(function(){var A={"en": "../en/guide/list.html", "de": "../de/guide/list.html"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
 if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
-if(t&&!/^ja/i.test(t))location.replace(/^de/i.test(t)?A.de:A.en)})();</script>
+if(t&&!/^ja/i.test(t))location.replace((/^de/i.test(t)?A.de:A.en)+(location.hash==='#en'?'':location.hash))})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>買い物リストの使い方 — BuyMemoZ</title>
 <meta name="description" content="BuyMemoZ の「買い物リスト」の使い方。家族みんなで同じリストを見て、足して、買えます。行を押すと「買った」印（取り消し線）が付きます。もう一度押すと元に戻ります。">

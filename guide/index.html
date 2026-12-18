@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>(function(){var A={"en": "../en/guide/", "de": "../de/guide/"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
 if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
-if(t&&!/^ja/i.test(t))location.replace(/^de/i.test(t)?A.de:A.en)})();</script>
+if(t&&!/^ja/i.test(t))location.replace((/^de/i.test(t)?A.de:A.en)+(location.hash==='#en'?'':location.hash))})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>使い方ガイド（画面つき）— BuyMemoZ</title>
 <meta name="description" content="買い物リストアプリ BuyMemoZ の使い方ガイド。グループの招待、品物の追加、セット、ストック、りれき、設定まで、すべての画面を絵つきで説明します。">

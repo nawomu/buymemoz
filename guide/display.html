@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>(function(){var A={"en": "../en/guide/display.html", "de": "../de/guide/display.html"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
 if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
-if(t&&!/^ja/i.test(t))location.replace(/^de/i.test(t)?A.de:A.en)})();</script>
+if(t&&!/^ja/i.test(t))location.replace((/^de/i.test(t)?A.de:A.en)+(location.hash==='#en'?'':location.hash))})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>表示の大きさと簡易表示の使い方 — BuyMemoZ</title>
 <meta name="description" content="BuyMemoZ の「表示の大きさと簡易表示」の使い方。文字と行の大きさを変えたり、名前だけの一覧にしたりできます。右上の「Aa」を押すと、表示の大きさを 85〜170% で変えられます。青い線が元の大きさです。">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>(function(){var A={"en": "en/terms.html", "de": "en/terms.html"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
 if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
-if(t&&!/^ja/i.test(t))location.replace(/^de/i.test(t)?A.de:A.en)})();</script>
+if(t&&!/^ja/i.test(t))location.replace((/^de/i.test(t)?A.de:A.en)+(location.hash==='#en'?'':location.hash))})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>利用のきまり — BuyMemoZ</title>
 <meta name="description" content="BuyMemoZ の利用のきまり。招待リンクの扱い、無料で使える数の上限、お願いと免責、連絡先をまとめています。">
@@ -61,7 +61,7 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <header><a class="brand" href="about.html"><img src="icon-180.png?v=10" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="サイトの案内"><a href="about.html">紹介</a><a href="guide/">使い方</a><a href="guide/faq.html">よくある質問</a></nav><nav class="langs" aria-label="言葉"><a href="terms.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="en/terms.html" lang="en" hreflang="en">English</a></nav></header>
 <main class="doc">
 <h1>利用のきまり</h1>
-<p class="note">最終更新 2026-12-18</p>
+<p class="note">最終更新 2026-12-19</p>
 <div class="card"><p>預かるデータ・置き場所・消し方は「<a href="privacy.html">プライバシー（データの扱い）</a>」にまとめました。</p></div>
 <h2>BuyMemoZ とは</h2>
 <p>家族などの小さなグループで使う、買い物メモと家の在庫メモです。</p>
