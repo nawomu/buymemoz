@@ -26,6 +26,7 @@ h1{font-size:17px;margin:8px 0 2px} p.sub{color:var(--sub);font-size:12.5px;marg
 .row input[type=range]{width:100%;accent-color:var(--acc)}
 .row output{font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
 #big{display:flex;gap:14px;align-items:center;margin:14px 0}
+#big svg.rd{border-radius:50%}
 #big svg{width:150px;height:150px;border-radius:34px;box-shadow:0 1px 6px rgba(0,0,0,.15);background:#fff;flex:none}
 #out{width:100%;font:13px ui-monospace,Menlo,monospace;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:none}
 .act{display:flex;gap:8px;margin:8px 0}
@@ -36,6 +37,8 @@ h1{font-size:17px;margin:8px 0 2px} p.sub{color:var(--sub);font-size:12.5px;marg
 <div id="top">
   <svg id="home" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1179 2556"></svg>
   <div id="bar">
+    <button id="v_sq" class="on" type="button">四角（iPhone）</button>
+    <button id="v_rd" type="button">丸（Android）</button>
     <button id="v_near" class="on" type="button">近く</button>
     <button id="v_all" type="button">画面全体</button>
     <button id="v_grid" type="button">罫線</button>
@@ -46,7 +49,7 @@ h1{font-size:17px;margin:8px 0 2px} p.sub{color:var(--sub);font-size:12.5px;marg
 </div>
 <main>
   <h1>ホーム画面のアイコンを試す</h1>
-  <p class="sub">数字を動かすと、上のホーム画面（阿部さんの iPhone）の BuyMemoZ のアイコンがその場で変わります。「罫線」はアイコンの白い地に灰色の線（縦3本・横3本）、「中心線」は青い線をカートの上に出します。ほかのホーム画面で見たいときは「写真を選ぶ」（その写真はこの端末の中にだけ保存）。画面全体のときにアイコンの場所を押すと、そこへ動きます。</p>
+  <p class="sub">数字を動かすと、上のホーム画面（阿部さんの iPhone）の BuyMemoZ のアイコンがその場で変わります。「罫線」はアイコンの白い地に灰色の線（縦3本・横3本）、「中心線」は青い線をカートの上に出します。ほかのホーム画面で見たいときは「写真を選ぶ」（その写真はこの端末の中にだけ保存）。画面全体のときにアイコンの場所を押すと、そこへ動きます。<br>「四角」と「丸」は別々に調整できます。「丸」は、いちばん小さく切り抜かれたときの見え方です（機種によっては、まわりの白がもう少し広く見えます）。</p>
   <div class="pre" id="pre"></div>
   <div id="rows"></div>
   <div id="big"><svg id="one" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"></svg>
@@ -61,7 +64,7 @@ const O = '#EE6C35';
 // 設計座標（build_icons.py と同じ）：かご M-48 -30L48 -30L38 20L-36 20Z、線の太さ 10、タイヤ (±25,47) 半径 11、取っ手 M-72 -46L-60 -46L-50 -30
 const P = [   // [名前, 見出し, 説明, 最小, 最大, 刻み, 小数]。文字だけの行は見出し
   '全体',
-  ['k',  '全体', '倍（線も太くなる）', .80, 1.35, .01, 2],
+  ['k',  '全体', '倍（線も太くなる）', .50, 1.35, .01, 2],
   ['dy', '上下の位置', '下へ（180の中）', -25, 25, .5, 1],
   ['dx', '左右の位置', '右へ（180の中）', -25, 25, .5, 1],
   'かご',
@@ -93,6 +96,8 @@ const DEF = {k:1, w:1, t:1, tl:0, tr:0, bl:0, br:0, ck:1, ckw:1, cky:0, wr:1, wg
 const OLD = Object.assign({}, DEF, {dy:-8.7});
 // 今のアイコン（.246〜、候補B。tools/build_icons.py の ICON と同じ数字）
 const NOW = Object.assign({}, DEF, {dy:-2.5, w:1.08, t:1.16, ckw:1.15, wg:0.9, wy:-3.5, h:0.85, hg:0.8, hw:1.5});
+// 丸（Android）。tools/build_icons.py の MASK と同じ数字。タイヤの大きさは「全体」に合わせて小さくしてある
+const RND = Object.assign({}, NOW, {k:.76, wr:.75, wy:-2.5, dy:-1.5, h:.5});
 const PS = o => Object.assign({}, DEF, {h:.55}, o);
 const PRESETS = [
   ['今（B）', NOW],
@@ -104,9 +109,17 @@ const PRESETS = [
   ['⑥ 1.1倍＋横1.1', PS({k:1.1, w:1.1})],
   ['④ 1.15倍＋縦1.1', PS({k:1.15, t:1.1})],
 ];
-let S = Object.assign({}, NOW), view = 'near', lines = false, grid = true, photo = null, slot = {c:2, r:4};
-try { const s = JSON.parse(localStorage.getItem('iconsim') || 'null'); if (s) { Object.assign(S, s.S || {}); if (s.slot) slot = s.slot; lines = !!s.lines; if ('grid' in s) grid = !!s.grid; } } catch (e) {}
-const save = () => { try { localStorage.setItem('iconsim', JSON.stringify({S, slot, lines, grid})); } catch (e) {} };
+const RPRE = [
+  ['今の丸', RND],
+  ['取っ手 少し長め', Object.assign({}, RND, {k:.74, h:.7})],
+  ['小さめ・取っ手そのまま', Object.assign({}, RND, {k:.68, wr:.7, h:.85})],
+  ['大きめ', Object.assign({}, RND, {k:.8, wr:.8, wy:-3})],
+  ['取っ手 いちばん短く', Object.assign({}, RND, {k:.8, wr:.8, wy:-3, h:.35})],
+];
+let shape = 'sq', SS = {sq: Object.assign({}, NOW), rd: Object.assign({}, RND)};
+let S = SS.sq, view = 'near', lines = false, grid = true, photo = null, slot = {c:2, r:4};
+try { const s = JSON.parse(localStorage.getItem('iconsim') || 'null'); if (s) { Object.assign(SS.sq, s.S || {}); Object.assign(SS.rd, s.R || {}); if (s.shape === 'rd') shape = 'rd'; S = SS[shape]; if (s.slot) slot = s.slot; lines = !!s.lines; if ('grid' in s) grid = !!s.grid; } } catch (e) {}
+const save = () => { try { localStorage.setItem('iconsim', JSON.stringify({S: SS.sq, R: SS.rd, shape, slot, lines, grid})); } catch (e) {} };
 const f = (x, d = 1) => (+x).toFixed(d).replace(/\.?0+$/, '') || '0';
 
 function art(s) {          // アイコン 180×180 の中身（白い地なし）。設計座標は build_icons.py と同じ
@@ -135,15 +148,23 @@ const GX = [86, 358, 631, 903], GY = [241, 537, 833, 1129, 1425, 1721], IS = 190
 function draw() {
   const x = GX[slot.c], y = GY[slot.r];
   const bg = `<rect width="1179" height="2556" fill="#3b1d33"/><image href="${photo || HOME}" x="0" y="0" width="1179" height="2556" preserveAspectRatio="none"/>`;
-  const icon = `<clipPath id="cp"><rect x="${x-2}" y="${y-2}" width="${IS+4}" height="${IS+4}" rx="44"/></clipPath>`
+  // 丸は、アイコンの真ん中の8割の丸（半径72）だけが見える
+  const rd = shape === 'rd', VB = rd ? '18 18 144 144' : '0 0 180 180';
+  // 丸の外に、写真の元の四角いアイコンが見えないよう、左のすき間の色を引きのばして隠す
+  const hide = rd ? `<svg x="${x-8}" y="${y-8}" width="${IS+16}" height="${IS+16}" viewBox="${x-50} ${y-8} 30 ${IS+16}" preserveAspectRatio="none"><image href="${photo || HOME}" x="0" y="0" width="1179" height="2556" preserveAspectRatio="none"/></svg>` : '';
+  const icon = hide + `<clipPath id="cp"><rect x="${x-2}" y="${y-2}" width="${IS+4}" height="${IS+4}" rx="${rd ? (IS+4)/2 : 44}"/></clipPath>`
     + `<g clip-path="url(#cp)"><rect x="${x-2}" y="${y-2}" width="${IS+4}" height="${IS+4}" fill="#fff"/>`
-    + `<svg x="${x}" y="${y}" width="${IS}" height="${IS}" viewBox="0 0 180 180">${grid ? GR : ''}${art(S)}${lines ? LN : ''}</svg></g>`;
+    + `<svg x="${x}" y="${y}" width="${IS}" height="${IS}" viewBox="${VB}">${grid ? GR : ''}${art(S)}${lines ? LN : ''}</svg></g>`;
   const home = document.getElementById('home');
   home.innerHTML = bg + icon;
   home.setAttribute('viewBox', view === 'all' ? '0 0 1179 2556' : `0 ${y - 296 - 40} 1179 ${296*2 + 270}`);
-  document.getElementById('one').innerHTML = '<rect width="180" height="180" fill="#fff"/>' + (grid ? GR : '') + art(S) + (lines ? LN : '');
-  document.getElementById('out').value = 'アイコン ' + PK.map(([k, n]) => `${n}=${f(S[k], 2)}`).join(' ');
+  const one = document.getElementById('one'); one.setAttribute('viewBox', VB); one.classList.toggle('rd', rd);
+  one.innerHTML = '<rect width="180" height="180" fill="#fff"/>' + (grid ? GR : '') + art(S) + (lines ? LN : '');
+  document.getElementById('out').value = (rd ? '丸アイコン ' : 'アイコン ') + PK.map(([k, n]) => `${n}=${f(S[k], 2)}`).join(' ');
   PK.forEach(([k,, , , , , d]) => { const i = document.getElementById('r_' + k), o = document.getElementById('o_' + k); if (i) { i.value = S[k]; o.textContent = f(S[k], d); } });
+  document.getElementById('v_sq').classList.toggle('on', !rd);
+  document.getElementById('v_rd').classList.toggle('on', rd);
+  const ps = rd ? RPRE : PRESETS, pre = document.getElementById('pre'); if (pre.dataset.s !== shape) { pre.dataset.s = shape; pre.innerHTML = ps.map(([n], i) => `<button type="button" data-i="${i}">${n}</button>`).join(''); }
   document.getElementById('v_near').classList.toggle('on', view === 'near');
   document.getElementById('v_all').classList.toggle('on', view === 'all');
   document.getElementById('v_line').classList.toggle('on', lines);
@@ -162,9 +183,12 @@ document.getElementById('rows').addEventListener('click', e => {
   const p = PK.find(q => q[0] === b.dataset.k);
   S[p[0]] = Math.min(p[4], Math.max(p[3], Math.round((S[p[0]] + p[5] * b.dataset.d) * 1000) / 1000)); draw();
 });
-document.getElementById('pre').innerHTML = PRESETS.map(([n], i) => `<button type="button" data-i="${i}">${n}</button>`).join('');
-document.getElementById('pre').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S = Object.assign({}, DEF, PRESETS[b.dataset.i][1]); draw(); });
-document.getElementById('reset').onclick = () => { S = Object.assign({}, NOW); draw(); };
+const setS = o => { S = SS[shape] = Object.assign({}, DEF, o); draw(); };
+const setShape = x => { shape = x; S = SS[x]; draw(); };
+document.getElementById('v_sq').onclick = () => setShape('sq');
+document.getElementById('v_rd').onclick = () => setShape('rd');
+document.getElementById('pre').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setS((shape === 'rd' ? RPRE : PRESETS)[b.dataset.i][1]); });
+document.getElementById('reset').onclick = () => setS(shape === 'rd' ? RND : NOW);
 document.getElementById('v_near').onclick = () => { view = 'near'; draw(); };
 document.getElementById('v_all').onclick = () => { view = 'all'; draw(); };
 document.getElementById('v_line').onclick = () => { lines = !lines; draw(); };
