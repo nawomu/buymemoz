@@ -25,11 +25,13 @@ h1{font-size:17px;margin:8px 0 2px} p.sub{color:var(--sub);font-size:12.5px;marg
 .row button{font:inherit;font-size:18px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .row input[type=range]{width:100%;accent-color:var(--acc)}
 .row output{font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+#rows .row.cap{grid-template-columns:96px 1fr}.row.cap span{display:flex;gap:6px}
+.row.cap button{flex:1 1 auto;font-size:13px;padding:0 4px;white-space:nowrap}.row.cap button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #big{display:flex;gap:14px;align-items:center;margin:14px 0}
 #big svg.rd{border-radius:50%}
 #big svg{width:150px;height:150px;border-radius:34px;box-shadow:0 1px 6px rgba(0,0,0,.15);background:#fff;flex:none}
 #out{width:100%;font:13px ui-monospace,Menlo,monospace;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:none}
-.act{display:flex;gap:8px;margin:8px 0}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .act button{font:inherit;font-size:14px;padding:9px 14px;border-radius:9px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
 .act button.g{background:#8a817a}
 #msg{color:var(--sub);font-size:12.5px;min-height:1em}
@@ -39,6 +41,7 @@ h1{font-size:17px;margin:8px 0 2px} p.sub{color:var(--sub);font-size:12.5px;marg
   <div id="bar">
     <button id="v_sq" class="on" type="button">四角（iPhone）</button>
     <button id="v_rd" type="button">丸（Android）</button>
+    <button id="v_big" type="button">拡大</button>
     <button id="v_near" class="on" type="button">近く</button>
     <button id="v_all" type="button">画面全体</button>
     <button id="v_grid" type="button">罫線</button>
@@ -54,8 +57,8 @@ h1{font-size:17px;margin:8px 0 2px} p.sub{color:var(--sub);font-size:12.5px;marg
   <div id="rows"></div>
   <div id="big"><svg id="one" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"></svg>
     <p class="sub" style="margin:0">大きく見たところ。<br>決まったら下の数字を送ってください。</p></div>
-  <textarea id="out" rows="5" readonly></textarea>
-  <div class="act"><button id="copy" type="button">数字をコピー</button><button id="reset" class="g" type="button">今のアイコンに戻す</button></div>
+  <textarea id="out" rows="9" readonly></textarea>
+  <div class="act"><button id="copy" type="button">数字をコピー</button><button id="reset" class="g" type="button">今のアイコンに戻す</button><button id="ckreset" class="g" type="button">チェックだけ戻す</button></div>
   <div id="msg"></div>
 </main>
 <script>
@@ -76,8 +79,25 @@ const P = [   // [名前, 見出し, 説明, 最小, 最大, 刻み, 小数]。�
   ['br', '下の辺 右', '右へ伸ばす（180の中）', -15, 20, .5, 1],
   'チェック',
   ['ck', 'チェック', '大きさ 今の何倍', .60, 1.50, .05, 2],
-  ['ckw','チェック 太さ', '今の何倍', .50, 1.60, .05, 2],
-  ['cky','チェック 上下', '下へ（180の中）', -12, 12, .5, 1],
+  ['ckw','チェック 太さ', '2本いっしょに。今の何倍', .50, 1.60, .05, 2],
+  ['cky','チェック 上下', '下へ（180の中）', -20, 20, .5, 1],
+  ['ckx','チェック 左右', '右へ（180の中）', -20, 20, .5, 1],
+  'チェックの左の線（短いほう）',
+  ['c1l','左 長さ', '倍', .30, 2.0, .05, 2],
+  ['c1w','左 太さ', '倍', .40, 2.0, .05, 2],
+  ['c1a','左 角度', '＋で立つ・−で寝る（度）', -60, 60, 1, 0],
+  ['c1x','左 左右', 'この線だけ右へ', -15, 15, .5, 1],
+  ['c1y','左 上下', 'この線だけ下へ', -15, 15, .5, 1],
+  ['c1e','左 先の形', '外側の端', 'cap'],
+  ['c1i','左 根もとの形', '角の側の端', 'cap'],
+  'チェックの右の線（長いほう）',
+  ['c2l','右 長さ', '倍', .30, 2.0, .05, 2],
+  ['c2w','右 太さ', '倍', .40, 2.0, .05, 2],
+  ['c2a','右 角度', '＋で立つ・−で寝る（度）', -60, 60, 1, 0],
+  ['c2x','右 左右', 'この線だけ右へ', -15, 15, .5, 1],
+  ['c2y','右 上下', 'この線だけ下へ', -15, 15, .5, 1],
+  ['c2e','右 先の形', '外側の端', 'cap'],
+  ['c2i','右 根もとの形', '角の側の端', 'cap'],
   'タイヤ',
   ['wr', 'タイヤ', '大きさ 今の何倍', .50, 1.60, .05, 2],
   ['wg', 'タイヤの間', '今の何倍（小さいと近づく）', .50, 1.60, .02, 2],
@@ -90,8 +110,9 @@ const P = [   // [名前, 見出し, 説明, 最小, 最大, 刻み, 小数]。�
   ['hx', '取っ手 左右', '右へ（180の中）', -15, 15, .5, 1],
   ['hy', '取っ手 上下', '下へ（180の中）', -15, 15, .5, 1],
 ];
-const PK = P.filter(p => typeof p !== 'string');
-const DEF = {k:1, w:1, t:1, tl:0, tr:0, bl:0, br:0, ck:1, ckw:1, cky:0, wr:1, wg:1, wy:0, wx:0, h:1, hg:1, hw:1, hx:0, hy:0, dy:0, dx:0};
+const PA = P.filter(p => typeof p !== 'string'), PK = PA.filter(p => p[3] !== 'cap'), PC = PA.filter(p => p[3] === 'cap');
+const CAPS = [['maru','丸'], ['shikaku','四角'], ['sankaku','三角'], ['taira','切りっぱなし']], CN = Object.fromEntries(CAPS);
+const DEF = {k:1, w:1, t:1, tl:0, tr:0, bl:0, br:0, ck:1, ckw:1, cky:0, ckx:0, c1l:1, c1w:1, c1a:0, c1x:0, c1y:0, c1e:'maru', c1i:'maru', c2l:1, c2w:1, c2a:0, c2x:0, c2y:0, c2e:'maru', c2i:'maru', wr:1, wg:1, wy:0, wx:0, h:1, hg:1, hw:1, hx:0, hy:0, dy:0, dx:0};
 // 前のアイコン（.245まで）：scale 1.02・translate(0 -3.5)。かごの中心(y=-5)はアイコンの 90+1.02×(-8.5)=81.3 → dy=-8.7
 const OLD = Object.assign({}, DEF, {dy:-8.7});
 // 今のアイコン（.246〜、候補B。tools/build_icons.py の ICON と同じ数字）
@@ -122,6 +143,21 @@ try { const s = JSON.parse(localStorage.getItem('iconsim') || 'null'); if (s) { 
 const save = () => { try { localStorage.setItem('iconsim', JSON.stringify({S: SS.sq, R: SS.rd, shape, slot, lines, grid})); } catch (e) {} };
 const f = (x, d = 1) => (+x).toFixed(d).replace(/\.?0+$/, '') || '0';
 
+// チェックの線1本。角（cx,cy）から (dx,dy) の向きへ。端の形は 丸・四角・三角・切りっぱなし（build_icons.py の check_line と同じ）
+function line(cx, cy, dx, dy, w, inn, out) {
+  const L = Math.hypot(dx, dy), ux = dx/L, uy = dy/L, h = w/2, at = (l, n) => `${f(cx + ux*l - uy*n, 2)} ${f(cy + uy*l + ux*n, 2)}`;
+  const a = inn === 'shikaku' ? -h : 0, b = out === 'shikaku' ? L + h : L, p = [at(a, h)];
+  if (inn === 'sankaku') p.push(at(-.7*w, 0));
+  p.push(at(a, -h), at(b, -h)); if (out === 'sankaku') p.push(at(L + .7*w, 0)); p.push(at(b, h));
+  const c = l => { const [x, y] = at(l, 0).split(' '); return `<circle cx="${x}" cy="${y}" r="${f(h, 2)}" fill="#fff"/>`; };
+  return `<path d="M${p.join('L')}Z" fill="#fff"/>` + (inn === 'maru' ? c(0) : '') + (out === 'maru' ? c(L) : '');
+}
+function checkArt(s, sc) {
+  const kx = -6*s.ck + s.ckx/sc, ky = -6 + 13*s.ck + s.cky/sc, W = 9.5 * s.ckw;
+  const rot = (x, y, d) => { const a = d * Math.PI/180; return [x*Math.cos(a) - y*Math.sin(a), x*Math.sin(a) + y*Math.cos(a)]; };
+  const [ax, ay] = rot(-13*s.ck*s.c1l, -14*s.ck*s.c1l, s.c1a), [bx, by] = rot(25*s.ck*s.c2l, -26*s.ck*s.c2l, -s.c2a);
+  return line(kx + s.c1x/sc, ky + s.c1y/sc, ax, ay, W*s.c1w, s.c1i, s.c1e) + line(kx + s.c2x/sc, ky + s.c2y/sc, bx, by, W*s.c2w, s.c2i, s.c2e);
+}
 function art(s) {          // アイコン 180×180 の中身（白い地なし）。設計座標は build_icons.py と同じ
   const sc = 1.02 * s.k, w = s.w, t = s.t, P2 = a => a.map(([x, y]) => `${f(x,2)} ${f(y,2)}`).join('L');
   // 台形：真ん中は動かさず、上の辺・下の辺を左右それぞれ外へ伸ばす（tl・tr・bl・br）。上の辺を左へ伸ばすと取っ手も一緒に動き、さらに hx・hy で取っ手だけ動かせる
@@ -130,12 +166,11 @@ function art(s) {          // アイコン 180×180 の中身（白い地なし�
   // 取っ手：つなぎ目 (-50,-30) → 曲がり角 (-60,-46) → 持つ所の端 (-72,-46)。h で全体を、hg で横の棒だけを伸び縮み
   const ax = -50*w, ay = -30*t, bx = ax + (-60*w - ax) * s.h, by = ay + (-46*t - ay) * s.h, ex = bx + (-12*w) * s.h * s.hg;
   const hd = [[ex+hs, by+hv], [bx+hs, by+hv], [ax+hs, ay+hv]];
-  const ckc = -6, ck = [[-19,-7],[-6,7],[19,-19]].map(([x,y]) => [x*s.ck, ckc + (y-ckc)*s.ck + s.cky/sc]);
   const r = 11 * s.wr / s.k, wy = 47*t + s.wy / sc, wx = 25*w*s.wg, wo = s.wx / sc;
   return `<g transform="translate(${f(90+s.dx,2)} ${f(90+s.dy,2)}) scale(${f(sc,4)}) translate(0 ${f(5*t,2)})">`
     + `<path d="M${P2(bk)}Z" fill="${O}" stroke="${O}" stroke-width="10" stroke-linejoin="round"/>`
     + `<path d="M${P2(hd)}" fill="none" stroke="${O}" stroke-width="${f(10*s.hw,2)}" stroke-linecap="round" stroke-linejoin="round"/>`
-    + `<path d="M${P2(ck)}" fill="none" stroke="#fff" stroke-width="${f(9.5*s.ckw,2)}" stroke-linecap="round" stroke-linejoin="round"/>`
+    + checkArt(s, sc)
     + `<circle cx="${f(-wx+wo,2)}" cy="${f(wy,2)}" r="${f(r,3)}" fill="${O}"/><circle cx="${f(wx+wo,2)}" cy="${f(wy,2)}" r="${f(r,3)}" fill="${O}"/></g>`;
 }
 const LN = '<path d="M90 0V180M0 90H180" stroke="#4a8cff" stroke-width=".6" fill="none"/>';
@@ -157,14 +192,16 @@ function draw() {
     + `<svg x="${x}" y="${y}" width="${IS}" height="${IS}" viewBox="${VB}">${grid ? GR : ''}${art(S)}${lines ? LN : ''}</svg></g>`;
   const home = document.getElementById('home');
   home.innerHTML = bg + icon;
-  home.setAttribute('viewBox', view === 'all' ? '0 0 1179 2556' : `0 ${y - 296 - 40} 1179 ${296*2 + 270}`);
+  home.setAttribute('viewBox', view === 'all' ? '0 0 1179 2556' : view === 'big' ? `${x - 55} ${y - 15} ${IS + 110} ${IS + 30}` : `0 ${y - 296 - 40} 1179 ${296*2 + 270}`);
   const one = document.getElementById('one'); one.setAttribute('viewBox', VB); one.classList.toggle('rd', rd);
   one.innerHTML = '<rect width="180" height="180" fill="#fff"/>' + (grid ? GR : '') + art(S) + (lines ? LN : '');
-  document.getElementById('out').value = (rd ? '丸アイコン ' : 'アイコン ') + PK.map(([k, n]) => `${n}=${f(S[k], 2)}`).join(' ');
+  document.getElementById('out').value = (rd ? '丸アイコン ' : 'アイコン ') + PA.map(([k, n]) => `${n}=${CN[S[k]] || f(S[k], 2)}`).join(' ');
+  PC.forEach(([k]) => document.querySelectorAll(`[data-c=${k}]`).forEach(b => b.classList.toggle('on', b.dataset.v === S[k])));
   PK.forEach(([k,, , , , , d]) => { const i = document.getElementById('r_' + k), o = document.getElementById('o_' + k); if (i) { i.value = S[k]; o.textContent = f(S[k], d); } });
   document.getElementById('v_sq').classList.toggle('on', !rd);
   document.getElementById('v_rd').classList.toggle('on', rd);
   const ps = rd ? RPRE : PRESETS, pre = document.getElementById('pre'); if (pre.dataset.s !== shape) { pre.dataset.s = shape; pre.innerHTML = ps.map(([n], i) => `<button type="button" data-i="${i}">${n}</button>`).join(''); }
+  document.getElementById('v_big').classList.toggle('on', view === 'big');
   document.getElementById('v_near').classList.toggle('on', view === 'near');
   document.getElementById('v_all').classList.toggle('on', view === 'all');
   document.getElementById('v_line').classList.toggle('on', lines);
@@ -172,13 +209,14 @@ function draw() {
   save();
 }
 // つまみ
-document.getElementById('rows').innerHTML = P.map(p => typeof p === 'string' ? `<h2>${p}</h2>` : (([k, n, u, mn, mx, st]) =>
+document.getElementById('rows').innerHTML = P.map(p => typeof p === 'string' ? `<h2>${p}</h2>` : p[3] === 'cap' ? `<div class="row cap"><b>${p[1]}<small>${p[2]}</small></b><span>${CAPS.map(([v, n]) => `<button type="button" data-c="${p[0]}" data-v="${v}">${n}</button>`).join('')}</span></div>` : (([k, n, u, mn, mx, st]) =>
   `<div class="row"><b>${n}<small>${u}</small></b><button type="button" data-k="${k}" data-d="-1">−</button>`
   + `<input type="range" id="r_${k}" min="${mn}" max="${mx}" step="${st}"><button type="button" data-k="${k}" data-d="1">＋</button><output id="o_${k}"></output></div>`)(p)).join('');
 PK.forEach(([k, , , mn, mx, st]) => {
   document.getElementById('r_' + k).addEventListener('input', e => { S[k] = +e.target.value; draw(); });
 });
 document.getElementById('rows').addEventListener('click', e => {
+  const c = e.target.closest('button[data-c]'); if (c) { S[c.dataset.c] = c.dataset.v; draw(); return; }
   const b = e.target.closest('button[data-k]'); if (!b) return;
   const p = PK.find(q => q[0] === b.dataset.k);
   S[p[0]] = Math.min(p[4], Math.max(p[3], Math.round((S[p[0]] + p[5] * b.dataset.d) * 1000) / 1000)); draw();
@@ -189,6 +227,8 @@ document.getElementById('v_sq').onclick = () => setShape('sq');
 document.getElementById('v_rd').onclick = () => setShape('rd');
 document.getElementById('pre').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setS((shape === 'rd' ? RPRE : PRESETS)[b.dataset.i][1]); });
 document.getElementById('reset').onclick = () => setS(shape === 'rd' ? RND : NOW);
+document.getElementById('ckreset').onclick = () => { const o = shape === 'rd' ? RND : NOW; PA.forEach(([k]) => { if (/^c[k12]/.test(k)) S[k] = o[k]; }); draw(); };
+document.getElementById('v_big').onclick = () => { view = 'big'; draw(); };
 document.getElementById('v_near').onclick = () => { view = 'near'; draw(); };
 document.getElementById('v_all').onclick = () => { view = 'all'; draw(); };
 document.getElementById('v_line').onclick = () => { lines = !lines; draw(); };
