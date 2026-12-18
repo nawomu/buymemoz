@@ -479,7 +479,7 @@ html:not(.kbd) .smenu button:focus-visible,html:not(.kbd) nav .tab:focus-visible
 .ubd{padding:12px 14px 14px;border-top:1px solid var(--line);background:var(--bg)}
 .ubd:first-child{border-top:0}
 .ubd .btn.ghost,.ubd .btn.sec{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--ink);font-weight:500}
-.tellb.ubd{padding:12px 14px 14px}.pkb{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.pkb b{font-size:15px}.tellb.ubd .pkb p{margin:6px 0 0;color:var(--ink);font-size:14px}.tellb.ubd .pkb .pks,.relc .pks{color:var(--sub);font-size:12.5px}.tellb.ubd .pkb .pkn{font-weight:600}.relc .btn{margin:4px 0 2px}#perk_sheet p{font-size:15px;line-height:1.6;color:var(--ink)}
+.tellb.ubd{padding:12px 14px 14px}.pkb{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.pkb b{font-size:15px}.tellb.ubd .pkb p{margin:6px 0 0;color:var(--ink);font-size:14px}.tellb.ubd .pkb .pks,.relc .pks{color:var(--sub);font-size:12.5px}.tellb.ubd .pkb .pkn{font-weight:600}.relc .btn{margin:4px 0 2px}#mz_login input{box-sizing:border-box;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}#adm_login input[type=email],#adm_login input[type=password]{flex:1 1 200px;max-width:none;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}#perk_sheet p{font-size:15px;line-height:1.6;color:var(--ink)}
 .setcard .uhd.setfor{margin:0;font-weight:400}.setcard .setmk .btn{font-weight:500!important;font-size:15px;padding-left:6px;padding-right:6px;white-space:nowrap}.setcard .setmk{margin:0}.setcard #set_list:has(.setnone){margin-bottom:10px}.setcard .setnone{margin:0}
 .setcard .setext{background:var(--bg)}.setcard .setex{margin:14px 0 0}
 .setcard #set_list > .lhelp{margin-top:0}.setcard #set_list > .sec{margin-bottom:12px}.lsend p{margin:0 0 10px;color:var(--sub);font-size:13px}.lsend .line{display:flex;gap:8px}.lsend .line .btn{flex:1}.lsend .line .btn.bic{background:var(--bg);min-height:42px;gap:6px}.lsend{margin:28px 0 36px!important}   /* .357：上の小さな説明とくっついて見えないよう間を空け、下にも余白 */   /* .333：招待のボタンと同じ見た目（暗い地・灰色の線・絵つき） */
@@ -795,7 +795,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-18.378'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-18.379'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1442,6 +1442,25 @@ function mzDraw(){
   const pa = $('onb').classList.contains('hide') ? document.querySelector('.hrow') : document.body; if (b.parentNode !== pa) pa.appendChild(b);
   b.innerHTML = `<b></b><i>${MZ_N.map((_, k) => `<s class="${k === c ? 'on' : ''}"></s>`).join('')}</i>`; b.firstChild.textContent = MZ_N[c]; b.setAttribute('aria-label', MZ_N[c]);
 }
+// .379：ログイン。パスワードはこの場で送るだけで、端末には残さない
+const LOGIN_BAD = e => { const m = String(e && (e.code || '') + ' ' + (e.message || e)); return /rate|429|too many/i.test(m) ? '間違いが続いたので、少し待ってからもう一度どうぞ。' : /fetch|network/i.test(m) ? 'つながりませんでした。電波を確かめてください。' : 'メールアドレスかパスワードが違います。'; };
+function mzLogin(){
+  if (SOLO || !pid()) return;
+  openSheet(`<div class="sh"><b>ログイン</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div><div class="sb" id="mz_login"><form class="card" id="mz_f">
+    <div class="f"><label for="mz_m">メールアドレス</label><input type="email" id="mz_m" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required></div>
+    <div class="f"><label for="mz_p">パスワード</label><input type="password" id="mz_p" name="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit" id="mz_go" style="width:100%">ログイン</button><p id="mz_msg" role="status" style="margin:10px 0 0"></p></form></div>`);
+  $('mz_f').onsubmit = async ev => { ev.preventDefault(); const b = $('mz_go'), mm = $('mz_msg'); if (b.disabled) return; b.disabled = true; mm.textContent = '';
+    let c = null;
+    try{ c = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth: Object.assign({storageKey: 'mz'}, SB_OPT.auth), global: SB_OPT.global});
+      const {error} = await c.auth.signInWithPassword({email: $('mz_m').value.trim(), password: $('mz_p').value}); if (error) throw error;
+      const x = await c.rpc('master_here', {p_code: pid(), p_on: true}); if (x.error) throw x.error;
+      if (!x.data || !x.data.ok) { mm.textContent = 'このアカウントでは使えません。'; }
+      else { store.set('kz_on', '1'); closeSheet(); mzDraw(); toast('ログインしました'); }
+    }catch(e){ if ($('mz_msg')) mm.textContent = LOGIN_BAD(e); }
+    finally{ try{ if (c) await c.auth.signOut({scope: 'local'}); }catch(e){} b.disabled = false; if ($('mz_p')) $('mz_p').value = ''; } };
+}
+{ let n = 0, t0 = 0; document.addEventListener('click', ev => { if (!ev.target.closest || !ev.target.closest('#main .card:has(#s_ver) h2')) return; const t = Date.now(); n = t - t0 < 900 ? n + 1 : 1; t0 = t; if (n === 5) { n = 0; if (mzCur() === 0) mzLogin(); } }); }
 let mzT = null;   // 横スライド：題のあたりと、品物の行の外だけ。画面の端から始まるものは「戻る」なので見ない
 document.addEventListener('touchstart', ev => { mzT = null; if (!mzOn() || ev.touches.length !== 1 || $('back').classList.contains('on')) return;
   const t = ev.touches[0], el = ev.target; if (!el.closest || t.clientX < 28 || t.clientX > innerWidth - 28) return;
@@ -1601,26 +1620,29 @@ function adminPage(){
     .admh a{color:var(--accent);font-size:13px;white-space:nowrap}.adm section[hidden]{display:none}.adm .bar{top:52px}
     .admc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:14px 0}.admc button{display:block;text-align:left;vertical-align:top;height:100%;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;color:var(--ink)}.admc b{display:block;font-size:16px;margin-bottom:4px}.admc span{display:block;font-size:12.5px;line-height:1.5;color:var(--sub)}
     .admtm{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;white-space:nowrap}
+    @media(max-width:700px){.admh #adm_nav{order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto}.admh #adm_nav button{flex:none;white-space:nowrap;min-height:44px}.admh{position:static}.adm .bar{top:0}}
     .admbox{background:var(--card);border:1px solid var(--accent);border-radius:14px;padding:12px 14px;margin:10px 0}
   </style><div class="adm">
     <header class="admh"><b>${APP_NAME} 管理</b><div id="adm_nav" role="navigation">${[['home','ホーム'],['num','分析（数字）'],['watch','管理（上限・停止）'],['cat','品物と絵'],['docs','資料']].map(([k, t]) => `<button data-pg="${k}">${t}</button>`).join('')}</div><a href="./" target="_blank" rel="noopener">アプリを開く ↗</a><a href="./?solo=1" target="_blank" rel="noopener">Solo ↗</a><a href="./?colors=1" target="_blank" rel="noopener">色を試す ↗</a><a href="./iconsim.html" target="_blank" rel="noopener">アイコンを試す ↗</a><button id="adm_tm" class="admtm" type="button">${document.documentElement.classList.contains('light') ? '黒い画面にする' : '白い画面にする'}</button></header>
     <section data-pg="home"><h1>ホーム</h1><p class="sub">ビルド ${BUILD} ・ 品物 ${all.length} ・ 絵あり ${withP} ・ 絵なし ${all.length - withP} ・ 画像ファイル ${files.size} 枚</p>
       <div id="adm_login"><p class="sub">読み込み中…</p></div><div id="adm_home"></div>
-      <div class="admc">${[['num','分析（数字）','グループとアカウントの数、日ごとの動き、どこから来たか、一覧に無かった品物、要望。合言葉が要ります。'],['watch','管理（上限・停止）','使われ方の分布、上限の変更、グループの停止、プラン、合言葉の変更。合言葉が要ります。'],['cat','品物と絵','組み込みの品物 ' + all.length + ' 品と、絵のある・なしの一覧。合言葉なしで見られます。'],['docs','資料','作業の資料。合言葉が要ります。']].map(([k, t, d]) => `<button data-pg="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div></section>
-    <section data-pg="num" hidden><h1>分析（数字）</h1><div id="adm_num"><p class="sub">ホームで合言葉を入れると見られます。</p></div></section>
-    <section data-pg="watch" hidden><h1>管理（上限・停止・プラン・合言葉）</h1><div id="adm_pw"><p class="sub">ホームで合言葉を入れると見られます。</p></div></section>
+      <div class="admc">${[['num','分析（数字）','グループとアカウントの数、日ごとの動き、どこから来たか、一覧に無かった品物、要望。ログインが要ります。'],['watch','管理（上限・停止）','使われ方の分布、上限の変更、グループの停止、プラン、合言葉の変更。ログインが要ります。'],['cat','品物と絵','組み込みの品物 ' + all.length + ' 品と、絵のある・なしの一覧。ログインなしで見られます。'],['docs','資料','作業の資料。ログインが要ります。']].map(([k, t, d]) => `<button data-pg="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div></section>
+    <section data-pg="num" hidden><h1>分析（数字）</h1><div id="adm_num"><p class="sub">ホームでログインすると見られます。</p></div></section>
+    <section data-pg="watch" hidden><h1>管理（上限・停止・プラン・合言葉）</h1><div id="adm_pw"><p class="sub">ホームでログインすると見られます。</p></div></section>
     <section data-pg="cat" hidden><h1>品物と絵</h1><p class="sub">品物 ${all.length} ・ 絵あり ${withP} ・ 絵なし ${all.length - withP} ・ 画像ファイル ${files.size} 枚</p>
     <div class="bar"><button data-f="all">全部</button><button data-f="yes">絵あり</button><button data-f="no">絵なし</button><input type="text" id="adm_q" placeholder="名前で探す" autocomplete="off"><span id="adm_n" class="sub" style="margin:0"></span></div>
     <div id="adm_body"></div></section>
-    <section data-pg="docs" hidden><h1>資料</h1><div id="adm_dp"><p class="sub">ホームで合言葉を入れると見られます。</p></div></section></div>`;
+    <section data-pg="docs" hidden><h1>資料</h1><div id="adm_dp"><p class="sub">ホームでログインすると見られます。</p></div></section></div>`;
   const root = document.querySelector('.adm'), lg = $('adm_login');
   const goPg = k => { if (!root.querySelector('section[data-pg="' + k + '"]')) k = 'home'; root.querySelectorAll('section[data-pg]').forEach(x => { x.hidden = x.dataset.pg !== k; }); root.querySelectorAll('#adm_nav button').forEach(x => x.classList.toggle('on', x.dataset.pg === k)); try{ history.replaceState(null, '', '#' + k); }catch(e){} window.scrollTo(0, 0); };
   root.addEventListener('click', ev => { const b = ev.target.closest('button[data-pg]'); if (b) goPg(b.dataset.pg); });
   root.addEventListener('click', ev => { const b = ev.target.closest('#adm_tm'); if (!b) return; const l = !document.documentElement.classList.contains('light'); store.set('kl_admin_theme', l ? 'light' : 'dark'); applyTheme(); b.textContent = l ? '黒い画面にする' : '白い画面にする'; });   // .237
   goPg(location.hash === '#cat' ? 'cat' : 'home');   // 読み込み直すと合言葉を聞き直すので、ホームから（品物と絵だけは合言葉なしで見られるので、そのまま）
   const num = $('adm_num'), dt = v => { try{ return new Date(v).toLocaleString('ja-JP', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'}); }catch(e){ return ''; } };
-  const msg = e => { const m = String(e && e.message || e); return m.includes('admin_denied') ? '合言葉が違います。' : m.includes('admin_locked') ? '間違いが続いたので、15分〜1時間ほど止めています。' : m.includes('key_length') ? '合言葉は10文字以上にしてください。' : '読み込めませんでした。'; };
-  const form = (setup, note) => { lg.innerHTML = setup
+  const msg = e => { const m = String(e && e.message || e); return m.includes('admin_denied') ? (mode === 'mail' ? 'このアカウントでは入れません。' : '合言葉が違います。') : m.includes('admin_locked') ? '間違いが続いたので、15分〜1時間ほど止めています。' : m.includes('key_length') ? '合言葉は10文字以上にしてください。' : '読み込めませんでした。'; };
+  let mode = 'key';
+  const mailBox = (bid, lb, mid, note) => `<div class="bar" style="position:static"><input type="email" id="adm_mail" placeholder="メールアドレス" autocomplete="username" autocapitalize="off"><input type="password" id="adm_mpw" placeholder="パスワード" autocomplete="current-password"><button id="${bid}">${lb}</button></div><p class="sub" id="${mid}" style="margin:0">${note || ''}</p>`;
+  const form = (setup, note) => { lg.innerHTML = mode === 'mail' ? `<div class="admbox"><b>ログインすると、数字・管理・資料が見られます</b>${mailBox('adm_mgo', 'ログイン', 'adm_msg', note)}</div>` : setup
     ? `<div class="admbox"><b>まず、合言葉を決めてください</b><p class="sub" style="margin:6px 0 0">まだ合言葉が決まっていません。ここで決めた合言葉は、このページの数字を見るときに使います。10文字以上。保存されるのは照合用の値だけで、忘れると見られなくなります。</p><div class="bar" style="position:static"><input type="password" id="adm_k1" placeholder="合言葉" autocomplete="new-password"><input type="password" id="adm_k2" placeholder="もう一度" autocomplete="new-password"><button id="adm_set">決める</button></div><p class="sub" id="adm_msg">${note || ''}</p></div>`
     : `<div class="admbox"><b>合言葉を入れると、数字・管理・資料が見られます</b><div class="bar" style="position:static"><input type="password" id="adm_k1" placeholder="合言葉" autocomplete="current-password"><button id="adm_go">入る</button></div><p class="sub" id="adm_msg" style="margin:0">${note || ''}</p></div>`; };
   const table = (head, rows) => `<div style="overflow:auto"><table class="admt"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${head.length}" style="color:var(--sub)">まだありません</td></tr>`}</table></div>`;
@@ -1641,9 +1663,10 @@ function adminPage(){
       <h3>一覧に無かった品物（多い順）— 足すかどうかの判断</h3>${table(['品名', '回数', '最後', '今の状態'], (d.missing_item || []).map(x => [esc(x.name), x.n, dt(x.last_at), known(x.name) ? '一覧に追加済み' : (x.n >= 3 ? '<b style="color:var(--accent)">足す候補</b>' : '様子見')]))}
       <h3>絵の無かった品物（多い順）— 絵を作る順番</h3>${table(['品名', '回数', '最後', '今の状態'], (d.missing_photo || []).map(x => [esc(x.name), x.n, dt(x.last_at), hasP(x.name) ? '絵あり' : '絵なし']))}
       <h3>要望・感想（新しい順、100件まで）</h3>${table(['日時', '内容', '環境'], (d.feedback || []).map(x => [dt(x.at), `<span style="white-space:pre-wrap;display:block;min-width:240px;max-width:560px">${esc(x.body)}</span>`, esc(x.meta)]))}
-      <div id="adm_mas"><h3>端末の使い分け</h3><p class="sub">自分の ID を入れて「付ける」を押すと、その ID で入っている端末だけで、メイン・テスト1・テスト2 を切り替えられます。</p><div class="bar" style="position:static"><input type="text" id="adm_mid" placeholder="BMZ-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters"><button id="adm_mon">付ける</button><button id="adm_mof">外す</button></div><p class="sub" id="adm_mmsg"></p></div><div id="adm_chgbox"><h3>合言葉を変える</h3><div class="bar" style="position:static"><input type="password" id="adm_o" placeholder="今の合言葉" autocomplete="current-password"><input type="password" id="adm_n1" placeholder="新しい合言葉（10文字以上）" autocomplete="new-password"><input type="password" id="adm_n2" placeholder="もう一度" autocomplete="new-password"><button id="adm_chg">変える</button></div><p class="sub" id="adm_cmsg"></p></div>`;
+      <div id="adm_mas"><h3>端末の使い分け</h3><p class="sub">使う端末でアプリを開き、「設定」→「バージョン情報」を開いて、上の見出しの字を続けて5回押すと、ログインの画面が出ます。なくした端末があるときは、ここで全部の端末から外せます。</p><div class="bar" style="position:static"><button id="adm_mof">全部の端末から外す</button></div><p class="sub" id="adm_mmsg"></p></div><div id="adm_chgbox"><h3>合言葉を変える</h3><div class="bar" style="position:static"><input type="password" id="adm_o" placeholder="今の合言葉" autocomplete="current-password"><input type="password" id="adm_n1" placeholder="新しい合言葉（10文字以上）" autocomplete="new-password"><input type="password" id="adm_n2" placeholder="もう一度" autocomplete="new-password"><button id="adm_chg">変える</button></div><p class="sub" id="adm_cmsg"></p></div>`;
     const pw = $('adm_pw'); pw.innerHTML = ''; pw.appendChild($('adm_watch')); pw.appendChild($('adm_mas')); pw.appendChild($('adm_chgbox'));      // 見張り・上限・停止・プラン・合言葉の変更は「管理」のページへ
-    lg.innerHTML = '<p class="sub">合言葉で入っています。ページを読み込み直すと、もう一度聞かれます。</p>';
+    lg.innerHTML = mode === 'mail' ? '<p class="sub">ログインしています。ページを読み込み直すと、もう一度聞かれます。</p>' : `<p class="sub">合言葉で入っています。ページを読み込み直すと、もう一度聞かれます。</p><div class="admbox"><b>メールアドレスとパスワードのログインに切り替える</b><p class="sub" style="margin:6px 0 0">作ったログインを入れてください。切り替えると、合言葉だけでは入れなくなります。</p>${mailBox('adm_men', '切り替える', 'adm_emsg')}</div>`;
+    if (mode === 'mail') $('adm_chgbox').remove();
     $('adm_home').innerHTML = `<div class="admk">${[['使われたことのあるグループ', d.groups_used], ['今日動いたグループ', d.groups_active_today], ['この7日に動いたグループ', d.groups_active7], ['データベース', mb(d.db_bytes) + ' / 500 MB'], ['要望', d.feedback_n]].map(([k, v]) => `<div><b>${esc(String(v == null ? '-' : v))}</b>${k}</div>`).join('')}</div>`;
   };
   const LIMN = {items: '1グループのリストの品物', stock: '1グループのストックの品物', items_plus: 'plus のグループのリストの品物', stock_plus: 'plus のグループのストックの品物', msgs_10m: '1グループの10分間のメッセージ', msgs_day: '1グループの1日のメッセージ', burst: '10分間の書き込みぜんぶ（品物・ストックの＋−・購入・写真・メッセージ。超えたら自動で停止）'};
@@ -1720,15 +1743,19 @@ function adminPage(){
       try{ const r = await rpc('admin_change', {p_old: o, p_new: n1}); if (r && r.ok) { key = n1; for (const i of ['adm_o', 'adm_n1', 'adm_n2']) $(i).value = ''; cm.textContent = '変えました。次からは新しい合言葉で入ります。'; } else cm.textContent = r && r.locked ? '間違いが続いたので、15分〜1時間ほど止めています。' : r && r.short ? '新しい合言葉は10文字以上にしてください。' : '今の合言葉が違います。'; }
       catch(e){ cm.textContent = '変えられませんでした。'; }
       return; }
-    if (id === 'adm_mon' || id === 'adm_mof') { const on = id === 'adm_mon', mm = $('adm_mmsg'); let x = null; try{ x = await rpc('admin_set_master', {p_key: key, p_code: $('adm_mid').value, p_on: on}); }catch(e){}
-      mm.textContent = x && x.ok ? (on ? '付けました。その端末でアプリを開き直すと、上の題の所に出ます。' : '外しました。') : 'できませんでした。ID を確かめてください。'; if (x && x.ok) $('adm_mid').value = ''; return; }
+    if (id === 'adm_mof') { let x = null; try{ x = await rpc('admin_master_clear', {p_key: key}); }catch(e){} $('adm_mmsg').textContent = x && x.ok ? x.n + '個の ID から外しました。' : 'できませんでした。'; return; }
+    if (id === 'adm_mgo' || id === 'adm_men') { const en = id === 'adm_men', mm = $(en ? 'adm_emsg' : 'adm_msg'), bt2 = ev.target; if (bt2.disabled) return; bt2.disabled = true; mm.textContent = '確かめています…';
+      try{ const {error} = await sb.auth.signInWithPassword({email: $('adm_mail').value.trim(), password: $('adm_mpw').value}); if (error) throw error;
+        if (en) { const x = await rpc('master_enroll', {p_key: key}); if (!x || !x.ok) { await sb.auth.signOut({scope: 'local'}); mm.textContent = x && x.locked ? '間違いが続いたので、15分〜1時間ほど止めています。' : '切り替えられませんでした。'; bt2.disabled = false; return; } }
+        mode = 'mail'; key = '-'; lg.innerHTML = '<p class="sub">読み込み中…</p>'; load();
+      }catch(e){ mm.textContent = LOGIN_BAD(e); bt2.disabled = false; } return; }
     if (id !== 'adm_go' && id !== 'adm_set') return;
     const k = $('adm_k1').value; if (id === 'adm_set') { if (k.length < 10) { $('adm_msg').textContent = '合言葉は10文字以上にしてください。'; return; } if (k !== $('adm_k2').value) { $('adm_msg').textContent = '2つが同じではありません。'; return; }
       try{ if (!(await rpc('admin_setup', {p_key: k}))) { form(false, 'もう合言葉は決まっています。'); return; } }catch(e){ $('adm_msg').textContent = msg(e); return; } }
     key = k; lg.innerHTML = '<p class="sub">読み込み中…</p>'; load();
   });
-  root.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'adm_k1' && $('adm_go')) $('adm_go').click(); });
-  if (window.supabase) { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, SB_OPT); rpc('admin_has', {}).then(h => form(!h)).catch(() => form(false, '読み込めませんでした。')); }
+  root.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'adm_k1' && $('adm_go')) $('adm_go').click(); if (ev.key === 'Enter' && ev.target.id === 'adm_mpw') ($('adm_mgo') || $('adm_men')).click(); });
+  if (window.supabase) { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, SB_OPT); rpc('admin_mode', {}).then(m => { mode = m; form(m === 'none'); }).catch(() => form(false, '読み込めませんでした。')); }
   else lg.innerHTML = '<p class="sub">読み込めませんでした。</p>';
   const draw = () => {
     const q = st.q.trim(), qk = kana(q);
