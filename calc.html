@@ -164,7 +164,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- ことば（ja／en／de）。アプリと同じ決め方：kl_lang、無ければ端末の言語（ja→日本語、de→ドイツ語、ほかは英語） ---------- */
 const NAV_LANG = String(navigator.language || '').toLowerCase();
-const LANG = (() => { let v = null; try { v = localStorage.getItem('kl_lang'); } catch(e){} return v === 'ja' || v === 'en' || v === 'de' ? v : NAV_LANG.startsWith('ja') ? 'ja' : NAV_LANG.startsWith('de') ? 'de' : 'en'; })();
+const LANG = (() => { let v = null; try { v = localStorage.getItem('kl_lang'); } catch(e){} return v === 'ja' || v === 'en' || v === 'de' ? v : /^(es|fr|ko|pt|zh)/.test(v || '') ? 'en' : NAV_LANG.startsWith('ja') ? 'ja' : NAV_LANG.startsWith('de') ? 'de' : 'en'; })();
 const JA = LANG === 'ja', DE = LANG === 'de';
 const LOC = JA ? 'ja-JP' : DE ? 'de-DE' : 'en-US';
 // [日本語, English, Deutsch]
@@ -292,7 +292,8 @@ document.querySelectorAll('[data-t]').forEach(el => el.textContent = T[el.datase
 document.querySelectorAll('[data-th]').forEach(el => el.innerHTML = T[el.dataset.th]);
 document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = T[el.dataset.tp]);
 // 数を読む。ドイツ語は 1,5 の「,」が小数点（「,」があれば「.」は桁の区切りとして捨てる）
-const num = v => { let s = String(v ?? '').replace(/[０-９．，]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)); if (DE && s.includes(',')) s = s.replace(/\./g, '').replace(/,/g, '.'); const n = parseFloat(s.replace(/[,円¥€$£\s]/g, '')); return isFinite(n) ? n : NaN; };
+const num = v => { let s = String(v ?? '').replace(/[０-９．，]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)); if (DE && s.includes(',')) s = s.replace(/\./g, '').replace(/,/g, '.'); else if (!JA && /^[^,]*,\d{1,2}\D*$/.test(s)) s = s.replace(',', '.');   // 1,50 のコンマは小数点
+  const n = parseFloat(s.replace(/[,円¥€$£\s]/g, '')); return isFinite(n) ? n : NaN; };
 const ok = n => isFinite(n) && n > 0;
 const fmt = (n, d = 2) => isFinite(n) ? (+n.toFixed(d)).toLocaleString(LOC, {maximumFractionDigits: d}) : '―';
 const yen = (n, d = 2) => isFinite(n) ? fmt(n, d) + (JA ? '円' : '') : '―';   // 円は日本語だけ（ほかの国の通貨は決めつけない）
