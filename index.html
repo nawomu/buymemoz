@@ -797,7 +797,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-19.388'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-19.389'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1694,7 +1694,7 @@ function adminPage(){
   // 資料（設計メモ・引き継ぎ・調査など）。本文はデータベースにあり、合言葉が合ったときだけ読める（リポジトリは公開なので、そこには置かない）
   const mdHtml = src => {
     const inl = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\[([^\]]+)\]\(doc:([^\s)]+)\)/g, '<a href="#" data-dl="$2">$1</a>')
       .replace(/(^|[\s（(])(https?:\/\/[^\s<）)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
     const L = String(src || '').replace(/\r/g, '').split('\n'), out = []; let i = 0, hn = 0;
     const cells = l => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
@@ -1722,17 +1722,23 @@ function adminPage(){
       .md{max-width:860px;margin:0 auto;padding:6px 16px 80px;font-size:15px;line-height:1.75}.md h2{font-size:22px;margin:22px 0 8px}.md h3{font-size:18px;margin:26px 0 8px;padding-top:10px;border-top:1px solid var(--line)}.md h4{font-size:15px;margin:16px 0 4px;color:var(--accent)}.md h5{font-size:14px;margin:12px 0 4px}.md p{margin:6px 0}.md ul{margin:4px 0;padding-left:20px}.md li{margin:3px 0}.md code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 4px;font-size:.9em;word-break:break-all}.md pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;font-size:12px}.md a{color:var(--accent);word-break:break-all}.md hr{border:0;border-top:1px solid var(--line);margin:16px 0}.mdt{overflow:auto;margin:8px 0}.mdt table{border-collapse:collapse;font-size:13px}.mdt th,.mdt td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top;min-width:70px}.mdt th{background:var(--card);white-space:nowrap}</style>
       ${r.rows.length ? '<h3>資料</h3>' + h : '<p class="sub">まだありません</p>'}
       <h3>外のページ</h3><p class="adml">${LINKS.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</p></div>`; };
-  const openDoc = async name => { let d = null; try{ d = await rpc('admin_doc', {p_key: key, p_name: name}); }catch(e){} if (!d || d.body == null) { toast('読めませんでした'); return; }
+  let dst = [];   // .389：資料から資料へのリンク（doc:名前#章）と「戻る」。dst＝来た道
+  const docAt = (w, f) => { if (!f) return; try{ f = decodeURIComponent(f); }catch(e){} const no = (f.match(/^[\d-]+(?=\.|$)/) || [''])[0], tx = e => e.textContent.trim();
+    const e = [...w.querySelectorAll('.md [data-lv]')].find(h => tx(h) === f || (no && tx(h).startsWith(no + '. '))) || (no === f && [...w.querySelectorAll('.md tr')].find(r => r.cells[0] && tx(r.cells[0]) === no));
+    if (!e) return; w.scrollTop += e.getBoundingClientRect().top - w.getBoundingClientRect().top - 64; if (e.tagName === 'TR') e.style.background = 'var(--soft)'; };
+  const openDoc = async (name, frag, back) => { let d = null; try{ d = await rpc('admin_doc', {p_key: key, p_name: name}); }catch(e){} if (!d || d.body == null) { toast('読めませんでした'); return; }
     const old = $('adm_rd'); if (old) old.remove();
     if (/\.html$/.test(d.name)) {       // HTML の資料（画面写真つきの調査など）：外と切り離した枠の中で開く（このページの中身や合言葉には触れない）
       const w = document.createElement('div'); w.id = 'adm_rd'; w.style.overflow = 'hidden'; w.innerHTML = `<div class="rdh"><b>${esc(String(d.title || d.name).split('|')[0])}</b><button class="xbtn" id="adm_rdx" aria-label="閉じる">✕</button></div><iframe title="${esc(String(d.title || d.name).split('|')[0])}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="display:block;width:100%;height:calc(100% - 55px);border:0;background:#fff"></iframe>`;
-      document.body.appendChild(w); w.querySelector('iframe').srcdoc = d.body; w.querySelector('#adm_rdx').onclick = () => w.remove(); return; }
-    const w = document.createElement('div'); w.id = 'adm_rd'; w.innerHTML = `<div class="rdh"><b>${esc(String(d.title || d.name).split('|')[0])}</b><select id="adm_toc" aria-label="目次"><option value="">目次</option></select><button class="xbtn" id="adm_rdx" aria-label="閉じる">✕</button></div><div class="md">${mdHtml(d.body)}</div>`;
+      document.body.appendChild(w); w.querySelector('iframe').srcdoc = d.body; w.querySelector('#adm_rdx').onclick = () => { w.remove(); const p = dst.pop(); if (p) openDoc(p[0], '', p[1]); }; return; }
+    const w = document.createElement('div'); w.id = 'adm_rd'; w.dataset.n = name; w.innerHTML = `<div class="rdh">${dst.length ? '<button id="adm_bk" style="flex:none;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;min-height:44px;padding:0 4px">‹ 戻る</button>' : ''}<b>${esc(String(d.title || d.name).split('|')[0])}</b><select id="adm_toc" aria-label="目次"><option value="">目次</option></select><button class="xbtn" id="adm_rdx" aria-label="閉じる">✕</button></div><div class="md">${mdHtml(d.body)}</div>`;
     document.body.appendChild(w);
     const toc = w.querySelector('#adm_toc'); w.querySelectorAll('.md [data-lv="2"]').forEach(h => { const o = document.createElement('option'); o.value = h.id; o.textContent = h.textContent.slice(0, 40); toc.appendChild(o); });
     toc.onchange = () => { const h = toc.value && w.querySelector('#' + toc.value); if (h) w.scrollTo({top: h.offsetTop - 56}); toc.value = ''; };
-    w.querySelector('#adm_rdx').onclick = () => w.remove(); };
-  root.addEventListener('click', ev => { const b = ev.target.closest('[data-doc]'); if (b) openDoc(b.dataset.doc); });
+    const bk = w.querySelector('#adm_bk'); if (bk) bk.onclick = () => { const p = dst.pop(); openDoc(p[0], '', p[1]); };
+    w.querySelector('.md').onclick = ev => { const a = ev.target.closest('[data-dl]'); if (!a) return; ev.preventDefault(); const [n, f] = a.dataset.dl.split('#'); dst.push([name, w.scrollTop]); openDoc(n, f); };
+    w.querySelector('#adm_rdx').onclick = () => { dst = []; w.remove(); }; if (back) w.scrollTop = back; else docAt(w, frag); };
+  root.addEventListener('click', ev => { const b = ev.target.closest('[data-doc]'); if (b) { dst = []; openDoc(b.dataset.doc); } });
   root.addEventListener('keydown', ev => { if (ev.key !== 'Enter') return; const b = ev.target.closest && ev.target.closest('tr[data-doc]'); if (b) openDoc(b.dataset.doc); });   // .223
   const load = async () => { try{ const d = await rpc('admin_stats', {p_key: key}); if (!d || d.denied) throw new Error('admin_denied'); if (d.locked) throw new Error('admin_locked'); show(d); watch(); docs(); }catch(e){ key = ''; form(false, msg(e)); } };
   root.addEventListener('click', async ev => {
