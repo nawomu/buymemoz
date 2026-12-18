@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>品物を追加する — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ の使い方：品物を追加する。2〜3文字打つだけ。写真つきの候補から選べます。 Adding items: Type a few letters and pick from suggestions with pictures.">
+<meta name="description" content="BuyMemoZ の使い方：品物を追加する。2〜3文字打つだけ。写真つきの候補から選べます。 Adding items: Type a few letters and pick from suggestions with pictures. Artikel hinzufügen: Ein paar Buchstaben tippen und aus Vorschlägen mit Bild wählen.">
 <link rel="canonical" href="https://buymemoz.com/guide/add.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
 <link rel="apple-touch-icon" href="../icon-180.png?v=10">
@@ -45,7 +45,7 @@ a{color:var(--accent)}[hidden]{display:none!important}
 </head>
 <body>
 <main>
-<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
+<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button><button type="button" data-l="de">Deutsch</button></div>
 <section lang="ja" data-sec="ja">
 <p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
 <h1>品物を追加する</h1>
@@ -62,12 +62,21 @@ a{color:var(--accent)}[hidden]{display:none!important}
 <div class="txt"><ol><li>Tap the + button at the bottom.</li><li>Type 2–3 letters and suggestions with pictures appear. Tap to add (you can pick several in a row).</li><li>Tap the microphone to add by voice (on supported devices and browsers).</li><li>If an item is not in the suggestions, tap Add to put in the name you typed.</li><li>Type or say the name of a set to see the set in the suggestions too.</li></ol><div class="tip"><b>Tip</b>　Things you buy often come first.</div></div></div>
 <div class="nav"><a data-k="list.html" href="list.html">← Shopping list</a><a data-k="sets.html" href="sets.html">Sets →</a></div>
 </section>
+<section lang="de" data-sec="de" hidden>
+<p style="margin:0"><a data-k="./" href="./">Anleitung</a></p>
+<h1>Artikel hinzufügen</h1>
+<p class="lead">Ein paar Buchstaben tippen und aus Vorschlägen mit Bild wählen.</p>
+<div class="pg"><div class="pics"><img src="img/de_add.jpg" alt="Artikel hinzufügen" loading="lazy"></div>
+<div class="txt"><ol><li>Tippe unten in der Mitte auf „+“.</li><li>Tippe 2–3 Buchstaben, dann erscheinen Vorschläge mit Bild. Antippen fügt hinzu (du kannst mehrere nacheinander wählen).</li><li>Mit dem Mikrofon kannst du Artikel auch einsprechen (auf Geräten und Browsern, die das können).</li><li>Steht etwas nicht in den Vorschlägen, tippe auf „Hinzufügen“. Dann kommt es so auf die Liste, wie du es geschrieben hast.</li><li>Tippe oder sag den Namen eines Sets, dann erscheint auch das Set in den Vorschlägen.</li></ol><div class="tip"><b>Tipp</b>　Was du oft kaufst, steht weiter vorn.</div></div></div>
+<div class="nav"><a data-k="list.html" href="list.html">← Einkaufsliste</a><a data-k="sets.html" href="sets.html">Sets →</a></div>
+</section>
 <footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
 </main>
 <script>
 (function(){
   var q = new URLSearchParams(location.search).get('lang');
-  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
+  var n = navigator.language || '';
+  var l = q === 'en' || q === 'ja' || q === 'de' ? q : (/^ja/i.test(n) ? 'ja' : /^de/i.test(n) ? 'de' : 'en');
   function set(x){
     document.documentElement.lang = x;
     document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>かんたん計算 — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ の使い方：かんたん計算。お店で「どっちがお得？」をさっと計算。 Quick calculations: Which one is the better deal? Work it out in the shop.">
+<meta name="description" content="BuyMemoZ の使い方：かんたん計算。お店で「どっちがお得？」をさっと計算。 Quick calculations: Which one is the better deal? Work it out in the shop. Schnell rechnen: Was ist günstiger? Rechne es gleich im Laden aus.">
 <link rel="canonical" href="https://buymemoz.com/guide/calc.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
 <link rel="apple-touch-icon" href="../icon-180.png?v=10">
@@ -45,7 +45,7 @@ a{color:var(--accent)}[hidden]{display:none!important}
 </head>
 <body>
 <main>
-<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
+<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button><button type="button" data-l="de">Deutsch</button></div>
 <section lang="ja" data-sec="ja">
 <p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
 <h1>かんたん計算</h1>
@@ -62,12 +62,21 @@ a{color:var(--accent)}[hidden]{display:none!important}
 <div class="txt"><ol><li>Open it from Settings → Quick calculations.</li><li>Enter prices and amounts to compare the price per 100 g and more.</li><li>There are also ratios (a : b = c : X), percentages and price notes.</li><li>What you enter stays on this device only.</li></ol></div></div>
 <div class="nav"><a data-k="settings.html" href="settings.html">← Settings</a><a data-k="pc.html" href="pc.html">Computer and home screen →</a></div>
 </section>
+<section lang="de" data-sec="de" hidden>
+<p style="margin:0"><a data-k="./" href="./">Anleitung</a></p>
+<h1>Schnell rechnen</h1>
+<p class="lead">Was ist günstiger? Rechne es gleich im Laden aus.</p>
+<div class="pg"><div class="pics"><img src="img/de_calc.jpg" alt="Schnell rechnen" loading="lazy"></div>
+<div class="txt"><ol><li>Öffne es über Einstellungen → „Schnell rechnen“.</li><li>Gib Preise und Mengen ein und vergleiche zum Beispiel den Preis pro 100 g.</li><li>Es gibt auch Verhältnisse (a : b = c : X), Prozente und Preisnotizen.</li><li>Was du hier eingibst, bleibt nur auf diesem Gerät.</li></ol></div></div>
+<div class="nav"><a data-k="settings.html" href="settings.html">← Einstellungen</a><a data-k="pc.html" href="pc.html">Computer und Startbildschirm →</a></div>
+</section>
 <footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
 </main>
 <script>
 (function(){
   var q = new URLSearchParams(location.search).get('lang');
-  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
+  var n = navigator.language || '';
+  var l = q === 'en' || q === 'ja' || q === 'de' ? q : (/^ja/i.test(n) ? 'ja' : /^de/i.test(n) ? 'de' : 'en');
   function set(x){
     document.documentElement.lang = x;
     document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });

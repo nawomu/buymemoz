@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>セット — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ の使い方：セット。よく作る料理の材料を、ボタン1つでまとめてリストへ。 Sets: Save the ingredients of a meal you often make, then add them all in one tap.">
+<meta name="description" content="BuyMemoZ の使い方：セット。よく作る料理の材料を、ボタン1つでまとめてリストへ。 Sets: Save the ingredients of a meal you often make, then add them all in one tap. Sets: Speichere die Zutaten für ein Gericht, das du oft kochst, und setz sie mit einem Tipp auf die Liste.">
 <link rel="canonical" href="https://buymemoz.com/guide/sets.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
 <link rel="apple-touch-icon" href="../icon-180.png?v=10">
@@ -45,7 +45,7 @@ a{color:var(--accent)}[hidden]{display:none!important}
 </head>
 <body>
 <main>
-<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
+<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button><button type="button" data-l="de">Deutsch</button></div>
 <section lang="ja" data-sec="ja">
 <p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
 <h1>セット</h1>
@@ -62,12 +62,21 @@ a{color:var(--accent)}[hidden]{display:none!important}
 <div class="txt"><ol><li>Tap Sets on the list screen to see your sets.</li><li>Tap Add on a set to put all its items on the list. Items already on the list are skipped.</li><li>Make a set from your current list, or pick items one by one.</li><li>Tap a set&#x27;s name to change or delete it.</li></ol><div class="tip"><b>Tip</b>　For example: taco night, pancake Sunday, the weekly shop.</div></div></div>
 <div class="nav"><a data-k="add.html" href="add.html">← Adding items</a><a data-k="memo.html" href="memo.html">Notes and editing →</a></div>
 </section>
+<section lang="de" data-sec="de" hidden>
+<p style="margin:0"><a data-k="./" href="./">Anleitung</a></p>
+<h1>Sets</h1>
+<p class="lead">Speichere die Zutaten für ein Gericht, das du oft kochst, und setz sie mit einem Tipp auf die Liste.</p>
+<div class="anims"><figure><img src="anim/de_sets.gif" alt="Ein ganzes Set hinzufügen" loading="lazy"><figcaption>Ein ganzes Set hinzufügen</figcaption></figure></div><div class="pg"><div class="pics"><img src="img/de_sets.jpg" alt="Sets" loading="lazy"></div>
+<div class="txt"><ol><li>Tippe im Listen-Bildschirm auf „Sets“, um deine Sets zu sehen.</li><li>Tippe bei einem Set auf „Hinzufügen“, und alle Artikel kommen auf die Liste. Was schon draufsteht, wird übersprungen.</li><li>Leg ein Set aus deiner aktuellen Liste an oder wähle die Artikel einzeln aus.</li><li>Tippe auf den Namen eines Sets, um es zu ändern oder zu löschen.</li></ol><div class="tip"><b>Tipp</b>　Zum Beispiel: Grillabend, Pfannkuchen am Sonntag, der Wocheneinkauf.</div></div></div>
+<div class="nav"><a data-k="add.html" href="add.html">← Artikel hinzufügen</a><a data-k="memo.html" href="memo.html">Notiz und Bearbeiten →</a></div>
+</section>
 <footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
 </main>
 <script>
 (function(){
   var q = new URLSearchParams(location.search).get('lang');
-  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
+  var n = navigator.language || '';
+  var l = q === 'en' || q === 'ja' || q === 'de' ? q : (/^ja/i.test(n) ? 'ja' : /^de/i.test(n) ? 'de' : 'en');
   function set(x){
     document.documentElement.lang = x;
     document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });

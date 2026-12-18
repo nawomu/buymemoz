@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>りれき — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ の使い方：りれき。だれが・いつ・何を買ったかがわかります。 History: See who bought what, and when.">
+<meta name="description" content="BuyMemoZ の使い方：りれき。だれが・いつ・何を買ったかがわかります。 History: See who bought what, and when. Verlauf: Sieh, wer was wann gekauft hat.">
 <link rel="canonical" href="https://buymemoz.com/guide/hist.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
 <link rel="apple-touch-icon" href="../icon-180.png?v=10">
@@ -45,7 +45,7 @@ a{color:var(--accent)}[hidden]{display:none!important}
 </head>
 <body>
 <main>
-<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
+<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button><button type="button" data-l="de">Deutsch</button></div>
 <section lang="ja" data-sec="ja">
 <p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
 <h1>りれき</h1>
@@ -62,12 +62,21 @@ a{color:var(--accent)}[hidden]{display:none!important}
 <div class="txt"><ol><li>Tap History at the bottom.</li><li>Items cleared with Bought are shown by date and by person.</li><li>The latest 100 are kept.</li></ol><div class="tip"><b>Tip</b>　Helps you avoid buying the same thing twice.</div></div></div>
 <div class="nav"><a data-k="stock.html" href="stock.html">← Stock (what you have at home)</a><a data-k="group.html" href="group.html">Groups and invites →</a></div>
 </section>
+<section lang="de" data-sec="de" hidden>
+<p style="margin:0"><a data-k="./" href="./">Anleitung</a></p>
+<h1>Verlauf</h1>
+<p class="lead">Sieh, wer was wann gekauft hat.</p>
+<div class="pg"><div class="pics"><img src="img/de_hist.jpg" alt="Verlauf" loading="lazy"></div>
+<div class="txt"><ol><li>Tippe unten auf „Verlauf“.</li><li>Alles, was mit „Gekauft“ von der Liste verschwunden ist, steht hier nach Datum und Person.</li><li>Die letzten 100 Einträge bleiben erhalten.</li></ol><div class="tip"><b>Tipp</b>　So kauft ihr nichts doppelt.</div></div></div>
+<div class="nav"><a data-k="stock.html" href="stock.html">← Vorrat (was du zu Hause hast)</a><a data-k="group.html" href="group.html">Gruppen und Einladungen →</a></div>
+</section>
 <footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
 </main>
 <script>
 (function(){
   var q = new URLSearchParams(location.search).get('lang');
-  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
+  var n = navigator.language || '';
+  var l = q === 'en' || q === 'ja' || q === 'de' ? q : (/^ja/i.test(n) ? 'ja' : /^de/i.test(n) ? 'de' : 'en');
   function set(x){
     document.documentElement.lang = x;
     document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>パソコンとホーム画面 — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ の使い方：パソコンとホーム画面。ブラウザで開くだけ。スマホと同じリストが使えます。 Computer and home screen: Just open it in a browser. Same list as your phone.">
+<meta name="description" content="BuyMemoZ の使い方：パソコンとホーム画面。ブラウザで開くだけ。スマホと同じリストが使えます。 Computer and home screen: Just open it in a browser. Same list as your phone. Computer und Startbildschirm: Einfach im Browser öffnen. Dieselbe Liste wie auf dem Handy.">
 <link rel="canonical" href="https://buymemoz.com/guide/pc.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
 <link rel="apple-touch-icon" href="../icon-180.png?v=10">
@@ -45,7 +45,7 @@ a{color:var(--accent)}[hidden]{display:none!important}
 </head>
 <body>
 <main>
-<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
+<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button><button type="button" data-l="de">Deutsch</button></div>
 <section lang="ja" data-sec="ja">
 <p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
 <h1>パソコンとホーム画面</h1>
@@ -62,12 +62,21 @@ a{color:var(--accent)}[hidden]{display:none!important}
 <div class="txt"><ol><li>On a computer, open buymemoz.com in your browser. Nothing to install.</li><li>To connect your phone and your computer, use the QR code in Settings → Name &amp; ID.</li><li>iPhone: open it in Safari, then Share → &quot;Add to Home Screen&quot;. It opens like an app.</li><li>Android: open it in Chrome, then menu → &quot;Add to Home screen&quot;.</li></ol><div class="tip"><b>Tip</b>　With no signal, it opens with what you saw last.</div></div></div>
 <div class="nav"><a data-k="calc.html" href="calc.html">← Quick calculations</a><a data-k="./" href="./">User guide →</a></div>
 </section>
+<section lang="de" data-sec="de" hidden>
+<p style="margin:0"><a data-k="./" href="./">Anleitung</a></p>
+<h1>Computer und Startbildschirm</h1>
+<p class="lead">Einfach im Browser öffnen. Dieselbe Liste wie auf dem Handy.</p>
+<div class="pg"><div class="pics"><img src="img/de_pc.jpg" alt="Computer und Startbildschirm" class=wide loading="lazy"></div>
+<div class="txt"><ol><li>Am Computer öffnest du buymemoz.com einfach im Browser. Du musst nichts installieren.</li><li>Um dein Handy und deinen Computer zu verbinden, nutze den QR-Code unter Einstellungen → „Name &amp; ID“.</li><li>iPhone: In Safari öffnen, dann Teilen → „Zum Home-Bildschirm“. So öffnet es sich wie eine App.</li><li>Android: In Chrome öffnen, dann Menü → „Zum Startbildschirm hinzufügen“.</li></ol><div class="tip"><b>Tipp</b>　Ohne Netz öffnet es sich mit dem, was du zuletzt gesehen hast.</div></div></div>
+<div class="nav"><a data-k="calc.html" href="calc.html">← Schnell rechnen</a><a data-k="./" href="./">Anleitung →</a></div>
+</section>
 <footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
 </main>
 <script>
 (function(){
   var q = new URLSearchParams(location.search).get('lang');
-  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
+  var n = navigator.language || '';
+  var l = q === 'en' || q === 'ja' || q === 'de' ? q : (/^ja/i.test(n) ? 'ja' : /^de/i.test(n) ? 'de' : 'en');
   function set(x){
     document.documentElement.lang = x;
     document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });

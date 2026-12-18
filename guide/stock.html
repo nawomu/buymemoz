@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ストック（家の在庫） — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ の使い方：ストック（家の在庫）。家にある物の数がわかり、なくなったらすぐリストへ。 Stock (what you have at home): See what you have at home, and put it on the list when it runs out.">
+<meta name="description" content="BuyMemoZ の使い方：ストック（家の在庫）。家にある物の数がわかり、なくなったらすぐリストへ。 Stock (what you have at home): See what you have at home, and put it on the list when it runs out. Vorrat (was du zu Hause hast): Sieh, was zu Hause da ist, und setz es auf die Liste, wenn es ausgeht.">
 <link rel="canonical" href="https://buymemoz.com/guide/stock.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
 <link rel="apple-touch-icon" href="../icon-180.png?v=10">
@@ -45,7 +45,7 @@ a{color:var(--accent)}[hidden]{display:none!important}
 </head>
 <body>
 <main>
-<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
+<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button><button type="button" data-l="de">Deutsch</button></div>
 <section lang="ja" data-sec="ja">
 <p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
 <h1>ストック（家の在庫）</h1>
@@ -62,12 +62,21 @@ a{color:var(--accent)}[hidden]{display:none!important}
 <div class="txt"><ol><li>Tap Stock at the bottom.</li><li>Count what you have at home, like toilet paper or detergent, with + and −.</li><li>At 0 the number turns red. Tap the &quot;+ list&quot; icon on the right to put it on your shopping list.</li><li>Items you mark as Bought on the list go up in Stock automatically.</li><li>Search at the top. Tap Edit to reorder or delete.</li></ol><div class="tip"><b>Tip</b>　The whole family can see how many are left at home.</div></div></div>
 <div class="nav"><a data-k="display.html" href="display.html">← Display size and compact view</a><a data-k="hist.html" href="hist.html">History →</a></div>
 </section>
+<section lang="de" data-sec="de" hidden>
+<p style="margin:0"><a data-k="./" href="./">Anleitung</a></p>
+<h1>Vorrat (was du zu Hause hast)</h1>
+<p class="lead">Sieh, was zu Hause da ist, und setz es auf die Liste, wenn es ausgeht.</p>
+<div class="anims"><figure><img src="anim/de_stock.gif" alt="Vom Vorrat auf die Liste" loading="lazy"><figcaption>Vom Vorrat auf die Liste</figcaption></figure></div><div class="pg"><div class="pics"><img src="img/de_stock.jpg" alt="Vorrat (was du zu Hause hast)" loading="lazy"></div>
+<div class="txt"><ol><li>Tippe unten auf „Vorrat“.</li><li>Zähle mit + und −, was du zu Hause hast, zum Beispiel Klopapier oder Waschmittel.</li><li>Bei 0 wird die Zahl rot. Tippe rechts auf das Symbol „+ Liste“, und der Artikel steht auf deiner Einkaufsliste.</li><li>Was du auf der Liste als „Gekauft“ markierst, zählt im Vorrat automatisch hoch.</li><li>Oben kannst du suchen. Unter „Bearbeiten“ kannst du sortieren und entfernen.</li></ol><div class="tip"><b>Tipp</b>　So weiß die ganze Familie, wie viel noch da ist.</div></div></div>
+<div class="nav"><a data-k="display.html" href="display.html">← Anzeigegröße und kompakte Ansicht</a><a data-k="hist.html" href="hist.html">Verlauf →</a></div>
+</section>
 <footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
 </main>
 <script>
 (function(){
   var q = new URLSearchParams(location.search).get('lang');
-  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
+  var n = navigator.language || '';
+  var l = q === 'en' || q === 'ja' || q === 'de' ? q : (/^ja/i.test(n) ? 'ja' : /^de/i.test(n) ? 'de' : 'en');
   function set(x){
     document.documentElement.lang = x;
     document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });

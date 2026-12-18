@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>買い物リスト — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ の使い方：買い物リスト。家族みんなで同じリストを見て、足して、買えます。 Shopping list: Everyone in the family sees the same list, adds to it and shops from it.">
+<meta name="description" content="BuyMemoZ の使い方：買い物リスト。家族みんなで同じリストを見て、足して、買えます。 Shopping list: Everyone in the family sees the same list, adds to it and shops from it. Einkaufsliste: Die ganze Familie sieht dieselbe Liste, ergänzt sie und kauft damit ein.">
 <link rel="canonical" href="https://buymemoz.com/guide/list.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
 <link rel="apple-touch-icon" href="../icon-180.png?v=10">
@@ -45,7 +45,7 @@ a{color:var(--accent)}[hidden]{display:none!important}
 </head>
 <body>
 <main>
-<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
+<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button><button type="button" data-l="de">Deutsch</button></div>
 <section lang="ja" data-sec="ja">
 <p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
 <h1>買い物リスト</h1>
@@ -62,12 +62,21 @@ a{color:var(--accent)}[hidden]{display:none!important}
 <div class="txt"><ol><li>Tap an item to tick it off. Tap it again to undo.</li><li>When you are done shopping, tap Bought. Ticked items are cleared and saved in History. Items you keep in Stock go up by one.</li><li>When someone adds an item, it shows up on everyone&#x27;s list right away.</li><li>Tap the person icon next to the group name to show who added each item (this device only).</li><li>Tap a picture to change it. Tap MEMO to add a note or change the category. Tap the trash icon to delete.</li><li>Use ↑↓ at the top right to change the order (store order, A–Z and more). Pinned items always stay at the top.</li></ol><div class="tip"><b>Tip</b>　With two groups, you can see both on one screen. Tap a group name to fold or open it. The list and Stock remember this separately.</div></div></div>
 <div class="nav"><a data-k="./" href="./">← User guide</a><a data-k="add.html" href="add.html">Adding items →</a></div>
 </section>
+<section lang="de" data-sec="de" hidden>
+<p style="margin:0"><a data-k="./" href="./">Anleitung</a></p>
+<h1>Einkaufsliste</h1>
+<p class="lead">Die ganze Familie sieht dieselbe Liste, ergänzt sie und kauft damit ein.</p>
+<div class="anims"><figure><img src="anim/de_add.gif" alt="Artikel hinzufügen" loading="lazy"><figcaption>Artikel hinzufügen</figcaption></figure><figure><img src="anim/de_buy.gif" alt="Gekauftes abräumen" loading="lazy"><figcaption>Gekauftes abräumen</figcaption></figure></div><div class="pg"><div class="pics"><img src="img/de_list.jpg" alt="Einkaufsliste" loading="lazy"></div>
+<div class="txt"><ol><li>Tippe auf einen Artikel, um ihn abzuhaken. Tippe nochmal, um das rückgängig zu machen.</li><li>Wenn du fertig bist, tippe auf „Gekauft“. Abgehakte Artikel verschwinden von der Liste und stehen im Verlauf. Was du im Vorrat führst, zählt dort eins hoch.</li><li>Wenn jemand etwas hinzufügt, steht es sofort bei allen auf der Liste.</li><li>Tippe auf das Personen-Symbol neben dem Gruppennamen, um zu sehen, wer was hinzugefügt hat (nur auf diesem Gerät).</li><li>Tippe auf ein Bild, um es zu ändern. Mit „MEMO“ schreibst du eine Notiz oder änderst die Kategorie. Der Papierkorb löscht den Artikel.</li><li>Mit ↑↓ oben rechts änderst du die Reihenfolge (nach Ladenregal, A–Z und mehr). Angeheftete Artikel bleiben immer oben.</li></ol><div class="tip"><b>Tipp</b>　Mit zwei Gruppen siehst du beide auf einem Bildschirm. Tippe auf einen Gruppennamen, um die Gruppe ein- oder auszuklappen. Liste und Vorrat merken sich das getrennt.</div></div></div>
+<div class="nav"><a data-k="./" href="./">← Anleitung</a><a data-k="add.html" href="add.html">Artikel hinzufügen →</a></div>
+</section>
 <footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
 </main>
 <script>
 (function(){
   var q = new URLSearchParams(location.search).get('lang');
-  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
+  var n = navigator.language || '';
+  var l = q === 'en' || q === 'ja' || q === 'de' ? q : (/^ja/i.test(n) ? 'ja' : /^de/i.test(n) ? 'de' : 'en');
   function set(x){
     document.documentElement.lang = x;
     document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>表示の大きさと簡易表示 — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ の使い方：表示の大きさと簡易表示。文字と行の大きさを変えたり、名前だけの一覧にしたりできます。 Display size and compact view: Change the size of text and rows, or show names only.">
+<meta name="description" content="BuyMemoZ の使い方：表示の大きさと簡易表示。文字と行の大きさを変えたり、名前だけの一覧にしたりできます。 Display size and compact view: Change the size of text and rows, or show names only. Anzeigegröße und kompakte Ansicht: Mach Schrift und Zeilen größer oder kleiner, oder zeig nur die Namen.">
 <link rel="canonical" href="https://buymemoz.com/guide/display.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
 <link rel="apple-touch-icon" href="../icon-180.png?v=10">
@@ -45,7 +45,7 @@ a{color:var(--accent)}[hidden]{display:none!important}
 </head>
 <body>
 <main>
-<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
+<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button><button type="button" data-l="de">Deutsch</button></div>
 <section lang="ja" data-sec="ja">
 <p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
 <h1>表示の大きさと簡易表示</h1>
@@ -62,12 +62,21 @@ a{color:var(--accent)}[hidden]{display:none!important}
 <div class="txt"><ol><li>Tap Aa at the top right to change the size from 85% to 170%. The blue line marks the original size.</li><li>Tap the button left of Aa for compact view. Each tap goes Compact view 1 → Compact view 2 → Normal view.</li><li>Compact view 1: names only, so more fits on the screen.</li><li>Compact view 2: a small picture on the left and the MEMO button on the right.</li></ol><div class="tip"><b>Tip</b>　Choose a light or dark screen in Settings.</div></div></div>
 <div class="nav"><a data-k="memo.html" href="memo.html">← Notes and editing</a><a data-k="stock.html" href="stock.html">Stock (what you have at home) →</a></div>
 </section>
+<section lang="de" data-sec="de" hidden>
+<p style="margin:0"><a data-k="./" href="./">Anleitung</a></p>
+<h1>Anzeigegröße und kompakte Ansicht</h1>
+<p class="lead">Mach Schrift und Zeilen größer oder kleiner, oder zeig nur die Namen.</p>
+<div class="anims"><figure><img src="anim/de_view.gif" alt="Kompakte Ansicht und Größe" loading="lazy"><figcaption>Kompakte Ansicht und Größe</figcaption></figure></div><div class="pg"><div class="pics"><img src="img/de_display.jpg" alt="Anzeigegröße und kompakte Ansicht" loading="lazy"><img src="img/de_compact.jpg" alt="Anzeigegröße und kompakte Ansicht" loading="lazy"></div>
+<div class="txt"><ol><li>Tippe oben rechts auf „Aa“, um die Größe zwischen 85 % und 170 % einzustellen. Die blaue Linie zeigt die Ausgangsgröße.</li><li>Der Knopf links neben „Aa“ schaltet die kompakte Ansicht ein. Jeder Tipp wechselt weiter: „Kompakt 1“ → „Kompakt 2“ → „Normalansicht“.</li><li>Kompakt 1: nur Namen. So passt mehr auf den Bildschirm.</li><li>Kompakt 2: links ein kleines Bild, rechts der MEMO-Knopf.</li></ol><div class="tip"><b>Tipp</b>　Hell oder dunkel wählst du in den Einstellungen.</div></div></div>
+<div class="nav"><a data-k="memo.html" href="memo.html">← Notiz und Bearbeiten</a><a data-k="stock.html" href="stock.html">Vorrat (was du zu Hause hast) →</a></div>
+</section>
 <footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
 </main>
 <script>
 (function(){
   var q = new URLSearchParams(location.search).get('lang');
-  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
+  var n = navigator.language || '';
+  var l = q === 'en' || q === 'ja' || q === 'de' ? q : (/^ja/i.test(n) ? 'ja' : /^de/i.test(n) ? 'de' : 'en');
   function set(x){
     document.documentElement.lang = x;
     document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });

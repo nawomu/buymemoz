@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>メモと編集 — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ の使い方：メモと編集。品物ごとに、メモ・分類・ストックの数を書けます。 Notes and editing: Add a note, change the category, or set a stock count for each item.">
+<meta name="description" content="BuyMemoZ の使い方：メモと編集。品物ごとに、メモ・分類・ストックの数を書けます。 Notes and editing: Add a note, change the category, or set a stock count for each item. Notiz und Bearbeiten: Schreib zu jedem Artikel eine Notiz, ändere die Kategorie oder trag den Vorrat ein.">
 <link rel="canonical" href="https://buymemoz.com/guide/memo.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
 <link rel="apple-touch-icon" href="../icon-180.png?v=10">
@@ -45,7 +45,7 @@ a{color:var(--accent)}[hidden]{display:none!important}
 </head>
 <body>
 <main>
-<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
+<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button><button type="button" data-l="de">Deutsch</button></div>
 <section lang="ja" data-sec="ja">
 <p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
 <h1>メモと編集</h1>
@@ -62,12 +62,21 @@ a{color:var(--accent)}[hidden]{display:none!important}
 <div class="txt"><ol><li>Tap MEMO on an item to open it.</li><li>Write the amount, the shop or a link in the note (for example: 500 g, 2 packs). The note shows next to the name.</li><li>Set a stock count here to add the item to Stock.</li><li>Changing the category changes where it appears in store order.</li><li>Tap Save when you are done.</li></ol></div></div>
 <div class="nav"><a data-k="sets.html" href="sets.html">← Sets</a><a data-k="display.html" href="display.html">Display size and compact view →</a></div>
 </section>
+<section lang="de" data-sec="de" hidden>
+<p style="margin:0"><a data-k="./" href="./">Anleitung</a></p>
+<h1>Notiz und Bearbeiten</h1>
+<p class="lead">Schreib zu jedem Artikel eine Notiz, ändere die Kategorie oder trag den Vorrat ein.</p>
+<div class="pg"><div class="pics"><img src="img/de_memo.jpg" alt="Notiz und Bearbeiten" loading="lazy"></div>
+<div class="txt"><ol><li>Tippe bei einem Artikel auf „MEMO“.</li><li>In die Notiz passen Menge, Laden oder ein Link (zum Beispiel: 500 g, 2 Packungen). Sie steht klein neben dem Namen.</li><li>Trägst du hier eine Stückzahl ein, steht der Artikel auch im Vorrat.</li><li>Mit einer anderen Kategorie ändert sich der Platz in der Reihenfolge nach Ladenregal.</li><li>Tippe zum Schluss auf „Speichern“.</li></ol></div></div>
+<div class="nav"><a data-k="sets.html" href="sets.html">← Sets</a><a data-k="display.html" href="display.html">Anzeigegröße und kompakte Ansicht →</a></div>
+</section>
 <footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
 </main>
 <script>
 (function(){
   var q = new URLSearchParams(location.search).get('lang');
-  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
+  var n = navigator.language || '';
+  var l = q === 'en' || q === 'ja' || q === 'de' ? q : (/^ja/i.test(n) ? 'ja' : /^de/i.test(n) ? 'de' : 'en');
   function set(x){
     document.documentElement.lang = x;
     document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });

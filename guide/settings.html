@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>設定 — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ の使い方：設定。名前・画面の色・言葉などを変えられます。 Settings: Change your name, the screen color, the language and more.">
+<meta name="description" content="BuyMemoZ の使い方：設定。名前・画面の色・言葉などを変えられます。 Settings: Change your name, the screen color, the language and more. Einstellungen: Ändere deinen Namen, Hell und Dunkel, die Sprache und mehr.">
 <link rel="canonical" href="https://buymemoz.com/guide/settings.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
 <link rel="apple-touch-icon" href="../icon-180.png?v=10">
@@ -45,7 +45,7 @@ a{color:var(--accent)}[hidden]{display:none!important}
 </head>
 <body>
 <main>
-<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
+<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button><button type="button" data-l="de">Deutsch</button></div>
 <section lang="ja" data-sec="ja">
 <p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
 <h1>設定</h1>
@@ -62,12 +62,21 @@ a{color:var(--accent)}[hidden]{display:none!important}
 <div class="txt"><ol><li>Tap Settings at the bottom.</li><li>&quot;Tell a friend about BuyMemoZ&quot;: send the app&#x27;s QR code or link (it does not invite anyone to your group).</li><li>&quot;Name &amp; ID&quot;: change your display name or connect your other devices. Don&#x27;t show your ID to anyone.</li><li>Change the screen color, language, cart animation, categories and more.</li><li>Send a short note in Feedback. To attach screenshots, use the contact form.</li></ol></div></div>
 <div class="nav"><a data-k="group.html" href="group.html">← Groups and invites</a><a data-k="calc.html" href="calc.html">Quick calculations →</a></div>
 </section>
+<section lang="de" data-sec="de" hidden>
+<p style="margin:0"><a data-k="./" href="./">Anleitung</a></p>
+<h1>Einstellungen</h1>
+<p class="lead">Ändere deinen Namen, Hell und Dunkel, die Sprache und mehr.</p>
+<div class="pg"><div class="pics"><img src="img/de_settings.jpg" alt="Einstellungen" loading="lazy"></div>
+<div class="txt"><ol><li>Tippe unten auf „Einstellungen“.</li><li>„Die BuyMemoZ-App weiterempfehlen“: Schick den QR-Code oder Link der App (damit lädst du niemanden in deine Gruppe ein).</li><li>„Name &amp; ID“: Ändere deinen Anzeigenamen oder verbinde deine anderen Geräte. Zeig deine ID niemandem.</li><li>Hier änderst du auch Hell und Dunkel, die Sprache, die Wagen-Animation, die Kategorien und mehr.</li><li>Unter „Feedback“ kannst du uns kurz schreiben. Wenn du Screenshots mitschicken möchtest, nutze das Kontaktformular.</li></ol></div></div>
+<div class="nav"><a data-k="group.html" href="group.html">← Gruppen und Einladungen</a><a data-k="calc.html" href="calc.html">Schnell rechnen →</a></div>
+</section>
 <footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
 </main>
 <script>
 (function(){
   var q = new URLSearchParams(location.search).get('lang');
-  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
+  var n = navigator.language || '';
+  var l = q === 'en' || q === 'ja' || q === 'de' ? q : (/^ja/i.test(n) ? 'ja' : /^de/i.test(n) ? 'de' : 'en');
   function set(x){
     document.documentElement.lang = x;
     document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });
