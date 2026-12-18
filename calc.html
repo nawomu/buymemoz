@@ -106,7 +106,7 @@ html:not([lang=ja]) .g3 select{font-size:15px;padding:9px 4px 9px 7px}
 [hidden]{display:none!important}
 </style></head><body>
 <header>
-  <div class="hd"><a href="./" class="bk" onclick="try{sessionStorage.setItem('kl_backto','set')}catch(e){}"><svg viewBox="0 0 12 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10.5L10 19"/></svg><span data-t="back">戻る</span></a><h1 data-t="h1">かんたん計算</h1></div>
+  <div class="hd"><a href="./" class="bk" onclick="try{sessionStorage.setItem('kl_backto','set')}catch(e){}"><svg viewBox="0 0 12 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10.5L10 19"/></svg><span data-t="back">戻る</span></a><h1 data-t="h1">かんたん計算</h1></div><script>if (new URLSearchParams(location.search).has('solo')) document.querySelector('.bk').href = './?solo';</script>
   <div class="seg" id="seg"><button data-p="cmp" class="on" aria-pressed="true" type="button" data-t="tCmp">値段を比べる</button><button data-p="ratio" aria-pressed="false" type="button" data-t="tRatio">対比</button><button data-p="memo" aria-pressed="false" type="button" data-t="tMemo">価格メモ</button></div>
 </header>
 <main>

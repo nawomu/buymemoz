@@ -1,8 +1,9 @@
 // BuyMemoZ（.210）：電波の無いお店でも開けるように。
-// いつもネットを先に見る。つながらないときだけ、前に開いたときの控えを使う（更新が遅れないように）。
+// ネットを先に見る。つながらないとき、または 2.5秒たっても来ないときは、前に開いたときの控えを出す（控えは裏で新しくする）。.382
+// ?v= の付いた開き方（新しい版への入れかえ）は、控えを先に出さない。管理用の画面は、いつもネットだけ。
 // 控えるのは、このサイトのページ・ファイルと supabase-js だけ。リストの中身の通信（POST）にはさわらない。
-const C = 'bmz-1';
-self.addEventListener('install', () => self.skipWaiting());
+const C = 'bmz-1', LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => Promise.allSettled([c.add('./'), fetch(LIB, {mode: 'no-cors'}).then(r => c.put(new Request(LIB, {mode: 'no-cors'}), r))]))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const r = e.request;
@@ -10,18 +11,18 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   const same = u.origin === self.location.origin, lib = u.hostname === 'cdn.jsdelivr.net' && u.pathname.startsWith('/npm/@supabase/');
   if (!same && !lib) return;
-  if (same && (u.searchParams.has('_') || u.searchParams.has('admin') || u.searchParams.has('colors'))) return;   // 更新の確認・管理用の画面は、いつもネットだけ
+  if (same && (u.searchParams.has('_') || u.searchParams.has('admin') || u.searchParams.has('colors'))) return;
   const nav = r.mode === 'navigate';
   const key = nav ? u.origin + u.pathname : r;
+  const net = fetch(r).then(async res => {
+    if (res && (res.ok || (lib && res.type === 'opaque'))) { const copy = res.clone(); e.waitUntil(caches.open(C).then(c => c.put(key, copy)).catch(() => {})); }
+    return res;
+  });
+  e.waitUntil(net.catch(() => {}));
   e.respondWith((async () => {
-    try{
-      const res = await fetch(r);
-      if (res && (res.ok || (lib && res.type === 'opaque'))) { const copy = res.clone(); caches.open(C).then(c => c.put(key, copy)).catch(() => {}); }
-      return res;
-    }catch(err){
-      const hit = await caches.match(key, {ignoreSearch: nav});
-      if (hit) return hit;
-      throw err;
-    }
+    const old = () => caches.match(key, {ignoreSearch: nav});
+    const wait = (nav || lib) && !u.searchParams.has('v') ? new Promise(ok => setTimeout(ok, 2500)).then(old).then(h => h || net) : net;
+    try{ return await Promise.race([net, wait]); }
+    catch(err){ const hit = await old(); if (hit) return hit; throw err; }
   })());
 });
