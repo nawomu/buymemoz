@@ -2,91 +2,88 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>(function(){var A={"en": "../en/guide/list.html", "de": "../de/guide/list.html"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
+if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
+if(t&&!/^ja/i.test(t))location.replace(/^de/i.test(t)?A.de:A.en)})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>買い物リスト — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ の使い方：買い物リスト。家族みんなで同じリストを見て、足して、買えます。 Shopping list: Everyone in the family sees the same list, adds to it and shops from it. Einkaufsliste: Die ganze Familie sieht dieselbe Liste, ergänzt sie und kauft damit ein.">
+<title>買い物リストの使い方 — BuyMemoZ</title>
+<meta name="description" content="BuyMemoZ の「買い物リスト」の使い方。家族みんなで同じリストを見て、足して、買えます。行を押すと「買った」印（取り消し線）が付きます。もう一度押すと元に戻ります。">
 <link rel="canonical" href="https://buymemoz.com/guide/list.html">
+<link rel="alternate" hreflang="ja" href="https://buymemoz.com/guide/list.html">
+<link rel="alternate" hreflang="en" href="https://buymemoz.com/en/guide/list.html">
+<link rel="alternate" hreflang="de" href="https://buymemoz.com/de/guide/list.html">
+<link rel="alternate" hreflang="x-default" href="https://buymemoz.com/en/guide/list.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
 <link rel="apple-touch-icon" href="../icon-180.png?v=10">
-<meta name="theme-color" content="#171615">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BuyMemoZ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="買い物リストの使い方 — BuyMemoZ">
+<meta property="og:description" content="BuyMemoZ の「買い物リスト」の使い方。家族みんなで同じリストを見て、足して、買えます。行を押すと「買った」印（取り消し線）が付きます。もう一度押すと元に戻ります。">
+<meta property="og:url" content="https://buymemoz.com/guide/list.html">
+<meta property="og:image" content="https://buymemoz.com/about/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f3f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)">
+<script>/* アプリで選んだ画面の色（kl_theme）に合わせる。無ければ端末に合わせる */(function(){try{var t=localStorage.getItem('kl_theme');if(t==='light'||t==='dark')document.documentElement.classList.add(t)}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyMemoZ", "item": "https://buymemoz.com/about.html"}, {"@type": "ListItem", "position": 2, "name": "使い方ガイド", "item": "https://buymemoz.com/guide/"}, {"@type": "ListItem", "position": 3, "name": "買い物リスト", "item": "https://buymemoz.com/guide/list.html"}]}</script>
 <style>
-:root{color-scheme:light dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee6c35}
-@media (prefers-color-scheme: light){:root{--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#e2541b}}
+:root{color-scheme:light;--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#d24a13;--fill:#d24a13}
+@media (prefers-color-scheme: dark){:root:not(.light){color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}}
+:root.dark{color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif}
-main{max-width:860px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 20px 48px}
-.top{display:flex;align-items:center;gap:6px;margin-bottom:12px}.top .home{margin-right:auto;color:var(--sub);text-decoration:none;font-size:14px}
-.top button{font:inherit;font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer}
-.top button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
-h1{font-size:28px;margin:6px 0 4px;line-height:1.35}
-.lead{color:var(--sub);margin:0 0 20px}
-h2{font-size:19px;margin:26px 0 6px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;overflow-wrap:break-word}
+header,main,footer{max-width:960px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding-top:calc(env(safe-area-inset-top) + 8px)}
+header a{color:var(--sub);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+header .brand{color:var(--ink);font-weight:700;font-size:17px;gap:8px}.brand img{border-radius:7px;display:block}
+header a[aria-current]{color:var(--accent);font-weight:700}
+header nav{display:flex;gap:16px}.langs{margin-left:auto}
+main{padding-top:12px;padding-bottom:40px}
+h1{font-size:28px;margin:6px 0 4px;line-height:1.35}h1,h2,h3{text-wrap:balance}h1:lang(ja),h2:lang(ja),h3:lang(ja){word-break:auto-phrase}.hero h1:lang(ja){word-break:keep-all}
+h2{font-size:21px;margin:40px 0 8px;line-height:1.4}h3{font-size:17px;margin:22px 0 2px;line-height:1.5}
+p{margin:6px 0}ul,ol{margin:6px 0 0;padding-left:1.4em}li{margin:5px 0}
+a{color:var(--accent)}img{max-width:100%}
+.lead{color:var(--sub);margin:0 0 20px}.note{color:var(--sub);font-size:13px}
+.crumb{font-size:14px;color:var(--sub);margin:0}.crumb a{color:var(--sub)}
+.go{display:inline-block;background:var(--fill);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px}
+.scr{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px 16px;margin-top:20px}.card h2{margin-top:4px;font-size:17px}
+.doc{max-width:720px}.doc h2{font-size:18px}
+footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);color:var(--sub);font-size:14px;text-align:center}
+footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
+@media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px}.langs{gap:12px}}
+h2{font-size:19px;margin:28px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;color:var(--ink);text-decoration:none}
 .grid img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;aspect-ratio:390/760;object-fit:contain;background:var(--bg)}
-.grid b{display:block;margin:8px 2px 0;font-size:16px}.grid span{display:block;margin:2px 2px 0;color:var(--sub);font-size:13px;line-height:1.5}
-.pg{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
-.pics{flex:0 0 auto;display:flex;gap:12px;flex-wrap:wrap}
-.pics img{width:260px;max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}
-.pics img.wide{width:520px}
-.txt{flex:1 1 300px;min-width:0}
-ol{margin:6px 0 0;padding-left:1.4em}li{margin:6px 0}
-.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:18px}
-.tip b{color:var(--accent)}
-.nav{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
-.nav a{color:var(--accent);text-decoration:none;font-weight:700}
-.go{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px;margin-top:22px}
-footer{margin-top:32px;color:var(--sub);font-size:14px;text-align:center}footer a{color:var(--sub)}
-a{color:var(--accent)}[hidden]{display:none!important}
-.anims{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 22px}.anims figure{margin:0;width:260px;max-width:100%}.anims img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}.anims figcaption{font-weight:700;margin:6px 2px 0;font-size:15px}
-.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin:8px 0 26px}.pts a{color:var(--ink);text-decoration:none}.pts img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.pts b{display:block;margin:6px 2px 0}
-@media(max-width:600px){.pics img{width:100%}.pics img.wide{width:100%}.pics{flex:1 1 100%}}
+.grid b{display:block;margin:8px 2px 0}.grid span{display:block;margin:2px 2px 0;color:var(--sub);font-size:13px;line-height:1.5}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.pts a{color:var(--ink);text-decoration:none}.pts b{display:block;margin:6px 2px 0}
+.anims{display:flex;gap:20px;flex-wrap:wrap;margin:4px 0 26px}.anims figure{margin:0;width:260px;max-width:100%}.anims figcaption{font-weight:700;margin:6px 2px 0}
+.pg{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}.pics{flex:0 0 auto;display:flex;gap:12px;flex-wrap:wrap;max-width:100%}
+.pics img{width:260px}.pics img.wide{width:520px}.txt{flex:1 1 300px;min-width:0}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:16px}.tip b{color:var(--accent);margin-right:10px}
+.step{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:8px;border-top:1px solid var(--line)}.step a{text-decoration:none;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.end{margin-top:26px}.end a+a{margin-left:18px}
+@media(max-width:700px){.pts{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.anims figure,.pics{margin:0 auto}}
 </style>
 </head>
 <body>
+<header><a class="brand" href="../about.html"><img src="../icon-180.png?v=10" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="サイトの案内"><a href="../about.html">紹介</a><a href="./" aria-current="page">使い方</a><a href="faq.html">よくある質問</a></nav><nav class="langs" aria-label="言葉"><a href="list.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="../en/guide/list.html" lang="en" hreflang="en">English</a><a href="../de/guide/list.html" lang="de" hreflang="de">Deutsch</a></nav></header>
 <main>
-<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button><button type="button" data-l="de">Deutsch</button></div>
-<section lang="ja" data-sec="ja">
-<p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
+<p class="crumb"><a href="./">使い方ガイド</a></p>
 <h1>買い物リスト</h1>
 <p class="lead">家族みんなで同じリストを見て、足して、買えます。</p>
-<div class="anims"><figure><img src="anim/ja_add.gif" alt="品物を追加する" loading="lazy"><figcaption>品物を追加する</figcaption></figure><figure><img src="anim/ja_buy.gif" alt="買った物を片づける" loading="lazy"><figcaption>買った物を片づける</figcaption></figure></div><div class="pg"><div class="pics"><img src="img/ja_list.jpg" alt="買い物リスト" loading="lazy"></div>
-<div class="txt"><ol><li>行を押すと「買った」印（取り消し線）が付きます。もう一度押すと元に戻ります。</li><li>お店で全部買えたら、下の「購入」を押します。買った物がまとめて片づき、りれきに残ります。ストックにある物は、数が1つ増えます。</li><li>家族が足した物は、すぐにみんなのリストに出ます。</li><li>グループ名の横の人の印を押すと、だれが入れたかが名前で出ます（この端末だけの設定です）。</li><li>品物の絵を押すと、写真を変えられます。「MEMO」でメモや分類を書けます。ごみ箱の印で消せます。</li><li>右上の ↑↓ で並べ方（売り場の順・あいうえお順など）を変えられます。画鋲の印を付けた物は、いつも上に出ます。</li></ol><div class="tip"><b>ヒント</b>　グループが2つあるときは、2つを1画面で見られます。グループ名を押すと、たたんだり開いたりできます。リストとストックで別々に覚えます。</div></div></div>
-<div class="nav"><a data-k="./" href="./">← 使い方ガイド</a><a data-k="add.html" href="add.html">品物を追加する →</a></div>
-</section>
-<section lang="en" data-sec="en" hidden>
-<p style="margin:0"><a data-k="./" href="./">User guide</a></p>
-<h1>Shopping list</h1>
-<p class="lead">Everyone in the family sees the same list, adds to it and shops from it.</p>
-<div class="anims"><figure><img src="anim/en_add.gif" alt="Add an item" loading="lazy"><figcaption>Add an item</figcaption></figure><figure><img src="anim/en_buy.gif" alt="Clear what you bought" loading="lazy"><figcaption>Clear what you bought</figcaption></figure></div><div class="pg"><div class="pics"><img src="img/en_list.jpg" alt="Shopping list" loading="lazy"></div>
-<div class="txt"><ol><li>Tap an item to tick it off. Tap it again to undo.</li><li>When you are done shopping, tap Bought. Ticked items are cleared and saved in History. Items you keep in Stock go up by one.</li><li>When someone adds an item, it shows up on everyone&#x27;s list right away.</li><li>Tap the person icon next to the group name to show who added each item (this device only).</li><li>Tap a picture to change it. Tap MEMO to add a note or change the category. Tap the trash icon to delete.</li><li>Use ↑↓ at the top right to change the order (store order, A–Z and more). Pinned items always stay at the top.</li></ol><div class="tip"><b>Tip</b>　With two groups, you can see both on one screen. Tap a group name to fold or open it. The list and Stock remember this separately.</div></div></div>
-<div class="nav"><a data-k="./" href="./">← User guide</a><a data-k="add.html" href="add.html">Adding items →</a></div>
-</section>
-<section lang="de" data-sec="de" hidden>
-<p style="margin:0"><a data-k="./" href="./">Anleitung</a></p>
-<h1>Einkaufsliste</h1>
-<p class="lead">Die ganze Familie sieht dieselbe Liste, ergänzt sie und kauft damit ein.</p>
-<div class="anims"><figure><img src="anim/de_add.gif" alt="Artikel hinzufügen" loading="lazy"><figcaption>Artikel hinzufügen</figcaption></figure><figure><img src="anim/de_buy.gif" alt="Gekauftes abräumen" loading="lazy"><figcaption>Gekauftes abräumen</figcaption></figure></div><div class="pg"><div class="pics"><img src="img/de_list.jpg" alt="Einkaufsliste" loading="lazy"></div>
-<div class="txt"><ol><li>Tippe auf einen Artikel, um ihn abzuhaken. Tippe nochmal, um das rückgängig zu machen.</li><li>Wenn du fertig bist, tippe auf „Gekauft“. Abgehakte Artikel verschwinden von der Liste und stehen im Verlauf. Was du im Vorrat führst, zählt dort eins hoch.</li><li>Wenn jemand etwas hinzufügt, steht es sofort bei allen auf der Liste.</li><li>Tippe auf das Personen-Symbol neben dem Gruppennamen, um zu sehen, wer was hinzugefügt hat (nur auf diesem Gerät).</li><li>Tippe auf ein Bild, um es zu ändern. Mit „MEMO“ schreibst du eine Notiz oder änderst die Kategorie. Der Papierkorb löscht den Artikel.</li><li>Mit ↑↓ oben rechts änderst du die Reihenfolge (nach Ladenregal, A–Z und mehr). Angeheftete Artikel bleiben immer oben.</li></ol><div class="tip"><b>Tipp</b>　Mit zwei Gruppen siehst du beide auf einem Bildschirm. Tippe auf einen Gruppennamen, um die Gruppe ein- oder auszuklappen. Liste und Vorrat merken sich das getrennt.</div></div></div>
-<div class="nav"><a data-k="./" href="./">← Anleitung</a><a data-k="add.html" href="add.html">Artikel hinzufügen →</a></div>
-</section>
-<footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
+<div class="anims"><figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="anim/ja_add.jpg"><img class="scr" src="anim/ja_add.webp" alt="品物を追加する" width="390" height="760" decoding="async"></picture><figcaption>品物を追加する</figcaption></figure><figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="anim/ja_buy.jpg"><img class="scr" src="anim/ja_buy.webp" alt="買った物を片づける" width="390" height="760" loading=lazy decoding="async"></picture><figcaption>買った物を片づける</figcaption></figure></div>
+<div class="pg"><div class="pics"><img class="scr" src="img/ja_list.jpg" alt="買い物リスト" width="780" height="1520" loading=lazy decoding="async"></div>
+<div class="txt"><ol><li>行を押すと「買った」印（取り消し線）が付きます。もう一度押すと元に戻ります。</li><li>お店で全部買えたら、下の「購入」を押します。買った物がまとめて片づき、りれきに残ります。ストックにある物は、数が1つ増えます。</li><li>家族が足した物は、すぐにみんなのリストに出ます。</li><li>グループ名の横の人の印で、だれが入れたかの出し方を選べます。押すたびに「名前の1文字目」→「名前」→「出さない」と変わります（この端末だけの設定です）。</li><li>品物の絵を押すと、写真を変えられます。「MEMO」でメモや分類を書けます。ごみ箱の印で消せます。</li><li>右上の ↑↓ で、カテゴリー順（売り場の順）やあいうえお順に並べられます。指で動かすこともできます。ここで画鋲を押した物は、いつも上に出ます。</li></ol><div class="tip"><b>ヒント</b>グループが2つあるときは、2つを1画面で見られます。グループ名を押すと、たたんだり開いたりできます。リストとストックで別々に覚えます。</div></div></div>
+<p class="end"><a class="go" href="../">BuyMemoZ を開く</a></p>
+<div class="step"><a href="./">← 使い方ガイド</a><a href="add.html">品物を追加する →</a></div>
 </main>
-<script>
-(function(){
-  var q = new URLSearchParams(location.search).get('lang');
-  var n = navigator.language || '';
-  var l = q === 'en' || q === 'ja' || q === 'de' ? q : (/^ja/i.test(n) ? 'ja' : /^de/i.test(n) ? 'de' : 'en');
-  function set(x){
-    document.documentElement.lang = x;
-    document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });
-    document.querySelectorAll('.top button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l === x); });
-    document.querySelectorAll('a[data-k]').forEach(function(a){ a.href = a.dataset.k + '?lang=' + x; });
-    document.title = document.querySelector('[data-sec="' + x + '"] h1').textContent + ' — BuyMemoZ';
-  }
-  document.querySelectorAll('.top button').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.l); history.replaceState(null, '', '?lang=' + b.dataset.l); }); });
-  set(l);
-})();
-</script>
+<footer><nav aria-label="サイトの案内"><a href="../about.html">紹介</a><a href="./">使い方</a><a href="faq.html">よくある質問</a><a href="../terms.html">きまり</a><a href="../privacy.html">プライバシー</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScSVP4qHo1P-wqP1tv_u2Hi_Glfrt5ZchFy4pVWaXEf5iZNhg/viewform" rel="noopener">連絡</a></nav><p>作った人：<a href="https://nawomu.github.io/">Nawoki Murakami</a>　© 2026 BuyMemoZ</p></footer>
+<script>(function(){var n=navigator.language||'',T={"en": ["../en/guide/list.html", "This page is also in English"], "de": ["../de/guide/list.html", "Diese Seite gibt es auch auf Deutsch"]};if(/^ja/i.test(n)||document.referrer.indexOf(location.origin+'/')===0)return;var l=/^de/i.test(n)&&T.de?'de':'en',p=document.createElement('p'),a=document.createElement('a');p.className='card';p.lang=l;p.style.marginTop=0;a.href=T[l][0];a.textContent=T[l][1]+' ›';p.appendChild(a);var m=document.querySelector('main');m.insertBefore(p,m.firstChild)})();</script>
 </body>
 </html>

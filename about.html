@@ -2,164 +2,102 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>(function(){var A={"en": "en/about.html", "de": "de/about.html"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
+if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
+if(t&&!/^ja/i.test(t))location.replace(/^de/i.test(t)?A.de:A.en)})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BuyMemoZ — 家族で共有の買い物リスト / Shared family shopping list</title>
-<meta name="description" content="BuyMemoZ は、家族でひとつの買い物リストを共有するウェブアプリです。登録なし。リンクか QR コードで家族を招待。スマホでもパソコンでも使えます。A shared shopping list for your family. No sign-up.">
+<title>BuyMemoZ — 家族やグループで共有する買い物リスト</title>
+<meta name="description" content="BuyMemoZ は、家族やグループでひとつの買い物リストを共有するアプリです。QR コードで招待すると、足した物がすぐ全員に出ます。セットでまとめて追加、ストックで家にある数も。無料・登録なし。">
 <link rel="canonical" href="https://buymemoz.com/about.html">
+<link rel="alternate" hreflang="ja" href="https://buymemoz.com/about.html">
+<link rel="alternate" hreflang="en" href="https://buymemoz.com/en/about.html">
+<link rel="alternate" hreflang="de" href="https://buymemoz.com/de/about.html">
+<link rel="alternate" hreflang="x-default" href="https://buymemoz.com/en/about.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=10">
 <link rel="apple-touch-icon" href="icon-180.png?v=10">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BuyMemoZ">
-<meta property="og:title" content="BuyMemoZ — 家族で共有の買い物リスト">
-<meta property="og:description" content="家族でひとつの買い物リスト。登録なし。スマホでもパソコンでも。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="BuyMemoZ — 家族やグループで共有する買い物リスト">
+<meta property="og:description" content="BuyMemoZ は、家族やグループでひとつの買い物リストを共有するアプリです。QR コードで招待すると、足した物がすぐ全員に出ます。セットでまとめて追加、ストックで家にある数も。無料・登録なし。">
 <meta property="og:url" content="https://buymemoz.com/about.html">
 <meta property="og:image" content="https://buymemoz.com/about/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#171615">
+<meta name="theme-color" content="#f5f3f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)">
+<script>/* アプリで選んだ画面の色（kl_theme）に合わせる。無ければ端末に合わせる */(function(){try{var t=localStorage.getItem('kl_theme');if(t==='light'||t==='dark')document.documentElement.classList.add(t)}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BuyMemoZ", "applicationCategory": "LifestyleApplication", "operatingSystem": "iOS, Android, Windows, macOS (Web)", "url": "https://buymemoz.com/", "image": "https://buymemoz.com/about/og.png", "description": "BuyMemoZ は、家族やグループでひとつの買い物リストを共有するアプリです。QR コードで招待すると、足した物がすぐ全員に出ます。セットでまとめて追加、ストックで家にある数も。無料・登録なし。", "inLanguage": ["ja", "en", "de", "fr", "es", "pt", "ko", "zh-Hans", "zh-Hant"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
 <style>
-:root{color-scheme:light dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee6c35}
-@media (prefers-color-scheme: light){:root{--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#e2541b}}
+:root{color-scheme:light;--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#d24a13;--fill:#d24a13}
+@media (prefers-color-scheme: dark){:root:not(.light){color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}}
+:root.dark{color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif}
-main{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 24px) 20px 48px}
-.top{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}
-.top button{font:inherit;font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer}
-.top button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
-.hero{text-align:center;margin:8px 0 28px}
-.hero img{width:88px;height:88px;border-radius:20px}
-h1{font-size:30px;margin:10px 0 2px;letter-spacing:.01em}
-.lead{font-size:19px;font-weight:700;margin:0}
-.sub{color:var(--sub);margin:4px 0 18px}
-.go{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:13px 30px;border-radius:14px}
-.shots{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;margin:0 -4px 24px;scroll-snap-type:x mandatory}
-.shots img{flex:none;width:210px;height:auto;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start}
-h2{font-size:19px;margin:26px 0 6px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4}
-ul{margin:6px 0 0;padding-left:1.2em}
-li{margin:3px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px 16px;margin-top:22px}
-.note{color:var(--sub);font-size:14px}
-footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:14px;text-align:center}
-footer a{color:var(--sub)}
-a{color:var(--accent)}
-[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;overflow-wrap:break-word}
+header,main,footer{max-width:960px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding-top:calc(env(safe-area-inset-top) + 8px)}
+header a{color:var(--sub);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+header .brand{color:var(--ink);font-weight:700;font-size:17px;gap:8px}.brand img{border-radius:7px;display:block}
+header a[aria-current]{color:var(--accent);font-weight:700}
+header nav{display:flex;gap:16px}.langs{margin-left:auto}
+main{padding-top:12px;padding-bottom:40px}
+h1{font-size:28px;margin:6px 0 4px;line-height:1.35}h1,h2,h3{text-wrap:balance}h1:lang(ja),h2:lang(ja),h3:lang(ja){word-break:auto-phrase}.hero h1:lang(ja){word-break:keep-all}
+h2{font-size:21px;margin:40px 0 8px;line-height:1.4}h3{font-size:17px;margin:22px 0 2px;line-height:1.5}
+p{margin:6px 0}ul,ol{margin:6px 0 0;padding-left:1.4em}li{margin:5px 0}
+a{color:var(--accent)}img{max-width:100%}
+.lead{color:var(--sub);margin:0 0 20px}.note{color:var(--sub);font-size:13px}
+.crumb{font-size:14px;color:var(--sub);margin:0}.crumb a{color:var(--sub)}
+.go{display:inline-block;background:var(--fill);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px}
+.scr{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px 16px;margin-top:20px}.card h2{margin-top:4px;font-size:17px}
+.doc{max-width:720px}.doc h2{font-size:18px}
+footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);color:var(--sub);font-size:14px;text-align:center}
+footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
+@media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px}.langs{gap:12px}}
+.hero{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center;padding:16px 0 8px}
+.hero h1{font-size:40px;line-height:1.3;margin:2px 0 12px}.eyebrow{font-weight:700;color:var(--accent);margin:0}
+.hero .sub{font-size:18px;margin:0 0 18px}.launch{font-weight:700;margin:20px 0 0}.hero .note{margin:0}
+.hero .more{margin-left:18px}
+.hero .win{height:460px;overflow:hidden;border-radius:18px 18px 0 0;border:1px solid var(--line);border-bottom:0;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}.hero .win img{width:100%;height:auto;display:block}
+.new{font-size:18px;margin:28px 0 0}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:40px 48px;margin-top:18px}
+.four section{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}.four h3{font-size:20px;margin:4px 0 4px}
+@media(max-width:860px){.four{grid-template-columns:1fr}}
+@media(max-width:600px){.hero{display:block;padding-top:4px}.hero h1{font-size:29px;margin-bottom:8px}.hero .sub{font-size:16px}.hero .win{height:390px;width:270px;margin:24px auto 0}.hero .more{display:block;margin:10px 0 0}
+.four section{grid-template-columns:150px 1fr;gap:16px}}
 </style>
 </head>
 <body>
+<header><a class="brand" href="about.html"><img src="icon-180.png?v=10" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="サイトの案内"><a href="about.html" aria-current="page">紹介</a><a href="guide/">使い方</a><a href="guide/faq.html">よくある質問</a></nav><nav class="langs" aria-label="言葉"><a href="about.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="en/about.html" lang="en" hreflang="en">English</a><a href="de/about.html" lang="de" hreflang="de">Deutsch</a></nav></header>
 <main>
-<div class="top"><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button></div>
-
-<section lang="ja" data-sec="ja">
-  <div class="hero">
-    <img src="icon-180.png?v=10" alt="BuyMemoZ のアイコン" width="88" height="88">
-    <h1>BuyMemoZ</h1>
-    <p class="lead">家族で共有の買い物リスト</p>
-    <p class="sub">登録なし。スマホでもパソコンでも、ブラウザで開くだけ。</p>
-    <a class="go" href="./">BuyMemoZ を開く</a>
-    <p style="margin:14px 0 0"><a href="guide/?lang=ja">使い方ガイド（画面つき）</a></p>
-  </div>
-  <div class="shots">
-    <img src="about/ja_list.jpg" alt="買い物リストの画面" width="210" height="455" loading="lazy">
-    <img src="about/ja_add.jpg" alt="写真つきの候補から追加する画面" width="210" height="455" loading="lazy">
-    <img src="about/ja_sets.jpg" alt="セットの画面" width="210" height="455" loading="lazy">
-    <img src="about/ja_stock.jpg" alt="家にある数（ストック）の画面" width="210" height="455" loading="lazy">
-  </div>
-
-  <h2>できること</h2>
-  <ul>
-    <li>家族で同じリストを共有。足した物はすぐ全員のリストに出ます</li>
-    <li>登録なし。メールアドレスもパスワードもいりません</li>
-    <li>家族はリンクか QR コードで招待します</li>
-    <li>名前を2〜3文字打つと、写真つきの候補が出ます。声でも入れられます</li>
-    <li>よく買う物をセットに登録して、ひと押しでまとめてリストへ</li>
-    <li>家にある数（ストック）を ＋− で数えます。0 になったらリストへ</li>
-    <li>りれきで、だれが・いつ・何を買ったかがわかります</li>
-    <li>文字と行の大きさ、白い画面・黒い画面を選べます</li>
-    <li>9つの言葉（日本語・英語・ドイツ語・フランス語・スペイン語・ポルトガル語・韓国語・中国語の簡体と繁体）</li>
-  </ul>
-
-  <h2>使い方</h2>
-  <ul>
-    <li>iPhone：Safari で buymemoz.com を開き、共有 →「ホーム画面に追加」</li>
-    <li>Android：Chrome で開き、メニュー →「ホーム画面に追加」</li>
-    <li>パソコン：ブラウザで開くだけ。スマホと同じリストが使えます</li>
-  </ul>
-
-  <div class="card">
-    <h2>データについて</h2>
-    <ul>
-      <li>預かるのは、表示名とリストの中身です。メールアドレス・電話番号・パスワードは預かりません</li>
-      <li>招待リンクを知っている人は、そのグループを読み書きできます。家族にだけ送ってください</li>
-      <li>あなた個人のログインID は、人に見せないでください</li>
-    </ul>
-    <p class="note">くわしくは <a href="terms.html">利用のきまりとデータの扱い</a> をご覧ください。</p>
-  </div>
-</section>
-
-<section lang="en" data-sec="en" hidden>
-  <div class="hero">
-    <img src="icon-180.png?v=10" alt="BuyMemoZ icon" width="88" height="88">
-    <h1>BuyMemoZ</h1>
-    <p class="lead">A shared shopping list for your family</p>
-    <p class="sub">No sign-up. Open it in your browser, on your phone or your computer.</p>
-    <a class="go" href="./">Open BuyMemoZ</a>
-    <p style="margin:14px 0 0"><a href="guide/?lang=en">User guide (with screens)</a></p>
-  </div>
-  <div class="shots">
-    <img src="about/en_list.jpg" alt="The shopping list" width="210" height="455" loading="lazy">
-    <img src="about/en_add.jpg" alt="Adding items from suggestions with pictures" width="210" height="455" loading="lazy">
-    <img src="about/en_sets.jpg" alt="Sets" width="210" height="455" loading="lazy">
-    <img src="about/en_stock.jpg" alt="Stock at home" width="210" height="455" loading="lazy">
-  </div>
-
-  <h2>What it does</h2>
-  <ul>
-    <li>One list for the whole family. When someone adds an item, everyone sees it</li>
-    <li>No sign-up. No email, no password</li>
-    <li>Invite family with a link or a QR code</li>
-    <li>Type 2–3 letters to get suggestions with pictures. You can also add items by voice</li>
-    <li>Save the things you buy together as a set, and add the whole set in one tap</li>
-    <li>Keep a count of what you have at home (Stock). When it reaches 0, add it to the list</li>
-    <li>History shows who bought what, and when</li>
-    <li>Choose the text size, and a light or dark look</li>
-    <li>9 languages: English, Japanese, German, French, Spanish, Portuguese, Korean, and Chinese (Simplified and Traditional)</li>
-  </ul>
-
-  <h2>How to start</h2>
-  <ul>
-    <li>iPhone: open buymemoz.com in Safari, then Share → “Add to Home Screen”</li>
-    <li>Android: open it in Chrome, then menu → “Add to Home screen”</li>
-    <li>Computer: just open it in your browser. It is the same list as on your phone</li>
-  </ul>
-
-  <div class="card">
-    <h2>Your data</h2>
-    <ul>
-      <li>We keep your display name and your lists. No email, phone number or password</li>
-      <li>Anyone with your group's invite link can see and edit the list. Send it only to your family</li>
-      <li>Don't show your personal login ID to anyone</li>
-    </ul>
-    <p class="note">See <a href="terms.html">Terms and data</a> for details.</p>
-  </div>
-</section>
-
-<footer>
-  <p><span data-t="ja">作った人：</span><span data-t="en" hidden>Made by </span><a href="https://nawomu.github.io/">Nawoki Murakami</a></p>
-  <p>© 2026 BuyMemoZ</p>
-</footer>
+<div class="hero"><div>
+<p class="eyebrow">買い物リストアプリ BuyMemoZ</p>
+<h1>家族やグループで、<wbr>ひとつの買い物リスト</h1>
+<p class="sub">QR コードで招待して、同じリストを使えます。だれかが足した物は、すぐ全員に出ます。無料・登録なし。</p>
+<a class="go" href="./">BuyMemoZ を開く</a><a class="more" href="guide/">使い方を見る</a>
+<p class="launch">リリース記念！今なら広告なし※</p><p class="note">※ 無料プランには、今後広告が付く予定です。</p>
+</div><div class="win"><img src="guide/img/ja_list.jpg" alt="買い物リストの画面。品物の写真と、入れた人の名前が並ぶ" width="780" height="1520" fetchpriority="high"></div></div>
+<p class="new">いろいろな買い物リストアプリを研究して作った、新しいアプリです。</p>
+<!-- 動画の場所：YouTube に上げたら、ここに入れる（絵を押したら読みこむ形） -->
+<h2>さあ、みんなで使おう！</h2>
+<div class="four">
+<section><picture><source media="(prefers-reduced-motion: reduce)" srcset="guide/anim/ja_invite.jpg"><img class="scr" src="guide/anim/ja_invite.webp" alt="グループの画面から招待の QR コードを出す" width="390" height="760" loading=lazy decoding="async"></picture><div><h3>グループで共有</h3><p>QR コードかリンクを送ると、家族や友だちを招待できます。メールアドレスもパスワードもいりません。</p><p>だれが入れた物かも、名前でわかります。</p></div></section>
+<section><picture><source media="(prefers-reduced-motion: reduce)" srcset="guide/anim/ja_add.jpg"><img class="scr" src="guide/anim/ja_add.webp" alt="写真つきの候補から品物を足す" width="390" height="760" loading=lazy decoding="async"></picture><div><h3>買い物リスト</h3><p>名前を2〜3文字打つと、写真つきの候補が出ます。マイクを押せば、声でも入れられます。</p><p>買ったら押して、最後に「購入」でまとめて片づけます。</p></div></section>
+<section><picture><source media="(prefers-reduced-motion: reduce)" srcset="guide/anim/ja_sets.jpg"><img class="scr" src="guide/anim/ja_sets.webp" alt="セットの品物をまとめてリストに入れる" width="390" height="760" loading=lazy decoding="async"></picture><div><h3>セット</h3><p>カレーの材料、いつもの日用品。いっしょに買う物をセットにしておくと、ひと押しで全部リストに入ります。</p><p>もうリストにある物は入れません。</p></div></section>
+<section><picture><source media="(prefers-reduced-motion: reduce)" srcset="guide/anim/ja_stock.jpg"><img class="scr" src="guide/anim/ja_stock.webp" alt="ストックが 0 の品物をリストに入れる" width="390" height="760" loading=lazy decoding="async"></picture><div><h3>ストック</h3><p>家にある数を ＋− で数えます。0 になったら、ひと押しでリストへ。</p><p>「購入」を押すと、ストックの数も増えます。</p></div></section>
+</div>
+<h2>ほかにも</h2>
+<ul><li>だれが・いつ・何を買ったかが「りれき」でわかります</li><li>リストを売り場の順に並べられます</li><li>文字と行の大きさ、白い画面・黒い画面を選べます</li><li>電波の無いお店でも、前に見た内容で開きます</li><li>9つの言葉で使えます：日本語・英語・ドイツ語・フランス語・スペイン語・ポルトガル語・韓国語・中国語（簡体・繁体）</li></ul>
+<h2>始め方</h2>
+<ul><li><b>iPhone</b>：Safari で buymemoz.com を開き、共有 →「ホーム画面に追加」</li><li><b>Android</b>：Chrome で開き、メニュー →「ホーム画面に追加」</li><li><b>パソコン</b>：ブラウザで開くだけ。スマホと同じリストが使えます</li></ul>
+<h2>よくある質問</h2>
+<h3>お金はかかりますか？</h3><p>今はすべて無料で、広告もありません。無料プランには、今後広告が付く予定です。あとで有料プランを用意するかもしれませんが、無料プランはなくしません。</p><h3>登録はいりますか？</h3><p>いりません。メールアドレスもパスワードも使いません。表示名を入れると始められます。</p><h3>家族や友だちは、どうやって入りますか？</h3><p>リストの画面の左上「グループ」を押して、「招待」で QR コードを出します。読んでもらうか、リンクを送ると、同じリストをいっしょに使えます。</p><h3>機種を変えても、同じリストを使えますか？</h3><p>使えます。前の端末で「設定 → あなたの名前とID」を開き、QR コードを新しい端末で読みます。最初の画面で「IDを持っている」を選んで、IDを入れることもできます。IDは先に保存しておきましょう。</p>
+<p><a href="guide/faq.html">質問をすべて見る</a></p>
+<div class="card"><h2>データについて</h2><ul><li>表示名とリストの中身（写真も）などを預かります。メールアドレス・電話番号・パスワードがなくても使えます</li><li>招待リンクを知っている人は、そのグループを読み書きできます。いっしょに使う人にだけ送りましょう</li><li>あなた個人のログインID は、自分だけで使いましょう</li></ul><p class="note">くわしくは「<a href="privacy.html">プライバシー</a>」と「<a href="terms.html">利用のきまり</a>」へ。</p></div>
+<p style="text-align:center;margin-top:32px"><a class="go" href="./">BuyMemoZ を開く</a></p>
 </main>
-<script>
-(function(){
-  var q = new URLSearchParams(location.search).get('lang');
-  var l = q === 'en' || q === 'ja' ? q : (/^ja/i.test(navigator.language || '') ? 'ja' : 'en');
-  function set(x){
-    document.documentElement.lang = x;
-    document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });
-    document.querySelectorAll('[data-t]').forEach(function(s){ s.hidden = s.dataset.t !== x; });
-    document.querySelectorAll('.top button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l === x); });
-  }
-  document.querySelectorAll('.top button').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.l); }); });
-  set(l);
-})();
-</script>
+<footer><nav aria-label="サイトの案内"><a href="about.html">紹介</a><a href="guide/">使い方</a><a href="guide/faq.html">よくある質問</a><a href="terms.html">きまり</a><a href="privacy.html">プライバシー</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScSVP4qHo1P-wqP1tv_u2Hi_Glfrt5ZchFy4pVWaXEf5iZNhg/viewform" rel="noopener">連絡</a></nav><p>作った人：<a href="https://nawomu.github.io/">Nawoki Murakami</a>　© 2026 BuyMemoZ</p></footer>
+<script>(function(){var n=navigator.language||'',T={"en": ["en/about.html", "This page is also in English"], "de": ["de/about.html", "Diese Seite gibt es auch auf Deutsch"]};if(/^ja/i.test(n)||document.referrer.indexOf(location.origin+'/')===0)return;var l=/^de/i.test(n)&&T.de?'de':'en',p=document.createElement('p'),a=document.createElement('a');p.className='card';p.lang=l;p.style.marginTop=0;a.href=T[l][0];a.textContent=T[l][1]+' ›';p.appendChild(a);var m=document.querySelector('main');m.insertBefore(p,m.firstChild)})();</script>
 </body>
 </html>

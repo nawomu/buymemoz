@@ -2,91 +2,87 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>(function(){var A={"en": "../en/guide/hist.html", "de": "../de/guide/hist.html"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
+if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
+if(t&&!/^ja/i.test(t))location.replace(/^de/i.test(t)?A.de:A.en)})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>りれき — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ の使い方：りれき。だれが・いつ・何を買ったかがわかります。 History: See who bought what, and when. Verlauf: Sieh, wer was wann gekauft hat.">
+<title>りれきの使い方 — BuyMemoZ</title>
+<meta name="description" content="BuyMemoZ の「りれき」の使い方。だれが・いつ・何を買ったかがわかります。下の「りれき」を押します。「購入」を押したときの品物が、日付ごと・人ごとにまとまって出ます。">
 <link rel="canonical" href="https://buymemoz.com/guide/hist.html">
+<link rel="alternate" hreflang="ja" href="https://buymemoz.com/guide/hist.html">
+<link rel="alternate" hreflang="en" href="https://buymemoz.com/en/guide/hist.html">
+<link rel="alternate" hreflang="de" href="https://buymemoz.com/de/guide/hist.html">
+<link rel="alternate" hreflang="x-default" href="https://buymemoz.com/en/guide/hist.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
 <link rel="apple-touch-icon" href="../icon-180.png?v=10">
-<meta name="theme-color" content="#171615">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BuyMemoZ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="りれきの使い方 — BuyMemoZ">
+<meta property="og:description" content="BuyMemoZ の「りれき」の使い方。だれが・いつ・何を買ったかがわかります。下の「りれき」を押します。「購入」を押したときの品物が、日付ごと・人ごとにまとまって出ます。">
+<meta property="og:url" content="https://buymemoz.com/guide/hist.html">
+<meta property="og:image" content="https://buymemoz.com/about/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f3f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)">
+<script>/* アプリで選んだ画面の色（kl_theme）に合わせる。無ければ端末に合わせる */(function(){try{var t=localStorage.getItem('kl_theme');if(t==='light'||t==='dark')document.documentElement.classList.add(t)}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyMemoZ", "item": "https://buymemoz.com/about.html"}, {"@type": "ListItem", "position": 2, "name": "使い方ガイド", "item": "https://buymemoz.com/guide/"}, {"@type": "ListItem", "position": 3, "name": "りれき", "item": "https://buymemoz.com/guide/hist.html"}]}</script>
 <style>
-:root{color-scheme:light dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee6c35}
-@media (prefers-color-scheme: light){:root{--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#e2541b}}
+:root{color-scheme:light;--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#d24a13;--fill:#d24a13}
+@media (prefers-color-scheme: dark){:root:not(.light){color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}}
+:root.dark{color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif}
-main{max-width:860px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 20px 48px}
-.top{display:flex;align-items:center;gap:6px;margin-bottom:12px}.top .home{margin-right:auto;color:var(--sub);text-decoration:none;font-size:14px}
-.top button{font:inherit;font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer}
-.top button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
-h1{font-size:28px;margin:6px 0 4px;line-height:1.35}
-.lead{color:var(--sub);margin:0 0 20px}
-h2{font-size:19px;margin:26px 0 6px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;overflow-wrap:break-word}
+header,main,footer{max-width:960px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding-top:calc(env(safe-area-inset-top) + 8px)}
+header a{color:var(--sub);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+header .brand{color:var(--ink);font-weight:700;font-size:17px;gap:8px}.brand img{border-radius:7px;display:block}
+header a[aria-current]{color:var(--accent);font-weight:700}
+header nav{display:flex;gap:16px}.langs{margin-left:auto}
+main{padding-top:12px;padding-bottom:40px}
+h1{font-size:28px;margin:6px 0 4px;line-height:1.35}h1,h2,h3{text-wrap:balance}h1:lang(ja),h2:lang(ja),h3:lang(ja){word-break:auto-phrase}.hero h1:lang(ja){word-break:keep-all}
+h2{font-size:21px;margin:40px 0 8px;line-height:1.4}h3{font-size:17px;margin:22px 0 2px;line-height:1.5}
+p{margin:6px 0}ul,ol{margin:6px 0 0;padding-left:1.4em}li{margin:5px 0}
+a{color:var(--accent)}img{max-width:100%}
+.lead{color:var(--sub);margin:0 0 20px}.note{color:var(--sub);font-size:13px}
+.crumb{font-size:14px;color:var(--sub);margin:0}.crumb a{color:var(--sub)}
+.go{display:inline-block;background:var(--fill);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px}
+.scr{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px 16px;margin-top:20px}.card h2{margin-top:4px;font-size:17px}
+.doc{max-width:720px}.doc h2{font-size:18px}
+footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);color:var(--sub);font-size:14px;text-align:center}
+footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
+@media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px}.langs{gap:12px}}
+h2{font-size:19px;margin:28px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;color:var(--ink);text-decoration:none}
 .grid img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;aspect-ratio:390/760;object-fit:contain;background:var(--bg)}
-.grid b{display:block;margin:8px 2px 0;font-size:16px}.grid span{display:block;margin:2px 2px 0;color:var(--sub);font-size:13px;line-height:1.5}
-.pg{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
-.pics{flex:0 0 auto;display:flex;gap:12px;flex-wrap:wrap}
-.pics img{width:260px;max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}
-.pics img.wide{width:520px}
-.txt{flex:1 1 300px;min-width:0}
-ol{margin:6px 0 0;padding-left:1.4em}li{margin:6px 0}
-.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:18px}
-.tip b{color:var(--accent)}
-.nav{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
-.nav a{color:var(--accent);text-decoration:none;font-weight:700}
-.go{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px;margin-top:22px}
-footer{margin-top:32px;color:var(--sub);font-size:14px;text-align:center}footer a{color:var(--sub)}
-a{color:var(--accent)}[hidden]{display:none!important}
-.anims{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 22px}.anims figure{margin:0;width:260px;max-width:100%}.anims img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}.anims figcaption{font-weight:700;margin:6px 2px 0;font-size:15px}
-.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin:8px 0 26px}.pts a{color:var(--ink);text-decoration:none}.pts img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.pts b{display:block;margin:6px 2px 0}
-@media(max-width:600px){.pics img{width:100%}.pics img.wide{width:100%}.pics{flex:1 1 100%}}
+.grid b{display:block;margin:8px 2px 0}.grid span{display:block;margin:2px 2px 0;color:var(--sub);font-size:13px;line-height:1.5}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.pts a{color:var(--ink);text-decoration:none}.pts b{display:block;margin:6px 2px 0}
+.anims{display:flex;gap:20px;flex-wrap:wrap;margin:4px 0 26px}.anims figure{margin:0;width:260px;max-width:100%}.anims figcaption{font-weight:700;margin:6px 2px 0}
+.pg{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}.pics{flex:0 0 auto;display:flex;gap:12px;flex-wrap:wrap;max-width:100%}
+.pics img{width:260px}.pics img.wide{width:520px}.txt{flex:1 1 300px;min-width:0}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:16px}.tip b{color:var(--accent);margin-right:10px}
+.step{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:8px;border-top:1px solid var(--line)}.step a{text-decoration:none;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.end{margin-top:26px}.end a+a{margin-left:18px}
+@media(max-width:700px){.pts{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.anims figure,.pics{margin:0 auto}}
 </style>
 </head>
 <body>
+<header><a class="brand" href="../about.html"><img src="../icon-180.png?v=10" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="サイトの案内"><a href="../about.html">紹介</a><a href="./" aria-current="page">使い方</a><a href="faq.html">よくある質問</a></nav><nav class="langs" aria-label="言葉"><a href="hist.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="../en/guide/hist.html" lang="en" hreflang="en">English</a><a href="../de/guide/hist.html" lang="de" hreflang="de">Deutsch</a></nav></header>
 <main>
-<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button><button type="button" data-l="de">Deutsch</button></div>
-<section lang="ja" data-sec="ja">
-<p style="margin:0"><a data-k="./" href="./">使い方ガイド</a></p>
+<p class="crumb"><a href="./">使い方ガイド</a></p>
 <h1>りれき</h1>
 <p class="lead">だれが・いつ・何を買ったかがわかります。</p>
-<div class="pg"><div class="pics"><img src="img/ja_hist.jpg" alt="りれき" loading="lazy"></div>
-<div class="txt"><ol><li>下の「りれき」を押します。</li><li>「購入」を押したときの品物が、日付ごと・人ごとにまとまって出ます。</li><li>新しい100件まで残ります。</li></ol><div class="tip"><b>ヒント</b>　同じ物を2人で買ってしまうのを防げます。</div></div></div>
-<div class="nav"><a data-k="stock.html" href="stock.html">← ストック（家の在庫）</a><a data-k="group.html" href="group.html">グループと招待 →</a></div>
-</section>
-<section lang="en" data-sec="en" hidden>
-<p style="margin:0"><a data-k="./" href="./">User guide</a></p>
-<h1>History</h1>
-<p class="lead">See who bought what, and when.</p>
-<div class="pg"><div class="pics"><img src="img/en_hist.jpg" alt="History" loading="lazy"></div>
-<div class="txt"><ol><li>Tap History at the bottom.</li><li>Items cleared with Bought are shown by date and by person.</li><li>The latest 100 are kept.</li></ol><div class="tip"><b>Tip</b>　Helps you avoid buying the same thing twice.</div></div></div>
-<div class="nav"><a data-k="stock.html" href="stock.html">← Stock (what you have at home)</a><a data-k="group.html" href="group.html">Groups and invites →</a></div>
-</section>
-<section lang="de" data-sec="de" hidden>
-<p style="margin:0"><a data-k="./" href="./">Anleitung</a></p>
-<h1>Verlauf</h1>
-<p class="lead">Sieh, wer was wann gekauft hat.</p>
-<div class="pg"><div class="pics"><img src="img/de_hist.jpg" alt="Verlauf" loading="lazy"></div>
-<div class="txt"><ol><li>Tippe unten auf „Verlauf“.</li><li>Alles, was mit „Gekauft“ von der Liste verschwunden ist, steht hier nach Datum und Person.</li><li>Die letzten 100 Einträge bleiben erhalten.</li></ol><div class="tip"><b>Tipp</b>　So kauft ihr nichts doppelt.</div></div></div>
-<div class="nav"><a data-k="stock.html" href="stock.html">← Vorrat (was du zu Hause hast)</a><a data-k="group.html" href="group.html">Gruppen und Einladungen →</a></div>
-</section>
-<footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
+<div class="pg"><div class="pics"><img class="scr" src="img/ja_hist.jpg" alt="りれき" width="780" height="1520" decoding="async"></div>
+<div class="txt"><ol><li>下の「りれき」を押します。</li><li>「購入」を押したときの品物が、日付ごと・人ごとにまとまって出ます。</li><li>新しい100件まで見られます。半年たった物は自動で消えます。</li></ol><div class="tip"><b>ヒント</b>同じ物を2人で買ってしまうのを防げます。</div></div></div>
+<p class="end"><a class="go" href="../">BuyMemoZ を開く</a></p>
+<div class="step"><a href="stock.html">← ストック（家の在庫）</a><a href="group.html">グループと招待 →</a></div>
 </main>
-<script>
-(function(){
-  var q = new URLSearchParams(location.search).get('lang');
-  var n = navigator.language || '';
-  var l = q === 'en' || q === 'ja' || q === 'de' ? q : (/^ja/i.test(n) ? 'ja' : /^de/i.test(n) ? 'de' : 'en');
-  function set(x){
-    document.documentElement.lang = x;
-    document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });
-    document.querySelectorAll('.top button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l === x); });
-    document.querySelectorAll('a[data-k]').forEach(function(a){ a.href = a.dataset.k + '?lang=' + x; });
-    document.title = document.querySelector('[data-sec="' + x + '"] h1').textContent + ' — BuyMemoZ';
-  }
-  document.querySelectorAll('.top button').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.l); history.replaceState(null, '', '?lang=' + b.dataset.l); }); });
-  set(l);
-})();
-</script>
+<footer><nav aria-label="サイトの案内"><a href="../about.html">紹介</a><a href="./">使い方</a><a href="faq.html">よくある質問</a><a href="../terms.html">きまり</a><a href="../privacy.html">プライバシー</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScSVP4qHo1P-wqP1tv_u2Hi_Glfrt5ZchFy4pVWaXEf5iZNhg/viewform" rel="noopener">連絡</a></nav><p>作った人：<a href="https://nawomu.github.io/">Nawoki Murakami</a>　© 2026 BuyMemoZ</p></footer>
+<script>(function(){var n=navigator.language||'',T={"en": ["../en/guide/hist.html", "This page is also in English"], "de": ["../de/guide/hist.html", "Diese Seite gibt es auch auf Deutsch"]};if(/^ja/i.test(n)||document.referrer.indexOf(location.origin+'/')===0)return;var l=/^de/i.test(n)&&T.de?'de':'en',p=document.createElement('p'),a=document.createElement('a');p.className='card';p.lang=l;p.style.marginTop=0;a.href=T[l][0];a.textContent=T[l][1]+' ›';p.appendChild(a);var m=document.querySelector('main');m.insertBefore(p,m.firstChild)})();</script>
 </body>
 </html>

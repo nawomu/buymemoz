@@ -2,85 +2,87 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>(function(){var A={"en": "../en/guide/", "de": "../de/guide/"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
+if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
+if(t&&!/^ja/i.test(t))location.replace(/^de/i.test(t)?A.de:A.en)})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>使い方ガイド — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ（家族で共有の買い物リスト）の使い方。リスト・セット・ストック・グループの招待など、すべての画面の説明。BuyMemoZ user guide. BuyMemoZ Anleitung.">
+<title>使い方ガイド（画面つき）— BuyMemoZ</title>
+<meta name="description" content="買い物リストアプリ BuyMemoZ の使い方ガイド。グループの招待、品物の追加、セット、ストック、りれき、設定まで、すべての画面を絵つきで説明します。">
 <link rel="canonical" href="https://buymemoz.com/guide/">
+<link rel="alternate" hreflang="ja" href="https://buymemoz.com/guide/">
+<link rel="alternate" hreflang="en" href="https://buymemoz.com/en/guide/">
+<link rel="alternate" hreflang="de" href="https://buymemoz.com/de/guide/">
+<link rel="alternate" hreflang="x-default" href="https://buymemoz.com/en/guide/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=10">
 <link rel="apple-touch-icon" href="../icon-180.png?v=10">
-<meta name="theme-color" content="#171615">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BuyMemoZ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="使い方ガイド（画面つき）— BuyMemoZ">
+<meta property="og:description" content="買い物リストアプリ BuyMemoZ の使い方ガイド。グループの招待、品物の追加、セット、ストック、りれき、設定まで、すべての画面を絵つきで説明します。">
+<meta property="og:url" content="https://buymemoz.com/guide/">
+<meta property="og:image" content="https://buymemoz.com/about/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f3f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)">
+<script>/* アプリで選んだ画面の色（kl_theme）に合わせる。無ければ端末に合わせる */(function(){try{var t=localStorage.getItem('kl_theme');if(t==='light'||t==='dark')document.documentElement.classList.add(t)}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyMemoZ", "item": "https://buymemoz.com/about.html"}, {"@type": "ListItem", "position": 2, "name": "使い方ガイド", "item": "https://buymemoz.com/guide/"}]}</script>
 <style>
-:root{color-scheme:light dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee6c35}
-@media (prefers-color-scheme: light){:root{--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#e2541b}}
+:root{color-scheme:light;--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#d24a13;--fill:#d24a13}
+@media (prefers-color-scheme: dark){:root:not(.light){color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}}
+:root.dark{color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif}
-main{max-width:860px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 20px 48px}
-.top{display:flex;align-items:center;gap:6px;margin-bottom:12px}.top .home{margin-right:auto;color:var(--sub);text-decoration:none;font-size:14px}
-.top button{font:inherit;font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer}
-.top button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
-h1{font-size:28px;margin:6px 0 4px;line-height:1.35}
-.lead{color:var(--sub);margin:0 0 20px}
-h2{font-size:19px;margin:26px 0 6px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;overflow-wrap:break-word}
+header,main,footer{max-width:960px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding-top:calc(env(safe-area-inset-top) + 8px)}
+header a{color:var(--sub);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+header .brand{color:var(--ink);font-weight:700;font-size:17px;gap:8px}.brand img{border-radius:7px;display:block}
+header a[aria-current]{color:var(--accent);font-weight:700}
+header nav{display:flex;gap:16px}.langs{margin-left:auto}
+main{padding-top:12px;padding-bottom:40px}
+h1{font-size:28px;margin:6px 0 4px;line-height:1.35}h1,h2,h3{text-wrap:balance}h1:lang(ja),h2:lang(ja),h3:lang(ja){word-break:auto-phrase}.hero h1:lang(ja){word-break:keep-all}
+h2{font-size:21px;margin:40px 0 8px;line-height:1.4}h3{font-size:17px;margin:22px 0 2px;line-height:1.5}
+p{margin:6px 0}ul,ol{margin:6px 0 0;padding-left:1.4em}li{margin:5px 0}
+a{color:var(--accent)}img{max-width:100%}
+.lead{color:var(--sub);margin:0 0 20px}.note{color:var(--sub);font-size:13px}
+.crumb{font-size:14px;color:var(--sub);margin:0}.crumb a{color:var(--sub)}
+.go{display:inline-block;background:var(--fill);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px}
+.scr{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px 16px;margin-top:20px}.card h2{margin-top:4px;font-size:17px}
+.doc{max-width:720px}.doc h2{font-size:18px}
+footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);color:var(--sub);font-size:14px;text-align:center}
+footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
+@media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px}.langs{gap:12px}}
+h2{font-size:19px;margin:28px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;color:var(--ink);text-decoration:none}
 .grid img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;aspect-ratio:390/760;object-fit:contain;background:var(--bg)}
-.grid b{display:block;margin:8px 2px 0;font-size:16px}.grid span{display:block;margin:2px 2px 0;color:var(--sub);font-size:13px;line-height:1.5}
-.pg{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
-.pics{flex:0 0 auto;display:flex;gap:12px;flex-wrap:wrap}
-.pics img{width:260px;max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}
-.pics img.wide{width:520px}
-.txt{flex:1 1 300px;min-width:0}
-ol{margin:6px 0 0;padding-left:1.4em}li{margin:6px 0}
-.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:18px}
-.tip b{color:var(--accent)}
-.nav{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
-.nav a{color:var(--accent);text-decoration:none;font-weight:700}
-.go{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px;margin-top:22px}
-footer{margin-top:32px;color:var(--sub);font-size:14px;text-align:center}footer a{color:var(--sub)}
-a{color:var(--accent)}[hidden]{display:none!important}
-.anims{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 22px}.anims figure{margin:0;width:260px;max-width:100%}.anims img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block}.anims figcaption{font-weight:700;margin:6px 2px 0;font-size:15px}
-.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin:8px 0 26px}.pts a{color:var(--ink);text-decoration:none}.pts img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.pts b{display:block;margin:6px 2px 0}
-@media(max-width:600px){.pics img{width:100%}.pics img.wide{width:100%}.pics{flex:1 1 100%}}
+.grid b{display:block;margin:8px 2px 0}.grid span{display:block;margin:2px 2px 0;color:var(--sub);font-size:13px;line-height:1.5}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.pts a{color:var(--ink);text-decoration:none}.pts b{display:block;margin:6px 2px 0}
+.anims{display:flex;gap:20px;flex-wrap:wrap;margin:4px 0 26px}.anims figure{margin:0;width:260px;max-width:100%}.anims figcaption{font-weight:700;margin:6px 2px 0}
+.pg{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}.pics{flex:0 0 auto;display:flex;gap:12px;flex-wrap:wrap;max-width:100%}
+.pics img{width:260px}.pics img.wide{width:520px}.txt{flex:1 1 300px;min-width:0}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:16px}.tip b{color:var(--accent);margin-right:10px}
+.step{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:8px;border-top:1px solid var(--line)}.step a{text-decoration:none;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.end{margin-top:26px}.end a+a{margin-left:18px}
+@media(max-width:700px){.pts{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.anims figure,.pics{margin:0 auto}}
 </style>
 </head>
 <body>
+<header><a class="brand" href="../about.html"><img src="../icon-180.png?v=10" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="サイトの案内"><a href="../about.html">紹介</a><a href="./" aria-current="page">使い方</a><a href="faq.html">よくある質問</a></nav><nav class="langs" aria-label="言葉"><a href="./" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="../en/guide/" lang="en" hreflang="en">English</a><a href="../de/guide/" lang="de" hreflang="de">Deutsch</a></nav></header>
 <main>
-<div class="top"><a class="home" href="../about.html">BuyMemoZ</a><button type="button" data-l="ja">日本語</button><button type="button" data-l="en">English</button><button type="button" data-l="de">Deutsch</button></div>
-<section lang="ja" data-sec="ja">
 <h1>BuyMemoZ 使い方ガイド</h1>
-<p class="lead">家族で共有する買い物リスト BuyMemoZ の、すべての画面の説明です。見たい画面を押してください。</p>
-<h2>まずはこの4つ</h2><div class="pts"><a data-k="group.html" href="group.html"><img src="anim/ja_invite.gif" alt="グループで共有" loading="lazy"><b>グループで共有</b></a><a data-k="list.html" href="list.html"><img src="anim/ja_add.gif" alt="買い物リスト" loading="lazy"><b>買い物リスト</b></a><a data-k="sets.html" href="sets.html"><img src="anim/ja_sets.gif" alt="セット" loading="lazy"><b>セット</b></a><a data-k="stock.html" href="stock.html"><img src="anim/ja_stock.gif" alt="ストック" loading="lazy"><b>ストック</b></a></div><h2>すべての画面</h2><div class="grid"><a data-k="list.html" href="list.html"><img src="img/ja_list.jpg" alt="" loading="lazy"><b>買い物リスト</b><span>家族みんなで同じリストを見て、足して、買えます。</span></a><a data-k="add.html" href="add.html"><img src="img/ja_add.jpg" alt="" loading="lazy"><b>品物を追加する</b><span>2〜3文字打つだけ。写真つきの候補から選べます。</span></a><a data-k="sets.html" href="sets.html"><img src="img/ja_sets.jpg" alt="" loading="lazy"><b>セット</b><span>よく作る料理の材料を、ボタン1つでまとめてリストへ。</span></a><a data-k="memo.html" href="memo.html"><img src="img/ja_memo.jpg" alt="" loading="lazy"><b>メモと編集</b><span>品物ごとに、メモ・分類・ストックの数を書けます。</span></a><a data-k="display.html" href="display.html"><img src="img/ja_display.jpg" alt="" loading="lazy"><b>表示の大きさと簡易表示</b><span>文字と行の大きさを変えたり、名前だけの一覧にしたりできます。</span></a><a data-k="stock.html" href="stock.html"><img src="img/ja_stock.jpg" alt="" loading="lazy"><b>ストック（家の在庫）</b><span>家にある物の数がわかり、なくなったらすぐリストへ。</span></a><a data-k="hist.html" href="hist.html"><img src="img/ja_hist.jpg" alt="" loading="lazy"><b>りれき</b><span>だれが・いつ・何を買ったかがわかります。</span></a><a data-k="group.html" href="group.html"><img src="img/ja_group.jpg" alt="" loading="lazy"><b>グループと招待</b><span>リンクか QR コードを送るだけで、家族と同じリストを使えます。</span></a><a data-k="settings.html" href="settings.html"><img src="img/ja_settings.jpg" alt="" loading="lazy"><b>設定</b><span>名前・画面の色・言葉などを変えられます。</span></a><a data-k="calc.html" href="calc.html"><img src="img/ja_calc.jpg" alt="" loading="lazy"><b>かんたん計算</b><span>お店で「どっちがお得？」をさっと計算。</span></a><a data-k="pc.html" href="pc.html"><img src="img/ja_pc.jpg" alt="" loading="lazy"><b>パソコンとホーム画面</b><span>ブラウザで開くだけ。スマホと同じリストが使えます。</span></a></div>
-<a class="go" href="../">BuyMemoZ を開く</a>
-</section>
-<section lang="en" data-sec="en" hidden>
-<h1>BuyMemoZ user guide</h1>
-<p class="lead">Every screen of BuyMemoZ, the shopping list your family shares. Tap a screen to learn more.</p>
-<h2>Start with these four</h2><div class="pts"><a data-k="group.html" href="group.html"><img src="anim/en_invite.gif" alt="Share with your group" loading="lazy"><b>Share with your group</b></a><a data-k="list.html" href="list.html"><img src="anim/en_add.gif" alt="Shopping list" loading="lazy"><b>Shopping list</b></a><a data-k="sets.html" href="sets.html"><img src="anim/en_sets.gif" alt="Sets" loading="lazy"><b>Sets</b></a><a data-k="stock.html" href="stock.html"><img src="anim/en_stock.gif" alt="Stock" loading="lazy"><b>Stock</b></a></div><h2>Every screen</h2><div class="grid"><a data-k="list.html" href="list.html"><img src="img/en_list.jpg" alt="" loading="lazy"><b>Shopping list</b><span>Everyone in the family sees the same list, adds to it and shops from it.</span></a><a data-k="add.html" href="add.html"><img src="img/en_add.jpg" alt="" loading="lazy"><b>Adding items</b><span>Type a few letters and pick from suggestions with pictures.</span></a><a data-k="sets.html" href="sets.html"><img src="img/en_sets.jpg" alt="" loading="lazy"><b>Sets</b><span>Save the ingredients of a meal you often make, then add them all in one tap.</span></a><a data-k="memo.html" href="memo.html"><img src="img/en_memo.jpg" alt="" loading="lazy"><b>Notes and editing</b><span>Add a note, change the category, or set a stock count for each item.</span></a><a data-k="display.html" href="display.html"><img src="img/en_display.jpg" alt="" loading="lazy"><b>Display size and compact view</b><span>Change the size of text and rows, or show names only.</span></a><a data-k="stock.html" href="stock.html"><img src="img/en_stock.jpg" alt="" loading="lazy"><b>Stock (what you have at home)</b><span>See what you have at home, and put it on the list when it runs out.</span></a><a data-k="hist.html" href="hist.html"><img src="img/en_hist.jpg" alt="" loading="lazy"><b>History</b><span>See who bought what, and when.</span></a><a data-k="group.html" href="group.html"><img src="img/en_group.jpg" alt="" loading="lazy"><b>Groups and invites</b><span>Send a link or QR code, and your family uses the same list.</span></a><a data-k="settings.html" href="settings.html"><img src="img/en_settings.jpg" alt="" loading="lazy"><b>Settings</b><span>Change your name, the screen color, the language and more.</span></a><a data-k="calc.html" href="calc.html"><img src="img/en_calc.jpg" alt="" loading="lazy"><b>Quick calculations</b><span>Which one is the better deal? Work it out in the shop.</span></a><a data-k="pc.html" href="pc.html"><img src="img/en_pc.jpg" alt="" loading="lazy"><b>Computer and home screen</b><span>Just open it in a browser. Same list as your phone.</span></a></div>
-<a class="go" href="../">Open BuyMemoZ</a>
-</section>
-<section lang="de" data-sec="de" hidden>
-<h1>BuyMemoZ Anleitung</h1>
-<p class="lead">Alle Bildschirme von BuyMemoZ, der Einkaufsliste für die ganze Familie. Tippe auf einen Bildschirm, um mehr zu erfahren.</p>
-<h2>Fang mit diesen vier an</h2><div class="pts"><a data-k="group.html" href="group.html"><img src="anim/de_invite.gif" alt="Mit der Gruppe teilen" loading="lazy"><b>Mit der Gruppe teilen</b></a><a data-k="list.html" href="list.html"><img src="anim/de_add.gif" alt="Einkaufsliste" loading="lazy"><b>Einkaufsliste</b></a><a data-k="sets.html" href="sets.html"><img src="anim/de_sets.gif" alt="Sets" loading="lazy"><b>Sets</b></a><a data-k="stock.html" href="stock.html"><img src="anim/de_stock.gif" alt="Vorrat" loading="lazy"><b>Vorrat</b></a></div><h2>Alle Bildschirme</h2><div class="grid"><a data-k="list.html" href="list.html"><img src="img/de_list.jpg" alt="" loading="lazy"><b>Einkaufsliste</b><span>Die ganze Familie sieht dieselbe Liste, ergänzt sie und kauft damit ein.</span></a><a data-k="add.html" href="add.html"><img src="img/de_add.jpg" alt="" loading="lazy"><b>Artikel hinzufügen</b><span>Ein paar Buchstaben tippen und aus Vorschlägen mit Bild wählen.</span></a><a data-k="sets.html" href="sets.html"><img src="img/de_sets.jpg" alt="" loading="lazy"><b>Sets</b><span>Speichere die Zutaten für ein Gericht, das du oft kochst, und setz sie mit einem Tipp auf die Liste.</span></a><a data-k="memo.html" href="memo.html"><img src="img/de_memo.jpg" alt="" loading="lazy"><b>Notiz und Bearbeiten</b><span>Schreib zu jedem Artikel eine Notiz, ändere die Kategorie oder trag den Vorrat ein.</span></a><a data-k="display.html" href="display.html"><img src="img/de_display.jpg" alt="" loading="lazy"><b>Anzeigegröße und kompakte Ansicht</b><span>Mach Schrift und Zeilen größer oder kleiner, oder zeig nur die Namen.</span></a><a data-k="stock.html" href="stock.html"><img src="img/de_stock.jpg" alt="" loading="lazy"><b>Vorrat (was du zu Hause hast)</b><span>Sieh, was zu Hause da ist, und setz es auf die Liste, wenn es ausgeht.</span></a><a data-k="hist.html" href="hist.html"><img src="img/de_hist.jpg" alt="" loading="lazy"><b>Verlauf</b><span>Sieh, wer was wann gekauft hat.</span></a><a data-k="group.html" href="group.html"><img src="img/de_group.jpg" alt="" loading="lazy"><b>Gruppen und Einladungen</b><span>Schick einen Link oder QR-Code, und deine Familie nutzt dieselbe Liste.</span></a><a data-k="settings.html" href="settings.html"><img src="img/de_settings.jpg" alt="" loading="lazy"><b>Einstellungen</b><span>Ändere deinen Namen, Hell und Dunkel, die Sprache und mehr.</span></a><a data-k="calc.html" href="calc.html"><img src="img/de_calc.jpg" alt="" loading="lazy"><b>Schnell rechnen</b><span>Was ist günstiger? Rechne es gleich im Laden aus.</span></a><a data-k="pc.html" href="pc.html"><img src="img/de_pc.jpg" alt="" loading="lazy"><b>Computer und Startbildschirm</b><span>Einfach im Browser öffnen. Dieselbe Liste wie auf dem Handy.</span></a></div>
-<a class="go" href="../">BuyMemoZ öffnen</a>
-</section>
-<footer><p><a href="../about.html">BuyMemoZ</a> ・ <a href="../terms.html">Terms</a> ・ © 2026 BuyMemoZ</p></footer>
+<p class="lead">家族やグループで共有する買い物リスト、BuyMemoZ のすべての画面の説明です。見たい画面を選びましょう。</p>
+<h2>まずはこの4つ</h2>
+<div class="pts"><a href="group.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="anim/ja_invite.jpg"><img class="scr" src="anim/ja_invite.webp" alt="グループで共有" width="390" height="760" decoding="async"></picture><b>グループで共有</b></a><a href="list.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="anim/ja_add.jpg"><img class="scr" src="anim/ja_add.webp" alt="買い物リスト" width="390" height="760" decoding="async"></picture><b>買い物リスト</b></a><a href="sets.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="anim/ja_sets.jpg"><img class="scr" src="anim/ja_sets.webp" alt="セット" width="390" height="760" loading=lazy decoding="async"></picture><b>セット</b></a><a href="stock.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="anim/ja_stock.jpg"><img class="scr" src="anim/ja_stock.webp" alt="ストック" width="390" height="760" loading=lazy decoding="async"></picture><b>ストック</b></a></div>
+<h2>すべての画面</h2>
+<div class="grid"><a href="list.html"><img src="img/s/ja_list.webp" alt="" width="400" height="779" loading="lazy" decoding="async"><b>買い物リスト</b><span>家族みんなで同じリストを見て、足して、買えます。</span></a><a href="add.html"><img src="img/s/ja_add.webp" alt="" width="400" height="779" loading="lazy" decoding="async"><b>品物を追加する</b><span>2〜3文字打つだけ。写真つきの候補から選べます。</span></a><a href="sets.html"><img src="img/s/ja_sets.webp" alt="" width="400" height="779" loading="lazy" decoding="async"><b>セット</b><span>よく作る料理の材料を、ボタン1つでまとめてリストへ。</span></a><a href="memo.html"><img src="img/s/ja_memo.webp" alt="" width="400" height="779" loading="lazy" decoding="async"><b>メモと編集</b><span>品物ごとに、メモ・分類・ストックの数を書けます。</span></a><a href="display.html"><img src="img/s/ja_display.webp" alt="" width="400" height="779" loading="lazy" decoding="async"><b>表示の大きさと簡易表示</b><span>文字と行の大きさを変えたり、名前だけの一覧にしたりできます。</span></a><a href="stock.html"><img src="img/s/ja_stock.webp" alt="" width="400" height="779" loading="lazy" decoding="async"><b>ストック（家の在庫）</b><span>家にある物の数がわかり、なくなったらすぐリストへ。</span></a><a href="hist.html"><img src="img/s/ja_hist.webp" alt="" width="400" height="779" loading="lazy" decoding="async"><b>りれき</b><span>だれが・いつ・何を買ったかがわかります。</span></a><a href="group.html"><img src="img/s/ja_group.webp" alt="" width="400" height="779" loading="lazy" decoding="async"><b>グループと招待</b><span>リンクか QR コードを送るだけで、家族と同じリストを使えます。</span></a><a href="settings.html"><img src="img/s/ja_settings.webp" alt="" width="400" height="779" loading="lazy" decoding="async"><b>設定</b><span>名前・画面の色・言葉などを変えられます。</span></a><a href="calc.html"><img src="img/s/ja_calc.webp" alt="" width="400" height="779" loading="lazy" decoding="async"><b>かんたん計算</b><span>お店で「どっちがお得？」をさっと計算。</span></a><a href="pc.html"><img src="img/s/ja_pc.webp" alt="" width="400" height="278" loading="lazy" decoding="async"><b>パソコンとホーム画面</b><span>ブラウザで開くだけ。スマホと同じリストが使えます。</span></a></div>
+<p class="end"><a class="go" href="../">BuyMemoZ を開く</a><a href="faq.html">よくある質問</a></p>
 </main>
-<script>
-(function(){
-  var q = new URLSearchParams(location.search).get('lang');
-  var n = navigator.language || '';
-  var l = q === 'en' || q === 'ja' || q === 'de' ? q : (/^ja/i.test(n) ? 'ja' : /^de/i.test(n) ? 'de' : 'en');
-  function set(x){
-    document.documentElement.lang = x;
-    document.querySelectorAll('[data-sec]').forEach(function(s){ s.hidden = s.dataset.sec !== x; });
-    document.querySelectorAll('.top button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l === x); });
-    document.querySelectorAll('a[data-k]').forEach(function(a){ a.href = a.dataset.k + '?lang=' + x; });
-    document.title = document.querySelector('[data-sec="' + x + '"] h1').textContent + ' — BuyMemoZ';
-  }
-  document.querySelectorAll('.top button').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.l); history.replaceState(null, '', '?lang=' + b.dataset.l); }); });
-  set(l);
-})();
-</script>
+<footer><nav aria-label="サイトの案内"><a href="../about.html">紹介</a><a href="./">使い方</a><a href="faq.html">よくある質問</a><a href="../terms.html">きまり</a><a href="../privacy.html">プライバシー</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScSVP4qHo1P-wqP1tv_u2Hi_Glfrt5ZchFy4pVWaXEf5iZNhg/viewform" rel="noopener">連絡</a></nav><p>作った人：<a href="https://nawomu.github.io/">Nawoki Murakami</a>　© 2026 BuyMemoZ</p></footer>
+<script>(function(){var n=navigator.language||'',T={"en": ["../en/guide/", "This page is also in English"], "de": ["../de/guide/", "Diese Seite gibt es auch auf Deutsch"]};if(/^ja/i.test(n)||document.referrer.indexOf(location.origin+'/')===0)return;var l=/^de/i.test(n)&&T.de?'de':'en',p=document.createElement('p'),a=document.createElement('a');p.className='card';p.lang=l;p.style.marginTop=0;a.href=T[l][0];a.textContent=T[l][1]+' ›';p.appendChild(a);var m=document.querySelector('main');m.insertBefore(p,m.firstChild)})();</script>
 </body>
 </html>

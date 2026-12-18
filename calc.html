@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#171615">
 <title data-t="title">BuyMemoZ かんたん計算</title>
 <script>/* 見た目はアプリと同じ（kl_theme）。描く前に決める */(function(){var t="";try{t=localStorage.getItem("kl_theme")||""}catch(e){}var l=t==="light"||(t!=="dark"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);if(l){document.documentElement.classList.add("light");document.querySelector("meta[name=theme-color]").content="#f5f3f0"}})();</script>
+<script>/* 日・英・独のほかの言葉は、その言葉の辞書（i18n/calc/xx.js）だけを先に読む。決め方は index.html と同じ。読めなければ英語 */(function(){var X=["ko","zh-Hant","zh-Hans","es","fr","pt"],v=null;try{v=localStorage.getItem("kl_lang")}catch(e){}var n=String(navigator.language||"").toLowerCase(),l=v||(/^zh-(tw|hk|mo|hant)/.test(n)?"zh-Hant":/^zh/.test(n)?"zh-Hans":n.slice(0,2));if(X.indexOf(l)>=0)document.write('<script src="i18n/calc/'+l+'.js"><\/script>')})();</script>
 <style>
 /* BuyMemoZ の「計算」（試作・おまけ。設定から開く）。
    値段を比べる・対比・価格メモ。計算も価格メモも、この端末の中だけ（サーバーに送らない）。 */
@@ -12,6 +13,7 @@
 html.light{color-scheme:light;--bg:#f5f3f0;--card:#fff;--ink:#1f1c19;--sub:#6d665f;--line:#e3ded7;--accent:#e25a20;--soft:#fde6d8;--good:#1f8a4c;--goodbg:#e3f5ea}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Segoe UI",sans-serif;font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
+html:lang(zh-Hans) body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}html:lang(zh-Hant) body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}html:lang(ko) body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}   /* 漢字・ハングルを、その言葉の字の形で出す */
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
 .hd a{color:var(--ink);text-decoration:none;font-size:17px;font-weight:600;padding:6px 4px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.hd a svg{width:11px;height:19px}
@@ -43,7 +45,16 @@ label.f{display:block;font-size:12px;color:var(--sub);margin:0 0 3px}
 .cr .an .rk{font-weight:700}
 .cr.best{background:var(--goodbg)}.cr.best .tg,.cr.best .an .rk{color:var(--good)}
 .cr .del{border:0;background:transparent;color:var(--sub);font-size:17px;padding:0;cursor:pointer}
-html:not([lang=ja]) .cr{grid-template-columns:16px minmax(0,1fr) minmax(0,1fr) 58px 34px minmax(78px,1.3fr) 16px}
+html:not([lang=ja]) .cr{grid-template-columns:16px minmax(0,1fr) minmax(0,1fr) 92px 40px minmax(96px,1.3fr) 16px}
+/* 日本語のスマホ：1行のまま、すき間をつめて数字を見せる */
+@media (max-width:430px){.cr{gap:3px}.cr input{padding-left:4px;padding-right:3px}}
+/* ほかの言葉のスマホ（12.49 や Flaschen が入る幅にする）と、日本語でも幅390より細い画面：答えは入力のすぐ下に出す */
+@media (max-width:430px){html:not([lang=ja]) .cr{grid-template-columns:14px minmax(0,1.15fr) minmax(0,1fr) 92px 38px 16px;gap:0 5px}
+  html:not([lang=ja]) .cr .an{grid-row:2;grid-column:2/-2}html:not([lang=ja]) .cr .an:not(:empty){padding-top:4px}html:not([lang=ja]) .cr .an b{display:inline;margin-right:3px}html:not([lang=ja]) .cr.h span:nth-child(6){display:none}}
+@media (max-width:389px){.cr{grid-template-columns:14px minmax(0,1.15fr) minmax(0,1fr) 66px 38px 16px;gap:0 5px}
+  .cr .an{grid-row:2;grid-column:2/-2}.cr .an:not(:empty){padding-top:4px}.cr .an b{display:inline;margin-right:3px}.cr.h span:nth-child(6){display:none}}
+@media (max-width:374px){.cr,html:not([lang=ja]) .cr{grid-template-columns:12px minmax(0,1.1fr) minmax(0,1fr) 68px 34px 16px;gap:0 4px;padding-left:0;padding-right:0}.cr.h span{white-space:nowrap}
+  .cr select{font-size:13px}.seg button{font-size:12px;padding:8px 2px}.prop{gap:3px}.prop input{padding:9px 5px}.flt select,#m_var{font-size:14px;padding-left:7px;padding-right:2px}}
 
 .it{border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px;position:relative}
 .it.best{border-color:var(--good);background:var(--goodbg)}
@@ -96,7 +107,7 @@ html:not([lang=ja]) .g3 select{font-size:15px;padding:9px 4px 9px 7px}
 </style></head><body>
 <header>
   <div class="hd"><a href="./" class="bk" onclick="try{sessionStorage.setItem('kl_backto','set')}catch(e){}"><svg viewBox="0 0 12 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10.5L10 19"/></svg><span data-t="back">戻る</span></a><h1 data-t="h1">かんたん計算</h1></div>
-  <div class="seg" id="seg"><button data-p="cmp" class="on" type="button" data-t="tCmp">値段を比べる</button><button data-p="ratio" type="button" data-t="tRatio">対比</button><button data-p="memo" type="button" data-t="tMemo">価格メモ</button></div>
+  <div class="seg" id="seg"><button data-p="cmp" class="on" aria-pressed="true" type="button" data-t="tCmp">値段を比べる</button><button data-p="ratio" aria-pressed="false" type="button" data-t="tRatio">対比</button><button data-p="memo" aria-pressed="false" type="button" data-t="tMemo">価格メモ</button></div>
 </header>
 <main>
 <!-- 値段を比べる -->
@@ -104,7 +115,7 @@ html:not([lang=ja]) .g3 select{font-size:15px;padding:9px 4px 9px 7px}
   <div class="card"><h2 data-t="cmpH">どれがお得？</h2>
     <p class="sub" data-t="cmpSub">値段と量を入れると、100g（100ml）あたり・1個あたりの値段で比べます。税込か税抜かは、そろえて入れてください。</p>
     <div id="cmp_list"></div>
-    <div id="cmp_warn" class="warn" hidden></div>
+    <div id="cmp_warn" aria-live="polite" class="warn" hidden></div>
     <div style="display:flex;gap:8px"><button class="btn ghost sm" id="cmp_add" type="button" data-t="cmpAdd">＋ 比べる物を足す</button><button class="btn ghost sm" id="cmp_clr" type="button" data-t="cmpClr">全部消す</button></div>
   </div>
 </section>
@@ -112,22 +123,22 @@ html:not([lang=ja]) .g3 select{font-size:15px;padding:9px 4px 9px 7px}
 <section data-p="ratio" hidden>
   <div class="card"><h2 data-t="propH">a：b ＝ c：X</h2>
     <p class="sub" data-t="propSub">4つのうち3つを入れると、空いている所が出ます。</p>
-    <div class="prop"><input id="p_a" inputmode="decimal" placeholder="a"><span data-t="colon">：</span><input id="p_b" inputmode="decimal" placeholder="b"><span data-t="eq">＝</span><input id="p_c" inputmode="decimal" placeholder="c"><span data-t="colon">：</span><input id="p_d" inputmode="decimal" placeholder="X"></div>
-    <div class="ans" id="p_ans" data-t="need3">3つ入れてください</div>
+    <div class="prop"><input id="p_a" aria-label="a" inputmode="decimal" placeholder="a"><span data-t="colon">：</span><input id="p_b" aria-label="b" inputmode="decimal" placeholder="b"><span data-t="eq">＝</span><input id="p_c" aria-label="c" inputmode="decimal" placeholder="c"><span data-t="colon">：</span><input id="p_d" aria-label="X" inputmode="decimal" placeholder="X"></div>
+    <div class="ans" id="p_ans" aria-live="polite" data-t="need3">3つ入れてください</div>
   </div>
   <div class="card"><h2 data-t="rH">何対何対何</h2>
     <p class="sub" data-t="rSub">比を入れて、合計で分けるか、どれか1つの数を決めます。</p>
     <div class="rr" id="r_in"></div>
     <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost sm" id="r_add" type="button" data-t="rAdd">＋ 足す</button><button class="btn ghost sm" id="r_sub" type="button" data-t="rSubBtn">− へらす</button></div>
-    <div class="mode" id="r_mode"><button data-m="sum" class="on" type="button" data-t="rmSum">合計を分ける</button><button data-m="one" type="button" data-t="rmOne">1つを決める</button></div>
-    <div id="r_sumrow"><label class="f" data-t="total">合計</label><input id="r_sum" inputmode="decimal" placeholder="例：1000" data-tp="ex1000"></div>
-    <div id="r_onerow" hidden><div class="f2"><div><label class="f" data-t="which">どれを</label><select id="r_which"></select></div><div><label class="f" data-t="setTo">いくつにする</label><input id="r_one" inputmode="decimal" placeholder="例：150" data-tp="ex150"></div></div></div>
+    <div class="mode" id="r_mode"><button data-m="sum" class="on" aria-pressed="true" type="button" data-t="rmSum">合計を分ける</button><button data-m="one" aria-pressed="false" type="button" data-t="rmOne">1つを決める</button></div>
+    <div id="r_sumrow"><label class="f" for="r_sum" data-t="total">合計</label><input id="r_sum" inputmode="decimal" placeholder="例：1000" data-tp="ex1000"></div>
+    <div id="r_onerow" hidden><div class="f2"><div><label class="f" for="r_which" data-t="which">どれを</label><select id="r_which"></select></div><div><label class="f" for="r_one" data-t="setTo">いくつにする</label><input id="r_one" inputmode="decimal" placeholder="例：150" data-tp="ex150"></div></div></div>
     <table class="tb" id="r_tb"></table>
   </div>
   <div class="card"><h2 data-t="qH">割合</h2>
-    <div class="mode" id="q_mode"><button data-m="pct" class="on" type="button" data-t="qmPct">a は b の何%</button><button data-m="of" type="button" data-t="qmOf">b の p% は</button><button data-m="chg" type="button" data-t="qmChg">a→b 何%増えた</button></div>
-    <div class="f2"><div><label class="f" id="q_l1">a</label><input id="q_1" inputmode="decimal"></div><div><label class="f" id="q_l2">b</label><input id="q_2" inputmode="decimal"></div></div>
-    <div class="ans" id="q_ans" data-t="need2">2つ入れてください</div>
+    <div class="mode" id="q_mode"><button data-m="pct" class="on" aria-pressed="true" type="button" data-t="qmPct">a は b の何%</button><button data-m="of" aria-pressed="false" type="button" data-t="qmOf">b の p% は</button><button data-m="chg" aria-pressed="false" type="button" data-t="qmChg">a→b 何%増えた</button></div>
+    <div class="f2"><div><label class="f" for="q_1" id="q_l1">a</label><input id="q_1" inputmode="decimal"></div><div><label class="f" for="q_2" id="q_l2">b</label><input id="q_2" inputmode="decimal"></div></div>
+    <div class="ans" id="q_ans" aria-live="polite" data-t="need2">2つ入れてください</div>
   </div>
 </section>
 <!-- 価格メモ -->
@@ -135,24 +146,24 @@ html:not([lang=ja]) .g3 select{font-size:15px;padding:9px 4px 9px 7px}
   <div class="card"><h2 data-t="mH">値段を残す</h2>
     <p class="sub" data-th="mSub">お店で見た値段を残しておくと、あとで店ごと・単価の安い順に見比べられます。<b>試作：この端末にだけ保存します</b>（家族と共有はまだ）。</p>
     <div class="row">
-      <div class="f2"><div><label class="f" data-t="item">商品名</label><input id="m_name" list="m_names" placeholder="例：水" data-tp="exWater"></div><div><label class="f" data-t="date">いつ</label><input id="m_date" type="date"></div></div>
-      <div class="f2"><div><label class="f" data-t="var">売り方</label><select id="m_var"><option value="single" data-t="v_single">単品</option><option value="set" data-t="v_set">セット</option><option value="box" data-t="v_box">箱入り</option><option value="small" data-t="v_small">小分け</option><option value="bulk" data-t="v_bulk">まとめ買い</option><option value="other" data-t="v_other">そのほか</option></select></div><div><label class="f" data-t="note">メモ（なくてよい）</label><input id="m_note" placeholder="例：特売" data-tp="exSale"></div></div>
-      <div class="f4"><div><label class="f" data-t="amt">1つの量</label><input id="m_amt" inputmode="decimal" placeholder="例：500" data-tp="ex500"></div><div><label class="f" data-t="unit">単位</label><select id="m_unit"></select></div><div><label class="f" data-t="cnt">入数</label><input id="m_cnt" inputmode="numeric" placeholder="1"></div></div>
-      <div class="f2"><div><label class="f" data-t="price">値段（円）</label><input id="m_price" inputmode="decimal" placeholder="例：98" data-tp="ex98"></div><div><label class="f" data-t="unitP">単価</label><div id="m_unitp" style="padding:9px 2px;font-weight:700">―</div></div></div>
-      <div class="f2"><div><label class="f" data-t="shop">お店</label><input id="m_shop" list="m_shops" placeholder="例：Aスーパー" data-tp="exShop"></div><div><label class="f" data-t="place">お店の場所</label><input id="m_place" list="m_places" placeholder="例：駅前" data-tp="exPlace"></div></div>
+      <div class="f2"><div><label class="f" for="m_name" data-t="item">商品名</label><input id="m_name" list="m_names" placeholder="例：水" data-tp="exWater"></div><div><label class="f" for="m_date" data-t="date">いつ</label><input id="m_date" type="date"></div></div>
+      <div class="f2"><div><label class="f" for="m_var" data-t="var">売り方</label><select id="m_var"><option value="single" data-t="v_single">単品</option><option value="set" data-t="v_set">セット</option><option value="box" data-t="v_box">箱入り</option><option value="small" data-t="v_small">小分け</option><option value="bulk" data-t="v_bulk">まとめ買い</option><option value="other" data-t="v_other">そのほか</option></select></div><div><label class="f" for="m_note" data-t="note">メモ（なくてよい）</label><input id="m_note" placeholder="例：特売" data-tp="exSale"></div></div>
+      <div class="f4"><div><label class="f" for="m_amt" data-t="amt">1つの量</label><input id="m_amt" inputmode="decimal" placeholder="例：500" data-tp="ex500"></div><div><label class="f" for="m_unit" data-t="unit">単位</label><select id="m_unit"></select></div><div><label class="f" for="m_cnt" data-t="cnt">入数</label><input id="m_cnt" inputmode="numeric" placeholder="1"></div></div>
+      <div class="f2"><div><label class="f" for="m_price" data-t="price">値段（円）</label><input id="m_price" inputmode="decimal" placeholder="例：98" data-tp="ex98"></div><div><label class="f" for="m_unitp" data-t="unitP">単価</label><output id="m_unitp" style="display:block;padding:9px 2px;font-weight:700">―</output></div></div>
+      <div class="f2"><div><label class="f" for="m_shop" data-t="shop">お店</label><input id="m_shop" list="m_shops" placeholder="例：Aスーパー" data-tp="exShop"></div><div><label class="f" for="m_place" data-t="place">お店の場所</label><input id="m_place" list="m_places" placeholder="例：駅前" data-tp="exPlace"></div></div>
       <button class="btn" id="m_save" type="button" data-t="save">残す</button>
-      <div id="m_msg" class="sub" style="min-height:1em;margin:0"></div>
+      <div id="m_msg" aria-live="polite" class="sub" style="min-height:1em;margin:0"></div>
     </div>
     <datalist id="m_names"></datalist><datalist id="m_shops"></datalist><datalist id="m_places"></datalist>
   </div>
   <div class="card"><h2 data-t="lH">残した値段</h2>
     <div class="flt">
-      <div><label class="f" data-t="search">商品名で探す</label><input id="f_q" placeholder="例：水" data-tp="exWater"></div>
-      <div><label class="f" data-t="shop">お店</label><select id="f_shop"></select></div>
-      <div><label class="f" data-t="since">いつから</label><select id="f_when"><option value="0" data-t="w0">全部</option><option value="31" data-t="w31">1か月</option><option value="92" data-t="w92">3か月</option><option value="183" data-t="w183">半年</option><option value="366" data-t="w366">1年</option></select></div>
-      <div><label class="f" data-t="sort">並べる</label><select id="f_sort"><option value="up" data-t="sUp">単価の安い順</option><option value="down" data-t="sDown">単価の高い順</option><option value="price" data-t="sPrice">値段の安い順</option><option value="new" data-t="sNew">新しい順</option></select></div>
+      <div><label class="f" for="f_q" data-t="search">商品名で探す</label><input id="f_q" placeholder="例：水" data-tp="exWater"></div>
+      <div><label class="f" for="f_shop" data-t="shop">お店</label><select id="f_shop"></select></div>
+      <div><label class="f" for="f_when" data-t="since">いつから</label><select id="f_when"><option value="0" data-t="w0">全部</option><option value="31" data-t="w31">1か月</option><option value="92" data-t="w92">3か月</option><option value="183" data-t="w183">半年</option><option value="366" data-t="w366">1年</option></select></div>
+      <div><label class="f" for="f_sort" data-t="sort">並べる</label><select id="f_sort"><option value="up" data-t="sUp">単価の安い順</option><option value="down" data-t="sDown">単価の高い順</option><option value="price" data-t="sPrice">値段の安い順</option><option value="new" data-t="sNew">新しい順</option></select></div>
     </div>
-    <div class="mode" id="f_view"><button data-v="rank" class="on" type="button" data-t="vRank">商品ごと（ランキング）</button><button data-v="all" type="button" data-t="vAll">全部を1列で</button></div>
+    <div class="mode" id="f_view"><button data-v="rank" class="on" aria-pressed="true" type="button" data-t="vRank">商品ごと（ランキング）</button><button data-v="all" aria-pressed="false" type="button" data-t="vAll">全部を1列で</button></div>
     <div id="m_list"></div>
     <p class="sub" data-t="oldNote">半年より前の値段は薄く出します。</p>
   </div>
@@ -162,11 +173,15 @@ html:not([lang=ja]) .g3 select{font-size:15px;padding:9px 4px 9px 7px}
 'use strict';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* ---------- ことば（ja／en／de）。アプリと同じ決め方：kl_lang、無ければ端末の言語（ja→日本語、de→ドイツ語、ほかは英語） ---------- */
-const NAV_LANG = String(navigator.language || '').toLowerCase();
-const LANG = (() => { let v = null; try { v = localStorage.getItem('kl_lang'); } catch(e){} return v === 'ja' || v === 'en' || v === 'de' ? v : /^(es|fr|ko|pt|zh)/.test(v || '') ? 'en' : NAV_LANG.startsWith('ja') ? 'ja' : NAV_LANG.startsWith('de') ? 'de' : 'en'; })();
+/* ---------- ことば。アプリと同じ決め方：kl_lang、無ければ端末の言語。日・英・独はこの中、ほかの6つは i18n/calc/xx.js（上で読む。読めなければ英語） ---------- */
+const NAV_LANG = String(navigator.language || '').toLowerCase(), LX = window.BMZ_CALC || null;
+const LANG = LX ? LX.code : (() => { let v = null; try { v = localStorage.getItem('kl_lang'); } catch(e){} return v === 'ja' || v === 'en' || v === 'de' ? v : v ? 'en' : NAV_LANG.startsWith('ja') ? 'ja' : NAV_LANG.startsWith('de') ? 'de' : 'en'; })();
 const JA = LANG === 'ja', DE = LANG === 'de';
-const LOC = JA ? 'ja-JP' : DE ? 'de-DE' : 'en-US';
+// 小数点の字：es・fr・pt・de は「,」。同じ言葉でも「.」の国（メキシコ・スイスなど）は、端末の国に合わせる
+const decOf = l => { try { return (new Intl.NumberFormat(l).formatToParts(1.5).find(x => x.type === 'decimal') || {}).value || '.'; } catch(e){ return '.'; } };
+const LOC0 = LX ? LX.locale : JA ? 'ja-JP' : DE ? 'de-DE' : 'en-US';
+const LOC = /^(es|fr|pt|de)$/.test(LANG) && NAV_LANG.startsWith(LANG + '-') && decOf(NAV_LANG) === '.' ? navigator.language : LOC0;
+const COMMA = decOf(LOC) === ',';
 // [日本語, English, Deutsch]
 const W = {
   title: ['BuyMemoZ かんたん計算', 'BuyMemoZ Quick calculations', 'BuyMemoZ Schnell rechnen'],
@@ -192,11 +207,9 @@ const W = {
   per_w: ['100gあたり', 'per 100 g', 'pro 100 g'],
   per_v: ['100mlあたり', 'per 100 ml', 'pro 100 ml'],
   per_c: ['1つあたり', 'per piece', 'pro Stück'],
-  needPA: ['値段と量を入れてください', 'Enter price and amount', 'Gib Preis und Menge ein'],
-  perUnit: ['＝単価', '= Unit price', '= Stückpreis'],
-  cheapest: ['いちばん安い', 'Cheapest', 'Am günstigsten'],
+  one: ['個', 'pc', 'Stk.'],
+  perUnit: ['＝単価', '= Unit price', '= Grundpreis'],
   cheapShort: ['最安', 'Best', 'Bester'],
-  pricier: [p => `${p} 高い`, p => `${p} more expensive`, p => `${p} teurer`],
   propH: ['a：b ＝ c：X', 'a : b = c : X', 'a : b = c : X'],
   propSub: ['4つのうち3つを入れると、空いている所が出ます。', 'Enter 3 of the 4 values to get the empty one.', 'Gib 3 der 4 Werte ein, um den leeren Wert zu berechnen.'],
   colon: ['：', ':', ':'],
@@ -229,6 +242,7 @@ const W = {
   qPct: [(a, b, r) => `${a} は ${b} の <b>${r}</b>`, (a, b, r) => `${a} is <b>${r}</b> of ${b}`, (a, b, r) => `${a} ist <b>${r}</b> von ${b}`],
   qOf: [(a, p, r) => `${a} の ${p} は <b>${r}</b>`, (a, p, r) => `${p} of ${a} is <b>${r}</b>`, (a, p, r) => `${p} von ${a} ist <b>${r}</b>`],
   qChg: [(a, b, r, up) => `${a} → ${b} は <b>${r}</b>（${up ? '増えた' : '減った'}）`, (a, b, r, up) => `${a} → ${b}: <b>${r}</b> (${up ? 'increase' : 'decrease'})`, (a, b, r, up) => `${a} → ${b}: <b>${r}</b> (${up ? 'gestiegen' : 'gesunken'})`],
+  qSame: [(a, b, r) => `${a} → ${b} は <b>${r}</b>（同じ）`, (a, b, r) => `${a} → ${b}: <b>${r}</b> (no change)`, (a, b, r) => `${a} → ${b}: <b>${r}</b> (unverändert)`],
   before0: ['前が 0 なので出せません', 'Cannot calculate: before is 0', 'Nicht berechenbar: vorher ist 0'],
   mH: ['値段を残す', 'Save a price', 'Preis speichern'],
   mSub: ['お店で見た値段を残しておくと、あとで店ごと・単価の安い順に見比べられます。<b>試作：この端末にだけ保存します</b>（家族と共有はまだ）。',
@@ -250,7 +264,7 @@ const W = {
   ex98: ['例：98', 'e.g. 98', 'z. B. 98'],
   unitP: ['単価', 'Unit price', 'Grundpreis'],
   shop: ['お店', 'Store', 'Geschäft'],
-  exShop: ['例：Aスーパー', 'e.g. Supermarket A', 'z. B. Supermarkt A'],
+  exShop: ['例：Aスーパー', 'e.g. Store A', 'z. B. Laden A'],
   place: ['お店の場所', 'Store location', 'Ort des Geschäfts'],
   exPlace: ['例：駅前', 'e.g. Downtown', 'z. B. Zentrum'],
   save: ['残す', 'Save', 'Speichern'],
@@ -284,20 +298,31 @@ const W = {
   units: [{}, {'個':'pcs','枚':'sheets','本':'bottles','袋':'bags'}, {'個':'Stk.','枚':'Blatt','本':'Flaschen','袋':'Beutel'}],
 };
 const LI = JA ? 0 : DE ? 2 : 1;
-const T = Object.fromEntries(Object.entries(W).map(([k, v]) => [k, v[LI]]));
-const par = s => JA ? `（${s}）` : ` (${s})`;   // かっこ
+const T = Object.assign(Object.fromEntries(Object.entries(W).map(([k, v]) => [k, v[LI]])), LX ? LX.t : {});
+const par = s => T.par ? T.par(s) : JA ? `（${s}）` : ` (${s})`;   // かっこ
 const SEP = JA ? '　' : ' · ';                   // 価格メモの1行の区切り
 document.documentElement.lang = LANG; document.title = T.title;
 document.querySelectorAll('[data-t]').forEach(el => el.textContent = T[el.dataset.t]);
 document.querySelectorAll('[data-th]').forEach(el => el.innerHTML = T[el.dataset.th]);
 document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = T[el.dataset.tp]);
-// 数を読む。ドイツ語は 1,5 の「,」が小数点（「,」があれば「.」は桁の区切りとして捨てる）
-const num = v => { let s = String(v ?? '').replace(/[０-９．，]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)); if (DE && s.includes(',')) s = s.replace(/\./g, '').replace(/,/g, '.'); else if (!JA && /^[^,]*,\d{1,2}\D*$/.test(s)) s = s.replace(',', '.');   // 1,50 のコンマは小数点
-  const n = parseFloat(s.replace(/[,円¥€$£\s]/g, '')); return isFinite(n) ? n : NaN; };
+// 数を読む。「,」と「.」の両方があれば、後ろの方が小数点。片方だけのとき：
+//  小数点が「,」の国 … 1,5 → 1.5、1.500 → 1500（点の後ろがちょうど3桁なら桁の区切り。0.500 は 0.5）
+//  小数点が「.」の国 … 1,500 → 1500、1,50 と 0,500 は小数（数字キーに「,」しか出ない端末のため）
+const num = v => {
+  let s = String(v ?? '').replace(/[０-９．，]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/R\$|[円元원¥￥€$£₩'’\s]/g, '');
+  if (!JA) {
+    const c = s.split(',').length - 1, d = s.split('.').length - 1;
+    if (c && d) s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s;
+    else if (c === 1) { if (COMMA || /,\d{1,2}\D*$/.test(s) || /^\D*0,/.test(s)) s = s.replace(',', '.'); }
+    else if (d && COMMA && /^\D*[1-9]\d{0,2}(\.\d{3})+\D*$/.test(s)) s = s.replace(/\./g, '');
+  }
+  const n = parseFloat(s.replace(/,/g, '')); return isFinite(n) ? n : NaN;
+};
 const ok = n => isFinite(n) && n > 0;
-const fmt = (n, d = 2) => isFinite(n) ? (+n.toFixed(d)).toLocaleString(LOC, {maximumFractionDigits: d}) : '―';
-const yen = (n, d = 2) => isFinite(n) ? fmt(n, d) + (JA ? '円' : '') : '―';   // 円は日本語だけ（ほかの国の通貨は決めつけない）
-const pct = s => DE ? `${s} %` : `${s}%`;
+const fmt = (n, d = 2, m = 0) => isFinite(n) ? (+n.toFixed(d) + 0).toLocaleString(LOC, {minimumFractionDigits: m, maximumFractionDigits: d}) : '―';   // +0：「-0」を「0」にする
+const CENT = !JA && LANG !== 'ko';   // 小さいお金のある言葉は 0.40 の形（0.4 にしない）
+const yen = n => { if (!isFinite(n)) return '―'; const d = n < .1 ? 4 : 2; return fmt(n, d, CENT && +n.toFixed(d) % 1 ? 2 : 0) + (JA ? '円' : ''); };   // 円は日本語だけ（ほかの国の通貨は決めつけない）。0.1 より安いときは4けたまで（0 や同じ数に見えないように）
+const pct = s => T.pct ? T.pct(s) : DE ? `${s} %` : `${s}%`;
 const LS = {get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }};
 // 単位：g と ml は 100 あたり、個・枚は 1 あたりで比べる
 const UNITS = [['g','g',1,'w'],['kg','kg',1000,'w'],['ml','ml',1,'v'],['L','L',1000,'v'],['個','個',1,'c'],['枚','枚',1,'c'],['本','本',1,'c'],['袋','袋',1,'c']].map(u => [u[0], T.units[u[0]] || u[1], u[2], u[3]]);
@@ -316,14 +341,15 @@ function unitPrice(price, amt, unit, cnt){
   const u = U[unit] || U.g, c = ok(cnt) ? cnt : 1;
   if (!ok(price) || !ok(amt)) return {v: NaN, kind: u[3]};
   const base = amt * u[2] * c, per = PER[u[3]][0];
-  return {v: price / base * per, kind: u[3]};
+  return {v: +(price / base * per).toPrecision(12), kind: u[3]};   // 小さな計算の誤差で、同じ単価に差が付かないように
 }
 const L = 'ABCDEFGH';
 
 /* ---------- 切り替え ---------- */
+const pick = (id, hit) => document.querySelectorAll(`#${id} button`).forEach(b => { const on = hit(b); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });   // 見た目と読み上げの「選んでいる」をそろえる
 const arr = (k, d) => { const v = LS.get(k, null); return Array.isArray(v) ? v : d; };   // 控えが壊れていても開けるように
 let page = LS.get('calc_page', 'cmp'); if (!['cmp','ratio','memo'].includes(page)) page = 'cmp';
-function show(p){ page = p; LS.set('calc_page', p); document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.p === p)); document.querySelectorAll('main > section').forEach(s => s.hidden = s.dataset.p !== p); if (p === 'memo') drawMemo(); }
+function show(p){ page = p; LS.set('calc_page', p); pick('seg', b => b.dataset.p === p); document.querySelectorAll('main > section').forEach(s => s.hidden = s.dataset.p !== p); if (p === 'memo') drawMemo(); }
 $('seg').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.p); };
 
 /* ---------- 値段を比べる ---------- */
@@ -337,20 +363,20 @@ function drawCmp(){
     <select data-k="u" aria-label="${T.unit} ${i + 1}">${unitOpts(r.u)}</select>
     <input data-k="n" inputmode="numeric" value="${esc(r.n)}" placeholder="1" aria-label="${T.cnt} ${i + 1}">
     <span class="an" aria-live="polite"></span>
-    ${cmp.length > 2 ? `<button class="del" data-del="${i}" type="button" aria-label="${T.del}">×</button>` : '<span></span>'}</div>`).join('') + '</div>';
+    ${cmp.length > 2 ? `<button class="del" data-del="${i}" type="button" aria-label="${T.del} ${i + 1}">×</button>` : '<span></span>'}</div>`).join('') + '</div>';
   $('cmp_add').hidden = cmp.length >= CMP_MAX;
   calcCmp();
 }
+const put = (el, h) => { if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; } };   // 変わった答えだけ書きかえる（読み上げが全部の行を読まないように）
 function calcCmp(){
   const rs = cmp.map(r => unitPrice(num(r.p), num(r.a), r.u, num(r.n)));
   const kinds = new Set(rs.filter(r => isFinite(r.v)).map(r => r.kind));
-  const w = $('cmp_warn'); w.hidden = kinds.size <= 1; w.textContent = T.mixWarn;
+  const w = $('cmp_warn'); w.hidden = kinds.size <= 1; put(w, w.hidden ? '' : esc(T.mixWarn));
   const vals = rs.map(r => r.v).filter(v => isFinite(v)), best = vals.length ? Math.min(...vals) : NaN, cmpOk = kinds.size === 1 && vals.length >= 2;
   document.querySelectorAll('#cmp_list .cr[data-i]').forEach((el, i) => {
     const r = rs[i]; el.classList.toggle('best', cmpOk && r.v === best);
-    const rk = !cmpOk || !isFinite(r.v) ? '' : r.v === best ? T.cheapest : T.pricier(pct(fmt((r.v / best - 1) * 100, 1)));
-    const per = r.kind === 'c' ? '/' + uLabel('個') : r.kind === 'v' ? '/100ml' : '/100g', rk2 = !cmpOk || !isFinite(r.v) ? '' : r.v === best ? T.cheapShort : '+' + fmt((r.v / best - 1) * 100, 0) + '%';
-    el.querySelector('.an').innerHTML = isFinite(r.v) ? `<b>${yen(r.v)}</b>${per}${rk2 ? ` <span class="rk">${rk2}</span>` : ''}` : '';   // .313：短く（39.6円 /100ml 最安）
+    const per = r.kind === 'c' ? '/' + T.one : r.kind === 'v' ? '/100ml' : '/100g', rk = !cmpOk || !isFinite(r.v) ? '' : r.v === best ? T.cheapShort : r.v / best >= 11 ? '×' + fmt(r.v / best, 0) : '+' + fmt((r.v / best - 1) * 100, r.v / best < 1.01 ? 2 : 0) + '%';
+    put(el.querySelector('.an'), isFinite(r.v) ? `<b>${yen(r.v)}</b>${per}${rk ? ` <span class="rk">${rk}</span>` : ''}` : '');   // .313：短く（39.6円 /100ml 最安）
   });
   LS.set('calc_cmp', cmp);
 }
@@ -372,7 +398,7 @@ function calcProp(){
   const nm = ['a','b','c','X'][i];
   if (!isFinite(r)) { ans.textContent = T.div0; return; }
   const full = [a, b, c, d]; full[i] = r;
-  const co = JA ? T.colon : ` ${T.colon} `;
+  const co = T.colon === '：' ? T.colon : ` ${T.colon} `;
   ans.innerHTML = `${nm} ${T.eq} <b>${fmt(r, 4)}</b><br><span class="sub" style="margin:0">${fmt(full[0], 4)}${co}${fmt(full[1], 4)} ${T.eq} ${fmt(full[2], 4)}${co}${fmt(full[3], 4)}</span>`;
 }
 PK.forEach(k => $(k).addEventListener('input', calcProp));
@@ -399,7 +425,7 @@ function calcR(){
 $('r_in').addEventListener('input', e => { const i = e.target.dataset.i; if (i == null) return; rv[+i] = e.target.value; const o = $('r_which').options[+i]; if (o) o.textContent = `${L[+i]}${par(e.target.value || '―')}`; calcR(); });
 $('r_add').onclick = () => { if (rv.length < 5) { rv.push('1'); drawR(); } };
 $('r_sub').onclick = () => { if (rv.length > 2) { rv.pop(); drawR(); } };
-$('r_mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; rmode = b.dataset.m; document.querySelectorAll('#r_mode button').forEach(x => x.classList.toggle('on', x === b)); $('r_sumrow').hidden = rmode !== 'sum'; $('r_onerow').hidden = rmode !== 'one'; calcR(); };
+$('r_mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; rmode = b.dataset.m; pick('r_mode', x => x === b); $('r_sumrow').hidden = rmode !== 'sum'; $('r_onerow').hidden = rmode !== 'one'; calcR(); };
 ['r_sum','r_one'].forEach(k => $(k).addEventListener('input', calcR)); $('r_which').addEventListener('change', calcR);
 
 /* ---------- 割合 ---------- */
@@ -411,9 +437,9 @@ function calcQ(){
   if (!isFinite(a) || !isFinite(b)) { ans.textContent = T.need2; return; }
   if (qmode === 'pct') ans.innerHTML = b ? T.qPct(fmt(a, 4), fmt(b, 4), pct(fmt(a / b * 100, 2))) : T.div0;
   if (qmode === 'of') ans.innerHTML = T.qOf(fmt(a, 4), pct(fmt(b, 4)), fmt(a * b / 100, 4));
-  if (qmode === 'chg') { if (!a) { ans.textContent = T.before0; return; } const c = (b / a - 1) * 100; ans.innerHTML = T.qChg(fmt(a, 4), fmt(b, 4), (c >= 0 ? '+' : '') + pct(fmt(c, 2)), c >= 0); }
+  if (qmode === 'chg') { if (!a) { ans.textContent = T.before0; return; } const c = +((b - a) / Math.abs(a) * 100).toFixed(2); ans.innerHTML = !c ? T.qSame(fmt(a, 4), fmt(b, 4), pct(fmt(0))) : T.qChg(fmt(a, 4), fmt(b, 4), (c >= 0 ? '+' : '') + pct(fmt(c, 2)), c >= 0); }
 }
-$('q_mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; qmode = b.dataset.m; document.querySelectorAll('#q_mode button').forEach(x => x.classList.toggle('on', x === b)); calcQ(); };
+$('q_mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; qmode = b.dataset.m; pick('q_mode', x => x === b); calcQ(); };
 ['q_1','q_2'].forEach(k => $(k).addEventListener('input', calcQ));
 
 /* ---------- 価格メモ（この端末だけ） ---------- */
@@ -422,13 +448,15 @@ const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOff
 $('m_unit').innerHTML = unitOpts('ml'); $('m_date').value = today();
 function memoUP(){ const u = unitPrice(num($('m_price').value), num($('m_amt').value), $('m_unit').value, num($('m_cnt').value)); $('m_unitp').textContent = isFinite(u.v) ? `${PER[u.kind][1]} ${yen(u.v)}` : '―'; }
 ['m_price','m_amt','m_cnt'].forEach(k => $(k).addEventListener('input', memoUP)); $('m_unit').addEventListener('change', memoUP);
+let savedAt = 0;
 $('m_save').onclick = () => {
+  if (!$('m_price').value && Date.now() - savedAt < 1500) return;   // 残した直後の二度押し：値段は空にしたあとなので、「残しました」をそのままにする
   const r = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: $('m_name').value.trim(), date: $('m_date').value || today(), v: $('m_var').value, note: $('m_note').value.trim(),
     amt: num($('m_amt').value), unit: $('m_unit').value, cnt: num($('m_cnt').value) || 1, price: num($('m_price').value), shop: $('m_shop').value.trim(), place: $('m_place').value.trim()};
   const msg = $('m_msg');
   if (!r.name || !ok(r.price) || !ok(r.amt)) { msg.textContent = T.needMemo; return; }
   memo.push(r); if (!LS.set('calc_memo', memo)) { memo.pop(); msg.textContent = T.full; return; }
-  msg.textContent = T.saved(r.name, r.shop || T.noShop);
+  msg.textContent = T.saved(r.name, r.shop || T.noShop); savedAt = Date.now();
   ['m_price','m_note'].forEach(k => $(k).value = ''); memoUP(); drawMemo();
 };
 function drawMemo(){
@@ -441,10 +469,10 @@ function drawMemo(){
   let rows = memo.map(r => Object.assign({}, r, {up: unitPrice(r.price, r.amt, r.unit, r.cnt), age: (now - new Date(r.date)) / 864e5}))
     .filter(r => (!q || r.name.toLowerCase().includes(q)) && (!shop || r.shop === shop) && (!days || r.age <= days));
   const by = {up: (a, b) => a.up.v - b.up.v, down: (a, b) => b.up.v - a.up.v, price: (a, b) => a.price - b.price, new: (a, b) => b.date.localeCompare(a.date)}[sort];
-  const amtU = r => JA ? `${fmt(r.amt, 2)}${esc(r.unit)}` : `${fmt(r.amt, 2)} ${esc(uLabel(r.unit))}`;
+  const amtU = r => `${fmt(r.amt, 2)}${JA ? '' : T.gap ?? ' '}${esc(uLabel(r.unit))}`;
   const li = (r, rk) => `<li class="${r.age > 183 ? 'old' : ''}${rk === 1 ? ' top' : ''}"><span class="rk">${rk || ''}</span><span class="n">${esc(r.name)}<span class="sub" style="font-weight:400;margin-left:6px">${esc(varLabel(r.v))}</span></span>
     <span class="p"><b>${yen(r.up.v)}</b><small>${PER[r.up.kind][1]}</small></span>
-    <span class="m">${amtU(r)}${r.cnt > 1 ? ` × ${fmt(r.cnt, 0)}` : ''}${SEP}${yen(r.price, 0)}${SEP}${esc(r.shop || T.noShop)}${r.place ? esc(par(r.place)) : ''}${SEP}${esc(dLabel(r.date))}${r.note ? `${SEP}${esc(r.note)}` : ''}</span>
+    <span class="m">${amtU(r)}${r.cnt > 1 ? ` × ${fmt(r.cnt, 0)}` : ''}${SEP}${yen(r.price)}${SEP}${esc(r.shop || T.noShop)}${r.place ? esc(par(r.place)) : ''}${SEP}${esc(dLabel(r.date))}${r.note ? `${SEP}${esc(r.note)}` : ''}</span>
     <button class="x" data-x="${esc(r.id)}" type="button">${T.del}</button></li>`;
   if (!rows.length) { $('m_list').innerHTML = `<div class="empty">${memo.length ? T.noMatch : T.noneYet}</div>`; return; }
   if (fview === 'all') { $('m_list').innerHTML = '<ul class="lst">' + rows.sort(by).map(r => li(r)).join('') + '</ul>'; return; }
@@ -455,7 +483,7 @@ function drawMemo(){
 }
 $('m_list').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; const r = memo.find(x => x.id === b.dataset.x); if (!r || !confirm(T.confirmDel(r.name, r.shop || T.noShop, JA ? r.date : dLabel(r.date)))) return; memo = memo.filter(x => x !== r); LS.set('calc_memo', memo); drawMemo(); });
 ['f_q'].forEach(k => $(k).addEventListener('input', drawMemo)); ['f_shop','f_when','f_sort'].forEach(k => $(k).addEventListener('change', drawMemo));
-$('f_view').onclick = e => { const b = e.target.closest('button'); if (!b) return; fview = b.dataset.v; document.querySelectorAll('#f_view button').forEach(x => x.classList.toggle('on', x === b)); drawMemo(); };
+$('f_view').onclick = e => { const b = e.target.closest('button'); if (!b) return; fview = b.dataset.v; pick('f_view', x => x === b); drawMemo(); };
 
 drawCmp(); drawR(); calcQ(); show(page);
 </script>
