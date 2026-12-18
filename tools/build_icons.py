@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # ---- 形と色（ここだけ直せばよい） ---------------------------------------
 ORANGE = "#EE6C35"
+MASK_K, MASK_DX = 0.74, 9           # maskable のアイコンの絵の大きさ
 BG = "#ffffff"          # アイコンの地（.147 から白。前は #171615）
 SOLO = "#7f97ad"        # Solo のアイコンのカートの色
 # アイコン用のチェック（Z の代わり。かごの中心に置く）
@@ -146,12 +147,12 @@ def placed(inner):
     return f'<g transform="translate(90 90) scale({SCALE:g}) translate(0 {SHIFT_Y:g})">{inner}</g>'
 
 
-def icon_svg(color=ORANGE):
+def icon_svg(color=ORANGE, k=1.0, dx=0):
     """ホーム画面用：白い地に置いたアイコン（角丸は iPhone が付ける）。"""
     body, sc, _ = icon_parts(color)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">'
             f'<rect width="180" height="180" fill="{BG}"/>'
-            f'<g transform="translate({_f(90 + ICON["dx"])} {_f(90 + ICON["dy"])}) scale({sc:.4f})">{body}</g></svg>')
+            f'<g transform="translate({_f(90 + ICON["dx"] + dx)} {_f(90 + ICON["dy"])}) scale({sc * k:.4f})">{body}</g></svg>')
 
 
 def favicon_svg(glint=GLINT):
@@ -193,6 +194,9 @@ def main():
     png(icon_svg(), ROOT / "icon-512.png", 512)
     png(icon_svg(SOLO), ROOT / "icon-solo-180.png", 180)
     png(icon_svg(SOLO), ROOT / "icon-solo-512.png", 512)
+    # Android 用（maskable）：端末が丸などに切り抜いても絵が欠けないよう、真ん中の8割の丸に収める
+    png(icon_svg(k=MASK_K, dx=MASK_DX), ROOT / "icon-mask-512.png", 512)
+    png(icon_svg(SOLO, k=MASK_K, dx=MASK_DX), ROOT / "icon-solo-mask-512.png", 512)
     (ROOT / "favicon.svg").write_text(favicon_svg(), encoding="utf-8")
     png(favicon_svg(), ROOT / "favicon-64.png", 64)
 

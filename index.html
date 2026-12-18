@@ -630,19 +630,19 @@ body.kb-shake{animation:kb-shake .32s linear}
 .hide{display:none!important}
 /* ===== 白い画面（Light）。黒い画面の決まりには手を入れず、ここで上書きする ===== */
 html.light{color-scheme:light;--lacc:#e25a20;--bg:#f5f3f0;--card:#ffffff;--ink:#1f1c19;--sub:#6d665f;--line:#e3ded7;--accent:#e25a20;--accent-ink:#ffffff;--soft:#fde6d8;--warn:#c62828;--hi:#d32f2f}
-html.light #app[data-tab=stock],html.light #sheet[data-tab=stock]{--accent:#1f8f88;--accent-ink:#fff;--soft:#d9f0ee}
+html.light #app[data-tab=stock],html.light #sheet[data-tab=stock]{--accent:#1b7b75;--accent-ink:#fff;--soft:#d9f0ee}
 html.light #app[data-tab=hist]{--accent:#a85f3f;--soft:#f3e1d8}
-html.light nav button.tab[data-t=stock].on{color:#1f8f88}html.light nav button.tab[data-t=hist].on{color:#a85f3f}html.light nav button.tab[data-t=talk].on{color:#a97a1c}   /* .209：白い画面では選んだタブの色を濃く（ぬりつぶしアイコンが薄く見えないように） */
+html.light nav button.tab[data-t=stock].on{color:#1b7b75}html.light nav button.tab[data-t=hist].on{color:#a85f3f}html.light nav button.tab[data-t=talk].on{color:#a97a1c}   /* .209：白い画面では選んだタブの色を濃く（ぬりつぶしアイコンが薄く見えないように） */
 html.light #app[data-tab=talk]{--accent:#a97a1c;--accent-ink:#fff;--soft:#f6ecd0}
 html.light.solo{--lacc:#5b7791}html.light.solo,html.light.solo #app nav{--accent:#5b7791;--accent-ink:#fff;--soft:#e4ebf1}
 html.light.solo #bought{background:#5b7791;border-color:#8fa6ba;box-shadow:0 4px 12px rgba(91,119,145,.35),0 2px 5px rgba(0,0,0,.15)}
 html.light.solo #app[data-tab=stock],html.light.solo #sheet[data-tab=stock]{--accent:#2a9d78;--accent-ink:#fff;--soft:#d8f1e7}
 html.light.solo #app[data-tab=hist]{--accent:#5f7890;--soft:#e3eaf0}
 html.light .linvp{background:#faf8f5}
-html.light .tlink{color:#1f8f88!important}html.light .buyb,html.light .skbuy button,html.light .skbuy a{color:#1f7f78}html.light #sk_hint{color:#b8560f}
+html.light .tlink{color:#1b7b75!important}html.light .buyb,html.light .skbuy button,html.light .skbuy a{color:#1f7f78}html.light #sk_hint{color:#b8560f}
 html.light .ebox{background:#faf8f5;border-color:var(--line)}
 html.light .emo img,html.light .tile img,html.light .phbig img{box-shadow:0 0 0 1px rgba(0,0,0,.06)}
-html.light .row .stk{color:#1f7f78;border-color:#1f8f88}html.light .skdel{color:#c62828;border-color:#e0a39d}html.light .greset.arm{color:#c62828;border-color:#c62828}   /* .210：白い画面で薄すぎた文字を濃く */
+html.light .row .stk{color:#1f7f78;border-color:#1b7b75}html.light .skdel{color:#c62828;border-color:#e0a39d}html.light .greset.arm{color:#c62828;border-color:#c62828}   /* .210：白い画面で薄すぎた文字を濃く */
 html.light .row .sq.q0,html.light .skq b.q0{color:#c2185b}html.light .row .sq.q1,html.light .skq b.q1{color:#d32f2f}html.light .dot.off{color:#9a7432}html.light .ltag{background:rgba(0,0,0,.08)}html.light .nbadge{box-shadow:0 0 0 2px var(--card)}   /* .210：白い画面で、在庫0・1の数字・オフラインの印・グループ札が薄い／未読の丸に黒い縁が出る */
 @media (max-width:360px){#main .card .line:not(:has(input)){flex-wrap:wrap}#inv_card .line .btn{white-space:normal;line-height:1.2}}   /* .210：幅320pxでも、設定のボタン（日本語）がカードからはみ出さない */
 /* .210：リストの色を選べる（設定→見た目。この端末だけ）。リスト画面と下の＋だけ変える。Stock・History・Chat はそのまま。どの色もカードの上で 4.5:1 以上 */
@@ -652,11 +652,11 @@ html[data-acc=purple],html[data-acc=purple] #app nav{--lacc:#a98bf0;--accent:#a9
 html[data-acc=blue],html[data-acc=blue] #app nav{--lacc:#5aa6ec;--accent:#5aa6ec;--accent-ink:#1f1c19;--lacc-ink:#1f1c19;--soft:#263644}
 html[data-acc=green],html[data-acc=green] #app nav{--lacc:#6cc070;--accent:#6cc070;--accent-ink:#1f1c19;--lacc-ink:#1f1c19;--soft:#2a3b29}
 html[data-acc=gray],html[data-acc=gray] #app nav{--lacc:#a0aab4;--accent:#a0aab4;--accent-ink:#1f1c19;--lacc-ink:#1f1c19;--soft:#353738}
-html.light[data-acc=red],html.light[data-acc=red] #app nav{--lacc:#d23c36;--accent:#d23c36;--accent-ink:#fff;--lacc-ink:#fff;--soft:#f8e0df}
+html.light[data-acc=red],html.light[data-acc=red] #app nav{--lacc:#ca3a34;--accent:#ca3a34;--accent-ink:#fff;--lacc-ink:#fff;--soft:#f8e0df}
 html.light[data-acc=pink],html.light[data-acc=pink] #app nav{--lacc:#c8416f;--accent:#c8416f;--accent-ink:#fff;--lacc-ink:#fff;--soft:#f6e1e8}
 html.light[data-acc=purple],html.light[data-acc=purple] #app nav{--lacc:#7553cc;--accent:#7553cc;--accent-ink:#fff;--lacc-ink:#fff;--soft:#e9e3f7}
-html.light[data-acc=blue],html.light[data-acc=blue] #app nav{--lacc:#2f73c0;--accent:#2f73c0;--accent-ink:#fff;--lacc-ink:#fff;--soft:#dee9f5}
-html.light[data-acc=green],html.light[data-acc=green] #app nav{--lacc:#2e8540;--accent:#2e8540;--accent-ink:#fff;--lacc-ink:#fff;--soft:#deebe0}
+html.light[data-acc=blue],html.light[data-acc=blue] #app nav{--lacc:#2e70ba;--accent:#2e70ba;--accent-ink:#fff;--lacc-ink:#fff;--soft:#dee9f5}
+html.light[data-acc=green],html.light[data-acc=green] #app nav{--lacc:#2c7e3d;--accent:#2c7e3d;--accent-ink:#fff;--lacc-ink:#fff;--soft:#deebe0}
 html.light[data-acc=gray],html.light[data-acc=gray] #app nav{--lacc:#5d6872;--accent:#5d6872;--accent-ink:#fff;--lacc-ink:#fff;--soft:#e5e7e8}
 html[data-acc] #main .card h2,html.light[data-acc] #main .card h2{border-left-color:var(--lacc)}html[data-acc] .linv.on{color:var(--accent-ink)}
 html[data-acc] #bought,html.light[data-acc] #bought{background:var(--lacc);border-color:var(--lacc);color:var(--lacc-ink);box-shadow:0 4px 12px rgba(0,0,0,.3)}html[data-acc] #bought b{color:var(--lacc-ink)}
@@ -797,7 +797,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-18.383'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-19.384'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1053,7 +1053,7 @@ let lastJson = '', tab = 'list', view = store.get('kl_view')==='pri' ? 'pri' : '
 let collapsed = new Set(), addCat = 'veg', timer = null, armed = null, armTimer = null;
 
 // .221：上限に当たったときの知らせは、押すと「機能と上限」を開く
-const LIMIT_MSG = /^(This group is full|Up to \d+ groups|This list is full|Max \d+ photos|Message limit for today|Stock is full)/;
+const LIMIT_MSG = /^(This group is full|Up to \d+ (groups|sets in a group)|This list is full|Max \d+ photos|Message limit for today|Stock is full)/;
 function toast(m, mid, ms){ const t=$('toast'); t.classList.toggle('mid', !!mid); const lim = LIMIT_MSG.test(String(m||'')); t.textContent = lim ? tr(m) + ' ' + tr('(tap for details)') : m; if (lim) t.dataset.act = 'plans'; else delete t.dataset.act; t.classList.toggle('lim', lim); t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on','lim'), lim ? 4500 : (ms || 2200)); }
 function errMsg(e){
   const m = String((e && e.message) || e || '');
@@ -1470,7 +1470,9 @@ window.addEventListener('storage', ev => { if (mzBusy || !token) return; if ((ev
 /* ---------- .378：紹介特典。紹介のリンク（?r=）で始めた人と、紹介した人の両方に特典が付く。数えるのも付けるのもサーバー ---------- */
 let perks = null, perkBusy = false, perkT = 0;
 const RCODE_RE = /^[2-9A-HJ-NP-Z]{8}$/, perkScr = () => [screen.width, screen.height, window.devicePixelRatio || 1].join('x');
-const fill = (k, a, b) => tr(k).replace('%a', () => a).replace('%b', () => b);
+const fill = (k, a, b) => { const t = tr(k).replace('%a', () => a).replace('%b', () => b);   // .384：1のときは単数（+1 set）
+  const one = {sets:'set', 'Stock kinds':'Stock kind', Sets:'Set', Sorten:'Sorte', lots:'lot', articles:'article', conjuntos:'conjunto', 'artículos':'artículo', itens:'item'};
+  return t.replace(/\+1 (sets|Stock kinds|Sets|Sorten|lots|articles|conjuntos|artículos|itens)(?=[ .,]|$)/g, (m, w) => '+1 ' + one[w]); };
 function refUrl(){ const c = (perks && perks.code) || store.get('kl_refc') || '', u = new URL(appUrl()); if (!SOLO && RCODE_RE.test(c)) u.searchParams.set('r', c); return u.toString(); }
 function readRef(){   // はじめて使う人だけ受け取る。前に受け取ったブラウザは受け取らない
   const u = new URL(location.href), c = (u.searchParams.get('r') || '').toUpperCase(); if (!u.searchParams.has('r')) return;
@@ -4000,7 +4002,7 @@ function applyTheme(){ const t = themeMode(), l = t === 'light' || (t === 'auto'
   document.documentElement.classList.toggle('light', !!l); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = l ? '#f5f3f0' : '#171615'; }
 function setTheme(t){ store.set('kl_theme', t === 'light' || t === 'dark' ? t : 'auto'); applyTheme(); }
 // .210：リストの色（この端末だけ）。[名前, 黒い画面の色, 白い画面の色]。色の中身は CSS の html[data-acc=…] にある
-const ACCS = [['red', 'Red', '#f0605a', '#d23c36'], ['pink', 'Pink', '#ee7fa8', '#c8416f'], ['purple', 'Purple', '#a98bf0', '#7553cc'], ['blue', 'Blue', '#5aa6ec', '#2f73c0'], ['green', 'Green', '#6cc070', '#2e8540'], ['gray', 'Gray', '#a0aab4', '#5d6872']];
+const ACCS = [['red', 'Red', '#f0605a', '#ca3a34'], ['pink', 'Pink', '#ee7fa8', '#c8416f'], ['purple', 'Purple', '#a98bf0', '#7553cc'], ['blue', 'Blue', '#5aa6ec', '#2e70ba'], ['green', 'Green', '#6cc070', '#2c7e3d'], ['gray', 'Gray', '#a0aab4', '#5d6872']];
 function accMode(){ const a = store.get('kl_acc'); return ACCS.some(x => x[0] === a) ? a : ''; }
 function setAcc(a){ a = ACCS.some(x => x[0] === a) ? a : ''; if (a) store.set('kl_acc', a); else store.del('kl_acc');
   if (a) document.documentElement.setAttribute('data-acc', a); else document.documentElement.removeAttribute('data-acc'); }
