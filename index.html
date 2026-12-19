@@ -817,7 +817,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-19.407'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-19.408'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-65.64 -40.43L-59.94 -40.43L-54 -30.23" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1460,6 +1460,7 @@ function mzNew(){   // 「新しい人」をはじめからやり直す
 let mzCl = false;
 async function mzClean(){   // 試しで作ったIDを消す。今使っているID・しまってあるIDと同じ物には触らない
   if (mzCl || !mzOn() || mzBusy || !sb) return; mzCl = true;
+  if (mzCur() === 0 && mzDel().length) await perkGo(true);   // 消す前に、紹介した側の特典の知らせを受け取る（IDを消すと、紹介の記録も消える）
   try{ for (const c of mzDel()) {
     const cur = mzCur(); if (c === pid() && cur === 3) continue;
     const keep = c === pid() || [0, 1, 2].some(i => String(store.get('kz_' + i) || '').includes(c));
@@ -1483,6 +1484,15 @@ function mzGo(n){
   }catch(e){ for (const k of mzKeys()) localStorage.removeItem(k); for (const k in o) localStorage.setItem(k, o[k]); localStorage.setItem('kz_cur', String(cur)); }
   location.replace(appUrl());
 }
+// .408：自分に送ってみる（メインのときだけ）。リンクの中身を kz_try に置いて「新しい人」へ。開いた所で住所に付け、リンクを押した人と同じに始める
+async function mzTry(k){
+  if (!mzOn() || mzCur() !== 0 || mzBusy) return; if (k === 'gift') { giftSheet(3, 5); return; }
+  let q = ''; if (k === 'ref') { if (!perks) await perkGo(true); const c = (perks && perks.code) || store.get('kl_refc') || ''; if (RCODE_RE.test(c)) q = 'r=' + c; } else if (token) q = 't=' + token;
+  if (!q) { toast('つながりませんでした。電波を確かめてください。'); return; } store.set('kz_try', q); mzGo(3); if (!mzBusy) store.del('kz_try');
+}
+function mzTryIn(){ const q = store.get('kz_try'); if (!q) return; store.del('kz_try'); if (!mzOn() || mzCur() !== 3 || !/^(r|t)=[\w-]+$/.test(q)) return; const u = new URL(location.href), i = q.indexOf('='); u.searchParams.set(q.slice(0, i), q.slice(i + 1)); try{ history.replaceState(null, '', u.toString()); }catch(e){} }
+const mzRow = (k, ic, t, s) => `<button class="smr" data-act="mz_try" data-k="${k}">${SIC[ic]}<span class="smt ut">${t}<span class="sms">${s}</span></span>${SCV()}</button>`;
+const mzTryHtml = () => mzOn() && mzCur() === 0 ? `<div class="smenu" id="s_mztry">${mzRow('ref', 'tell', '紹介をもらう側を試す', '新しい人になって、紹介リンクから始めます')}${mzRow('inv', 'fam', '招待をもらう側を試す', '新しい人になって、今のグループに入ります')}${mzRow('gift', 'gift', 'プレゼントの見本を見る', '特典が届いたときのカードだけ出します')}</div>` : '';
 function mzMark(m){   // サーバーの答え（get_profile）で、使える端末かを決める。メインのときだけ見る
   if (SOLO || mzCur() !== 0) return;
   if (m && !mzOn()) { store.set('kz_on', '1'); mzDraw(); }
@@ -1543,11 +1553,13 @@ async function perkGo(force){
   }catch(e){}finally{ perkBusy = false; }
 }
 function perkNews(news){   // .407：窓を出すのは、特典が届いたときだけ（「紹介して」と急に頼まれる感じになっていた。阿部さん）。使い始めの知らせは窓にせず、設定の「友だちに教える」で見られる
-  const seen = () => rpc('perks_seen', {p_code: pid()}).catch(() => {}), got = news.filter(n => n.got); if (!got.length) { seen(); return; }
-  if (!token || !$('onb').classList.contains('hide') || $('back').classList.contains('on') || ['tour', 'tourr'].some(i => $(i) && $(i).getClientRects().length)) return;   // ほかの窓や案内が出ていたら、次の機会に
-  const sum = k => got.reduce((x, n) => x + (+n.got[k] || 0), 0), tk = (n, w) => n ? `<div class="gft"><b class="ut">+${n}</b><span>${w}</span></div>` : '';
-  openSheet(`<div class="gfc" id="perk_sheet" role="dialog" aria-labelledby="gf_h"><button class="xbtn" data-act="close" aria-label="Close">✕</button>${GIFT_SVG}<p class="gfe">Referral bonus</p><h2 id="gf_h">A gift for you!</h2><div class="gfts">${tk(sum('sets'), 'Sets')}${tk(sum('stock'), 'Stock')}</div><p class="gfn">A thank-you for the referral. You can now keep more.</p><button class="btn" data-act="close"><span class="ut">OK</span></button></div>`);
-  seen();
+  const seen = () => rpc('perks_seen', {p_code: pid()}).catch(() => {}), got = news.filter(n => n.got); clearTimeout(perkNews.t); if (!got.length) { seen(); return; }
+  if (!token || !$('onb').classList.contains('hide') || $('back').classList.contains('on') || ['tour', 'tourr'].some(i => $(i) && $(i).getClientRects().length)) { perkNews.t = setTimeout(() => perkNews(news), 8000); return; }   // ほかの窓や案内が出ていたら、終わってから
+  const sum = k => got.reduce((x, n) => x + (+n.got[k] || 0), 0); giftSheet(sum('sets'), sum('stock')); seen();
+}
+function giftSheet(sets, stock){
+  const tk = (n, w) => n ? `<div class="gft"><b class="ut">+${n}</b><span>${w}</span></div>` : '';
+  openSheet(`<div class="gfc" id="perk_sheet" role="dialog" aria-labelledby="gf_h"><button class="xbtn" data-act="close" aria-label="Close">✕</button>${GIFT_SVG}<p class="gfe">Referral bonus</p><h2 id="gf_h">A gift for you!</h2><div class="gfts">${tk(sets, 'Sets')}${tk(stock, 'Stock')}</div><p class="gfn">A thank-you for the referral. You can now keep more.</p><button class="btn" data-act="close"><span class="ut">OK</span></button></div>`);
 }
 const GIFT_SVG = '<svg class="gfs" viewBox="0 0 220 116" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><g class="gfp" stroke-width="3"><path d="M30 34l9 5M22 72l10-3M52 14l4 9M190 34l-9 5M198 72l-10-3M168 14l-4 9"/><circle cx="46" cy="92" r="3.500"/><circle cx="174" cy="92" r="3.500"/><circle cx="72" cy="30" r="3"/><circle cx="148" cy="30" r="3"/><path d="M12 48h8M16 44v8M200 50h8M204 46v8"/></g><path d="M78 62h64v42a5 5 0 0 1-5 5H83a5 5 0 0 1-5-5zM71 44h78v18H71zM110 44v65"/><path d="M110 44c-8 0-25-3-25-15 0-12 20-11 25 15zM110 44c8 0 25-3 25-15 0-12-20-11-25 15z"/></svg>';
 let tickT = null;
@@ -1893,7 +1905,7 @@ function boot(){
   if (new URLSearchParams(location.search).has('admin')) { if (window.BMZ_OLD) { location.replace(window.BMZ_NEW + '?admin=1'); return; } adminPage(); return; }
   if (window.BMZ_OLD) { movePage(); return; }   // .294：古い住所では引っ越しの画面だけ
   try{ if (sessionStorage.getItem('kl_moved')) { sessionStorage.removeItem('kl_moved'); setTimeout(() => toast('Moved to the new address. Your lists are here.'), 1500); } }catch(e){}
-  mzDraw(); readRef(); readGo();
+  mzDraw(); mzTryIn(); readRef(); readGo();
   try{ if (sessionStorage.getItem('kl_backto') === 'set') { sessionStorage.removeItem('kl_backto'); tab = 'set'; } }catch(e){}   // .352：電卓の「戻る」は設定に戻る
   { const b = document.querySelector('nav .tab[data-t="talk"]'); if (b) { b.dataset.t = 'set';   // .230：チャットを外して、みんな一人用と同じく右下を「設定」に（右上は Aa だけ）
     b.innerHTML = '<span class="ic"><svg class="ni io" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M19.400 13.500a7.600 7.600 0 0 0 0-3l2-1.500-2-3.500-2.400 1a7.600 7.600 0 0 0-2.600-1.500L14 2.500h-4l-.400 2.500a7.600 7.600 0 0 0-2.600 1.500l-2.400-1-2 3.500 2 1.500a7.600 7.600 0 0 0 0 3l-2 1.500 2 3.500 2.400-1a7.600 7.600 0 0 0 2.600 1.500l.400 2.500h4l.400-2.500a7.600 7.600 0 0 0 2.600-1.500l2.400 1 2-3.500z"/></svg><svg class="ni if" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.400 13.500a7.600 7.600 0 0 0 0-3l2-1.500-2-3.500-2.400 1a7.600 7.600 0 0 0-2.600-1.500L14 2.500h-4l-.400 2.500a7.600 7.600 0 0 0-2.600 1.500l-2.400-1-2 3.500 2 1.500a7.600 7.600 0 0 0 0 3l-2 1.500 2 3.500 2.400-1a7.600 7.600 0 0 0 2.600 1.500l.400 2.500h4l.400-2.500a7.600 7.600 0 0 0 2.600-1.500l2.400 1 2-3.500z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle class="w" cx="12" cy="12" r="3.200"/></svg></span>Settings'; } const g = $('gear'); if (g) g.style.display = 'none'; }
@@ -3103,6 +3115,7 @@ const SIC = Object.fromEntries(Object.entries({
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>',
   tell:'<path d="M4 10v4a1.500 1.500 0 0 0 1.500 1.500H8l8.500 4V4.500L8 8.500H5.500A1.500 1.500 0 0 0 4 10zM8 8.500v7M8.500 15.800l1 4.200M19.500 9.500a4 4 0 0 1 0 5"/>',
   user:'<circle cx="12" cy="7.800" r="3.800"/><path d="M4.800 20c.6-3.900 3.400-5.900 7.200-5.900s6.600 2 7.200 5.900z"/>',
+  gift:'<path d="M5 11h14v8.500a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM3.500 7h17v4h-17zM12 7v13.500"/><path d="M12 7c-2 0-5.500-.6-5.500-3S11 2 12 7zM12 7c2 0 5.500-.6 5.500-3S13 2 12 7z"/>',
   fam:'<circle cx="9" cy="8" r="3.500"/><path d="M3 19.500c.6-3.300 3-5 6-5s5.400 1.700 6 5M18.500 8v6M15.500 11h6"/>',
   look:'<path d="M12 3.500c-5 0-9 3.700-9 8.500s4 8.500 8.700 8.500c1.500 0 2.200-.9 2.200-1.900 0-1.500-1.200-1.700-1.200-3 0-1 .8-1.700 1.900-1.700h2.600c2.300 0 3.800-1.500 3.800-3.500 0-4-4-6.900-9-6.900z"/><path d="M7.300 12.400v.1M9.300 8.300v.1M14 7.500v.1M17.600 10.200v.1" stroke-width="2.600"/>',
   lang:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.900" ry="9"/><path d="M3.600 9h16.800M3.600 15h16.800"/>',
@@ -3134,7 +3147,7 @@ function setMenu(){
   const ver = setRow('Version', {pg:'upd', ic:'info', v:`<span class="ut">${BUILD}</span>`, vid: newVer ? '' : 's_updv'});
   const meCard = `<button class="smr mec" data-act="set_go" data-pg="id">${me ? `<span class="mav ut" aria-hidden="true">${esc([...me][0].toUpperCase())}</span>` : SIC.user}<span class="smt">${me ? `<span class="men ut">${esc(me)}</span>` : ''}<span class="sms"><span>Name &amp; ID</span> · <span>Free plan</span></span></span>${SCV()}</button>`;
   const upBig = `<div class="updcard hot" id="s_updv"><b>${esc(tr('New version released'))}</b><button class="btn" data-act="s_update">${esc(tr('Update now'))}</button></div>`;   // .316：新しい版は大きなカード（.342：説明の行は外して、見出しとボタンの2行。阿部さん）
-  return (newVer ? upBig : '') + (SOLO ? '' : g([meCard]) + `<div class="smenu" id="s_inv"><button class="smr" data-act="set_inv">${SIC.fam}<span class="smt">Invite family to your group<span class="sms">One link shares the app and your list</span></span>${SCV()}</button></div>`) + tellHtml()
+  return (newVer ? upBig : '') + (SOLO ? '' : g([meCard]) + `<div class="smenu" id="s_inv"><button class="smr" data-act="set_inv">${SIC.fam}<span class="smt">Invite family to your group<span class="sms">One link shares the app and your list</span></span>${SCV()}</button></div>`) + tellHtml() + mzTryHtml()
     + (SOLO ? g([setRow('Share with family', {pg:'share', ic:'fam'}), setRow('Your ID', {pg:'id', ic:'user', v:'For a new phone'})]) : '')
     + g([setRow('Appearance', {pg:'look', v:th}), setRow('Language', {pg:'lang', v:`<span class="ut">${Object.assign({en:'English', ja:'日本語', de:'Deutsch'}, Object.fromEntries(X_LANGS))[lang] || 'English'}</span>`}), setRow('Cart animation', {pg:'cart'})])
     + g([setRow('Categories', {pg:'cats'}), setRow('Features and limits', {pg:'plans'}), setRow('Quick calculations', {ic:'calc', href: './calc.html' + (SOLO ? '?solo' : '')})])
@@ -3691,6 +3704,7 @@ document.addEventListener('click', async ev => {
   if (a === 'l_focus') return;
   if (a.startsWith('o_')) { onbAct(a, el); return; }
   if (a === 'p_tell') { closeSheet(); tab = 'set'; setPg = ''; render(); tellOn = true; render(true); perkGo(true); setTimeout(() => { const h = $('s_tell'); if (h) h.scrollIntoView({block: 'start'}); }, 60); return; }
+  if (a === 'mz_try') { mzTry(el.dataset.k); return; }
   if (a === 'set_inv') { lEdit = false; invTo = token; listsSheet(); setTimeout(() => { const c = $('inv_card'), q = c && (c.closest('.sec,.card') || c); if (q) q.scrollIntoView({block: 'start'}); }, 80); return; }   // .406：家族に教えるつもりで「友だちに教える」を選び、アプリだけ渡して二度手間になった（阿部さん）
   if (a === 'set_tell') { tellOn = !tellOn; if (tellOn) perkGo(true); render(true); const h = document.querySelector('[data-act=set_tell]'); if (h) h.focus({preventScroll:true}); return; }   // .261
   if (a === 'set_go') { if (document.activeElement) document.activeElement.blur(); if (!el.dataset.pg && $('fb_text')) $('fb_text').value = ''; setGo(el.dataset.pg || ''); return; }   // .256
