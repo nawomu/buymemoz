@@ -478,7 +478,7 @@ html:not(.kbd) .smenu button:focus-visible,html:not(.kbd) nav .tab:focus-visible
    セット・設定の「友だちに教える」・テキストで出力・グループの招待をこの型にそろえる。 */
 .uhd{display:block;margin:0;padding:11px 14px;font-size:17px;font-weight:400;line-height:1.4;color:var(--ink)}
 .ubd{padding:12px 14px 14px;border-top:1px solid var(--line);background:var(--bg)}
-.ubd:first-child{border-top:0}
+.ubd:first-child{border-top:0}#s_dev .idimg{aspect-ratio:960/440}#s_medel{border-radius:14px;margin-bottom:12px;scroll-margin:12px 0 calc(90px + env(safe-area-inset-bottom))}#s_medel .smr{padding-left:14px}#s_medel .ubd p{margin:0;color:var(--sub);font-size:14px;line-height:1.55}#s_medel .gdel{margin:14px auto 2px 0}
 .ubd .btn.ghost,.ubd .btn.sec{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--ink);font-weight:500}
 .tellb.ubd{padding:12px 14px 14px}.pkb{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.pkb b{font-size:15px}.tellb.ubd .pkb p{margin:6px 0 0;color:var(--ink);font-size:14px}.tellb.ubd .pkb .pks,.relc .pks{color:var(--sub);font-size:12.5px}.tellb.ubd .pkb .pkn{font-weight:600}.relc .btn{margin:4px 0 2px}#adm_login #adm_mid,#adm_login input[type=email],#adm_login input[type=password]{flex:1 1 200px;max-width:none;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}#st_body .smode .srow .sq{margin-left:auto}.setmk .btn{min-width:max-content}html[lang=ja] .lhrow,html[lang=ja] .lsbar:has(.lwho){padding-right:112px}#app[data-tab=hist] #main > .lsbar{box-shadow:0 -12px 0 var(--bg)}#app[data-tab=hist] .lsnm{padding-right:6px!important}#st_body .smode .sec:has(+ .sadd){border-bottom:1px solid var(--line);border-radius:14px}#o_invt{margin-bottom:12px}
 #perk_sheet p{font-size:15px;line-height:1.6;color:var(--ink)}
@@ -805,7 +805,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-19.399'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-19.400'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -2543,7 +2543,7 @@ function render(force){
     if ($('st_body')) $('st_body').innerHTML = stockBody(); else m.innerHTML = stockHtml();
     placeCaps();
   }
-  else if (render._tab !== 'set') { setPg = ''; tellOn = false; setTop = 0; m.innerHTML = setHtml(); }
+  else if (render._tab !== 'set') { setPg = ''; tellOn = delOn = false; setTop = 0; m.innerHTML = setHtml(); }
   else if (!(m.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) && !($('fb_text') && $('fb_text').value && setPg === 'fb')) m.innerHTML = setHtml(); // 名前を打っている最中は作り直さない
   if (tab === 'set' && render._tab !== 'set') checkUpdate(false, true);   // .254：設定を開いたら、新しい版があるかを出す
   render._tab = tab;
@@ -2970,7 +2970,7 @@ let setPg = '', setTop = 0;
 // .273：枠や下線の「いまここ」の印は、キーボードで動かしているときだけ
 document.addEventListener('keydown', ev => { if (/^(Tab|Arrow.*|Enter| )$/.test(ev.key) && !ev.metaKey && !ev.ctrlKey && !ev.altKey) document.documentElement.classList.add('kbd'); }, true);   // 画面写真の ⌘⇧4 などでは出さない
 document.addEventListener('pointerdown', () => document.documentElement.classList.remove('kbd'), true);
-function setGo(k){ const m = $('main'); setPg = k; render(true); m.scrollTop = k ? 0 : setTop; const f = k ? $('setback') : m.querySelector('.smenu button'); if (f) f.focus({preventScroll:true}); if (k === 'upd') checkUpdate(false, true); }
+function setGo(k){ const m = $('main'); setPg = k; delOn = false; render(true); m.scrollTop = k ? 0 : setTop; const f = k ? $('setback') : m.querySelector('.smenu button'); if (f) f.focus({preventScroll:true}); if (k === 'upd') checkUpdate(false, true); }
 // .388：設定の一覧のしるし（字が読めない言語でも、絵だけで探せるように。阿部さん）。24の枠・線1.7・角丸でそろえる
 // .391：使い始めの案内（チュートリアル）。新しくIDを作った人に、本物のリストの上で1つずつ：＋ → 名前を押す → 鉛筆 → 絵。実際に押すと先へ進む。「あとで」で消え、設定の「使い方」からもう一度見られる
 // kl_tour＝今の段（1〜4、5＝おしまい）。無ければ出さない（前から使っている人・IDで入った人）
@@ -3035,7 +3035,7 @@ function setRow(t, o){
   return o.href ? `<a class="smr" href="${esc(o.href)}"${o.blank ? ' target="_blank" rel="noopener"' : ''}>${body}</a>` : `<button class="smr" data-act="${o.act || 'set_go'}"${o.pg ? ` data-pg="${o.pg}"` : ''}>${body}</button>`;
 }
 // .398：「友だちに教える」は閉じておく（開いたままだと、ほかの行が下に隠れる。阿部さん）。閉じている間は、題の下に特典の1行を出す
-let tellOn = false;
+let tellOn = false, delOn = false;
 function tellHtml(){
   return `<div class="smenu" id="s_tell"><button class="smr" data-act="set_tell" aria-expanded="${tellOn}">${SIC.tell}<span class="smt">Tell friends about the BuyMemoZ app${tellOn || SOLO ? '' : '<span class="sms">You both get a referral bonus</span>'}</span>${SCV(tellOn)}</button>${!tellOn ? '' : `<div class="tellb ubd"><div class="shqr"><div class="qr" data-qr="${esc(SOLO ? appUrl() : refUrl())}"></div></div><p class="qrcap">Scan this with your friend’s phone to open BuyMemoZ.</p><div class="line shrow">${navigator.share ? `<button class="btn ghost bic" data-act="t_share">${IC_SHARE}<span>Share</span></button>` : ''}<a class="btn ghost bic" href="${esc('mailto:?subject=' + encodeURIComponent(APP_NAME + ': ' + tr('a simple shopping memo')) + '&body=' + encodeURIComponent(tr('Try this simple shopping memo app. Free, no sign-up:') + '\n' + refUrl()))}">${IC_MAIL}<span>Email</span></a><button class="btn ghost bic shw" data-act="t_copy">${IC_COPY}<span>Copy link</span></button></div>${SOLO ? '' : perkBox()}<p>Please tell your friends about BuyMemoZ. To share a shopping list with family or friends, invite them from “Groups” at the top left of the list screen.</p></div>`}</div>`;
 }
@@ -3063,7 +3063,7 @@ function setHtml(){
       ${pid() ? idCardHtml() + `
       <div class="line shrow" style="margin-top:10px">${navigator.share ? `<button class="btn ghost bic" data-act="p_idsend">${IC_SHARE}<span>Send to myself</span></button>` : ''}<a class="btn ghost bic" href="${esc(idMail())}" aria-label="Email ID to me">${IC_MAIL}<span>Email myself</span></a><button class="btn ghost bic shw" data-act="p_idimg" aria-label="Save ID as a picture">${IC_PIC}<span>Save image</span></button></div>
       <p style="margin-top:12px">Use BuyMemoZ on your other devices too, like your phone and computer.<br>Scan this code on another device, or sign in there with your ID.</p>
-      <div class="idwarn idwl"><ul><li>This ID is only for you. Don't show it to anyone, not even your family.</li><li>You need this ID to use BuyMemoZ on another device or a new phone.</li><li>Without this ID, your groups and lists can't move to a new phone, and you'll have to start over.</li>${SOLO ? '' : '<li>To share lists with your family, don\'t use this ID. Invite them from “Groups” at the top left of the list screen.</li>'}</ul></div>` : `<p>Getting ready… open Settings again in a moment.</p>`}</div>${!SOLO && pid() ? `<div class="card" id="s_reset"><h2>Sign out</h2><p>To sign in with another ID, or to make a new one. Goes back to the first screen. Your groups and lists are not deleted.</p><button class="btn ghost" data-act="dev_reset" style="width:100%;margin-top:10px">Sign out</button></div><div class="card" id="s_medel"><h2>Delete account</h2><p>Deletes your ID, your name and the groups only you are in. Groups you share stay for the other members, without your name.</p><button class="gdel" data-act="me_del" style="margin:14px auto 2px">Delete account</button></div>` : ''}`,
+      <div class="idwarn idwl"><ul><li>This ID is only for you. Don't show it to anyone, not even your family.</li><li>You need this ID to use BuyMemoZ on another device or a new phone.</li><li>Without this ID, your groups and lists can't move to a new phone, and you'll have to start over.</li>${SOLO ? '' : '<li>To share lists with your family, don\'t use this ID. Invite them from “Groups” at the top left of the list screen.</li>'}</ul></div>` : `<p>Getting ready… open Settings again in a moment.</p>`}</div>${!SOLO && pid() ? `<div class="card" id="s_reset"><h2>Sign out</h2><p>To sign in with another ID, or to make a new one. Goes back to the first screen. Your groups and lists are not deleted.</p><button class="btn ghost" data-act="dev_reset" style="width:100%;margin-top:10px">Sign out</button></div><div class="smenu" id="s_medel"><button class="smr" data-act="me_fold" aria-expanded="${delOn}"><span class="smt">Delete account</span>${SCV(delOn)}</button>${!delOn ? '' : `<div class="ubd"><p>Deletes your ID, your name and the groups only you are in. Groups you share stay for the other members, without your name.</p><button class="gdel" data-act="me_del">Delete account</button></div>`}</div>` : ''}`,
     look: () => `<div class="card"><h2>Appearance</h2><div class="langs">${['auto','light','dark'].map(t => `<button class="btn${themeMode()===t?'':' ghost'}" data-act="theme" data-th="${t}" aria-pressed="${themeMode()===t}">${t==='auto'?'Auto':t==='light'?'Light':'Dark'}</button>`).join('')}</div><p>Auto follows this device.</p>
       <h2 style="margin-top:14px">List color</h2><div class="accs">${accSw()}</div><div class="line" style="align-items:center;margin-top:8px"><span style="color:var(--sub);font-size:13px;flex:1">For the List screen and the + button. This device only.</span><button class="mini" data-act="acc" data-ac="">Reset</button></div></div>`,
     lang: () => `<div class="card"><h2>${IC_GLOBE}Language</h2><div class="lnglist" role="radiogroup" aria-label="Language">${[['en','English'],['ja','日本語'],['de','Deutsch']].concat(X_LANGS).map(([l, t]) => `<button class="oq" role="radio" aria-checked="${lang===l}" data-act="lang" data-l2="${l}">${CK_SVG}<span class="oqt"><span class="ut">${t}</span></span></button>`).join('')}</div>${lang === 'en' ? `<p class="lreg">Items for</p><div class="langs">${[['us','US'],['gb','UK'],['au','Australia'],['in','India']].map(([r, t]) => `<button class="btn${EN_REG===r?'':' ghost'}" data-act="region" data-r="${r}" aria-pressed="${EN_REG===r}"><span class="ut">${t}</span></button>`).join('')}</div>` : ''}</div>`,
@@ -3938,6 +3938,7 @@ document.addEventListener('click', async ev => {
   if (a === 'lang') { if (el.dataset.l2 !== lang) setLang(el.dataset.l2); return; }
   if (a === 'region') { if (el.dataset.r !== EN_REG) setRegion(el.dataset.r); return; }   // .239
   if (a === 'g_delno') { delDlgClose(true); return; }
+  if (a === 'me_fold') { delOn = !delOn; render(true); const b = $('s_medel'), h = b && b.querySelector('.smr'); if (h) h.focus({preventScroll:true}); if (b && delOn) { const go = () => { const x = $('s_medel'); if (x && delOn) x.scrollIntoView({block:'nearest'}); }; go(); setTimeout(go, 120); } return; }   // .400：赤いボタンは、押して開いたときだけ（阿部さん）
   if (a === 'me_del') { meDelAsk(); return; }
   if (a === 'me_delgo') {
     if (delArm !== 'me' || !pid()) { delDlgClose(false); return; }
