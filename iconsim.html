@@ -55,7 +55,7 @@ h1{font-size:17px;margin:8px 0 2px} p.sub{color:var(--sub);font-size:12.5px;marg
 </div>
 <main>
   <h1>ホーム画面のアイコンを試す</h1>
-  <p class="sub">数字を動かすと、上のホーム画面（阿部さんの iPhone）の BuyMemoZ のアイコンがその場で変わります。「罫線」はアイコンの白い地に灰色の線（縦3本・横3本）、「中心線」は青い線をカートの上に出します。ほかのホーム画面で見たいときは「写真を選ぶ」（その写真はこの端末の中にだけ保存）。画面全体のときにアイコンの場所を押すと、そこへ動きます。<br>カートは四角と丸で共通です。「四角」「丸」を押すと、まわりの形だけが変わります。「丸」は、いちばん小さく切り抜かれたときの見え方です（機種によっては、まわりの白がもう少し広く見えます）。</p>
+  <p class="sub">数字を動かすと、上のホーム画面（阿部さんの iPhone）の BuyMemoZ のアイコンがその場で変わります。「罫線」はアイコンの白い地に灰色の線（縦3本・横3本）、「中心線」は青い線をカートの上に出します。ほかのホーム画面で見たいときは「写真を選ぶ」（その写真はこの端末の中にだけ保存）。画面全体のときにアイコンの場所を押すと、そこへ動きます。<br>カートの形は四角と丸で共通です。「丸」は、どの端末でもふちで欠けないよう、同じカートを75%に縮めて見せます。</p>
   <div class="pre" id="pre"></div>
   <div id="rows"></div>
   <div id="big"><svg id="one" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"></svg><svg id="two" class="rd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"></svg>
@@ -130,14 +130,14 @@ const CAPS = [['maru','丸'], ['shikaku','四角'], ['sankaku','三角'], ['tair
 const DEF = {k:1, w:1, t:1, tl:0, tr:0, bl:0, br:0, ck:1, ckw:1, cky:0, ckx:0, c1l:1, c1w:1, c1a:0, c1x:0, c1y:0, c1e:'maru', c1i:'maru', c2l:1, c2w:1, c2a:0, c2x:0, c2y:0, c2e:'maru', c2i:'maru', c1et:.7, c1eo:0, c1it:.7, c1io:0, c2et:.7, c2eo:0, c2it:.7, c2io:0, wr:1, wg:1, wy:0, wx:0, h:1, hg:1, hw:1, hx:0, hy:0, dy:0, dx:0};
 // 前のアイコン（.245まで）：scale 1.02・translate(0 -3.5)。かごの中心(y=-5)はアイコンの 90+1.02×(-8.5)=81.3 → dy=-8.7
 const OLD = Object.assign({}, DEF, {dy:-8.7});
-// 候補B（.246〜.400）
-const OLDB = Object.assign({}, DEF, {dy:-2.5, w:1.08, t:1.16, ckw:1.15, wg:0.9, wy:-3.5, h:0.85, hg:0.8, hw:1.5});
-// 今のアイコン（.401〜、2026-12-19 阿部さん。tools/build_icons.py の ICON と同じ数字）
-const NOW = Object.assign({}, OLDB, {h:0.55, hy:-1.25});
+// 今のアイコン（.413〜、2026-12-20 阿部さん。.246〜.400 と同じ形。tools/build_icons.py の ICON と同じ数字）
+const NOW = Object.assign({}, DEF, {dy:-2.5, w:1.08, t:1.16, ckw:1.15, wg:0.9, wy:-3.5, h:0.85, hg:0.8, hw:1.5});
+// 取っ手が短い形（.401〜.412）
+const SHORT = Object.assign({}, NOW, {h:0.55, hy:-1.25});
 const PS = o => Object.assign({}, DEF, {h:.55}, o);
 const PRESETS = [
   ['今のアイコン', NOW],
-  ['前の形（B）', OLDB],
+  ['取っ手が短い形', SHORT],
   ['その前', OLD],
   ['⑦ 1.05倍', PS({k:1.05})],
   ['⑧ 1.05倍＋横1.1', PS({k:1.05, w:1.1})],
@@ -192,9 +192,10 @@ function art(s) {          // アイコン 180×180 の中身（白い地なし�
     + checkArt(s, sc)
     + `<circle cx="${f(-wx+wo,2)}" cy="${f(wy,2)}" r="${f(r,3)}" fill="${O}"/><circle cx="${f(wx+wo,2)}" cy="${f(wy,2)}" r="${f(r,3)}" fill="${O}"/></g>`;
 }
-// 丸のふちから、取っ手・タイヤ・かごの角がどれだけ出ているか（アイコンの幅を 100 とした数）
+// 丸は、同じカートを RD 倍に縮めて作る（build_icons.py の MASK）。どの端末でも欠けない範囲（真ん中の8割）から、取っ手・タイヤ・かごの角がどれだけ出ているか（アイコンの幅を 100 とした数）
+const RD = .75;
 function over(s) {
-  const sc = 1.02 * s.k, X = x => s.dx + sc * x, Y = y => s.dy + sc * (y + 5 * s.t), far = (x, y, r) => (Math.hypot(X(x), Y(y)) + r * sc - 90) / 1.8;
+  const sc = 1.02 * s.k, X = x => s.dx + sc * x, Y = y => s.dy + sc * (y + 5 * s.t), far = (x, y, r) => ((Math.hypot(X(x), Y(y)) + r * sc) * RD - 72) / 1.8;
   const hs = (-s.tl + s.hx) / sc, hv = s.hy / sc, ax = -50 * s.w, bx = ax - 10 * s.w * s.h, by = -30 * s.t - 16 * s.t * s.h, ex = bx - 12 * s.w * s.h * s.hg, wx = 25 * s.w * s.wg, wy = 47 * s.t + s.wy / sc, r = 11 * s.wr / s.k;
   return [['取っ手', Math.max(far(ex + hs, by + hv, 5 * s.hw), far(bx + hs, by + hv, 5 * s.hw))], ['かご', Math.max(far(48 * s.w + s.tr / sc, -30 * s.t, 5), far(-48 * s.w - s.tl / sc, -30 * s.t, 5))], ['タイヤ', Math.max(far(wx + s.wx / sc, wy, r), far(-wx + s.wx / sc, wy, r))]].filter(x => x[1] > .3);
 }
@@ -209,13 +210,13 @@ const tipOf = k => /^c[12][ei][qto]$/.test(k) ? k.slice(0, 3) : '';   // 三角�
 function draw() {
   const x = GX[slot.c], y = GY[slot.r];
   const bg = `<rect width="1179" height="2556" fill="#3b1d33"/><image href="${photo || HOME}" x="0" y="0" width="1179" height="2556" preserveAspectRatio="none"/>`;
-  const rd = shape === 'rd', VB = '0 0 180 180';
+  const rd = shape === 'rd', VB = rd ? `${90 - 90/RD} ${90 - 90/RD} ${180/RD} ${180/RD}` : '0 0 180 180';
   // 丸の外に、写真の元の四角いアイコンが見えないよう、左のすき間の色を引きのばして隠す
   const hide = rd ? `<svg x="${x-8}" y="${y-8}" width="${IS+16}" height="${IS+16}" viewBox="${x-50} ${y-8} 30 ${IS+16}" preserveAspectRatio="none"><image href="${photo || HOME}" x="0" y="0" width="1179" height="2556" preserveAspectRatio="none"/></svg>` : '';
   const icon = hide + `<clipPath id="cp"><rect x="${x-2}" y="${y-2}" width="${IS+4}" height="${IS+4}" rx="${rd ? (IS+4)/2 : 44}"/></clipPath>`
     + `<g clip-path="url(#cp)"><rect x="${x-2}" y="${y-2}" width="${IS+4}" height="${IS+4}" fill="#fff"/>`
     + `<svg x="${x}" y="${y}" width="${IS}" height="${IS}" viewBox="${VB}">${grid ? GR : ''}${art(S)}${lines ? LN : ''}</svg></g>`;
-  const ov = document.getElementById('ov'), o = over(S); ov.className = o.length ? 'ng' : ''; ov.textContent = o.length ? '丸にすると、ふちで切れる所：' + o.map(([n, v]) => `${n}（${f(v, 1)}）`).join('・') : '丸にしても、全部入っています';
+  const ov = document.getElementById('ov'), o = over(S); ov.className = o.length ? 'ng' : ''; ov.textContent = o.length ? '丸にすると、切れるかもしれない所：' + o.map(([n, v]) => `${n}（${f(v, 1)}）`).join('・') : '丸にしても、全部入っています';
   const home = document.getElementById('home');
   home.innerHTML = bg + icon;
   home.setAttribute('viewBox', view === 'all' ? '0 0 1179 2556' : view === 'big' ? `${x - 55} ${y - 15} ${IS + 110} ${IS + 30}` : `0 ${y - 296 - 40} 1179 ${296*2 + 270}`);

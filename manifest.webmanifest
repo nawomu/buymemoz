@@ -16,18 +16,18 @@
   "theme_color": "#171615",
   "icons": [
     {
-      "src": "icon-180.png?v=11",
+      "src": "icon-180.png?v=12",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png?v=11",
+      "src": "icon-512.png?v=12",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-mask-512.png?v=11",
+      "src": "icon-mask-512.png?v=12",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -40,7 +40,7 @@
       "url": "./?go=add",
       "icons": [
         {
-          "src": "icon-512.png?v=11",
+          "src": "icon-512.png?v=12",
           "sizes": "512x512",
           "type": "image/png"
         }
@@ -52,7 +52,7 @@
       "url": "./?go=stock",
       "icons": [
         {
-          "src": "icon-512.png?v=11",
+          "src": "icon-512.png?v=12",
           "sizes": "512x512",
           "type": "image/png"
         }
@@ -64,7 +64,7 @@
       "url": "./?go=chat",
       "icons": [
         {
-          "src": "icon-512.png?v=11",
+          "src": "icon-512.png?v=12",
           "sizes": "512x512",
           "type": "image/png"
         }
