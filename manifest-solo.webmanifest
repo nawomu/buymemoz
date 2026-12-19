@@ -16,18 +16,18 @@
   "theme_color": "#171615",
   "icons": [
     {
-      "src": "icon-solo-180.png?v=10",
+      "src": "icon-solo-180.png?v=11",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "icon-solo-512.png",
+      "src": "icon-solo-512.png?v=11",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-solo-mask-512.png",
+      "src": "icon-solo-mask-512.png?v=11",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -40,7 +40,7 @@
       "url": "./?solo=1&go=add",
       "icons": [
         {
-          "src": "icon-solo-512.png",
+          "src": "icon-solo-512.png?v=11",
           "sizes": "512x512",
           "type": "image/png"
         }
@@ -52,7 +52,7 @@
       "url": "./?solo=1&go=stock",
       "icons": [
         {
-          "src": "icon-solo-512.png",
+          "src": "icon-solo-512.png?v=11",
           "sizes": "512x512",
           "type": "image/png"
         }

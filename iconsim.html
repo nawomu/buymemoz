@@ -130,12 +130,15 @@ const CAPS = [['maru','丸'], ['shikaku','四角'], ['sankaku','三角'], ['tair
 const DEF = {k:1, w:1, t:1, tl:0, tr:0, bl:0, br:0, ck:1, ckw:1, cky:0, ckx:0, c1l:1, c1w:1, c1a:0, c1x:0, c1y:0, c1e:'maru', c1i:'maru', c2l:1, c2w:1, c2a:0, c2x:0, c2y:0, c2e:'maru', c2i:'maru', c1et:.7, c1eo:0, c1it:.7, c1io:0, c2et:.7, c2eo:0, c2it:.7, c2io:0, wr:1, wg:1, wy:0, wx:0, h:1, hg:1, hw:1, hx:0, hy:0, dy:0, dx:0};
 // 前のアイコン（.245まで）：scale 1.02・translate(0 -3.5)。かごの中心(y=-5)はアイコンの 90+1.02×(-8.5)=81.3 → dy=-8.7
 const OLD = Object.assign({}, DEF, {dy:-8.7});
-// 今のアイコン（.246〜、候補B。tools/build_icons.py の ICON と同じ数字）
-const NOW = Object.assign({}, DEF, {dy:-2.5, w:1.08, t:1.16, ckw:1.15, wg:0.9, wy:-3.5, h:0.85, hg:0.8, hw:1.5});
+// 候補B（.246〜.400）
+const OLDB = Object.assign({}, DEF, {dy:-2.5, w:1.08, t:1.16, ckw:1.15, wg:0.9, wy:-3.5, h:0.85, hg:0.8, hw:1.5});
+// 今のアイコン（.401〜、2026-12-19 阿部さん。tools/build_icons.py の ICON と同じ数字）
+const NOW = Object.assign({}, OLDB, {h:0.55, hy:-1.25});
 const PS = o => Object.assign({}, DEF, {h:.55}, o);
 const PRESETS = [
-  ['今（B）', NOW],
-  ['前のアイコン', OLD],
+  ['今のアイコン', NOW],
+  ['前の形（B）', OLDB],
+  ['その前', OLD],
   ['⑦ 1.05倍', PS({k:1.05})],
   ['⑧ 1.05倍＋横1.1', PS({k:1.05, w:1.1})],
   ['⑤ 横だけ1.1', PS({w:1.1})],
