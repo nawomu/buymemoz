@@ -806,7 +806,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-19.402'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-19.403'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-65.64 -40.43L-59.94 -40.43L-54 -30.23" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1668,16 +1668,17 @@ function adminPage(){
     @media(max-width:700px){.admh #adm_nav{order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto}.admh #adm_nav button{flex:none;white-space:nowrap;min-height:44px}.admh{position:static}.adm .bar{top:0}}
     .admbox{background:var(--card);border:1px solid var(--accent);border-radius:14px;padding:12px 14px;margin:10px 0}
   </style><div class="adm">
-    <header class="admh"><b>${APP_NAME} 管理</b><div id="adm_nav" role="navigation">${[['home','ホーム'],['num','分析（数字）'],['watch','管理（上限・停止）'],['cat','品物と絵'],['docs','資料']].map(([k, t]) => `<button data-pg="${k}">${t}</button>`).join('')}</div><a href="./" target="_blank" rel="noopener">アプリを開く ↗</a><a href="./?solo=1" target="_blank" rel="noopener">Solo ↗</a><a href="./?colors=1" target="_blank" rel="noopener">色を試す ↗</a><a href="./iconsim.html" target="_blank" rel="noopener">アイコンを試す ↗</a><button id="adm_tm" class="admtm" type="button">${document.documentElement.classList.contains('light') ? '黒い画面にする' : '白い画面にする'}</button></header>
+    <header class="admh"><b>${APP_NAME} 管理</b><div id="adm_nav" role="navigation">${[['home','ホーム'],['num','分析（数字）'],['watch','管理（上限・停止）'],['cat','品物と絵'],['docs','資料'],['vid','動画']].map(([k, t]) => `<button data-pg="${k}">${t}</button>`).join('')}</div><a href="./" target="_blank" rel="noopener">アプリを開く ↗</a><a href="./?solo=1" target="_blank" rel="noopener">Solo ↗</a><a href="./?colors=1" target="_blank" rel="noopener">色を試す ↗</a><a href="./iconsim.html" target="_blank" rel="noopener">アイコンを試す ↗</a><button id="adm_tm" class="admtm" type="button">${document.documentElement.classList.contains('light') ? '黒い画面にする' : '白い画面にする'}</button></header>
     <section data-pg="home"><h1>ホーム</h1><p class="sub">ビルド ${BUILD} ・ 品物 ${all.length} ・ 絵あり ${withP} ・ 絵なし ${all.length - withP} ・ 画像ファイル ${files.size} 枚</p>
       <div id="adm_login"><p class="sub">読み込み中…</p></div><div id="adm_home"></div>
-      <div class="admc">${[['num','分析（数字）','グループとアカウントの数、日ごとの動き、どこから来たか、一覧に無かった品物、要望。ログインが要ります。'],['watch','管理（上限・停止）','使われ方の分布、上限の変更、グループの停止、プラン、合言葉の変更。ログインが要ります。'],['cat','品物と絵','組み込みの品物 ' + all.length + ' 品と、絵のある・なしの一覧。ログインなしで見られます。'],['docs','資料','作業の資料。ログインが要ります。']].map(([k, t, d]) => `<button data-pg="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div></section>
+      <div class="admc">${[['num','分析（数字）','グループとアカウントの数、日ごとの動き、どこから来たか、一覧に無かった品物、要望。ログインが要ります。'],['watch','管理（上限・停止）','使われ方の分布、上限の変更、グループの停止、プラン、合言葉の変更。ログインが要ります。'],['cat','品物と絵','組み込みの品物 ' + all.length + ' 品と、絵のある・なしの一覧。ログインなしで見られます。'],['docs','資料','作業の資料。ログインが要ります。'],['vid','動画','作った動画を、作った日ごとに。ログインが要ります。']].map(([k, t, d]) => `<button data-pg="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div></section>
     <section data-pg="num" hidden><h1>分析（数字）</h1><div id="adm_num"><p class="sub">ホームでログインすると見られます。</p></div></section>
     <section data-pg="watch" hidden><h1>管理（上限・停止・プラン・合言葉）</h1><div id="adm_pw"><p class="sub">ホームでログインすると見られます。</p></div></section>
     <section data-pg="cat" hidden><h1>品物と絵</h1><p class="sub">品物 ${all.length} ・ 絵あり ${withP} ・ 絵なし ${all.length - withP} ・ 画像ファイル ${files.size} 枚</p>
     <div class="bar"><button data-f="all">全部</button><button data-f="yes">絵あり</button><button data-f="no">絵なし</button><input type="text" id="adm_q" placeholder="名前で探す" autocomplete="off"><span id="adm_n" class="sub" style="margin:0"></span></div>
     <div id="adm_body"></div></section>
-    <section data-pg="docs" hidden><h1>資料</h1><div id="adm_dp"><p class="sub">ホームでログインすると見られます。</p></div></section></div>`;
+    <section data-pg="docs" hidden><h1>資料</h1><div id="adm_dp"><p class="sub">ホームでログインすると見られます。</p></div></section>
+    <section data-pg="vid" hidden><h1>動画</h1><div id="adm_vd"><p class="sub">ホームでログインすると見られます。</p></div></section></div>`;
   const root = document.querySelector('.adm'), lg = $('adm_login');
   const goPg = k => { if (!root.querySelector('section[data-pg="' + k + '"]')) k = 'home'; root.querySelectorAll('section[data-pg]').forEach(x => { x.hidden = x.dataset.pg !== k; }); root.querySelectorAll('#adm_nav button').forEach(x => x.classList.toggle('on', x.dataset.pg === k)); try{ history.replaceState(null, '', '#' + k); }catch(e){} window.scrollTo(0, 0); };
   root.addEventListener('click', ev => { const b = ev.target.closest('button[data-pg]'); if (b) goPg(b.dataset.pg); });
@@ -1753,6 +1754,10 @@ function adminPage(){
     return out.join('\n'); };
   const LINKS = [['公開中のアプリ', './'], ['一人用（Solo）', './?solo=1'], ['Terms', './terms.html'], ['GitHub', 'https://github.com/nawomu']];   // .210：公開リポジトリなので、内部のページへのリンクは置かない
   const docs = async () => { let r = null; try{ r = await rpc('admin_docs', {p_key: key}); }catch(e){} if (!r || !r.rows) return;
+    // .403：動画は「動画」のページへ。題に「題|種類|説明|作った日|長さ」。作った日ごとに、新しい順
+    const vs = r.rows.filter(x => /\.mp4$/.test(x.name)).map(x => { const [t, k, a, d, s] = String(x.title).split('|').map(v => v.trim()); return {n: x.name, t, k, a, d: d || '', s}; }); r.rows = r.rows.filter(x => !/\.mp4$/.test(x.name));
+    const days = [...new Set(vs.map(v => v.d))].sort().reverse(), jd = d => { const m = d.match(/^(\d+)-(\d+)-(\d+)$/); return m ? `${m[1]}年${+m[2]}月${+m[3]}日` : d; };
+    $('adm_vd').innerHTML = days.length ? days.map(d => `<h3>${esc(jd(d))}</h3><div class="admt"><table class="admv"><tbody>${vs.filter(v => v.d === d).map(v => `<tr data-doc="${esc(v.n)}" tabindex="0"><td class="dn">▶ ${esc(v.t)}</td><td class="dd">${esc(v.s || '')}</td><td class="dd">${esc(v.k || '')}</td><td class="da">${esc(v.a || '')}</td></tr>`).join('')}</tbody></table></div>`).join('') + '<p class="sub">押すと、ここで見られます。「保存」で、この端末に入れられます。</p>' : '<p class="sub">まだありません</p>';
     // .223：資料はエクスプローラーのような一覧の表に。種類と説明は、送るときの題に「題|種類|説明」で入れる（リポジトリには書かない）
     const row = x => { const [t, kind, about] = String(x.title || x.name).split('|').map(v => v.trim()); const f = /\.html$/.test(x.name) ? x.name : x.name + '.md';
       return `<tr data-doc="${esc(x.name)}" tabindex="0"><td class="dn">${esc(t || x.name)}</td><td>${esc(kind || '')}</td><td class="da">${esc(about || '')}</td><td class="dd">${dt(x.updated_at)}</td><td class="dz">${Math.round(x.size / 1000)}千字</td><td class="df">${esc(f)}</td></tr>`; };
@@ -1768,6 +1773,10 @@ function adminPage(){
     if (!e) return; w.scrollTop += e.getBoundingClientRect().top - w.getBoundingClientRect().top - 64; if (e.tagName === 'TR') e.style.background = 'var(--soft)'; };
   const openDoc = async (name, frag, back) => { let d = null; try{ d = await rpc('admin_doc', {p_key: key, p_name: name}); }catch(e){} if (!d || d.body == null) { toast('読めませんでした'); return; }
     const old = $('adm_rd'); if (old) old.remove();
+    if (/\.mp4$/.test(d.name)) {       // .403：動画。端末の中で元に戻して、その場で見る
+      let u = ''; try{ u = URL.createObjectURL(new Blob([Uint8Array.from(atob(d.body), c => c.charCodeAt(0))], {type:'video/mp4'})); }catch(e){ toast('読めませんでした'); return; }
+      const t = esc(String(d.title || d.name).split('|')[0]), w = document.createElement('div'); w.id = 'adm_rd'; w.style.overflow = 'hidden'; w.innerHTML = `<div class="rdh"><b>${t}</b><a href="${u}" download="${esc(d.name)}" style="flex:none;color:var(--accent);font-weight:600;padding:10px 6px">保存</a><button class="xbtn" id="adm_rdx" aria-label="閉じる">✕</button></div><video src="${u}" controls playsinline autoplay muted style="display:block;width:100%;height:calc(100% - 65px);background:#111;object-fit:contain"></video>`;
+      document.body.appendChild(w); w.querySelector('#adm_rdx').onclick = () => { w.remove(); URL.revokeObjectURL(u); }; return; }
     if (/\.html$/.test(d.name)) {       // HTML の資料（画面写真つきの調査など）：外と切り離した枠の中で開く（このページの中身や合言葉には触れない）
       const w = document.createElement('div'); w.id = 'adm_rd'; w.style.overflow = 'hidden'; w.innerHTML = `<div class="rdh"><b>${esc(String(d.title || d.name).split('|')[0])}</b><button class="xbtn" id="adm_rdx" aria-label="閉じる">✕</button></div><iframe title="${esc(String(d.title || d.name).split('|')[0])}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="display:block;width:100%;height:calc(100% - 55px);border:0;background:#fff"></iframe>`;
       document.body.appendChild(w); w.querySelector('iframe').srcdoc = d.body; w.querySelector('#adm_rdx').onclick = () => { w.remove(); const p = dst.pop(); if (p) openDoc(p[0], '', p[1]); }; return; }
