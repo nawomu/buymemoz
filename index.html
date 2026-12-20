@@ -820,7 +820,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-21.436'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-21.437'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -3384,8 +3384,16 @@ function setCard(x, t){
 // .435：セットはレシピとして増えていく（阿部さん）。↑↓ を押すと、並べ方（作った順・新しい順・あいうえお順）と、探す欄。8個をこえたら、探す欄はいつも上に出す。探すのは名前と材料の両方。並べ方はこの端末だけで、グループのほかの人の並びは変わらない
 const SETQ_N = 8; let setSortOn = false, setQ = '';
 const setSortM = () => { const v = store.get('kl_setsort'); return v === 'new' || v === 'abc' ? v : 'old'; };
-const setSorted = ls => { const m = setSortM(), yk = x => YOMI[x.name] || kana(x.name); return m === 'new' ? ls.slice().reverse() : m === 'abc' ? ls.slice().sort((a, b) => yk(a).localeCompare(yk(b), CAT_LANG)) : ls; };   // サーバーからは作った順で届く
-const setHit = x => { const q = dfold(setQ.trim()); return !q || [x.name, ...x.items].some(n => dfold(n).includes(q) || dfold(YOMI[n] || '').includes(q)); };
+// .437：セットの名前の読み。料理名は品物の一覧に無いので、言葉ごとの読みを長い物から当てはめてつなぐ（鶏の唐揚げ → とりのからあげ）。あいうえお順と、ひらがなで探すときに使う
+const DISH_Y = '麻婆豆腐 まーぼーどうふ|麻婆茄子 まーぼーなす|麻婆 まーぼー|唐揚げ からあげ|唐揚 からあげ|から揚げ からあげ|竜田揚げ たつたあげ|天ぷら てんぷら|天丼 てんどん|親子丼 おやこどん|牛丼 ぎゅうどん|豚丼 ぶたどん|中華丼 ちゅうかどん|海鮮丼 かいせんどん|三色丼 さんしょくどん|他人丼 たにんどん|丼 どん|肉じゃが にくじゃが|豚汁 とんじる|味噌汁 みそしる|味噌 みそ|味噌煮 みそに|生姜焼き しょうがやき|生姜 しょうが|照り焼き てりやき|照焼 てりやき|塩焼き しおやき|焼き魚 やきざかな|焼魚 やきざかな|煮魚 にざかな|煮物 にもの|煮込み にこみ|煮付け につけ|煮 に|筑前煮 ちくぜんに|角煮 かくに|旨煮 うまに|炒め いため|野菜炒め やさいいため|炒飯 ちゃーはん|焼飯 やきめし|焼きそば やきそば|焼き鳥 やきとり|焼鳥 やきとり|焼肉 やきにく|焼き肉 やきにく|焼き やき|焼 やき|餃子 ぎょうざ|焼売 しゅうまい|春巻き はるまき|春巻 はるまき|酢豚 すぶた|酢の物 すのもの|青椒肉絲 ちんじゃおろーす|回鍋肉 ほいこーろー|棒棒鶏 ばんばんじー|油淋鶏 ゆーりんちー|八宝菜 はっぽうさい|担々麺 たんたんめん|担担麺 たんたんめん|冷やし中華 ひやしちゅうか|冷麺 れいめん|拉麺 らーめん|鍋 なべ|寄せ鍋 よせなべ|水炊き みずたき|湯豆腐 ゆどうふ|冷奴 ひややっこ|揚げ出し豆腐 あげだしどうふ|揚げ物 あげもの|揚げ あげ|寿司 すし|手巻き寿司 てまきずし|手巻き てまき|巻き寿司 まきずし|稲荷寿司 いなりずし|刺身 さしみ|炊き込みご飯 たきこみごはん|炊き込み たきこみ|混ぜご飯 まぜごはん|赤飯 せきはん|お粥 おかゆ|雑炊 ぞうすい|茶碗蒸し ちゃわんむし|卵焼き たまごやき|玉子焼き たまごやき|目玉焼き めだまやき|親子 おやこ|お好み焼き おこのみやき|蕎麦 そば|饂飩 うどん|素麺 そうめん|月見 つきみ|豆乳 とうにゅう|坦々 たんたん|和風 わふう|洋風 ようふう|中華 ちゅうか|韓国風 かんこくふう|韓国 かんこく|和え物 あえもの|和え あえ|お浸し おひたし|金平 きんぴら|白和え しらあえ|南蛮漬け なんばんづけ|南蛮 なんばん|漬け づけ|蒸し むし|包み つつみ|詰め づめ|巻き まき|大根 だいこん|白菜 はくさい|野菜 やさい|夏野菜 なつやさい|豆腐 とうふ|牛肉 ぎゅうにく|豚肉 ぶたにく|鶏肉 とりにく|挽き肉 ひきにく|挽肉 ひきにく|肉団子 にくだんご|団子 だんご|肉巻き にくまき|肉 にく|牛 ぎゅう|豚 ぶた|鶏 とり|魚 さかな|鮭 さけ|鯖 さば|鰤 ぶり|鯵 あじ|鰯 いわし|鮪 まぐろ|烏賊 いか|蛸 たこ|海老 えび|海鮮 かいせん|貝 かい|茄子 なす|胡瓜 きゅうり|南瓜 かぼちゃ|人参 にんじん|牛蒡 ごぼう|蓮根 れんこん|玉葱 たまねぎ|葱 ねぎ|韮 にら|茸 きのこ|苺 いちご|林檎 りんご|卵 たまご|玉子 たまご|塩 しお|醤油 しょうゆ|酢 す|胡麻 ごま|辛味噌 からみそ|明太子 めんたいこ|明太 めんたい|生 なま|冷製 れいせい|和 わ|汁 しる|麺 めん|飯 めし|御飯 ごはん|ご飯 ごはん|弁当 べんとう|定食 ていしょく|朝食 ちょうしょく|昼食 ちゅうしょく|夕食 ゆうしょく|夕飯 ゆうはん|夜ご飯 よるごはん|夜 よる|朝ご飯 あさごはん|朝 あさ|昼 ひる|今夜 こんや|献立 こんだて|料理 りょうり|手作り てづくり|簡単 かんたん|定番 ていばん|特製 とくせい|我が家 わがや|家 いえ|週末 しゅうまつ|平日 へいじつ|毎日 まいにち|毎週 まいしゅう|日 ひ|子供 こども|子ども こども|誕生日 たんじょうび|運動会 うんどうかい|遠足 えんそく|旅行 りょこう|掃除 そうじ|洗濯 せんたく|洗面所 せんめんじょ|台所 だいどころ|風呂 ふろ|日用品 にちようひん|常備菜 じょうびさい|常備 じょうび|作り置き つくりおき|材料 ざいりょう|用品 ようひん|用 よう|春 はる|夏 なつ|秋 あき|冬 ふゆ|正月 しょうがつ|七草粥 ななくさがゆ|節分 せつぶん|花見 はなみ|年越しそば としこしそば';
+let dishRe = null; const dishY = new Map();
+function setYomi(n){
+  if (YOMI[n]) return YOMI[n]; if (CAT_LANG !== 'ja' || !/[\u3400-\u9fff]/.test(n)) return kana(n);
+  if (!dishRe) { for (const k in YOMI) if (/[\u3400-\u9fff]/.test(k)) dishY.set(k, YOMI[k]); for (const p of DISH_Y.split('|')) { const [k, y] = p.split(' '); dishY.set(k, y); } dishRe = new RegExp([...dishY.keys()].sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g'); }
+  return kana(n.replace(dishRe, k => dishY.get(k)));
+}
+const setSorted = ls => { const m = setSortM(), yk = x => setYomi(x.name); return m === 'new' ? ls.slice().reverse() : m === 'abc' ? ls.slice().sort((a, b) => yk(a).localeCompare(yk(b), CAT_LANG)) : ls; };   // サーバーからは作った順で届く
+const setHit = x => { const q = dfold(setQ.trim()); return !q || [x.name, ...x.items].some(n => dfold(n).includes(q) || dfold(YOMI[n] || '').includes(q)) || dfold(setYomi(x.name)).includes(q); };
 const setQShow = () => setSortOn || !!setQ || shown().reduce((n, t) => n + (setsOf(t) || []).length, 0) >= SETQ_N;
 const setSortBtn = (t, can) => `<span class="lbtns"><button class="lsort" data-act="sets_sort"${can || setSortOn ? '' : ' disabled'} aria-pressed="${setSortOn}"${setSortOn ? '' : ' aria-label="Sort"'}>${setSortOn ? '<span>Done</span>' : IC_SORT}</button></span>`;
 function setsBody(){
@@ -3464,7 +3472,7 @@ let fqAt = null, fqMap = new Map();
 function buyFreq(){ if (fqAt === state.events) return fqMap; fqAt = state.events; fqMap = new Map(); for (const e of state.events || []) if (e.kind === 'bought' && e.body) fqMap.set(e.body, (fqMap.get(e.body) || 0) + 1); return fqMap; }
 function setHits(q){
   const qf = dfold(q); if (!qf) return [];
-  return (SETS[token] || []).filter(x => dfold(x.name).includes(qf) || dfold(YOMI[x.name] || '').includes(qf));
+  return (SETS[token] || []).filter(x => dfold(x.name).includes(qf) || dfold(setYomi(x.name)).includes(qf));
 }
 function addSheet(){
   openSheet(`<div class="sh"><b>Add item</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
