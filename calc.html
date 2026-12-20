@@ -146,7 +146,7 @@ html:not([lang=ja]) .g3 select{font-size:15px;padding:9px 4px 9px 7px}
   <div class="card"><h2 data-t="mH">値段を残す</h2>
     <p class="sub" data-th="mSub">お店で見た値段を残しておくと、あとで店ごと・単価の安い順に見比べられます。<b>試作：この端末にだけ保存します</b>（家族と共有はまだ）。</p>
     <div class="row">
-      <div class="f2"><div><label class="f" for="m_name" data-t="item">商品名</label><input id="m_name" list="m_names" placeholder="例：水" data-tp="exWater"></div><div><label class="f" for="m_date" data-t="date">いつ</label><input id="m_date" type="date"></div></div>
+      <div class="f2"><div><label class="f" for="m_name" data-t="item">品物の名前</label><input id="m_name" list="m_names" placeholder="例：水" data-tp="exWater"></div><div><label class="f" for="m_date" data-t="date">いつ</label><input id="m_date" type="date"></div></div>
       <div class="f2"><div><label class="f" for="m_var" data-t="var">売り方</label><select id="m_var"><option value="single" data-t="v_single">単品</option><option value="set" data-t="v_set">セット</option><option value="box" data-t="v_box">箱入り</option><option value="small" data-t="v_small">小分け</option><option value="bulk" data-t="v_bulk">まとめ買い</option><option value="other" data-t="v_other">そのほか</option></select></div><div><label class="f" for="m_note" data-t="note">メモ（なくてよい）</label><input id="m_note" placeholder="例：特売" data-tp="exSale"></div></div>
       <div class="f4"><div><label class="f" for="m_amt" data-t="amt">1つの量</label><input id="m_amt" inputmode="decimal" placeholder="例：500" data-tp="ex500"></div><div><label class="f" for="m_unit" data-t="unit">単位</label><select id="m_unit"></select></div><div><label class="f" for="m_cnt" data-t="cnt">入数</label><input id="m_cnt" inputmode="numeric" placeholder="1"></div></div>
       <div class="f2"><div><label class="f" for="m_price" data-t="price">値段（円）</label><input id="m_price" inputmode="decimal" placeholder="例：98" data-tp="ex98"></div><div><label class="f" for="m_unitp" data-t="unitP">単価</label><output id="m_unitp" style="display:block;padding:9px 2px;font-weight:700">―</output></div></div>
@@ -158,12 +158,12 @@ html:not([lang=ja]) .g3 select{font-size:15px;padding:9px 4px 9px 7px}
   </div>
   <div class="card"><h2 data-t="lH">残した値段</h2>
     <div class="flt">
-      <div><label class="f" for="f_q" data-t="search">商品名で探す</label><input id="f_q" placeholder="例：水" data-tp="exWater"></div>
+      <div><label class="f" for="f_q" data-t="search">品物の名前で探す</label><input id="f_q" placeholder="例：水" data-tp="exWater"></div>
       <div><label class="f" for="f_shop" data-t="shop">お店</label><select id="f_shop"></select></div>
       <div><label class="f" for="f_when" data-t="since">いつから</label><select id="f_when"><option value="0" data-t="w0">全部</option><option value="31" data-t="w31">1か月</option><option value="92" data-t="w92">3か月</option><option value="183" data-t="w183">半年</option><option value="366" data-t="w366">1年</option></select></div>
       <div><label class="f" for="f_sort" data-t="sort">並べる</label><select id="f_sort"><option value="up" data-t="sUp">単価の安い順</option><option value="down" data-t="sDown">単価の高い順</option><option value="price" data-t="sPrice">値段の安い順</option><option value="new" data-t="sNew">新しい順</option></select></div>
     </div>
-    <div class="mode" id="f_view"><button data-v="rank" class="on" aria-pressed="true" type="button" data-t="vRank">商品ごと（ランキング）</button><button data-v="all" aria-pressed="false" type="button" data-t="vAll">全部を1列で</button></div>
+    <div class="mode" id="f_view"><button data-v="rank" class="on" aria-pressed="true" type="button" data-t="vRank">品物ごと（ランキング）</button><button data-v="all" aria-pressed="false" type="button" data-t="vAll">全部を1列で</button></div>
     <div id="m_list"></div>
     <p class="sub" data-t="oldNote">半年より前の値段は薄く出します。</p>
   </div>
@@ -248,7 +248,7 @@ const W = {
   mSub: ['お店で見た値段を残しておくと、あとで店ごと・単価の安い順に見比べられます。<b>試作：この端末にだけ保存します</b>（家族と共有はまだ）。',
     'Save prices you see in stores to compare them later by store or by lowest unit price. <b>Trial: saved on this device only</b> (not shared with your group yet).',
     'Speichere Preise aus Geschäften, um sie später nach Geschäft oder nach dem niedrigsten Grundpreis zu vergleichen. <b>Test: nur auf diesem Gerät gespeichert</b> (noch nicht mit der Gruppe geteilt).'],
-  item: ['商品名', 'Item', 'Artikel'],
+  item: ['品物の名前', 'Item', 'Artikel'],
   exWater: ['例：水', 'e.g. Water', 'z. B. Wasser'],
   date: ['いつ', 'Date', 'Datum'],
   var: ['売り方', 'Sold as', 'Verkauft als'],
@@ -268,12 +268,12 @@ const W = {
   place: ['お店の場所', 'Store location', 'Ort des Geschäfts'],
   exPlace: ['例：駅前', 'e.g. Downtown', 'z. B. Zentrum'],
   save: ['残す', 'Save', 'Speichern'],
-  needMemo: ['商品名・1つの量・値段を入れてください。', 'Enter item, amount and price.', 'Gib Artikel, Menge und Preis ein.'],
+  needMemo: ['品物の名前・1つの量・値段を入れてください。', 'Enter item, amount and price.', 'Gib Artikel, Menge und Preis ein.'],
   saved: [(n, s) => `残しました：${n}（${s}）`, (n, s) => `Saved: ${n} (${s})`, (n, s) => `Gespeichert: ${n} (${s})`],
   noShop: ['お店なし', 'No store', 'Kein Geschäft'],
  full: ['端末の空きが足りず、残せませんでした。', 'Not enough space on this device. Not saved.', 'Nicht genug Speicher auf dem Gerät. Nicht gespeichert.'],
   lH: ['残した値段', 'Saved prices', 'Gespeicherte Preise'],
-  search: ['商品名で探す', 'Search by item', 'Nach Artikel suchen'],
+  search: ['品物の名前で探す', 'Search by item', 'Nach Artikel suchen'],
   allShops: ['全部のお店', 'All stores', 'Alle Geschäfte'],
   since: ['いつから', 'Period', 'Zeitraum'],
   w0: ['全部', 'All', 'Alle'],
@@ -286,7 +286,7 @@ const W = {
   sDown: ['単価の高い順', 'Highest unit price', 'Grundpreis hoch'],
   sPrice: ['値段の安い順', 'Lowest price', 'Preis niedrig'],
   sNew: ['新しい順', 'Newest first', 'Neueste zuerst'],
-  vRank: ['商品ごと（ランキング）', 'By item (ranking)', 'Nach Artikel (Rangliste)'],
+  vRank: ['品物ごと（ランキング）', 'By item (ranking)', 'Nach Artikel (Rangliste)'],
   vAll: ['全部を1列で', 'All in one list', 'Alle in einer Liste'],
   oldNote: ['半年より前の値段は薄く出します。', 'Prices older than 6 months are shown faded.', 'Preise, die älter als 6 Monate sind, werden blass angezeigt.'],
   noMatch: ['合うものがありません', 'No matches', 'Keine Treffer'],
@@ -476,7 +476,7 @@ function drawMemo(){
     <button class="x" data-x="${esc(r.id)}" type="button">${T.del}</button></li>`;
   if (!rows.length) { $('m_list').innerHTML = `<div class="empty">${memo.length ? T.noMatch : T.noneYet}</div>`; return; }
   if (fview === 'all') { $('m_list').innerHTML = '<ul class="lst">' + rows.sort(by).map(r => li(r)).join('') + '</ul>'; return; }
-  // 商品ごと：同じ商品名でまとめ、並べ方の順に 1・2・3…（単価の比べは同じ種類の単位どうし）
+  // 品物ごと：同じ品物の名前でまとめ、並べ方の順に 1・2・3…（単価の比べは同じ種類の単位どうし）
   const g = {}; rows.forEach(r => (g[r.name] = g[r.name] || []).push(r));
   $('m_list').innerHTML = Object.keys(g).sort((a, b) => a.localeCompare(b, LANG)).map(n => { const rs = g[n].sort(by); const mix = new Set(rs.map(r => r.up.kind)).size > 1;
     return `<div class="gh">${esc(n)}${T.nItems(rs.length)}${mix ? `<span class="warn" style="font-weight:400">${T.mixUnits}</span>` : ''}</div><ul class="lst">` + rs.map((r, i) => li(r, i + 1)).join('') + '</ul>'; }).join('');
