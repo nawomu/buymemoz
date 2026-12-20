@@ -42,7 +42,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 #app{max-width:640px;margin:0 auto;height:100%;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
-header{flex:none;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px + min(env(safe-area-inset-top), 8px)) 14px 8px;border-bottom:1px solid var(--line)}
+header{flex:none;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px + min(env(safe-area-inset-top), 16px)) 14px 8px;border-bottom:1px solid var(--line)}
 .hrow{display:flex;align-items:center;gap:8px}
 h1{font-size:19px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dot{display:none}
@@ -195,8 +195,8 @@ body:has(#back.on) #app{opacity:.25;filter:blur(2px)}   /* 12/17 .331：窓を�
 #back.top{align-items:flex-start;background:rgba(0,0,0,.8)}html.light #back{background:rgba(20,18,16,.62)}   /* .276：後ろの「グループ」「Aa」が読めて、押せそうに見えていた */
 @media (min-width:720px) and (hover:hover) and (pointer:fine){#back,#back.top{align-items:center}#back #sheet,#back #sheet.full{border-radius:18px;max-height:86%;border:1px solid var(--line);padding-top:0}#back #sheet.full{height:86%}#back #sheet.full.fit{height:auto;align-self:flex-start;margin-top:7vh}}   /* .314：パソコンでは、リストの上に出る窓（グループ・セット・写真・品物の編集など）は全部、真ん中のカード。後ろにリストが見える。設定はページなので今のまま */
 #back.kb #sheet.top{max-height:calc(100% - 14px)}#back.kb #sheet:not(.top){max-height:calc(100% - 84px)}#back.kb #sheet.full{height:calc(100% - 84px);border-radius:18px 18px 0 0;padding-top:0}   /* .285：キーボードが出たとき、下からのシートを上まで伸ばさない（後ろが少し見え、上の保存ボタンが押しやすい） */
-#sheet.top{height:auto;max-height:72%;border-radius:0 0 18px 18px;padding-top:calc(env(safe-area-inset-top) + 14px);padding-bottom:4px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-#sheet.full{height:100%;max-height:100%;border-radius:0;padding-top:env(safe-area-inset-top)}
+#sheet.top{height:auto;max-height:72%;border-radius:0 0 18px 18px;padding-top:calc(env(safe-area-inset-top) + 14px + min(env(safe-area-inset-top), 6px));padding-bottom:4px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#sheet.full{height:100%;max-height:100%;border-radius:0;padding-top:calc(env(safe-area-inset-top) + min(env(safe-area-inset-top), 16px))}   /* .440：iPhone は時計の下38pxくらいまでを自動でぼかす。見出しの字とボタンが入らない所まで下げる（上の header も同じ） */
 .sh.acts{gap:8px}
 .sh.acts .btn{padding:9px 16px}
 .sh.acts .btn.ghost{width:auto;height:auto;font-size:16px;color:var(--ink)}
@@ -346,9 +346,9 @@ nav button.tab[data-t=talk].on{color:#ebd296}
 .skbuy button{padding:9px 14px;border-radius:999px;border:1px solid #2f8f86;background:transparent;color:#5fd0c4;font:inherit;font-size:14px}
 .skhint{min-height:18px;margin:6px 0 0;text-align:center;color:#ffb37a;font-size:13px}
 .langs{display:flex;gap:8px}.langs .btn{flex:1}
-.oback{position:absolute;top:calc(10px + env(safe-area-inset-top));left:8px;display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:0;background:transparent;color:var(--accent);font:inherit;font-size:16px;font-weight:600}   /* .314：最初の画面の「戻る」 */
+.oback{position:absolute;top:calc(10px + env(safe-area-inset-top) + min(env(safe-area-inset-top), 16px));left:8px;display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:0;background:transparent;color:var(--accent);font:inherit;font-size:16px;font-weight:600}   /* .314：最初の画面の「戻る」 */
 .updcard{margin:0 0 14px;padding:16px 16px 14px;border-radius:16px;border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));text-align:center}.updcard b{display:block;font-size:19px;color:var(--ink);margin-bottom:12px}.updcard p{margin:6px 0 12px;font-size:15px;color:var(--sub)}.updcard .btn{width:100%;font-size:17px;min-height:50px}   /* .316 */
-.olang{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#39424d);background:transparent;color:var(--sub);font:inherit;font-size:13px}
+.olang{position:absolute;top:calc(10px + env(safe-area-inset-top) + min(env(safe-area-inset-top), 16px));right:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#39424d);background:transparent;color:var(--sub);font:inherit;font-size:13px}
 .fsfix{height:108px;display:flex;align-items:center;overflow:hidden;margin-bottom:10px}.fsfix .row{width:100%}
 .skdel{display:block;margin:8px auto 4px;padding:9px 16px;border-radius:999px;border:1px solid #8a4a44;background:transparent;color:#e39a92;font:inherit;font-size:14px}
 .sgrp{margin:0 0 14px;position:relative}
@@ -694,8 +694,9 @@ html[data-acc] :is(#bought,.mascot,.mcart,.cmv) svg.cart [fill="#EE6C35"],html[d
 .setsp{padding-bottom:20px}.setsp .sgrp{margin-bottom:18px}.setsp .lsbar{height:36px}
 .setsp .sgrp .lhrow,.setsp .lsnm{padding-right:64px!important}.setsp .lsbar{height:36px}.setsp .sgrp{position:relative}
 .setsp .stq{display:flex;align-items:center;gap:6px;height:44px;margin:2px 0 10px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--sub)}.stq svg{width:18px;height:18px;flex:none}.stq input{flex:1;min-width:0;border:0!important;background:none!important;padding:0 30px 0 0!important;height:42px;font:inherit;font-size:16px;color:var(--ink);outline:none;box-shadow:none!important}.stq:focus-within{border-color:var(--accent)}
-.lsby button.on{border-color:var(--accent);color:var(--accent);font-weight:700}.sxr.pick .scls{visibility:hidden}.sck{flex:none;width:34px;height:36px;margin:0 2px 0 -8px;padding:0;border:0;background:none;display:inline-flex;align-items:center;justify-content:center}.sck i{display:flex;align-items:center;justify-content:center;width:22px;height:22px;box-sizing:border-box;border:2px solid var(--sub);border-radius:6px}.sck[aria-checked=true] i,.sck[aria-checked=mixed] i{background:var(--accent);border-color:var(--accent)}.sck[aria-checked=true] i::after{content:'';width:5px;height:10px;margin-top:-3px;border:solid var(--accent-ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.sck[aria-checked=mixed] i::after{content:'';width:10px;height:2.5px;background:var(--accent-ink)}.sxit[data-act]{cursor:pointer}.sxit.off .emo,.sxit.off .nm{opacity:.45}#main .sxall .nm{color:var(--sub);font-size:calc(13.5px * var(--fsx,1));font-weight:600}.sxgo{padding:10px 12px 12px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--card))}.sxgo .btn{width:100%}.sxgo .btn:disabled{opacity:.45}
-#set_in .sec{position:relative;overflow:hidden}.scard + .scard{border-top:1px solid var(--line)}.sxr.open .sxsub{display:none}#main .row.srow.sxit{padding-left:22px;flex-wrap:nowrap!important}#main .row.srow.sxit .body{flex:1 1 0!important;width:auto!important;min-width:0!important}.sxit .emo{width:30px!important;height:30px!important;line-height:30px!important;font-size:19px!important}.sxit .nm{font-size:calc(15.5px * var(--fs,1))}.sxit{background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+.lsby button.on{border-color:var(--accent);color:var(--accent);font-weight:700}.sxr.pick .scls{visibility:hidden}.sck{flex:none;width:34px;height:36px;margin:0 2px 0 -8px;padding:0;border:0;background:none;display:inline-flex;align-items:center;justify-content:center}.sck i{display:flex;align-items:center;justify-content:center;width:22px;height:22px;box-sizing:border-box;border:2px solid var(--sub);border-radius:6px}.sck[aria-checked=true] i,.sck[aria-checked=mixed] i{background:var(--accent);border-color:var(--accent)}.sck[aria-checked=true] i::after{content:'';width:5px;height:10px;margin-top:-3px;border:solid var(--accent-ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.sck[aria-checked=mixed] i::after{content:'';width:10px;height:2.5px;background:var(--accent-ink)}.sxit[data-act]{cursor:pointer}.sxit.off .emo,.sxit.off .nm{opacity:.45}#main .sxall .nm{color:var(--sub);font-size:calc(13.5px * var(--fsx,1));font-weight:600}.sxgo{padding:10px 12px 12px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--card))}.sxgo .btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}.sxgo .pl{display:inline-flex;align-items:center;gap:2px;font-weight:700}.sxgo .pl svg{width:22px;height:22px}html.cmp #main .row.srow.sxit:not(.sxall) .emo{display:block!important;width:26px!important;height:26px!important;line-height:26px!important;font-size:17px!important;border-radius:6px;margin:0 8px 0 0}.sxgo .btn:disabled{opacity:.45}
+#set_in .sec{position:relative;overflow:hidden}#set_in .sec.sorting{overflow:visible}.sirow .sdrag{flex:none;width:44px;height:44px;margin:-4px 0;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--sub);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.sorting .sirow{transition:transform .18s ease, scale .16s ease}.sorting .sirow.dragging{transition:scale .16s ease, box-shadow .16s ease}.sorting .sirow.dragging.dropping{transition:transform .16s ease, scale .16s ease}.sirow.dragging{background:var(--soft);position:relative;z-index:2;scale:1.03;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.6)}.scard + .scard{border-top:1px solid var(--line)}.sxr.open .sxsub{display:none}#main .row.srow.sxit{padding-left:22px;flex-wrap:nowrap!important}#main .row.srow.sxit .body{flex:1 1 0!important;width:auto!important;min-width:0!important}.sxit .emo{width:30px!important;height:30px!important;line-height:30px!important;font-size:19px!important}.sxit .nm{font-size:calc(15.5px * var(--fs,1))}.sxit{background:color-mix(in srgb,var(--bg) 55%,var(--card))}
 /* .434：セットの行は、リスト・ストックと同じ作り（左に写真、名前、その下に小さく中身、右に鉛筆と「＋リスト」）。押すと開いて、中の品物が1つずつ出る */
 .sxr .body{cursor:pointer}.sxr .nm,.sxsub{display:block}.sxr .nm::after{content:'';display:inline-block;width:6px;height:6px;margin:0 0 3px 8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg)}.sxr.open .nm::after{margin-bottom:-1px;transform:rotate(-135deg)}
 .sxsub{margin-top:1px;color:var(--sub);font-size:calc(12px * var(--fsx,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sxr .body{overflow:hidden}
@@ -821,7 +822,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-21.439'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-21.440'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -3378,7 +3379,7 @@ function setPic(ns){
   return ps.length ? `<span class="emo sxpic${one ? ' one' : ''}" data-act="set_open" aria-hidden="true">${ps.map(p => `<i>${p}</i>`).join('')}</span>` : `<span class="emo sxpic non" data-act="set_open" aria-hidden="true">${IC.stack}</span>`;
 }
 const setSwBtn = (on, act, nm, extra) => `<button class="ed mm${act === 'set_sw' ? ' scls' : ''}${on ? ' onl' : ''}" data-act="${act}" ${extra} aria-label="${esc(nm)}: ${esc(tr(on ? 'Off list' : 'Add to list'))}"><span>${on ? '✓' : '＋'}</span>${MLI}</button>`;
-// .439：開いたセットは、最初は全部にチェック。家にある物のチェックを外して、残りをまとめてリストへ（阿部さん）。もうリストにある物は右に ✓（押すと外れる）。一番上は「全部チェック／全部外す」。開いている間は、名前の行の「＋リスト」（全部足す）は隠す：外した物まで入ってしまうため
+// .439：開いたセットは、最初は全部にチェック。家にある物のチェックを外して、残りをまとめてリストへ（阿部さん）。右の「＋リスト」で1個ずつも足せる（.440）。もうリストにある物は右に ✓（押すと外れる）。一番上は「全部チェック／全部外す」。開いている間は、名前の行の「＋リスト」（全部足す）は隠す：外した物まで入ってしまうため
 const setOff = new Map();   // セットのid → チェックを外した品物。閉じると元に戻る
 const setLeft = (x, t) => { const l = new Set(listNow(t)); return x.items.filter(n => !l.has(n) && !l.has(canon(n))); };
 const setPick = (x, t) => { const o = setOff.get(x.id); return setLeft(x, t).filter(n => !o || !o.has(n)); };
@@ -3388,8 +3389,8 @@ function setCkRows(x, t, at){
   const all = tr(st === 'true' ? 'Uncheck all' : 'Check all');
   return (left.length ? `<div class="row srow sxit sxall" data-act="set_ckall" ${at}>${ck(st, 'set_ckall', all, '')}<span class="body"><span class="nm">${esc(all)}</span></span></div>` : '')
     + x.items.map(n => { const e = `data-n="${esc(n)}"`, can = ls.has(n), on = pick.has(n);
-      return `<div class="row srow sxit${can && !on ? ' off' : ''}"${can ? ` data-act="set_ck" ${at} ${e}` : ''}>${can ? ck(on, 'set_ck', n, e) : left.length ? '<span class="sck"></span>' : ''}<span class="emo">${picHtml(n, setEmo(n))}</span><span class="body"><span class="nm ut">${esc(n)}</span></span>${can ? '' : setSwBtn(true, 'set_it', n, `data-t="${t}" ${e}`)}</div>`; }).join('')
-    + (left.length ? `<div class="sxgo"><button class="btn" data-act="set_addck" ${at}${pick.size ? '' : ' disabled'}>Add ${pick.size} to list</button></div>` : '');
+      return `<div class="row srow sxit${can && !on ? ' off' : ''}"${can ? ` data-act="set_ck" ${at} ${e}` : ''}>${can ? ck(on, 'set_ck', n, e) : left.length ? '<span class="sck"></span>' : ''}<span class="emo">${picHtml(n, setEmo(n))}</span><span class="body"><span class="nm ut">${esc(n)}</span></span>${setSwBtn(!can, 'set_it', n, `data-t="${t}" ${e}`)}</div>`; }).join('')
+    + (left.length ? `<div class="sxgo"><button class="btn" data-act="set_addck" ${at}${pick.size ? '' : ' disabled'}><span class="pl" aria-hidden="true">＋${MLI}</span><span>Add ${pick.size} to list</span></button></div>` : '');
 }
 async function setAddCk(t, id){
   const x = (SETS[t] || []).find(v => v.id === id); if (!x) return; const go = setPick(x, t); if (!go.length) return;
@@ -3472,7 +3473,7 @@ let setArm = '', setArmK = '', setArmT = 0; const setArmTo = (n, k) => { setArm 
 // .434：入っている物は、リストと同じ縦の並び（写真・名前・ゴミ箱。消すときは「削除」をもう一度）。足した物は一番上に出る（阿部さん）
 function drawSetEd(){
   if (!setEd || !$('set_in')) return;
-  $('set_in').innerHTML = setEd.items.length ? `<div class="sec flat">${setEd.items.map(n => `<div class="row sirow" data-n="${esc(n)}"><span class="emo">${picHtml(n, setEmo(n))}</span><span class="body"><span class="nm ut">${esc(n)}</span></span>${setArm === n && setArmK === 'stk' ? `<button class="xbtn sm" data-act="set_un" aria-label="Cancel">✕</button><button class="ed arm gr" data-act="set_stk" data-n="${esc(n)}">+Stock</button>` : setArm === n ? `<button class="xbtn sm" data-act="set_un" aria-label="Cancel delete">✕</button><button class="ed arm" data-act="set_rm" data-n="${esc(n)}" aria-label="${esc(n)}: delete">Delete</button>` : `<button class="ed tr" data-act="set_rm" data-n="${esc(n)}" aria-label="${esc(n)}: delete">${IC.trash}</button>`}</div>`).join('')}</div>` : `<span class="setnone">Nothing yet. Add things above.</span>`;
+  $('set_in').innerHTML = setEd.items.length ? `<div class="sec flat">${setEd.items.map(n => `<div class="row sirow" data-n="${esc(n)}"><span class="emo">${picHtml(n, setEmo(n))}</span><span class="body"><span class="nm ut">${esc(n)}</span></span>${setArm === n && setArmK === 'stk' ? `<button class="xbtn sm" data-act="set_un" aria-label="Cancel">✕</button><button class="ed arm gr" data-act="set_stk" data-n="${esc(n)}">+Stock</button>` : setArm === n ? `<button class="xbtn sm" data-act="set_un" aria-label="Cancel delete">✕</button><button class="ed arm" data-act="set_rm" data-n="${esc(n)}" aria-label="${esc(n)}: delete">Delete</button>` : `${setEd.items.length > 1 ? '<span class="drag sdrag" aria-label="Drag to reorder" role="img">≡</span>' : ''}<button class="ed tr" data-act="set_rm" data-n="${esc(n)}" aria-label="${esc(n)}: delete">${IC.trash}</button>`}</div>`).join('')}</div>` : `<span class="setnone">Nothing yet. Add things above.</span>`;
   const rest = listNow(setT).filter(n => !setEd.items.includes(n));
   $('set_fromw').classList.toggle('hide', !rest.length);
   $('set_from').innerHTML = rest.map(n => hitTile([setEmo(n), n, ''], false, 'set_put')).join(''); fitTiles($('set_from'));
@@ -3690,12 +3691,12 @@ function editSheet(id){
 function arm(key){ armed = key; clearTimeout(armTimer); armTimer = setTimeout(()=>{ armed = null; render(); }, 6000); render(); }
 // ---- リスト切り替えの画面：≡ をドラッグして並び替え ----
 document.addEventListener('pointerdown', ev => {
-  const h = ev.target.closest && ev.target.closest('.lrow .drag, .srow .sdrag, .irow .idrag'); if (!h) return;
-  const RS = h.closest('.srow') ? '.srow' : h.closest('.irow') ? '.irow' : '.lrow';
+  const h = ev.target.closest && ev.target.closest('.lrow .drag, .srow .sdrag, .irow .idrag, .sirow .sdrag'); if (!h) return;
+  const RS = h.closest('.sirow') ? '.sirow' : h.closest('.srow') ? '.srow' : h.closest('.irow') ? '.irow' : '.lrow';
   { const pnl = $('inv_card'); if (pnl) { invTo = ''; pnl.remove(); document.querySelectorAll('.linv.on').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); }); } }   // 並び替えの間は、開いている招待の枠を閉じる
   const row = h.closest(RS), box = row.parentNode, rows = [...box.querySelectorAll(RS)]; ev.preventDefault();
   const from = rows.indexOf(row), n = rows.length, H = row.getBoundingClientRect().height, y0 = ev.clientY;
-  let to = from, done = false;
+  let to = from, done = false; if (RS === '.sirow') clearTimeout(setArmT);
   box.classList.add('sorting'); row.classList.add('dragging');   // ふわっと浮く → 指についてくる → ほかの行がすっとよける
   try{ if (navigator.vibrate) navigator.vibrate(8); }catch(e){}
   const move = e => {
@@ -3715,6 +3716,7 @@ document.addEventListener('pointerdown', ev => {
       rows.forEach(r => { r.style.transform = ''; });
       if (to !== from) {
         box.insertBefore(row, to > from ? rows[to].nextSibling : rows[to]);
+        if (RS === '.sirow') { if (setEd) { setEd.items = [...box.querySelectorAll('.sirow')].map(r => r.dataset.n); setArm = ''; drawSetEd(); } return; }   // .440：セットの中の順。保存（✕ でも）で決まる
         if (RS === '.irow') {                               // .228：リストの並び順を覚える
           const ids = [...box.querySelectorAll('.irow')].map(r => r.dataset.id), t = row.dataset.l || token, st = stateOf(t);
           if (st && st.items) for (const x of st.items) { const i = ids.indexOf(x.id); if (i >= 0) x.pos = i + 1; }
@@ -3756,7 +3758,7 @@ function swFit(b, row){ b.style.top = '0px'; b.style.height = '100px'; const o =
 function swClean(row){ const b = $('swbg'); if (b) b.remove(); if (row) { row.classList.remove('swiping'); row.style.transform = ''; } }
 document.addEventListener('touchstart', ev => {
   sw = null;
-  const si = ev.touches.length === 1 && setEd && ev.target.closest('#set_in .sirow');
+  const si = ev.touches.length === 1 && setEd && !ev.target.closest('.drag') && ev.target.closest('#set_in .sirow');
   if (si) { const t = ev.touches[0]; sw = {row: si, k: 'set', id: si.dataset.n, l: '', x: t.clientX, y: t.clientY, dx: 0, on: false, w: si.offsetWidth}; return; }
   if ((tab !== 'list' && tab !== 'stock') || ev.touches.length !== 1) return;
   if (tab === 'stock' && stEdit) return;   // 並び替えの間はスワイプしない
