@@ -822,7 +822,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-21.442'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-21.443'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -3228,19 +3228,21 @@ function setRow(t, o){
 }
 // .398：「友だちに教える」は閉じておく（開いたままだと、ほかの行が下に隠れる。阿部さん）。閉じている間は、題の下に特典の1行を出す
 let tellOn = false, delOn = false;
-// .442：AI とつなぐ（試し）。この端末で作った住所は控えておき、いつでもコピーできる。サーバーには住所そのものは残さない
-let aiSt = {t: '', v: undefined}, aiArm = '';
-const aiUrl = t => { const k = store.get('kl_ai_' + t); return k ? SUPABASE_URL + '/functions/v1/mcp/' + k : ''; };
-async function aiLoad(){ const t = token; try{ const v = await rpc('ai_link_state', {p_token: t}); aiSt = {t, v: v || null}; if (!v) store.del('kl_ai_' + t); }catch(e){ aiSt = {t, v: undefined, ng: true}; } if (tab === 'set' && setPg === 'ai') render(true); }
+// .443：AI とつなぐ（試し）。鍵は ID ごとで、入っているグループ全部で使える。消してよいかはここで選ぶ。この端末で作ったリンクは控えておき、いつでもコピーできる
+let aiSt = {c: '', v: undefined}, aiArm = '';
+const aiUrl = () => { const k = store.get('kl_ai'); return k ? SUPABASE_URL + '/functions/v1/mcp/' + k : ''; };
+async function aiLoad(){ const c = pid(); if (!c) return; try{ const v = await rpc('ai_link_state', {p_code: c}); aiSt = {c, v: v || null}; if (!v) store.del('kl_ai'); }catch(e){ aiSt = {c, v: undefined, ng: true}; } if (tab === 'set' && setPg === 'ai') render(true); }
 function aiPage(){
-  if (aiSt.t !== token) { aiSt = {t: token, v: undefined}; aiLoad(); }
-  const v = aiSt.v, u = aiUrl(token);
-  return `<div class="card"><h2>Connect AI</h2><p class="catg">${esc(tr('Group'))}：<b class="ut">${esc(listName(token))}</b></p>
-    <p>Decide on a recipe with Claude, then just say “Put the ingredients on my list”. It can also save sets and update your stock.</p><p>The AI can see and add things. It can't delete anything.</p>
+  if (pid() && aiSt.c !== pid()) { aiSt = {c: pid(), v: undefined}; aiLoad(); }
+  const v = aiSt.v, u = aiUrl();
+  return `<div class="card"><h2>Connect AI</h2>
+    <p>Decide on a recipe with Claude, then just say “Put the ingredients on my list”. It can also save sets and update your stock.</p><p>Works with every group you are in. Tell the AI which group to use.</p>
     ${v === undefined ? `<p>${aiSt.ng ? 'Could not load. Check your connection.' : 'Loading…'}</p>` : !v ? '<button class="btn" data-act="ai_make" style="width:100%;margin-top:8px">Make a connection address</button>' : `${u ? `<button class="btn" data-act="ai_copy" style="width:100%;margin-top:8px">Copy the address</button>` : '<p>This address was made on another device. To see it here, make a new one.</p>'}
     <p style="margin-top:10px">${v.last_used_at ? `${esc(tr('Last used'))}：<span class="ut">${esc(new Date(v.last_used_at).toLocaleString(LOCALE, {month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit'}))}</span>` : 'Not used yet'}</p>
     <div class="line" style="margin-top:8px"><button class="btn ghost" data-act="ai_make" style="flex:1">${aiArm === 'make' ? 'Tap again. The old address stops' : 'Make a new one'}</button><button class="btn ghost danger" data-act="ai_off" style="flex:1">${aiArm === 'off' ? 'Tap again to disconnect' : 'Disconnect'}</button></div>`}</div>
-    ${v ? `<div class="card"><h2>Set up in Claude</h2><ol class="aiol"><li>Open claude.ai on a computer and go to Customize (or Settings), then Connectors.</li><li>Choose “Add custom connector”.</li><li>Name it BuyMemoZ, paste the address and choose “No sign in”.</li><li>Say “Show me my BuyMemoZ list” to try it. It works in the Claude app on your phone too.</li></ol><p>Anyone with this address can see and add to this list. Don't show it to anyone.</p></div>` : ''}`;
+    ${v ? `<div class="card"><h2>What the AI can do</h2><p>See, add, edit, mark as bought, change stock and send chat messages.</p>
+    <button class="oq" role="checkbox" aria-checked="${!!v.del}" data-act="ai_del" style="margin:10px 0 0">${CK_SVG}<span class="oqt"><span>Let the AI delete too</span><small>Items, sets and stock. Deleted things can't be brought back.</small></span></button></div>
+    <div class="card"><h2>Set up in Claude</h2><ol class="aiol"><li>Open claude.ai on a computer and go to Customize (or Settings), then Connectors.</li><li>Choose “Add custom connector”.</li><li>Name it BuyMemoZ, paste the address and choose “No sign in”.</li><li>Say “Show me my BuyMemoZ list” to try it. It works in the Claude app on your phone too.</li></ol><p>Anyone with this address can use the lists of all your groups. Don't show it to anyone.</p></div>` : ''}`;
 }
 function aiArmTo(k){ aiArm = k; clearTimeout(aiArmTo.t); if (k) aiArmTo.t = setTimeout(() => { aiArm = ''; if (tab === 'set' && setPg === 'ai') render(true); }, 5000); render(true); }
 function tellHtml(){
@@ -4056,12 +4058,17 @@ document.addEventListener('click', async ev => {
     setOff.set(id, o); render(true); return;
   }
   if (a === 'ai_make' || a === 'ai_off') {
-    const t = token, off = a === 'ai_off'; if (el.disabled) return; if (aiSt.v && aiArm !== (off ? 'off' : 'make')) { aiArmTo(off ? 'off' : 'make'); return; }
+    const c = pid(), off = a === 'ai_off'; if (el.disabled || !c) return; if (aiSt.v && aiArm !== (off ? 'off' : 'make')) { aiArmTo(off ? 'off' : 'make'); return; }
     el.disabled = true; aiArm = ''; clearTimeout(aiArmTo.t);
-    try{ const k = await rpc(off ? 'ai_link_off' : 'ai_link_make', off ? {p_token: t} : {p_token: t, p_actor: me}); if (off) store.del('kl_ai_' + t); else store.set('kl_ai_' + t, k); toast(off ? 'Disconnected' : 'Address ready. Copy it next'); }catch(e){ toast(errMsg(e)); }
+    try{ const k = await rpc(off ? 'ai_link_off' : 'ai_link_make', {p_code: c}); if (off) store.del('kl_ai'); else store.set('kl_ai', k); toast(off ? 'Disconnected' : 'Address ready. Copy it next'); }catch(e){ toast(errMsg(e)); }
     await aiLoad(); return;
   }
-  if (a === 'ai_copy') { try{ await navigator.clipboard.writeText(aiUrl(token)); toast('Copied'); }catch(e){ toast('Could not copy'); } return; }
+  if (a === 'ai_del') {
+    if (el.disabled || !aiSt.v) return; el.disabled = true; const on = !aiSt.v.del;
+    try{ await rpc('ai_link_del', {p_code: pid(), p_on: on}); toast(on ? 'The AI can delete now' : 'The AI can no longer delete'); }catch(e){ toast(errMsg(e)); }
+    await aiLoad(); return;
+  }
+  if (a === 'ai_copy') { try{ await navigator.clipboard.writeText(aiUrl()); toast('Copied'); }catch(e){ toast('Could not copy'); } return; }
   if (a === 'set_inl') { toast('On the list'); return; }   // .441：もうリストにある物。四角はチェックが外れたまま（押しても二重に入らない）
   if (a === 'set_addck') { if (el.disabled) return; el.disabled = true; try{ await setAddCk(el.dataset.t, el.dataset.id); } finally { el.disabled = false; } return; }
   if (a === 'set_it') {
@@ -4424,7 +4431,7 @@ const JA = {"Remove “%s” from the group":"「%s」をグループから外�
   '📷 Take':'📷 撮る','📷 Take photo':'📷 写真を撮る','Take':'撮る','Take photo':'写真を撮る','Search web':'ネットで探す','🗑 Remove from Stock':'🗑 ストックから外す','Remove from Stock':'ストックから外す','Add to Stock':'ストックに追加','Add to':'追加先',
   'Search web, then:':'ネットで探したら：','Tap a picture to make it big':'画像をタップして大きくする','Long-press the big picture → "Save to Photos" (it goes into your iPhone\'s Photos)':'大きい画像を長押し →「写真に保存」（iPhone の写真に入ります）','Don\'t use Google\'s "Save" button or "Download". If the screen turns white, tap ✕ at the top left.':'※ Google の「保存」ボタンや「ダウンロード」ではありません。白い画面になったら左上の ✕ で戻れます。','Tap ✕ at the top left to come back':'左上の ✕ で、ここに戻る','Tap "Choose" and pick the saved picture':'「選ぶ」を押して、保存した画像を選ぶ',
   'Bought it? Tap ＋ to count it.':'買いましたか？ ＋ で数に入れます。',
-  'Type a name. Matching items appear here.':'名前を打つと、合う品物がここに出ます。','No match. Tap Add to add it as typed.':'一覧にありません。「追加」で打ったまま入ります。','No match.':'見つかりません。',"Connect AI":'AIとつなぐ（試し）',"Decide on a recipe with Claude, then just say “Put the ingredients on my list”. It can also save sets and update your stock.":'Claude とレシピを決めたら、「材料をリストに入れて」と言うだけ。セットの保存や、ストックの数も頼めます。',"The AI can see and add things. It can't delete anything.":'AIができるのは、見ることと足すことだけです。品物を消すことはできません。',"Could not load. Check your connection.":'読み込めませんでした。電波を確かめてください。',"Make a connection address":'つなぐためのリンクを作る',"Copy the address":'リンクをコピー',"This address was made on another device. To see it here, make a new one.":'リンクは別の端末で作りました。ここで見るには、作り直してください。',"Last used":'最後に使った日',"Not used yet":'まだ使っていません',"Tap again. The old address stops":'もう一度押すと、前のリンクは使えなくなります',"Make a new one":'作り直す',"Tap again to disconnect":'もう一度押すと止まります',"Disconnect":'止める',"Set up in Claude":'Claude での設定',"Open claude.ai on a computer and go to Customize (or Settings), then Connectors.":'パソコンで claude.ai を開き、「カスタマイズ」（または「設定」）→「コネクタ」へ進みます。',"Choose “Add custom connector”.":'「カスタムコネクタを追加」を選びます。',"Name it BuyMemoZ, paste the address and choose “No sign in”.":'名前に BuyMemoZ と入れ、リンクを貼り付けます。サインインの方法は「なし（No sign in）」を選んで追加します。',"Say “Show me my BuyMemoZ list” to try it. It works in the Claude app on your phone too.":'「BuyMemoZ のリストを見せて」と言って試します。スマホの Claude アプリでも使えます。',"Anyone with this address can see and add to this list. Don't show it to anyone.":'このリンクを知っている人は、リストを見て、足すことができます。人に見せないでください。',"Disconnected":'止めました',"Address ready. Copy it next":'リンクができました。次にコピーしてください','On the list':'リストにあります','Check all':'全部チェックする','Uncheck all':'全部のチェックを外す','Already in Stock':'もうストックにあります','Search sets or items':'セットや材料を探す','Date added':'作った順','Not in Stock.':'ストックにありません。',
+  'Type a name. Matching items appear here.':'名前を打つと、合う品物がここに出ます。','No match. Tap Add to add it as typed.':'一覧にありません。「追加」で打ったまま入ります。','No match.':'見つかりません。',"Connect AI":'AIとつなぐ（試し）',"Decide on a recipe with Claude, then just say “Put the ingredients on my list”. It can also save sets and update your stock.":'Claude とレシピを決めたら、「材料をリストに入れて」と言うだけ。セットの保存や、ストックの数も頼めます。',"Works with every group you are in. Tell the AI which group to use.":'入っているグループ全部で使えます。どのグループに入れるかは、AIに言えば伝わります。',"What the AI can do":'AIができること',"See, add, edit, mark as bought, change stock and send chat messages.":'見る・追加・編集・買ったしるし・ストックの数・チャットを送る',"Let the AI delete too":'AIに削除もさせる',"Items, sets and stock. Deleted things can't be brought back.":'品物・セット・ストックが対象です。消した物は元に戻せません。',"The AI can delete now":'AIが削除できるようにしました',"The AI can no longer delete":'AIが削除できないようにしました',"Could not load. Check your connection.":'読み込めませんでした。電波を確かめてください。',"Make a connection address":'つなぐためのリンクを作る',"Copy the address":'リンクをコピー',"This address was made on another device. To see it here, make a new one.":'リンクは別の端末で作りました。ここで見るには、作り直してください。',"Last used":'最後に使った日',"Not used yet":'まだ使っていません',"Tap again. The old address stops":'もう一度押すと、前のリンクは使えなくなります',"Make a new one":'作り直す',"Tap again to disconnect":'もう一度押すと止まります',"Disconnect":'止める',"Set up in Claude":'Claude での設定',"Open claude.ai on a computer and go to Customize (or Settings), then Connectors.":'パソコンで claude.ai を開き、「カスタマイズ」（または「設定」）→「コネクタ」へ進みます。',"Choose “Add custom connector”.":'「カスタムコネクタを追加」を選びます。',"Name it BuyMemoZ, paste the address and choose “No sign in”.":'名前に BuyMemoZ と入れ、リンクを貼り付けます。サインインの方法は「なし（No sign in）」を選んで追加します。',"Say “Show me my BuyMemoZ list” to try it. It works in the Claude app on your phone too.":'「BuyMemoZ のリストを見せて」と言って試します。スマホの Claude アプリでも使えます。',"Anyone with this address can use the lists of all your groups. Don't show it to anyone.":'このリンクを知っている人は、入っているグループ全部のリストを使えます。人に見せないでください。',"Disconnected":'止めました',"Address ready. Copy it next":'リンクができました。次にコピーしてください','On the list':'リストにあります','Check all':'全部チェックする','Uncheck all':'全部のチェックを外す','Already in Stock':'もうストックにあります','Search sets or items':'セットや材料を探す','Date added':'作った順','Not in Stock.':'ストックにありません。',
   'Already in Stock. Tap Add to add one more.':'もうストックにあります。「追加」でもう1つ増えます。',
   'What you have at home. Linked with your List.':'家にある物。リストとつながっています。','Keep count of what you have at home.':'家にある物の数をメモします。','Tap − when you use one. Buying adds one.':'使ったら −。買うと1つ増えます。',
   'Your purchase history appears here.':'買った物がここに出ます。','Write a message to members, or a private memo, below.':'下から、メンバーへの連絡や自分用のメモを書けます。',
