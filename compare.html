@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>(function(){var A={"en": "en/compare.html", "de": "en/compare.html"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
+if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
+if(t&&!/^ja/i.test(t))location.replace((/^de/i.test(t)?A.de:A.en)+(location.hash==='#en'?'':location.hash))})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BuyMemoZ と BuyMemoZ Solo の機能の比べ表 — BuyMemoZ</title>
+<meta name="description" content="家族やグループで使う BuyMemoZ と、一人で使う BuyMemoZ Solo の、できることの違いを表にしました。">
+<link rel="canonical" href="https://buymemoz.com/compare.html">
+<link rel="alternate" hreflang="ja" href="https://buymemoz.com/compare.html">
+<link rel="alternate" hreflang="en" href="https://buymemoz.com/en/compare.html">
+<link rel="alternate" hreflang="x-default" href="https://buymemoz.com/en/compare.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=12">
+<link rel="apple-touch-icon" href="icon-180.png?v=12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BuyMemoZ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="BuyMemoZ と BuyMemoZ Solo の機能の比べ表 — BuyMemoZ">
+<meta property="og:description" content="家族やグループで使う BuyMemoZ と、一人で使う BuyMemoZ Solo の、できることの違いを表にしました。">
+<meta property="og:url" content="https://buymemoz.com/compare.html">
+<meta property="og:image" content="https://buymemoz.com/about/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f3f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)">
+<script>/* アプリで選んだ画面の色（kl_theme）に合わせる。無ければ端末に合わせる */(function(){try{var t=localStorage.getItem('kl_theme');if(t==='light'||t==='dark')document.documentElement.classList.add(t)}catch(e){}})();</script>
+
+<style>
+:root{color-scheme:light;--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#d24a13;--fill:#d24a13}
+@media (prefers-color-scheme: dark){:root:not(.light){color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}}
+:root.dark{color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;overflow-wrap:break-word}
+header,main,footer{max-width:960px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding-top:calc(env(safe-area-inset-top) + 8px)}
+header a{color:var(--sub);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+header .brand{color:var(--ink);font-weight:700;font-size:17px;gap:8px}.brand img{border-radius:7px;display:block}
+header a[aria-current]{color:var(--accent);font-weight:700}
+header nav{display:flex;gap:16px}.langs{margin-left:auto}
+main{padding-top:12px;padding-bottom:40px}
+h1{font-size:28px;margin:6px 0 4px;line-height:1.35}h1,h2,h3{text-wrap:balance}h1:lang(ja),h2:lang(ja),h3:lang(ja){word-break:auto-phrase}.hero h1:lang(ja){word-break:keep-all}
+h2{font-size:21px;margin:40px 0 8px;line-height:1.4}h3{font-size:17px;margin:22px 0 2px;line-height:1.5}
+p{margin:6px 0}ul,ol{margin:6px 0 0;padding-left:1.4em}li{margin:5px 0}
+a{color:var(--accent)}img{max-width:100%}
+.lead{color:var(--sub);margin:0 0 20px}.note{color:var(--sub);font-size:13px}
+.crumb{font-size:14px;color:var(--sub);margin:0}.crumb a{color:var(--sub)}
+.go{display:inline-block;background:var(--fill);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px}
+.scr{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px 16px;margin-top:20px}.card h2{margin-top:4px;font-size:17px}
+.doc{max-width:720px}.doc h2{font-size:18px}
+footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);color:var(--sub);font-size:14px;text-align:center}
+footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
+@media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px}.langs{gap:12px}}
+.cmpt{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.95em}.cmpt th,.cmpt td{padding:9px 10px;border-top:1px solid var(--line);text-align:center;vertical-align:middle}.cmpt td:first-child,.cmpt th:first-child{text-align:left}.cmpt thead th{border-top:0;font-size:.92em;white-space:nowrap}.cmpt tr.gh th{background:var(--bg);text-align:left;font-size:.88em;color:var(--sub)}.cmpt td.y{color:var(--accent);font-weight:700}.cmpt td.n{color:var(--sub)}.cmpt td:not(:first-child){width:26%}@media(max-width:600px){.cmpt{font-size:.88em}.cmpt th,.cmpt td{padding:8px 6px}.cmpt td:not(:first-child){width:22%}}.cmpgo{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.cmpgo .go{display:inline-block;background:var(--fill);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:14px}.cmpgo .go.solo{background:#5f7488}
+</style>
+</head>
+<body>
+<header><a class="brand" href="about.html"><img src="icon-180.png?v=12" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="サイトの案内"><a href="about.html">紹介</a><a href="guide/">使い方</a><a href="guide/faq.html">よくある質問</a></nav><nav class="langs" aria-label="言葉"><a href="compare.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="en/compare.html" lang="en" hreflang="en">English</a></nav></header>
+<main class="doc">
+<h1>機能の比べ表</h1>
+<p class="lead">家族やグループで使うなら BuyMemoZ。自分だけで使うなら BuyMemoZ Solo。Solo からも、あとでそのまま共有の版へ移れます。</p>
+<table class="cmpt"><thead><tr><th scope="col"></th><th scope="col">BuyMemoZ</th><th scope="col">BuyMemoZ Solo</th></tr></thead><tbody><tr class="gh"><th colspan="3">買い物リスト</th></tr><tr><td>写真つきの候補から追加・声で入力</td><td class="y">○</td><td class="y">○</td></tr><tr><td>買ったしるし・「購入」でまとめて片づけ</td><td class="y">○</td><td class="y">○</td></tr><tr><td>品物にメモと写真</td><td class="y">○</td><td class="y">○</td></tr><tr><td>売り場の順に並べる</td><td class="y">○</td><td class="y">○</td></tr><tr class="gh"><th colspan="3">セットとストック</th></tr><tr><td>セット（料理の材料などをまとめてリストへ）</td><td class="y">○</td><td class="y">○</td></tr><tr><td>ストック（家にある数）</td><td>1人5種類・20まで</td><td>5種類</td></tr><tr><td>りれき（いつ何を買ったか）</td><td class="y">○</td><td class="y">○</td></tr><tr class="gh"><th colspan="3">みんなで使う</th></tr><tr><td>グループで共有・リンクと QR で招待</td><td class="y">○</td><td class="n">—</td></tr><tr><td>グループのチャット</td><td class="y">○</td><td class="n">—</td></tr><tr><td>だれが入れたかを名前で</td><td class="y">○</td><td class="n">—</td></tr><tr><td>友だちに教える（紹介特典）</td><td class="y">○</td><td class="n">—</td></tr><tr class="gh"><th colspan="3">べんり</th></tr><tr><td>AIとつなぐ（話すだけでリストへ）</td><td class="y">○</td><td class="y">○</td></tr><tr><td>かんたん計算（単価・割り勘など）</td><td class="y">○</td><td class="y">○</td></tr><tr><td>パソコンでも、同じ ID で</td><td class="y">○</td><td class="y">○</td></tr><tr><td>電波の無いお店でも開く</td><td class="y">○</td><td class="y">○</td></tr><tr><td>文字の大きさ・白い画面と黒い画面</td><td class="y">○</td><td class="y">○</td></tr><tr><td>9つの言葉</td><td class="y">○</td><td class="y">○</td></tr><tr class="gh"><th colspan="3">始め方</th></tr><tr><td>メールアドレス・パスワード</td><td>いらない</td><td>いらない</td></tr><tr><td>あとから共有の版へ移る（リストとストックはそのまま）</td><td class="n">—</td><td class="y">○</td></tr></tbody></table>
+<p class="note">上限の数は変わることがあります。くわしくはアプリの「設定」→「機能と上限」へ。</p>
+<div class="cmpgo"><a class="go" href="./">BuyMemoZ を開く</a><a class="go solo" href="./solo/">BuyMemoZ Solo を開く</a></div>
+</main>
+<footer><nav aria-label="サイトの案内"><a href="about.html">紹介</a><a href="guide/">使い方</a><a href="guide/faq.html">よくある質問</a><a href="compare.html">機能の比べ表</a><a href="ai.html">AIとつなぐ</a><a href="terms.html">きまり</a><a href="privacy.html">プライバシー</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScSVP4qHo1P-wqP1tv_u2Hi_Glfrt5ZchFy4pVWaXEf5iZNhg/viewform" rel="noopener">連絡</a></nav><p>作った人：<a href="https://nawomu.github.io/">Nawoki Murakami</a>　© 2026 BuyMemoZ</p></footer>
+<script>(function(){var n=navigator.language||'',T={"en": ["en/compare.html", "This page is also in English"]};if(/^ja/i.test(n)||document.referrer.indexOf(location.origin+'/')===0)return;var l=/^de/i.test(n)&&T.de?'de':'en',p=document.createElement('p'),a=document.createElement('a');p.className='card';p.lang=l;p.style.marginTop=0;a.href=T[l][0];a.textContent=T[l][1]+' ›';p.appendChild(a);var m=document.querySelector('main');m.insertBefore(p,m.firstChild)})();</script>
+</body>
+</html>

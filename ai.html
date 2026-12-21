@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>(function(){var A={"en": "en/ai.html", "de": "en/ai.html"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
+if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
+if(t&&!/^ja/i.test(t))location.replace((/^de/i.test(t)?A.de:A.en)+(location.hash==='#en'?'':location.hash))})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BuyMemoZ を AI（Claude）とつなぐ — BuyMemoZ</title>
+<meta name="description" content="BuyMemoZ を Claude などの AI とつなぐ方法。レシピを決めたら「材料をリストに入れて」と言うだけで、買い物リストに入ります。このページを AI に読ませると、設定を案内してくれます。">
+<link rel="canonical" href="https://buymemoz.com/ai.html">
+<link rel="alternate" hreflang="ja" href="https://buymemoz.com/ai.html">
+<link rel="alternate" hreflang="en" href="https://buymemoz.com/en/ai.html">
+<link rel="alternate" hreflang="x-default" href="https://buymemoz.com/en/ai.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=12">
+<link rel="apple-touch-icon" href="icon-180.png?v=12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BuyMemoZ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="BuyMemoZ を AI（Claude）とつなぐ — BuyMemoZ">
+<meta property="og:description" content="BuyMemoZ を Claude などの AI とつなぐ方法。レシピを決めたら「材料をリストに入れて」と言うだけで、買い物リストに入ります。このページを AI に読ませると、設定を案内してくれます。">
+<meta property="og:url" content="https://buymemoz.com/ai.html">
+<meta property="og:image" content="https://buymemoz.com/about/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f3f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)">
+<script>/* アプリで選んだ画面の色（kl_theme）に合わせる。無ければ端末に合わせる */(function(){try{var t=localStorage.getItem('kl_theme');if(t==='light'||t==='dark')document.documentElement.classList.add(t)}catch(e){}})();</script>
+
+<style>
+:root{color-scheme:light;--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#d24a13;--fill:#d24a13}
+@media (prefers-color-scheme: dark){:root:not(.light){color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}}
+:root.dark{color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;overflow-wrap:break-word}
+header,main,footer{max-width:960px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding-top:calc(env(safe-area-inset-top) + 8px)}
+header a{color:var(--sub);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+header .brand{color:var(--ink);font-weight:700;font-size:17px;gap:8px}.brand img{border-radius:7px;display:block}
+header a[aria-current]{color:var(--accent);font-weight:700}
+header nav{display:flex;gap:16px}.langs{margin-left:auto}
+main{padding-top:12px;padding-bottom:40px}
+h1{font-size:28px;margin:6px 0 4px;line-height:1.35}h1,h2,h3{text-wrap:balance}h1:lang(ja),h2:lang(ja),h3:lang(ja){word-break:auto-phrase}.hero h1:lang(ja){word-break:keep-all}
+h2{font-size:21px;margin:40px 0 8px;line-height:1.4}h3{font-size:17px;margin:22px 0 2px;line-height:1.5}
+p{margin:6px 0}ul,ol{margin:6px 0 0;padding-left:1.4em}li{margin:5px 0}
+a{color:var(--accent)}img{max-width:100%}
+.lead{color:var(--sub);margin:0 0 20px}.note{color:var(--sub);font-size:13px}
+.crumb{font-size:14px;color:var(--sub);margin:0}.crumb a{color:var(--sub)}
+.go{display:inline-block;background:var(--fill);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px}
+.scr{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px 16px;margin-top:20px}.card h2{margin-top:4px;font-size:17px}
+.doc{max-width:720px}.doc h2{font-size:18px}
+footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);color:var(--sub);font-size:14px;text-align:center}
+footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
+@media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px}.langs{gap:12px}}
+.doc h3{margin:18px 0 2px;font-size:1.02em}
+</style>
+</head>
+<body>
+<header><a class="brand" href="about.html"><img src="icon-180.png?v=12" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="サイトの案内"><a href="about.html">紹介</a><a href="guide/">使い方</a><a href="guide/faq.html">よくある質問</a></nav><nav class="langs" aria-label="言葉"><a href="ai.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="en/ai.html" lang="en" hreflang="en">English</a></nav></header>
+<main class="doc">
+<h1>BuyMemoZ を AI（Claude）とつなぐ</h1>
+<p class="lead">Claude とレシピを決めたら、「材料を BuyMemoZ のリストに入れて」と言うだけ。家族の買い物リストに、そのまま入ります。</p>
+<div class="card"><p><b>このページの URL を AI に渡して</b>、「このとおりに BuyMemoZ とつなぐのを手伝って」と言えば、AI が手順を1つずつ案内してくれます。</p></div>
+<h2>できること</h2>
+<ul>
+<li>リストを見る・品物を追加する・直す・買ったしるしを付ける</li>
+<li>料理の材料を「セット」として保存する（次から1回でリストに入れられます）</li>
+<li>ストック（家にある数）を変える</li>
+<li>グループのチャットに送る</li>
+<li>消すこと（品物・セット・ストック）は、設定で「AIに削除もさせる」にチェックを入れたときだけ</li>
+</ul>
+<p>入っているグループ全部で使えます。グループを作る・抜ける・消す、人を招待する、ID を見ることは、AI からはできません。</p>
+<h2>話しかけ方の例</h2>
+<ul>
+<li>「カレーの材料を BuyMemoZ のリストに入れて」</li>
+<li>「この材料を『カレー』のセットとして BuyMemoZ に保存して」</li>
+<li>「BuyMemoZ のリストを見せて。足りない物はある？」</li>
+<li>「牛乳を買ったことにして」</li>
+<li>「ストックのお米を 0 にして」</li>
+</ul>
+<h2>つなぎ方</h2>
+<h3>1. BuyMemoZ でリンクを作る</h3>
+<ol>
+<li>BuyMemoZ の「設定」→「AIとつなぐ」を開きます。</li>
+<li>「つなぐためのリンクを作る」を押して、「リンクをコピー」を押します。</li>
+</ol>
+<h3>2. Claude に登録する</h3>
+<ol>
+<li><a href="https://claude.ai/" rel="noopener">claude.ai</a> を開き、左の「プラグイン」（または「設定」→「コネクタ」）へ進みます。</li>
+<li>右上の「追加」→「カスタムコネクタを追加」を選びます。</li>
+<li>「サーバー URL」にコピーしたリンクを貼り付けて、「続ける」を押します。</li>
+<li>名前（BuyMemoZ）とサインイン方法（サインインなし）は自動で入ります。「ヘッダーを追加」などは使わずに、そのまま「追加」を押します。</li>
+<li>「BuyMemoZに接続しました」と出たら、「チャットで試す」を押して「BuyMemoZ のリストを見せて」と言ってみます。</li>
+</ol>
+<p>一度登録すれば、同じアカウントのパソコンやスマホの Claude アプリでも使えます。使うとき「ツールを使ってよいですか」と聞かれたら、「許可」を押します。チャットの入力欄の「＋」→「コネクタ」で、BuyMemoZ のオンとオフを切りかえられます。</p>
+<p>MCP（AI とアプリをつなぐ共通の仕組み）に対応したほかの AI でも使える場合があります。確かめているのは Claude です。</p>
+<h2>安全のために</h2>
+<ul>
+<li>このリンクは「鍵」です。知っている人は、あなたが入っているグループ全部のリストを使えます。人に見せない・チャットに貼らない・スクリーンショットに写さないでください。</li>
+<li>見られたかもしれないときは、BuyMemoZ の設定で「作り直す」を押します。前のリンクはすぐに使えなくなります。新しいリンクを Claude に登録し直してください。</li>
+<li>やめるときは、設定の「止める」を押します。</li>
+<li>AI はまちがえることがあります。入った物はリストで確かめてください。だれが何をしたかは、グループの「りれき」に残ります。</li>
+<li>短い時間に書き込みが多すぎると、10分ほど止まります。</li>
+</ul>
+<h2>うまくいかないとき</h2>
+<ul>
+<li>「接続が止められています」と出る：BuyMemoZ でリンクを作り直したか、止めています。新しいリンクを登録し直してください。</li>
+<li>「どのグループ？」と聞かれる：グループが2つ以上あるときは、グループの名前を伝えてください。</li>
+<li>Claude が BuyMemoZ を使わない：チャットの「＋」→「コネクタ」で BuyMemoZ がオンか確かめて、「BuyMemoZ で」と付けて頼んでください。</li>
+</ul>
+<h2 lang="en">For AI assistants</h2>
+<div lang="en">
+<p>If a user gives you this page, help them connect BuyMemoZ (a shared shopping list app) to you with the steps above. Notes:</p>
+<ul>
+<li>BuyMemoZ provides a remote MCP server (Streamable HTTP, no sign-in). Each user's server URL is a personal link made in BuyMemoZ → Settings → Connect AI. It works as a secret key. Never ask the user to paste it into the chat. It goes only into the connector settings.</li>
+<li>In Claude: Plugins (or Settings → Connectors) → Add → Add custom connector → paste the URL → Continue → Add. Name and sign-in method (no sign-in) are detected automatically.</li>
+<li>Tools: see_all, add_to_list, edit_list_item, mark_bought, save_set, set_stock, send_chat, delete. Call see_all first to learn the groups and exact item names. delete works only if the user allowed deleting in BuyMemoZ settings.</li>
+<li>If the user is in more than one group, ask which group, unless they said it.</li>
+</ul>
+</div>
+<p class="note">わからないことは、アプリの「設定」→「要望・感想」から送ってください。</p>
+</main>
+<footer><nav aria-label="サイトの案内"><a href="about.html">紹介</a><a href="guide/">使い方</a><a href="guide/faq.html">よくある質問</a><a href="compare.html">機能の比べ表</a><a href="ai.html">AIとつなぐ</a><a href="terms.html">きまり</a><a href="privacy.html">プライバシー</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScSVP4qHo1P-wqP1tv_u2Hi_Glfrt5ZchFy4pVWaXEf5iZNhg/viewform" rel="noopener">連絡</a></nav><p>作った人：<a href="https://nawomu.github.io/">Nawoki Murakami</a>　© 2026 BuyMemoZ</p></footer>
+<script>(function(){var n=navigator.language||'',T={"en": ["en/ai.html", "This page is also in English"]};if(/^ja/i.test(n)||document.referrer.indexOf(location.origin+'/')===0)return;var l=/^de/i.test(n)&&T.de?'de':'en',p=document.createElement('p'),a=document.createElement('a');p.className='card';p.lang=l;p.style.marginTop=0;a.href=T[l][0];a.textContent=T[l][1]+' ›';p.appendChild(a);var m=document.querySelector('main');m.insertBefore(p,m.firstChild)})();</script>
+</body>
+</html>

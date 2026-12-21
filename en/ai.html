@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Connect BuyMemoZ to AI (Claude) — BuyMemoZ</title>
+<meta name="description" content="Connect BuyMemoZ to an AI such as Claude. Plan a recipe, then just say “Put the ingredients on my list”. Give this page to the AI and it will guide you.">
+<link rel="canonical" href="https://buymemoz.com/en/ai.html">
+<link rel="alternate" hreflang="ja" href="https://buymemoz.com/ai.html">
+<link rel="alternate" hreflang="en" href="https://buymemoz.com/en/ai.html">
+<link rel="alternate" hreflang="x-default" href="https://buymemoz.com/en/ai.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=12">
+<link rel="apple-touch-icon" href="../icon-180.png?v=12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BuyMemoZ">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Connect BuyMemoZ to AI (Claude) — BuyMemoZ">
+<meta property="og:description" content="Connect BuyMemoZ to an AI such as Claude. Plan a recipe, then just say “Put the ingredients on my list”. Give this page to the AI and it will guide you.">
+<meta property="og:url" content="https://buymemoz.com/en/ai.html">
+<meta property="og:image" content="https://buymemoz.com/en/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f3f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)">
+<script>/* アプリで選んだ画面の色（kl_theme）に合わせる。無ければ端末に合わせる */(function(){try{var t=localStorage.getItem('kl_theme');if(t==='light'||t==='dark')document.documentElement.classList.add(t)}catch(e){}})();</script>
+
+<style>
+:root{color-scheme:light;--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#d24a13;--fill:#d24a13}
+@media (prefers-color-scheme: dark){:root:not(.light){color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}}
+:root.dark{color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;overflow-wrap:break-word}
+header,main,footer{max-width:960px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding-top:calc(env(safe-area-inset-top) + 8px)}
+header a{color:var(--sub);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+header .brand{color:var(--ink);font-weight:700;font-size:17px;gap:8px}.brand img{border-radius:7px;display:block}
+header a[aria-current]{color:var(--accent);font-weight:700}
+header nav{display:flex;gap:16px}.langs{margin-left:auto}
+main{padding-top:12px;padding-bottom:40px}
+h1{font-size:28px;margin:6px 0 4px;line-height:1.35}h1,h2,h3{text-wrap:balance}h1:lang(ja),h2:lang(ja),h3:lang(ja){word-break:auto-phrase}.hero h1:lang(ja){word-break:keep-all}
+h2{font-size:21px;margin:40px 0 8px;line-height:1.4}h3{font-size:17px;margin:22px 0 2px;line-height:1.5}
+p{margin:6px 0}ul,ol{margin:6px 0 0;padding-left:1.4em}li{margin:5px 0}
+a{color:var(--accent)}img{max-width:100%}
+.lead{color:var(--sub);margin:0 0 20px}.note{color:var(--sub);font-size:13px}
+.crumb{font-size:14px;color:var(--sub);margin:0}.crumb a{color:var(--sub)}
+.go{display:inline-block;background:var(--fill);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px}
+.scr{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px 16px;margin-top:20px}.card h2{margin-top:4px;font-size:17px}
+.doc{max-width:720px}.doc h2{font-size:18px}
+footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);color:var(--sub);font-size:14px;text-align:center}
+footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
+@media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px}.langs{gap:12px}}
+.doc h3{margin:18px 0 2px;font-size:1.02em}
+</style>
+</head>
+<body>
+<header><a class="brand" href="about.html"><img src="../icon-180.png?v=12" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="Site"><a href="about.html">About</a><a href="guide/">Guide</a><a href="guide/faq.html">Questions</a></nav><nav class="langs" aria-label="Language"><a href="../ai.html" lang="ja" hreflang="ja">日本語</a><a href="ai.html" lang="en" hreflang="en" aria-current="page">English</a></nav></header>
+<main class="doc">
+<h1>Connect BuyMemoZ to AI (Claude)</h1>
+<p class="lead">Decide on a recipe with Claude, then just say “Put the ingredients on my BuyMemoZ list”. They go straight onto your family's shopping list.</p>
+<div class="card"><p><b>Give the URL of this page to the AI</b> and say “Help me connect BuyMemoZ as this page says”. It will guide you step by step.</p></div>
+<h2>What it can do</h2>
+<ul>
+<li>See the list, add items, edit them and mark them as bought</li>
+<li>Save the ingredients of a dish as a set, so you can add them all again later</li>
+<li>Change Stock (how many you have at home)</li>
+<li>Send a message to the group chat</li>
+<li>Delete items, sets and stock, only if you turn on “Let the AI delete too” in Settings</li>
+</ul>
+<p>It works with every group you are in. The AI cannot make, leave or delete groups, invite people or see your ID.</p>
+<h2>Things to say</h2>
+<ul>
+<li>“Put the ingredients for curry on my BuyMemoZ list”</li>
+<li>“Save these ingredients in BuyMemoZ as a set called Curry”</li>
+<li>“Show me my BuyMemoZ list. Is anything missing?”</li>
+<li>“Mark the milk as bought”</li>
+<li>“Set the rice in Stock to 0”</li>
+</ul>
+<h2>How to connect</h2>
+<h3>1. Make a link in BuyMemoZ</h3>
+<ol>
+<li>In BuyMemoZ, open Settings → Connect AI.</li>
+<li>Tap “Make a connection address”, then “Copy the address”.</li>
+</ol>
+<h3>2. Add it to Claude</h3>
+<ol>
+<li>Open <a href="https://claude.ai/" rel="noopener">claude.ai</a> and go to Plugins (or Settings → Connectors).</li>
+<li>Tap Add (top right), then “Add custom connector”.</li>
+<li>Paste the link into “Server URL” and tap Continue.</li>
+<li>The name (BuyMemoZ) and sign-in method (no sign-in) are filled in for you. Leave “Add header” alone and tap Add.</li>
+<li>When it says it is connected, tap “Try in chat” and say “Show me my BuyMemoZ list”.</li>
+</ol>
+<p>Once added, it also works in the Claude apps on your computer and phone with the same account. If Claude asks to use a tool, choose Allow. In a chat, the “+” button → Connectors turns BuyMemoZ on or off.</p>
+<p>Other AIs that support MCP (a common way to connect AI to apps) may also work. We test with Claude.</p>
+<h2>Staying safe</h2>
+<ul>
+<li>The link is a key. Anyone who has it can use the lists of all your groups. Don't show it, paste it into a chat or capture it in a screenshot.</li>
+<li>If someone may have seen it, tap “Make a new one” in BuyMemoZ Settings. The old link stops at once. Add the new one to Claude again.</li>
+<li>To stop, tap Disconnect in Settings.</li>
+<li>AI can make mistakes. Check what was added in your list. The group's History shows who did what.</li>
+<li>Too many changes in a short time pause it for about 10 minutes.</li>
+</ul>
+<h2>If it doesn't work</h2>
+<ul>
+<li>“This connection was turned off”: you made a new link or disconnected in BuyMemoZ. Add the new link again.</li>
+<li>Claude asks which group: if you are in two or more groups, tell it the group's name.</li>
+<li>Claude doesn't use BuyMemoZ: check that BuyMemoZ is on under “+” → Connectors, and say “in BuyMemoZ” in your request.</li>
+</ul>
+<h2>For AI assistants</h2>
+<p>If a user gives you this page, help them connect BuyMemoZ (a shared shopping list app) to you with the steps above. Notes:</p>
+<ul>
+<li>BuyMemoZ provides a remote MCP server (Streamable HTTP, no sign-in). Each user's server URL is a personal link made in BuyMemoZ → Settings → Connect AI. It works as a secret key. Never ask the user to paste it into the chat. It goes only into the connector settings.</li>
+<li>In Claude: Plugins (or Settings → Connectors) → Add → Add custom connector → paste the URL → Continue → Add. Name and sign-in method (no sign-in) are detected automatically.</li>
+<li>Tools: see_all, add_to_list, edit_list_item, mark_bought, save_set, set_stock, send_chat, delete. Call see_all first to learn the groups and exact item names. delete works only if the user allowed deleting in BuyMemoZ settings.</li>
+<li>If the user is in more than one group, ask which group, unless they said it.</li>
+</ul>
+<p class="note">Questions? Send them from Settings → Feedback in the app.</p>
+</main>
+<footer><nav aria-label="Site"><a href="about.html">About</a><a href="guide/">Guide</a><a href="guide/faq.html">Questions</a><a href="compare.html">Compare</a><a href="ai.html">Connect AI</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScSVP4qHo1P-wqP1tv_u2Hi_Glfrt5ZchFy4pVWaXEf5iZNhg/viewform" rel="noopener">Contact</a></nav><p>Made by <a href="https://nawomu.github.io/">Nawoki Murakami</a>　© 2026 BuyMemoZ</p></footer>
+</body>
+</html>
