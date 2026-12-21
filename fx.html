@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>BuyMemoZ 切り替えの見本</title>
+<style>
+:root{--bg:#171615;--card:#22201e;--ink:#f3efe9;--sub:#a39d95;--line:#34312d;--accent:#EE6C35}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+body{overflow:hidden}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 28px) 20px 20px;box-sizing:border-box;overflow:auto}
+.scr h1{font-size:30px;margin:6px 0 18px}
+.card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-sizing:border-box;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:17px}.card p{margin:0 0 10px;color:var(--sub);font-size:14px;line-height:1.6}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-size:17px;font-weight:700;padding:15px;margin-top:8px;cursor:pointer}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1}
+.spd{display:flex;gap:6px;justify-content:center;margin-top:10px}.spd button{border:1px solid var(--line);background:none;color:var(--sub);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px}.spd button.on{border-color:var(--accent);color:var(--accent)}
+/* 次の画面（リストのまね） */
+#list{background:#1b1a18;padding-top:0}
+#list .top{width:100%;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 18px) 18px 12px;box-sizing:border-box;border-bottom:1px solid var(--line);font-weight:700}
+#list .top small{display:block;color:var(--sub);font-weight:400;font-size:11px;text-align:center}
+#list ul{list-style:none;margin:14px 0 0;padding:0;width:100%;max-width:440px}
+#list li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 16px 8px;font-size:17px}
+#list li i{width:36px;height:36px;border-radius:10px;background:#3a2a20;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
+#list .back{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translateX(-50%);width:auto;padding:12px 26px}
+.hide{display:none!important}
+/* 演出の層 */
+#fx{position:fixed;inset:0;z-index:50;pointer-events:none;display:none}
+#fx.on{display:block;pointer-events:auto}
+#fx svg{position:absolute;inset:0;width:100%;height:100%}
+.ideas{font-size:14px;line-height:1.7;color:var(--sub);text-align:left}.ideas b{color:var(--ink)}
+</style></head><body>
+
+<section class="scr" id="start">
+  <div id="logo0"></div>
+  <h1>BuyMemoZ</h1>
+  <div class="card">
+    <h2>切り替えの見本</h2>
+    <p>ボタンを押すと、ロゴが画面いっぱいに広がって、次の画面（リスト）に切り替わります。</p>
+    <div class="row2"><button class="btn" data-go="z">Zで</button><button class="btn" data-go="cart">カートで</button></div>
+    <div class="spd" role="group" aria-label="速さ"><button data-s="1.4">ゆっくり</button><button data-s="1" class="on">ふつう</button><button data-s="0.7">速い</button></div>
+  </div>
+  <div class="card ideas">
+    <h2 style="color:var(--ink)">出す場所の案</h2>
+    <b>1. はじめて ID を作った直後</b>（一番のおすすめ）：「IDを作る」→ Z が広がって、はじめてのリストが開く。一生に1回だけ。<br>
+    <b>2. アプリを開いたとき</b>：1日の最初の1回だけ、カートで短く（0.8秒）。毎回だとじゃま。<br>
+    <b>3. 招待でグループに入ったとき</b>：「ようこそ」の代わりに Z で家族のリストへ。<br>
+    <b>4. 買い物が全部終わったとき</b>：最後の1個にチェック → カートが走り抜けて「おつかれさま」。<br>
+    <b>5. 新しい版になったとき</b>：更新のあと1回だけ。
+  </div>
+</section>
+
+<section class="scr hide" id="list">
+  <div class="top"><span>グループ ▾</span><span>買い物リスト<small>あべさんち</small></span><span>Aa</span></div>
+  <ul><li><i>🥕</i>にんじん</li><li><i>🥛</i>牛乳</li><li><i>🍞</i>食パン</li><li><i>🥚</i>卵</li><li><i>🧅</i>玉ねぎ</li></ul>
+  <button class="btn g back" id="back">もう一度見る</button>
+</section>
+
+<div id="fx" aria-hidden="true"></div>
+
+<script>
+const ACC = '#EE6C35';
+// アプリのロゴと同じ形（index.html の LOGO_SVG0）
+const BODY = 'M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z';
+const HANDLE = 'M-71.99 -44.78L-63.18 -44.78L-54 -29';
+const Z = 'M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z';
+const SLASH = '-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8';
+const cartSvg = (fill, zfill) => `<path d="${BODY}" fill="${fill}" stroke="${fill}" stroke-width="10" stroke-linejoin="round"/><path d="${HANDLE}" fill="none" stroke="${fill}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-22.8" cy="56.89" r="11" fill="${fill}"/><circle cx="25.8" cy="56.89" r="11" fill="${fill}"/>` + (zfill ? `<path d="${Z}" fill="${zfill}"/><polygon points="${SLASH}" fill="${zfill}"/>` : '');
+document.getElementById('logo0').innerHTML = `<svg viewBox="-90 -90 180 180" width="110" height="110"><g transform="translate(0 -2.5)">${cartSvg(ACC, '#fff')}</g></svg>`;
+
+let SPD = 1;
+document.querySelectorAll('.spd button').forEach(b => b.onclick = () => { SPD = +b.dataset.s; document.querySelectorAll('.spd button').forEach(x => x.classList.toggle('on', x === b)); });
+
+const ease = {
+  out: t => 1 - Math.pow(1 - t, 3),
+  inOut: t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2,
+  in: t => t * t * t * t,
+};
+const wait = ms => new Promise(r => setTimeout(r, ms * SPD));
+function tween(ms, fn){ return new Promise(r => { const t0 = performance.now(), d = ms * SPD; const f = now => { const t = Math.min(1, (now - t0) / d); fn(t); t < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); }); }
+
+async function play(kind){
+  const fx = document.getElementById('fx'), W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2;
+  const s0 = Math.min(W, H) / 180 * (kind === 'z' ? 1.9 : 0.75);   // はじめの大きさ（Z は大きめ）
+  // 穴の形：Z だけ / カートの形。広げる中心は、形の中で塗られている所（Z は斜めの線の真ん中、カートは箱の真ん中）
+  const hole = kind === 'z' ? `<path d="${Z}"/>` : cartSvg('#000', '').replace(/#000/g, 'black');
+  const ox = kind === 'z' ? 0.9 : 0, oy = kind === 'z' ? 0.4 : 0;
+  fx.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    <defs>
+      <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="white"/><g id="mh" fill="black">${hole}</g></mask>
+      <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#ffb48c" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="zc"><path d="${Z}"/><polygon points="${SLASH}"/></clipPath>
+    </defs>
+    <rect id="cover" width="${W}" height="${H}" fill="${ACC}" mask="url(#m)"/>
+    <g id="logo">${kind === 'z' ? `<path d="${Z}" fill="#fff"/><polygon points="${SLASH}" fill="#fff"/>` : cartSvg('#fff', ACC)}
+      <g clip-path="url(#zc)"><rect id="shine" x="-60" y="-40" width="26" height="80" fill="url(#sh)" transform="rotate(25)"/></g></g>
+  </svg>`;
+  const mh = fx.querySelector('#mh'), logo = fx.querySelector('#logo'), shine = fx.querySelector('#shine'), cover = fx.querySelector('#cover');
+  const at = (g, s, op) => { g.setAttribute('transform', `translate(${cx} ${cy}) scale(${s}) translate(${-ox} ${-oy})`); if (op != null) g.style.opacity = op; };
+  // 次の画面を後ろに用意（穴の中から見える）
+  document.getElementById('list').classList.remove('hide');
+  cover.style.opacity = 0; fx.classList.add('on'); at(mh, 0.001); at(logo, s0 * .6, 0);
+  // 0. 今の画面がオレンジになる
+  await tween(220, t => cover.style.opacity = t);
+  // 1. ロゴがふわっと出る
+  await tween(380, t => { const e = ease.out(t); at(logo, s0 * (.6 + .4 * e), e); });
+  // 2. 斜めに光が走る
+  await tween(520, t => shine.setAttribute('x', -60 + 120 * ease.inOut(t)));
+  await wait(120);
+  // 3. ロゴが消えて同じ形の穴になり、画面いっぱいに広がる
+  const sMax = kind === 'z' ? Math.max(W, H) / 4 : Math.max(W, H) / 12;
+  await tween(150, t => { at(mh, s0); logo.style.opacity = 1 - t; });
+  await tween(620, t => { const e = ease.in(t); at(mh, s0 + (sMax - s0) * e); });
+  fx.classList.remove('on'); fx.innerHTML = '';
+  document.getElementById('start').classList.add('hide');
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => play(b.dataset.go));
+document.getElementById('back').onclick = () => { document.getElementById('start').classList.remove('hide'); document.getElementById('list').classList.add('hide'); };
+</script>
+</body></html>
