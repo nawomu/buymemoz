@@ -51,6 +51,7 @@ a{color:var(--accent)}img{max-width:100%}
 .scr{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;background:var(--card)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px 16px;margin-top:20px}.card h2{margin-top:4px;font-size:17px}
 .doc{max-width:720px}.doc h2{font-size:18px}
+.perm{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}.perm th,.perm td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}.perm th{color:var(--sub);font-weight:600;font-size:13px}.perm td:first-child,.perm th:last-child,.perm td:last-child{white-space:nowrap}@media(max-width:600px){.perm td:first-child{white-space:normal}}
 footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);color:var(--sub);font-size:14px;text-align:center}
 footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
 @media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px}.langs{gap:12px}}
@@ -96,6 +97,26 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 </ol>
 <p>一度登録すれば、同じアカウントのパソコンやスマホの Claude アプリでも使えます。使うとき「ツールを使ってよいですか」と聞かれたら、「許可」を押します。チャットの入力欄の「＋」→「コネクタ」で、BuyMemoZ のオンとオフを切りかえられます。</p>
 <p>MCP（AI とアプリをつなぐ共通の仕組み）に対応したほかの AI でも使える場合があります。確かめているのは Claude です。</p>
+<h2 id="allow">Claude に、聞かずにやってよいことを決める</h2>
+<p>claude.ai の「設定」→「接続」（コネクタ）で BuyMemoZ を開くと、「Claude に許可する操作」が並んでいます。1行ずつ、次から選べます。</p>
+<ul>
+<li><b>常に許可</b>：Claude が聞かずにすぐやります。</li>
+<li><b>承認が必要</b>：やる前に「使ってよいですか」と出て、あなたが押してから動きます。</li>
+<li>使わせない選び方もあります。</li>
+</ul>
+<table class="perm">
+<tr><th>Claude の画面の名前</th><th>すること</th><th>おすすめ</th></tr>
+<tr><td>See groups, lists, sets and stock</td><td>グループ・リスト・セット・ストックを見る（見るだけ）</td><td>常に許可</td></tr>
+<tr><td>Add to the shopping list</td><td>リストに品物を足す</td><td>常に許可</td></tr>
+<tr><td>Edit a list item</td><td>品物の名前・メモ・数を直す</td><td>お好みで</td></tr>
+<tr><td>Mark as bought or not bought</td><td>買った・まだ を切りかえる</td><td>お好みで</td></tr>
+<tr><td>Save or edit a set</td><td>セットを作る・直す</td><td>お好みで</td></tr>
+<tr><td>Set stock quantities</td><td>ストックの数を変える</td><td>お好みで</td></tr>
+<tr><td>Send a chat message</td><td>グループのチャットに書く（家族に届きます）</td><td>承認が必要</td></tr>
+<tr><td>Delete</td><td>品物・セット・ストックを消す</td><td>承認が必要</td></tr>
+</table>
+<p>いちばん上の「すべてのツール」を変えると、全部の行がまとめて同じになります。行ごとに違うときは「カスタム」と出ます。確認がわずらわしければ「常に許可」に、慎重に使いたければ「承認が必要」にしてください。この設定は、パソコン・スマホなど、同じアカウントの Claude 全部に効きます。</p>
+<p>画面の下の「接続を解除」は、いったん切るだけで、あとでつなぎ直せます。「削除」は BuyMemoZ を Claude から消します（使うときは、リンクを貼って登録し直します）。</p>
 <h2>安全のために</h2>
 <ul>
 <li>このリンクは「鍵」です。知っている人は、あなたが入っているグループ全部のリストを使えます。人に見せない・チャットに貼らない・スクリーンショットに写さないでください。</li>

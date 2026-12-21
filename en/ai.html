@@ -49,6 +49,7 @@ a{color:var(--accent)}img{max-width:100%}
 .scr{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;background:var(--card)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px 16px;margin-top:20px}.card h2{margin-top:4px;font-size:17px}
 .doc{max-width:720px}.doc h2{font-size:18px}
+.perm{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}.perm th,.perm td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}.perm th{color:var(--sub);font-weight:600;font-size:13px}.perm td:first-child,.perm th:last-child,.perm td:last-child{white-space:nowrap}@media(max-width:600px){.perm td:first-child{white-space:normal}}
 footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);color:var(--sub);font-size:14px;text-align:center}
 footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
 @media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px}.langs{gap:12px}}
@@ -94,6 +95,26 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 </ol>
 <p>Once added, it also works in the Claude apps on your computer and phone with the same account. If Claude asks to use a tool, choose Allow. In a chat, the “+” button → Connectors turns BuyMemoZ on or off.</p>
 <p>Other AIs that support MCP (a common way to connect AI to apps) may also work. We test with Claude.</p>
+<h2 id="allow">Choose what Claude may do without asking</h2>
+<p>In claude.ai, open Settings → Connectors and choose BuyMemoZ. Under the list of actions, each line can be set like this:</p>
+<ul>
+<li><b>Always allow</b>: Claude does it right away.</li>
+<li><b>Needs approval</b>: Claude asks first, and acts after you tap.</li>
+<li>You can also turn a line off so Claude never uses it.</li>
+</ul>
+<table class="perm">
+<tr><th>Name in Claude</th><th>What it does</th><th>Suggested</th></tr>
+<tr><td>See groups, lists, sets and stock</td><td>Looks at your groups, lists, sets and stock (read only)</td><td>Always allow</td></tr>
+<tr><td>Add to the shopping list</td><td>Adds items to the list</td><td>Always allow</td></tr>
+<tr><td>Edit a list item</td><td>Changes an item's name, memo or amount</td><td>Your choice</td></tr>
+<tr><td>Mark as bought or not bought</td><td>Checks or unchecks an item</td><td>Your choice</td></tr>
+<tr><td>Save or edit a set</td><td>Makes or changes a set</td><td>Your choice</td></tr>
+<tr><td>Set stock quantities</td><td>Changes stock amounts</td><td>Your choice</td></tr>
+<tr><td>Send a chat message</td><td>Writes in the group chat (your family sees it)</td><td>Needs approval</td></tr>
+<tr><td>Delete</td><td>Deletes items, sets or stock</td><td>Needs approval</td></tr>
+</table>
+<p>Changing “All tools” at the top sets every line at once; it shows “Custom” when lines differ. Pick “Always allow” for fewer prompts, or “Needs approval” to check each step. The setting applies to Claude everywhere you use the same account.</p>
+<p>“Disconnect” at the bottom only pauses the connection. “Remove” deletes BuyMemoZ from Claude; to use it again, paste the link and add it again.</p>
 <h2>Staying safe</h2>
 <ul>
 <li>The link is a key. Anyone who has it can use the lists of all your groups. Don't show it, paste it into a chat or capture it in a screenshot.</li>
