@@ -141,7 +141,7 @@ html:not(.whonm) .row .whos{display:inline;max-width:none;margin-left:6px}html:n
 .row.done .ed.mm{height:24px;font-size:11px;padding:0 8px}
 .row.done .emo{opacity:.45}
 .mini{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;background:var(--bg);margin-left:auto}
-.mini.on{color:var(--accent);border-color:var(--accent)}#ph_pin .ico{width:14px;height:14px;vertical-align:-2px;margin-right:3px}.mini.arm{background:#b71c1c;color:#fff;border-color:#b71c1c}
+#ph_sheet .pinck{flex:none;align-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:var(--sub);font:inherit;font-size:12px;padding:0;width:48px}#ph_sheet .pinck i{width:34px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--sub)}#ph_sheet .pinck i .ico{width:22px;height:22px;opacity:.65}#ph_sheet .pinck.on{color:var(--accent)}#ph_sheet .pinck.on i{background:var(--accent);color:var(--accent-ink)}#ph_sheet .pinck.on i .ico{opacity:1}#ph_sheet .phf{flex-wrap:nowrap;align-items:center}#ph_sheet .phbtns{flex:1;max-width:240px;display:flex;flex-direction:column;align-items:stretch;gap:8px}#ph_sheet .phbtns .mini{margin:0;padding:9px 12px;font-size:14px;text-align:center}#ph_sheet .phbtns .mini.hide{display:none}.mini.arm{background:#b71c1c;color:#fff;border-color:#b71c1c}
 .empty{text-align:center;color:var(--sub);padding:56px 20px}
 .empty .big{font-size:52px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 10px calc(env(safe-area-inset-bottom) + 6px)}
@@ -822,7 +822,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-21.445'; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-21.446'; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -3051,13 +3051,13 @@ function webPop(){
     <button class="btn" data-act="web_go">Search web</button></div></div>`);
   trEl($('webpop')); $('webpop').querySelector('[data-act=web_go]').focus();
 }
-// .445：リストの写真を押した窓にも、一番上に固定（画鋲）。写真の左上の画鋲が何か分かるように（阿部さん）
-const phPinTxt = it => `${IC.pin}${esc(tr(it && it.pinned ? 'Unpin' : 'Pin to top'))}`;
+// .445：リストの写真を押した窓にも、一番上に固定（画鋲）。写真の左上の画鋲が何か分かるように（阿部さん）。.446：形はリストの並べ替えの「固定」と同じ。写真の横に置き、ほかのボタンは縦に（阿部さん「デザインを揃えた方がいい」）
+
 function photoSheet(n, id, t){
   editName = n; editId = null; const st = id && stateOf(t), it = st && st.items.find(x => x.id === id && !x.done);
   openSheet(`<div class="sh"><b>Photo · ${esc(n)}</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
     <div class="sb" id="ph_sheet"><div class="phf"><button class="phb" id="e_phb" data-act="ph_pick" aria-label="Choose a photo"></button>
-      <div class="phbtns"><button class="mini" data-act="ph_cam">${IC.cam}Take photo</button><button class="mini" data-act="ph_pick">Choose</button><button class="mini" data-act="e_search">Search web</button><button class="mini hide" id="e_phdel" data-act="e_photo_del">Remove</button>${it ? `<button class="mini${it.pinned ? ' on' : ''}" id="ph_pin" data-act="l_pin" data-id="${id}" data-t="${t}" aria-pressed="${!!it.pinned}">${phPinTxt(it)}</button>` : ''}</div></div></div>`);
+      ${it ? `<button class="pinck${it.pinned ? ' on' : ''}" id="ph_pin" data-act="l_pin" data-id="${id}" data-t="${t}" aria-pressed="${!!it.pinned}" aria-label="${esc(n)}: pin to top"><i>${IC.pin}</i>Pin</button>` : ''}<div class="phbtns"><button class="mini" data-act="ph_cam">${IC.cam}Take photo</button><button class="mini" data-act="ph_pick">Choose</button><button class="mini" data-act="e_search">Search web</button><button class="mini hide" id="e_phdel" data-act="e_photo_del">Remove</button></div></div></div>`);
   $('sheet').classList.add('top'); $('back').classList.add('top');
   drawEditPhoto();
 }
@@ -3949,7 +3949,7 @@ document.addEventListener('click', async ev => {
   if (a === 'l_pin') { ev.stopPropagation(); const t = el.dataset.t, st = stateOf(t), it = st && st.items.find(x => x.id === el.dataset.id); if (!it) return;
     const pinIds = it.pinned ? null : itemSort(st.items.filter(x => !x.done && x.pinned && x.id !== it.id)).map(x => x.id).concat(it.id);   // .342：あとから固定したものは、前から固定していたものの下へ（阿部さん）
     it.pinned = !it.pinned; if (pinIds) pinIds.forEach((id, n) => { const x = st.items.find(y => y.id === id); if (x) x.pos = n + 1; });
-    render(true); noteWrite(); const pb = $('ph_pin'); if (pb && pb.dataset.id === it.id) { pb.innerHTML = phPinTxt(it); pb.classList.toggle('on', it.pinned); pb.setAttribute('aria-pressed', it.pinned); toast(it.pinned ? 'Pinned to top' : 'Unpinned'); }
+    render(true); noteWrite(); const pb = $('ph_pin'); if (pb && pb.dataset.id === it.id) { pb.classList.toggle('on', it.pinned); pb.setAttribute('aria-pressed', it.pinned); toast(it.pinned ? 'Pinned to top' : 'Unpinned'); }
     rpc('set_item_pin', {p_token: t, p_id: it.id, p_pinned: it.pinned}).then(() => pinIds ? rpc('set_item_order', {p_token: t, p_ids: pinIds}) : 0).then(() => ping()).catch(e => { toast(errMsg(e)); refresh(); }); return; }
   if (a === 'l_sortby') { const t = el.dataset.t, st = stateOf(t); if (!st) return; const ci = k => CATS.findIndex(c=>c.k===k), yk = yomiOf;   // .242：あいうえお順／優先度順。指で並べた順として残す
     const arr = st.items.slice().sort(el.dataset.m === 'abc' ? (x,y) => yk(x.name).localeCompare(yk(y.name), CAT_LANG) : el.dataset.m === 'new' ? (x,y) => new Date(y.created_at || 0) - new Date(x.created_at || 0) : (x,y) => (ci(catOf(x))-ci(catOf(y))) || (subOf(x)-subOf(y)) || (x.created_at < y.created_at ? -1 : 1));
