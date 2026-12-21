@@ -467,7 +467,7 @@ html:not(.kbd) .smenu button:focus-visible,html:not(.kbd) nav .tab:focus-visible
 #bought.hide{display:none}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 150px);transform:translateX(-50%);z-index:20;background:#222;color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center;overflow-wrap:anywhere}
 #toast{width:max-content;max-width:calc(100% - 32px);box-sizing:border-box}
-#toast.mid{top:23%;bottom:auto;transform:translate(-50%,-50%);width:max-content;max-width:min(84%,340px);box-sizing:border-box;padding:14px 20px;border-radius:16px;font-size:13px;line-height:1.5;white-space:pre-line}#toast.mid::first-line{font-size:17px;font-weight:700}#toast.ctr{top:50%;bottom:auto;transform:translate(-50%,-50%);padding:14px 26px;border-radius:16px;font-size:16px;font-weight:700}#logofx{position:fixed;inset:0;z-index:9999}#logofx svg{position:absolute;inset:0;width:100%;height:100%}#toast.on{opacity:.97}html:not(.light) #toast{background:#3a3734;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+#toast.mid{top:23%;bottom:auto;transform:translate(-50%,-50%);width:max-content;max-width:min(84%,340px);box-sizing:border-box;padding:14px 20px;border-radius:16px;font-size:13px;line-height:1.5;white-space:pre-line}#toast.mid::first-line{font-size:17px;font-weight:700}#toast.ctr{top:50%;bottom:auto;transform:translate(-50%,-50%);padding:14px 26px;border-radius:16px;font-size:16px;font-weight:700}#logofx{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;pointer-events:none}#logofx svg{flex:none;overflow:visible;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}#logofx_old{position:fixed;inset:0;z-index:9999;overflow:hidden;background:var(--bg);pointer-events:auto}#toast.on{opacity:.97}html:not(.light) #toast{background:#3a3734;box-shadow:0 2px 12px rgba(0,0,0,.5)}
 #toast.on.lim{pointer-events:auto;cursor:pointer;text-decoration:underline}
 #onb{position:relative;max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 36px) 18px 40px}
 #onb .logo{text-align:center}
@@ -822,7 +822,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-22.451'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-22.452'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1090,33 +1090,44 @@ const fxApp = () => new Promise(r => { const t0 = Date.now(); const f = () => (!
 async function logoFx(kind, swap){
   if (fxBusy || fxOff() || document.hidden) { if (swap) await swap(); return; }
   fxBusy = true;
-  const ACC = SOLO ? '#7F97AD' : '#EE6C35', W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2, P = FXP;
+  // .452：画面をオレンジで覆わない。今の画面の上にロゴ → 今の画面の写しに、ロゴの形の穴があいて広がり、下の次の画面が見える（阿部さん）
+  const ACC = SOLO ? '#7F97AD' : '#EE6C35', W = innerWidth, H = innerHeight, P = FXP, isZ = kind === 'z';
   const cart = (f, zf) => `<path d="${P.body}" fill="${f}" stroke="${f}" stroke-width="10" stroke-linejoin="round"/><path d="${P.handle}" fill="none" stroke="${f}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-22.8" cy="56.89" r="11" fill="${f}"/><circle cx="25.8" cy="56.89" r="11" fill="${f}"/>` + (zf ? `<path d="${P.z}" fill="${zf}"/><polygon points="${P.slash}" fill="${zf}"/>` : '');
-  const s0 = Math.min(W, H) / 180 * (kind === 'z' ? 1.9 : .75), ox = kind === 'z' ? .9 : 0, oy = kind === 'z' ? .4 : 0;
-  const fx = document.createElement('div'); fx.id = 'logofx'; fx.setAttribute('aria-hidden', 'true');
-  fx.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs>
-    <mask id="fxm" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="white"/><g id="fxh">${kind === 'z' ? `<path d="${P.z}" fill="black"/>` : cart('black', '')}</g></mask>
-    <linearGradient id="fxs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#ffb48c" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <clipPath id="fxc"><path d="${P.z}"/><polygon points="${P.slash}"/></clipPath></defs>
-    <rect id="fxcv" width="${W}" height="${H}" fill="${ACC}" mask="url(#fxm)"/>
-    <g id="fxl">${kind === 'z' ? `<path d="${P.z}" fill="#fff"/><polygon points="${P.slash}" fill="#fff"/>` : cart('#fff', ACC)}<g clip-path="url(#fxc)"><rect id="fxsh" x="-60" y="-40" width="26" height="80" fill="url(#fxs)" transform="rotate(25)"/></g></g></svg>`;
-  document.body.appendChild(fx);
-  const q = x => fx.querySelector(x), mh = q('#fxh'), lg = q('#fxl'), sh = q('#fxsh'), cv = q('#fxcv');
-  const at = (g, k) => g.setAttribute('transform', `translate(${cx} ${cy}) scale(${k}) translate(${-ox} ${-oy})`);
+  const VB = isZ ? [-19.1, -19.6, 40] : [-80, -80, 160];   // 広げる中心（形の中の塗られた所）を真ん中にした枠
+  const u0 = Math.min(W, H) / 180 * (isZ ? 1.5 : .62), uMax = Math.max(W, H) / (isZ ? 4 : 12);
+  const vb = `${VB[0]} ${VB[1]} ${VB[2]} ${VB[2]}`;
+  const holeUrl = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${isZ ? `<path d="${P.z}" fill="#000"/>` : cart('#000', '')}</svg>`) + '")';
+  // 今の画面の写し（中の位置もそのまま）
+  const old = document.createElement('div'); old.id = 'logofx_old'; old.setAttribute('aria-hidden', 'true');
+  for (const el of document.body.children) if (el.tagName !== 'SCRIPT' && el.id !== 'logofx' && el.id !== 'logofx_old' && el.id !== 'toast') old.appendChild(el.cloneNode(true));
+  const sc = [...document.querySelectorAll('#main, .sb, #onb')].map(e => e.scrollTop);
+  const logo = document.createElement('div'); logo.id = 'logofx'; logo.setAttribute('aria-hidden', 'true');
+  logo.innerHTML = `<svg viewBox="${vb}"><g id="fxl">${isZ ? `<path d="${P.z}" fill="${ACC}"/><polygon points="${P.slash}" fill="${ACC}"/>` : cart(ACC, '#fff')}</g>
+    <defs><linearGradient id="fxs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="fxc">${isZ ? `<path d="${P.z}"/><polygon points="${P.slash}"/>` : `<path d="${P.body}"/>`}</clipPath></defs>
+    <g clip-path="url(#fxc)"><rect id="fxsh" x="-90" y="-60" width="30" height="120" fill="url(#fxs)" transform="rotate(25)"/></g></svg>`;
+  document.body.appendChild(logo);
+  const sh = logo.querySelector('#fxsh'), lsv = logo.querySelector('svg');
+  const size = (u, op) => { const px = VB[2] * u; lsv.style.width = lsv.style.height = px + 'px'; if (op != null) logo.style.opacity = op; };
   const tw = (ms, f) => new Promise(r => { const t0 = performance.now(); const go = now => { const t = Math.min(1, (now - t0) / ms); f(t); t < 1 ? requestAnimationFrame(go) : r(); }; requestAnimationFrame(go); });
-  const out = t => 1 - Math.pow(1 - t, 3), inout = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const back = t => { const c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }, inout = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   try{
-    at(mh, .001); at(lg, s0 * .6); lg.style.opacity = 0; cv.style.opacity = 0;
-    await tw(220, t => cv.style.opacity = t);                                   // 画面がオレンジに
-    const sw = swap ? Promise.resolve().then(swap).catch(() => {}) : null;      // 覆っている間に、次の画面へ
-    await tw(380, t => { const e = out(t); at(lg, s0 * (.6 + .4 * e)); lg.style.opacity = e; });   // ロゴがふわっと
-    await tw(520, t => sh.setAttribute('x', -60 + 120 * inout(t)));             // 斜めに光
+    size(u0 * .3, 0);
+    document.body.insertBefore(old, logo);                                      // 写しを、ロゴのすぐ下に
+    old.querySelectorAll('#main, .sb, #onb').forEach((e, i) => { if (sc[i]) e.scrollTop = sc[i]; });   // 中の位置もそのまま
+    await tw(360, t => { size(u0 * (.3 + .7 * back(t)), Math.min(1, t * 2)); old.style.filter = `brightness(${1 - .3 * t})`; });   // 今の画面が少し暗くなり、ロゴがポンと出る
+    const sw = swap ? Promise.resolve().then(swap).catch(() => {}) : null;      // 写しの下で、次の画面へ
+    await tw(480, t => sh.setAttribute('x', -90 + 150 * inout(t)));             // 斜めに光
     if (sw) await Promise.race([sw, new Promise(r => setTimeout(r, 6000))]);
-    await new Promise(r => setTimeout(r, 120));
-    const sMax = Math.max(W, H) / (kind === 'z' ? 4 : 12);
-    await tw(150, t => { at(mh, s0); lg.style.opacity = 1 - t; });            // ロゴが同じ形の穴に
-    await tw(620, t => at(mh, s0 + (sMax - s0) * Math.pow(t, 4)));              // 穴が広がって、次の画面
-  }finally{ fx.remove(); fxBusy = false; }
+    const mk = u => { const px = VB[2] * u + 'px'; old.style.webkitMaskSize = old.style.maskSize = `${px} ${px}, 100% 100%`; };
+    old.style.webkitMaskImage = old.style.maskImage = `${holeUrl}, linear-gradient(#000 0 0)`;
+    old.style.webkitMaskRepeat = old.style.maskRepeat = 'no-repeat';
+    old.style.webkitMaskPosition = old.style.maskPosition = 'center, center';
+    old.style.webkitMaskComposite = 'xor'; old.style.maskComposite = 'exclude';
+    mk(u0);
+    await tw(140, t => logo.style.opacity = 1 - t);                             // ロゴが、同じ形の穴に
+    await tw(600, t => mk(u0 + (uMax - u0) * Math.pow(t, 3.2)));               // 穴が広がって、次の画面
+  }finally{ logo.remove(); old.remove(); fxBusy = false; }
 }
 // .449：「コピーしました」「保存しました」は画面の真ん中に大きく。下だと気づかない（阿部さん）
 const TOAST_CTR = new Set(['Copied', 'Saved']);
@@ -2743,7 +2754,8 @@ function render(force){
   if (!force && j === lastJson) return;
   lastJson = j;
   { const n = shown().length; $('title').textContent = (SOLO ? ((tab !== 'set' && n > 1 ? (n === getLists().length ? 'All' : n + ' groups') : ((state.household && state.household.name) || APP_NAME))) : tr('Groups')) + ' ▾'; }   // .233：左上はいつでも「グループ」（グループ関係はここから。名前はリストの上に小さく出す）
-  document.querySelectorAll('nav .tab').forEach(b => { const on = b.dataset.t === (tab === 'hist' ? 'list' : tab); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });   // .210：読み上げに今のタブを伝える
+  [...document.querySelectorAll('nav .tab')].filter(b => !b.closest('#logofx_old')).forEach(b => {   // .452：切り替えの演出の写し（#logofx_old）の中は変えない
+ const on = b.dataset.t === (tab === 'hist' ? 'list' : tab); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });   // .210：読み上げに今のタブを伝える
   $('main').dataset.tab = tab; $('app').dataset.tab = tab;
   $('title').style.visibility = tab === 'set' ? 'hidden' : '';   // Settings では左上のリスト切り替えを出さない（押すと別の画面に見えてしまう）。切り替えはリスト・ストック・りれきの左上から（.262 で設定の「グループ」の行は重複なので外した）
   document.querySelectorAll('#viewseg button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
