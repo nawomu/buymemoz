@@ -99,14 +99,23 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <h2>安全のために</h2>
 <ul>
 <li>このリンクは「鍵」です。知っている人は、あなたが入っているグループ全部のリストを使えます。人に見せない・チャットに貼らない・スクリーンショットに写さないでください。</li>
-<li>見られたかもしれないときは、BuyMemoZ の設定で「作り直す」を押します。前のリンクはすぐに使えなくなります。新しいリンクを Claude に登録し直してください。</li>
-<li>やめるときは、設定の「止める」を押します。</li>
+<li>見られたかもしれないときは、すぐにリンクを作り直します。手順は下の「リンクを作り直したとき」。</li>
+<li>やめるときは、BuyMemoZ の設定で「止める」を押し、Claude の「プラグイン」でも BuyMemoZ を消します。</li>
 <li>AI はまちがえることがあります。入った物はリストで確かめてください。だれが何をしたかは、グループの「りれき」に残ります。</li>
 <li>短い時間に書き込みが多すぎると、10分ほど止まります。</li>
 </ul>
+<h2 id="renew">リンクを作り直したとき（変えたい・見られたかもしれない）</h2>
+<p>Claude に登録したリンクは、あとから書きかえられません。一度消して、新しいリンクで登録し直します。</p>
+<ol>
+<li>BuyMemoZ の「設定」→「AIとつなぐ」で「作り直す」を押し、もう一度押します。前のリンクは、この時点で使えなくなります。</li>
+<li>「リンクをコピー」を押します。</li>
+<li>claude.ai の左の「プラグイン」で BuyMemoZ を開き、右上の「…」から「削除」（または「アンインストール」）を選びます。</li>
+<li>「追加」→「カスタムコネクタを追加」を選び、新しいリンクを貼り付けて「続ける」→「追加」を押します。</li>
+<li>「BuyMemoZ のリストを見せて」と言って、つながったか確かめます。</li>
+</ol>
 <h2>うまくいかないとき</h2>
 <ul>
-<li>「接続が止められています」と出る：BuyMemoZ でリンクを作り直したか、止めています。新しいリンクを登録し直してください。</li>
+<li>「接続が止められています」と出る：BuyMemoZ でリンクを作り直したか、止めています。上の「リンクを作り直したとき」の手順で、登録し直してください。</li>
 <li>「どのグループ？」と聞かれる：グループが2つ以上あるときは、グループの名前を伝えてください。</li>
 <li>Claude が BuyMemoZ を使わない：チャットの「＋」→「コネクタ」で BuyMemoZ がオンか確かめて、「BuyMemoZ で」と付けて頼んでください。</li>
 </ul>
@@ -118,6 +127,7 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <li>In Claude: Plugins (or Settings → Connectors) → Add → Add custom connector → paste the URL → Continue → Add. Name and sign-in method (no sign-in) are detected automatically.</li>
 <li>Tools: see_all, add_to_list, edit_list_item, mark_bought, save_set, set_stock, send_chat, delete. Call see_all first to learn the groups and exact item names. delete works only if the user allowed deleting in BuyMemoZ settings.</li>
 <li>If the user is in more than one group, ask which group, unless they said it.</li>
+<li>If the connection was turned off, the user made a new link or disconnected. A connector's URL can't be edited: guide them to remove BuyMemoZ under Plugins and add it again with the new link.</li>
 </ul>
 </div>
 <p class="note">わからないことは、アプリの「設定」→「要望・感想」から送ってください。</p>

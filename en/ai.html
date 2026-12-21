@@ -97,14 +97,23 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <h2>Staying safe</h2>
 <ul>
 <li>The link is a key. Anyone who has it can use the lists of all your groups. Don't show it, paste it into a chat or capture it in a screenshot.</li>
-<li>If someone may have seen it, tap “Make a new one” in BuyMemoZ Settings. The old link stops at once. Add the new one to Claude again.</li>
-<li>To stop, tap Disconnect in Settings.</li>
+<li>If someone may have seen it, make a new link right away. See “If you made a new link” below.</li>
+<li>To stop, tap Disconnect in BuyMemoZ Settings, and remove BuyMemoZ under Plugins in Claude too.</li>
 <li>AI can make mistakes. Check what was added in your list. The group's History shows who did what.</li>
 <li>Too many changes in a short time pause it for about 10 minutes.</li>
 </ul>
+<h2 id="renew">If you made a new link (to change it, or if it may have been seen)</h2>
+<p>The link you added to Claude can't be edited. Remove it once and add the new link.</p>
+<ol>
+<li>In BuyMemoZ, open Settings → Connect AI and tap “Make a new one” twice. The old link stops working at once.</li>
+<li>Tap “Copy the address”.</li>
+<li>In claude.ai, open BuyMemoZ under Plugins, then choose Remove (or Uninstall) from the “…” menu at the top right.</li>
+<li>Tap Add → “Add custom connector”, paste the new link, then tap Continue and Add.</li>
+<li>Say “Show me my BuyMemoZ list” to check it works.</li>
+</ol>
 <h2>If it doesn't work</h2>
 <ul>
-<li>“This connection was turned off”: you made a new link or disconnected in BuyMemoZ. Add the new link again.</li>
+<li>“This connection was turned off”: you made a new link or disconnected in BuyMemoZ. Follow “If you made a new link” above.</li>
 <li>Claude asks which group: if you are in two or more groups, tell it the group's name.</li>
 <li>Claude doesn't use BuyMemoZ: check that BuyMemoZ is on under “+” → Connectors, and say “in BuyMemoZ” in your request.</li>
 </ul>
@@ -115,6 +124,7 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <li>In Claude: Plugins (or Settings → Connectors) → Add → Add custom connector → paste the URL → Continue → Add. Name and sign-in method (no sign-in) are detected automatically.</li>
 <li>Tools: see_all, add_to_list, edit_list_item, mark_bought, save_set, set_stock, send_chat, delete. Call see_all first to learn the groups and exact item names. delete works only if the user allowed deleting in BuyMemoZ settings.</li>
 <li>If the user is in more than one group, ask which group, unless they said it.</li>
+<li>If the connection was turned off, the user made a new link or disconnected. A connector's URL can't be edited: guide them to remove BuyMemoZ under Plugins and add it again with the new link.</li>
 </ul>
 <p class="note">Questions? Send them from Settings → Feedback in the app.</p>
 </main>
