@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>BuyMemoZ 動きの見本</title>
+<style>
+:root{--bg:#171615;--card:#22201e;--ink:#f3efe9;--sub:#a39d95;--line:#34312d;--accent:#EE6C35}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+body{overflow-x:hidden}
+main{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 24px) 16px 120px}
+h1{font-size:26px;margin:4px 0 4px}
+.lead{color:var(--sub);font-size:14px;line-height:1.6;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:17px}
+.card p{margin:0 0 12px;color:var(--sub);font-size:13px;line-height:1.6}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{border:1px solid var(--line);background:transparent;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* 1. 指で押したところに広がる輪 */
+.tap{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--accent);pointer-events:none;z-index:99;animation:tap .5s ease-out forwards}
+@keyframes tap{from{transform:scale(1);opacity:.9}to{transform:scale(7);opacity:0}}
+/* 押すと沈んで、離すとプルン */
+.press{transition:transform .12s}
+.press:active{transform:scale(.9)}
+.jelly{animation:jelly .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes jelly{0%{transform:scale(1,1)}25%{transform:scale(1.22,.8)}45%{transform:scale(.85,1.15)}65%{transform:scale(1.08,.94)}85%{transform:scale(.97,1.03)}100%{transform:scale(1,1)}}
+
+/* 2. 品物の行 */
+.items{display:flex;flex-direction:column;gap:6px}
+.it{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:#2a2725;border-radius:12px;padding:12px;font-size:16px;user-select:none}
+.ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--sub);box-sizing:border-box;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.ck svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .25s .05s}
+.it.done .ck{background:var(--accent);border-color:var(--accent)}
+.it.done .ck svg{stroke-dashoffset:0}
+.it .nm{transition:color .2s}
+.it.done .nm{color:var(--sub);text-decoration:line-through}
+.it.done .ck{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.rip{position:absolute;border-radius:50%;background:rgba(238,108,53,.28);pointer-events:none;transform:scale(0);animation:rip .55s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.it.in{animation:drop .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{0%{transform:translateY(-14px) scale(.9,1.1);opacity:0}50%{transform:translateY(2px) scale(1.04,.94);opacity:1}75%{transform:scale(.98,1.02)}100%{transform:none}}
+
+/* 3. カート */
+.stage{position:relative;height:120px;border-radius:14px;background:#1d1b1a;overflow:hidden;margin-bottom:12px;display:grid;place-items:center}
+.stage .floor{position:absolute;left:0;right:0;bottom:22px;border-top:1px dashed var(--line)}
+#cart{width:96px;height:96px;transform-origin:50% 85%}
+#cart .wh{transform-box:fill-box;transform-origin:center}
+.c-run{animation:run 1.3s cubic-bezier(.5,0,.5,1)}
+@keyframes run{0%{transform:none}12%{transform:translateX(-10px) rotate(4deg)}45%{transform:translateX(260px) rotate(-6deg)}46%{transform:translateX(-260px) rotate(-6deg)}85%{transform:translateX(6px) rotate(3deg)}100%{transform:none}}
+.c-run .wh{animation:spin .4s linear 3}
+@keyframes spin{to{transform:rotate(360deg)}}
+.c-hop{animation:hop .8s cubic-bezier(.3,1.4,.5,1)}
+@keyframes hop{0%{transform:none}15%{transform:scale(1.15,.82)}40%{transform:translateY(-34px) scale(.9,1.12)}60%{transform:translateY(0) scale(1.18,.8)}78%{transform:scale(.95,1.06)}100%{transform:none}}
+.c-wig{animation:wig .6s ease-in-out}
+@keyframes wig{0%,100%{transform:none}20%{transform:rotate(-10deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+.c-in{animation:catch .5s .38s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes catch{0%{transform:none}35%{transform:scale(1.12,.84) translateY(4px)}70%{transform:scale(.96,1.05)}100%{transform:none}}
+.ball{position:absolute;left:50%;top:-30px;width:22px;height:22px;margin-left:-11px;border-radius:7px;background:#7cc6a4;animation:fall .5s cubic-bezier(.5,0,1,1) forwards}
+@keyframes fall{to{top:52px;opacity:0}}
+
+/* 4. 下のボタン */
+.dock{display:flex;align-items:center;justify-content:center;gap:28px;padding:8px 0 4px}
+.plus{width:62px;height:62px;border:0;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(238,108,53,.35)}
+.plus svg{width:28px;height:28px;stroke:#fff;stroke-width:3;stroke-linecap:round;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.plus.turn svg{transform:rotate(90deg)}
+.buy{position:relative;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;padding:10px 18px 10px 12px;font-size:16px}
+.buy svg{width:26px;height:26px}
+.bdg{position:absolute;top:-8px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:#fff;color:var(--accent);font-size:13px;font-weight:800;display:grid;place-items:center;padding:0 5px;box-sizing:border-box}
+.bump{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.note{color:var(--sub);font-size:12px;text-align:center;margin-top:18px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+  <h1>動きの見本</h1>
+  <p class="lead">どこを押しても、指の所に小さな輪が広がります。気に入った動きを教えてください。アプリに入れます。</p>
+
+  <section class="card">
+    <h2>1. 押すとプルン</h2>
+    <p>押している間は少し沈み、離すとプルンと戻ります。</p>
+    <div class="row">
+      <button class="chip press" data-jelly>保存</button>
+      <button class="chip press" data-jelly>リストに追加</button>
+      <button class="chip press" data-jelly>セット</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. 品物をチェック</h2>
+    <p>丸を押すと、ポンとふくらんで、線が引かれます。行には波紋が広がります。下のボタンで品物がプルンと落ちてきます。</p>
+    <div class="items" id="items"></div>
+    <div class="row" style="margin-top:10px"><button class="chip press" id="addit">＋ 品物を足す</button></div>
+  </section>
+
+  <section class="card">
+    <h2>3. カートが動く</h2>
+    <p>ボタンを押すと、カートが動きます。</p>
+    <div class="stage"><div class="floor"></div><svg id="cart" viewBox="-90 -90 180 180"></svg></div>
+    <div class="row">
+      <button class="chip press" data-c="c-run">走り抜ける</button>
+      <button class="chip press" data-c="c-hop">はねる</button>
+      <button class="chip press" data-c="c-wig">ゆれる</button>
+      <button class="chip press" data-c="in">品物が入る</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. 下の ＋ と 購入ボタン</h2>
+    <p>＋ は押すとくるっと回ってプルン。購入ボタンは、押すたびに数字がポンとはずみ、中のカートがゆれます。</p>
+    <div class="dock">
+      <button class="plus press" id="plus" aria-label="追加"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button>
+      <button class="buy press" id="buy"><svg viewBox="-90 -90 180 180" id="bcart"></svg>購入<span class="bdg" id="bdg">3</span></button>
+    </div>
+  </section>
+
+  <p class="note">これは見本のページです。アプリにはまだ入っていません。<br>「動きを減らす」設定の端末では動きません。</p>
+</main>
+<script>
+const ACC = '#EE6C35';
+const BODY = 'M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z';
+const HANDLE = 'M-71.99 -44.78L-63.18 -44.78L-54 -29';
+const Z = 'M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z';
+const SLASH = '-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8';
+const wheel = (x, f, hub) => `<g class="wh"><circle cx="${x}" cy="56.89" r="11" fill="${f}"/><circle cx="${x}" cy="51" r="2.6" fill="${hub}"/></g>`;
+const cartSvg = (f, z) => `<path d="${BODY}" fill="${f}" stroke="${f}" stroke-width="10" stroke-linejoin="round"/><path d="${HANDLE}" fill="none" stroke="${f}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>${wheel(-22.8, f, z)}${wheel(25.8, f, z)}<path d="${Z}" fill="${z}"/><polygon points="${SLASH}" fill="${z}"/>`;
+document.getElementById('cart').innerHTML = cartSvg(ACC, '#fff');
+document.getElementById('bcart').innerHTML = cartSvg('#fff', ACC);
+
+const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+
+// 1. 指の所に輪
+addEventListener('pointerdown', e => {
+  const d = document.createElement('div'); d.className = 'tap';
+  d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px';
+  document.body.appendChild(d); setTimeout(() => d.remove(), 520);
+});
+document.querySelectorAll('[data-jelly]').forEach(b => b.addEventListener('click', () => replay(b, 'jelly')));
+
+// 2. 品物
+const box = document.getElementById('items');
+const NAMES = ['たまご', '牛乳', 'トマト', 'パン', 'バナナ', 'ヨーグルト', 'お豆腐', 'にんじん'];
+let n = 0;
+function addItem(anim) {
+  const r = document.createElement('div'); r.className = 'it' + (anim ? ' in' : '');
+  r.innerHTML = `<span class="ck"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="nm">${NAMES[n++ % NAMES.length]}</span>`;
+  r.addEventListener('click', e => {
+    const b = r.getBoundingClientRect(), s = Math.max(b.width, b.height) * 2.2;
+    const p = document.createElement('span'); p.className = 'rip';
+    p.style.width = p.style.height = s + 'px';
+    p.style.left = (e.clientX - b.left - s / 2) + 'px'; p.style.top = (e.clientY - b.top - s / 2) + 'px';
+    r.appendChild(p); setTimeout(() => p.remove(), 600);
+    r.classList.toggle('done');
+  });
+  box.appendChild(r);
+}
+for (let i = 0; i < 3; i++) addItem(false);
+document.getElementById('addit').addEventListener('click', () => { if (box.children.length >= 6) box.firstChild.remove(); addItem(true); });
+
+// 3. カート
+const cart = document.getElementById('cart'), stage = cart.parentNode;
+document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => {
+  const c = b.dataset.c;
+  cart.classList.remove('c-run', 'c-hop', 'c-wig', 'c-in'); void cart.offsetWidth;
+  if (c === 'in') {
+    const ball = document.createElement('div'); ball.className = 'ball';
+    ball.style.background = ['#7cc6a4', '#f2c14e', '#e86a6a', '#9db4ff'][Math.floor(Math.random() * 4)];
+    stage.appendChild(ball); setTimeout(() => ball.remove(), 600);
+    cart.classList.add('c-in');
+  } else cart.classList.add(c);
+}));
+
+// 4. 下のボタン
+const plus = document.getElementById('plus');
+plus.addEventListener('click', () => { plus.classList.toggle('turn'); replay(plus, 'jelly'); });
+const bdg = document.getElementById('bdg'), bc = document.getElementById('bcart');
+let cnt = 3;
+document.getElementById('buy').addEventListener('click', () => {
+  bdg.textContent = ++cnt; replay(bdg, 'bump');
+  bc.style.transformOrigin = '50% 80%'; replay(bc, 'c-wig');
+});
+</script>
+</body></html>
