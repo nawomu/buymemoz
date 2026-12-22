@@ -51,11 +51,11 @@ a{color:var(--accent)}img{max-width:100%}
 .scr{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;background:var(--card)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px 16px;margin-top:20px}.card h2{margin-top:4px;font-size:17px}
 .doc{max-width:720px}.doc h2{font-size:18px}
-.perm{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}.perm th,.perm td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}.perm th{color:var(--sub);font-weight:600;font-size:13px}.perm td:first-child,.perm th:last-child,.perm td:last-child{white-space:nowrap}@media(max-width:600px){.perm td:first-child{white-space:normal}}
 footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);color:var(--sub);font-size:14px;text-align:center}
 footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
 @media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px}.langs{gap:12px}}
 .doc h3{margin:18px 0 2px;font-size:1.02em}
+.perm{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}.perm th,.perm td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}.perm th{color:var(--sub);font-weight:600;font-size:13px}.perm td:first-child,.perm th:last-child,.perm td:last-child{white-space:nowrap}@media(max-width:600px){.perm td:first-child{white-space:normal}}
 </style>
 </head>
 <body>
@@ -69,7 +69,6 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <li>リストを見る・品物を追加する・直す・買ったしるしを付ける</li>
 <li>料理の材料を「セット」として保存する（次から1回でリストに入れられます）</li>
 <li>ストック（家にある数）を変える</li>
-<li>グループのチャットに送る</li>
 <li>消すこと（品物・セット・ストック）は、設定で「AIに削除もさせる」にチェックを入れたときだけ</li>
 </ul>
 <p>入っているグループ全部で使えます。グループを作る・抜ける・消す、人を招待する、ID を見ることは、AI からはできません。</p>
@@ -112,7 +111,6 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <tr><td>Mark as bought or not bought</td><td>買った・まだ を切りかえる</td><td>お好みで</td></tr>
 <tr><td>Save or edit a set</td><td>セットを作る・直す</td><td>お好みで</td></tr>
 <tr><td>Set stock quantities</td><td>ストックの数を変える</td><td>お好みで</td></tr>
-<tr><td>Send a chat message</td><td>グループのチャットに書く（家族に届きます）</td><td>承認が必要</td></tr>
 <tr><td>Delete</td><td>品物・セット・ストックを消す</td><td>承認が必要</td></tr>
 </table>
 <p>いちばん上の「すべてのツール」を変えると、全部の行がまとめて同じになります。行ごとに違うときは「カスタム」と出ます。確認がわずらわしければ「常に許可」に、慎重に使いたければ「承認が必要」にしてください。この設定は、パソコン・スマホなど、同じアカウントの Claude 全部に効きます。</p>
@@ -146,7 +144,7 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <ul>
 <li>BuyMemoZ provides a remote MCP server (Streamable HTTP, no sign-in). Each user's server URL is a personal link made in BuyMemoZ → Settings → Connect AI. It works as a secret key. Never ask the user to paste it into the chat. It goes only into the connector settings.</li>
 <li>In Claude: Plugins (or Settings → Connectors) → Add → Add custom connector → paste the URL → Continue → Add. Name and sign-in method (no sign-in) are detected automatically.</li>
-<li>Tools: see_all, add_to_list, edit_list_item, mark_bought, save_set, set_stock, send_chat, delete. Call see_all first to learn the groups and exact item names. delete works only if the user allowed deleting in BuyMemoZ settings.</li>
+<li>Tools: see_all, add_to_list, edit_list_item, mark_bought, save_set, set_stock, delete. Call see_all first to learn the groups and exact item names. delete works only if the user allowed deleting in BuyMemoZ settings.</li>
 <li>If the user is in more than one group, ask which group, unless they said it.</li>
 <li>If the connection was turned off, the user made a new link or disconnected. A connector's URL can't be edited: guide them to remove BuyMemoZ under Plugins and add it again with the new link.</li>
 </ul>
