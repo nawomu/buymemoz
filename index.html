@@ -281,7 +281,7 @@ body:has(#back.on) #app{opacity:.25;filter:blur(2px)}   /* 12/17 .331：窓を�
 .lrow.dragging.dropping{scale:1;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .lrow.dragging .drag{cursor:grabbing;color:var(--ink)}
 .laddrow{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;padding:0 14px 0 13px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--accent,#f26b35);font:inherit;font-size:16px;font-weight:700;text-align:left}
-.laddrow .pl{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
+.laddrow .pl{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}.laddrow .pl.lk{border:0}.laddrow[data-act=l_byl]{height:46px;color:var(--sub);font-size:14px;font-weight:500}.laddrow .pl.lk svg{width:19px;height:19px}
 .row.srow .ed.tr{margin-left:0}
 main::-webkit-scrollbar,.sb::-webkit-scrollbar{display:none}
 .sb{scrollbar-width:none}
@@ -858,7 +858,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-22.464'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-22.465'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1370,7 +1370,7 @@ function listsSheet(){
   openSheet(`<div class="sh big"><b>My groups</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
     <div class="sb${lEdit ? ' lmode' : ''}">
       ${fullJoin && !groupFull(fullJoin) ? `<button class="btn" data-act="f_join" style="width:100%;margin-bottom:14px">Join the group from the invite link</button>` : ''}
-      <div class="lcap"><span>${ls.length > 1 && !lEdit ? 'Show' : ''}</span><button class="ledit" data-act="l_edit" aria-pressed="${lEdit}">${lEdit ? '' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.500.500a2.100 2.100 0 0 1 0 3L8.500 19z"/></svg>'}<span>${lEdit ? 'Done' : 'Edit'}</span></button></div><div class="sec" style="margin-bottom:16px">${ls.map(l=>{ const la = armed === 'lleave:' + l.t; return `<div class="lrow" data-t="${l.t}"><button class="ckb${sh.includes(l.t)?' on':''}" data-act="l_show" data-t="${l.t}" role="checkbox" aria-checked="${sh.includes(l.t)}" aria-label="Show ${esc(l.name||'group')} on the List screen"></button><button class="lnm" data-act="l_pick" data-t="${l.t}">${esc(l.name||tr('(no name)'))}${dupTag(l.t, l.name)}</button>${la ? `<button class="xbtn sm" data-act="l_unarm" aria-label="Cancel">✕</button><button class="ed arm" data-act="l_leave" data-t="${l.t}" style="flex:none;height:36px;padding:0 14px;margin:0 8px 0 6px;border-radius:999px;background:#b71c1c;color:#fff;font-size:13px;font-weight:700">Leave</button>` : `<button class="linv${l.t===invTo?' on':''}" data-act="l_invite" data-t="${l.t}" aria-expanded="${l.t===invTo}" aria-label="Invite to ${esc(l.name||'group')}: name, members, link and QR code">${IC.uplus}Invite<i></i></button>${l.p ? '' : `<button class="ltr" data-act="l_leave" data-t="${l.t}" aria-label="Leave ${esc(l.name||'group')}">${IC.trash}</button>`}${ls.length > 1 ? `<span class="drag" aria-label="Drag to reorder" role="button">≡</span>` : ''}`}</div>${l.t === invTo ? `<div class="linvp" id="inv_card">${invCardHtml()}</div>` : ''}`; }).join('')}<button class="laddrow" data-act="l_add"><span class="pl">＋</span>New group</button></div>
+      <div class="lcap"><span>${ls.length > 1 && !lEdit ? 'Show' : ''}</span><button class="ledit" data-act="l_edit" aria-pressed="${lEdit}">${lEdit ? '' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.500.500a2.100 2.100 0 0 1 0 3L8.500 19z"/></svg>'}<span>${lEdit ? 'Done' : 'Edit'}</span></button></div><div class="sec" style="margin-bottom:16px">${ls.map(l=>{ const la = armed === 'lleave:' + l.t; return `<div class="lrow" data-t="${l.t}"><button class="ckb${sh.includes(l.t)?' on':''}" data-act="l_show" data-t="${l.t}" role="checkbox" aria-checked="${sh.includes(l.t)}" aria-label="Show ${esc(l.name||'group')} on the List screen"></button><button class="lnm" data-act="l_pick" data-t="${l.t}">${esc(l.name||tr('(no name)'))}${dupTag(l.t, l.name)}</button>${la ? `<button class="xbtn sm" data-act="l_unarm" aria-label="Cancel">✕</button><button class="ed arm" data-act="l_leave" data-t="${l.t}" style="flex:none;height:36px;padding:0 14px;margin:0 8px 0 6px;border-radius:999px;background:#b71c1c;color:#fff;font-size:13px;font-weight:700">Leave</button>` : `<button class="linv${l.t===invTo?' on':''}" data-act="l_invite" data-t="${l.t}" aria-expanded="${l.t===invTo}" aria-label="Invite to ${esc(l.name||'group')}: name, members, link and QR code">${IC.uplus}Invite<i></i></button>${l.p ? '' : `<button class="ltr" data-act="l_leave" data-t="${l.t}" aria-label="Leave ${esc(l.name||'group')}">${IC.trash}</button>`}${ls.length > 1 ? `<span class="drag" aria-label="Drag to reorder" role="button">≡</span>` : ''}`}</div>${l.t === invTo ? `<div class="linvp" id="inv_card">${invCardHtml()}</div>` : ''}`; }).join('')}<button class="laddrow" data-act="l_add"><span class="pl">＋</span>New group</button><button class="laddrow" data-act="l_byl"><span class="pl lk"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3.200-3.200a4.500 4.500 0 0 0-6.400-6.400L12 5.600"/><path d="M14 10a4.500 4.500 0 0 0-6.400 0l-3.200 3.200a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/></svg></span>Join with an invite link</button></div>
       <div style="margin:-8px 4px 14px;color:var(--sub);font-size:13px">${lEdit ? `<ul class="lhelp"><li>Tap a name to change it, see the members, or delete the group.</li><li>Remove: the group leaves your devices only. The other members keep it.</li>${ls.length > 1 ? '<li>Drag ≡ to reorder.</li>' : ''}</ul>` : `<ul class="lhelp">${ls.length === 1 && ls[0].p ? '' : '<li>Tap a circle to show that group on the List screen. Turn on two or more to see them together.</li>'}<li>${ls.some(l => l.p) ? esc(tr('“%s” is yours alone until you invite someone.').replace('%s', () => ls.find(l => l.p).name || tr('(no name)'))) : 'Each group is its own list, for example one for family and one just for you. Make more with New group.'}</li>${ls.length === 1 && ls[0].p ? '' : '<li>Tap “Groups” at the top left of the list screen to come back here any time.</li><li>Edit is for renaming, reordering and removing. Removing only takes it off your devices. It stays for the other members.</li>'}<li>${ls.some(l => l.p) ? 'On top of that, you can have up to 2 groups with family or friends, including ones you joined by invite.' : 'You can have up to 2 groups, including ones you joined by invite.'}</li></ul>`}</div>
       ${lEdit ? '' : `<div class="sec lsend"><h2 class="uhd">Export shopping lists as text</h2><div class="ubd"><div class="line shrow">${navigator.share ? `<button class="btn ghost bic" data-act="l_send" data-m="s">${IC_SHARE}<span>Share</span></button>` : ''}<button class="btn ghost bic" data-act="l_send" data-m="m">${IC_MAIL}<span>Email</span></button></div></div></div>`}
     </div>`);
@@ -1383,11 +1383,19 @@ function newListSheet(){
         <p>A group is one shared shopping memo. Make one for family, one for work, one just for you.</p>
         <p>Only people with the invite link can see a group. Share the link with no one to keep it private.</p>
         <p>You can show several groups together on one screen, and switch any time.</p></div>
-      <div class="card"><h2>Join with a link</h2><div class="line"><input type="text" id="l_link" placeholder="Paste the invite link" autocomplete="off" autocapitalize="off"><button class="btn ghost" data-act="l_join">Join</button></div>
-        <p>Got an invite link from family? Paste it here.</p></div>
     </div>`);
   $('sheet').classList.add('tall');
   const i = $('l_new'); if (i) { try{ i.focus(); }catch(e){} }
+}
+// .465：もう使っている人が、もらった招待で入る所。前は「新しいグループ」の中にあって気づけなかった（阿部さん）
+function joinLinkSheet(){
+  openSheet(`<div class="sh"><b>Join with an invite link</b><button class="xbtn" data-act="lists" aria-label="Back to my groups">✕</button></div>
+    <div class="sb">
+      <div class="card"><p style="margin:0 0 10px">Got an invite link from family? Paste it here.</p><div class="line"><input type="text" id="l_link" placeholder="Paste the invite link" autocomplete="off" autocapitalize="off" enterkeyhint="done"><button class="btn" data-act="l_join">Join</button></div>
+        <p>Only one of you needs to send an invite. Your own lists stay as they are.</p></div>
+    </div>`);
+  $('sheet').classList.add('tall');
+  const i = $('l_link'); if (i) { try{ i.focus(); }catch(e){} }
 }
 
 /* ---------- 端末どうしの同期（My devices） ----------
@@ -4154,6 +4162,7 @@ document.addEventListener('click', async ev => {
     return;
   }
   if (a === 'l_add') { newListSheet(); return; }
+  if (a === 'l_byl') { joinLinkSheet(); return; }
   if (a === 'plans') { $('toast').classList.remove('on', 'lim'); plansSheet(); return; }   // .221
   if (a === 'lists') { lEdit = false; invTo = invFirst(); listsSheet(); return; }   // 一番上のグループの招待を、最初から開いておく
   if (a === 'l_edit') { lEdit = !lEdit; armed = null; invTo = lEdit ? '' : invFirst(); listsSheet(); return; }   // グループが1つなら最初から開いておく。2つ以上なら一覧だけ見せる
@@ -4647,7 +4656,7 @@ const JA = {"Remove “%s” from the group":"「%s」をグループから外�
   'A group is one shared shopping memo. Make one for family, one for work, one just for you.':'グループは、みんなで使う買い物メモ1つぶんです。家族用、仕事用、自分用と作れます。',
   'You can show several groups together on one screen, and switch any time.':'いくつかのグループを1つの画面に並べて、いつでも切り替えられます。',
   'Only people with the invite link can see a group. Share the link with no one to keep it private.':'招待リンクを持つ人だけが見られます。誰にも渡さなければ自分だけです。',
-  'Got an invite link from family? Paste it here.':'家族から招待リンクをもらったら、ここに貼ります。','Join with a link':'リンクで参加','Paste the invite link':'招待リンクを貼る','Drag to reorder':'ドラッグで並び替え',
+  'Got an invite link from family? Paste it here.':'家族から招待リンクをもらったら、ここに貼ります。','Join with a link':'リンクで参加','Paste the invite link':'招待リンクを貼る','Only one of you needs to send an invite. Your own lists stay as they are.':'招待を送るのは、どちらか1人だけで大丈夫です。自分のリストはそのまま残ります。','Drag to reorder':'ドラッグで並び替え',
   'My devices':'自分の端末','Use all your groups on your phone and computer. Scan this with your other device, or open the link there.':'スマホとパソコンで同じグループを使えます。もう1台でこのQRコードを読むか、リンクを開きます。',
   'This is your personal key. Keep it to yourself. To share with family, open My groups and use Invite.':'これはあなた専用の鍵です。人に渡さないでください。家族と共有するときは、グループの「招待」を使います。',
   'Tell friends about the BuyMemoZ app':'BuyMemoZ を友だちに教える','Shares the app only, not your groups. They start with their own new group.':'アプリだけを教えます。あなたのグループは渡りません。相手は自分のグループから始めます。',
