@@ -858,7 +858,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-22.455'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-22.456'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1090,8 +1090,8 @@ const canon = name => { const n = String(name||'').trim(); return CANON[kana(n)]
 const CAT_MAP = Object.fromEntries(CATS.map(c=>[c.k,c]));
 // .361：自分の分類（グループで共有。REQ_CUSTOM_CATEGORY.md）。記号は u:xxxxxxxx。決まった分類のあと、「その他」の前に並ぶ
 let CUST = {};
-function custRefresh(){ const m = {}; for (const st of [state, ...Object.values(others || {})]) if (st && st.cats) st.cats.forEach((c, ix) => { m[c.code] = {k:c.code, n:c.name, e:c.emoji, u:1, ix}; }); CUST = m; }
-function catsAll(st){ const u = ((st && st.cats) || []).map((c, ix) => ({k:c.code, n:c.name, e:c.emoji, u:1, ix})); return CATS.slice(0, -1).concat(u, CATS.slice(-1)); }
+function custRefresh(){ const m = {}; for (const st of [state, ...Object.values(others || {})]) if (st && st.cats) st.cats.forEach((c, ix) => { m[c.code] = {k:c.code, n:c.name, e:esc(c.emoji), u:1, ix}; }); CUST = m; }
+function catsAll(st){ const u = ((st && st.cats) || []).map((c, ix) => ({k:c.code, n:c.name, e:esc(c.emoji), u:1, ix})); return CATS.slice(0, -1).concat(u, CATS.slice(-1)); }
 const catIx = k => CAT_MAP[k] ? (k === 'other' ? 1000 : CATS.findIndex(c=>c.k===k)) : CUST[k] ? 100 + CUST[k].ix : 1000;
 const catName = c => c.u ? `<span class="ut">${esc(c.n)}</span>` : esc(c.n);
 const UUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
@@ -1122,7 +1122,7 @@ const LIMIT_MSG = /^(This group is full|Up to \d+ (groups|sets in a group)|This 
 const FXP = {body: 'M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z', handle: 'M-71.99 -44.78L-63.18 -44.78L-54 -29', z: 'M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z', slash: '-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8'};
 let fxBusy = false, fxDoneAt = 0, fxJoin = false;
 const fxOff = () => (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.webdriver && !window.KL_FX);
-const fxApp = () => new Promise(r => { const t0 = Date.now(); const f = () => (!$('app').classList.contains('hide') || Date.now() - t0 > 5000) ? r() : setTimeout(f, 80); f(); });   // アプリの画面が出るまで待つ
+const fxApp = () => new Promise(r => { const t0 = Date.now(); const f = () => (!mineBusy || Date.now() - t0 > 5000) ? r() : setTimeout(f, 80); f(); });   // 次の画面が出るまで待つ（.456：#app だけを見ていると、スマホの「ホーム画面に置く」の案内のとき、5秒止まっていた）
 async function logoFx(kind, swap){
   if (fxBusy || fxOff() || document.hidden) { if (swap) await swap(); return; }
   fxBusy = true;
@@ -1136,6 +1136,7 @@ async function logoFx(kind, swap){
   // 今の画面の写し（中の位置もそのまま）
   const old = document.createElement('div'); old.id = 'logofx_old'; old.setAttribute('aria-hidden', 'true');
   for (const el of document.body.children) if (el.tagName !== 'SCRIPT' && el.id !== 'logofx' && el.id !== 'logofx_old' && el.id !== 'toast') old.appendChild(el.cloneNode(true));
+  const cv = document.createElement('div'); cv.style.cssText = 'position:absolute;inset:0;z-index:2147483647'; old.appendChild(cv);   // .456：写しを押しても、裏の本物が動かないように
   const sc = [...document.querySelectorAll('#main, .sb, #onb')].map(e => e.scrollTop);
   const logo = document.createElement('div'); logo.id = 'logofx'; logo.setAttribute('aria-hidden', 'true');
   logo.innerHTML = `<svg viewBox="${vb}"><g id="fxl">${isZ ? `<path d="${P.z}" fill="${ACC}"/><polygon points="${P.slash}" fill="${ACC}"/>` : cart(ACC, '#fff')}</g>
@@ -1191,7 +1192,7 @@ function jlTap(a, el){
   else if (a === 'clear_now') jelly('#bought');                               // 購入
   else if (a === 'tab') jelly('nav [data-t=' + q(d.t) + '] .ic');             // 下のタブの絵
   else if ((a === 'sa_pick' || el.closest('#a_grid')) && (d.n || d.id)) jlCopy(el);   // 品物を選ぶ（リスト・ストック）。足すと絵の並びがすぐ変わるので、押した絵の写しを その場で ぷるん とさせて消す
-  if (/^(st_inc|st_dec|sk_inc|sk_dec|e_sk_inc|e_sk_dec|sw_stk|to_stock|set_stk)$/.test(a)) setTimeout(() => { jelly('nav [data-t=stock] .ic'); jelly('.sbox .bx'); }, 90);   // ストックの数が変わった：下のストックの絵と、ストックの画面の箱も ぷるん
+  if (/^(st_inc|st_dec|sk_inc|sk_dec|e_sk_inc|e_sk_dec|sw_stk|to_stock|set_stk)$/.test(a)) setTimeout(() => { jelly('nav [data-t=stock] .ic'); if (!boxBusy) jelly('.sbox .bx'); }, 90);   // ストックの数が変わった：下のストックの絵と、ストックの画面の箱も ぷるん
   if (a === 'st_buy' && !el.classList.contains('onl')) setTimeout(() => jelly('nav [data-t=list] .ic'), 90);   // ストックからリストに入れた：下のリストの絵が ぷるん
   if (a === 'st_inc' || a === 'st_dec') { jelly('[data-act=' + a + '][data-id=' + q(d.id) + ']'); jelly('[data-act=st_dec][data-id=' + q(d.id) + '] + .sq', 'jn'); }   // ストックの −・数・＋
   else if (a === 'sk_inc' || a === 'sk_dec') { jelly('.skq [data-act=' + a + ']'); jelly('#sk_q', 'jn'); }
@@ -1529,7 +1530,7 @@ function wipeDevice(){
 function leftLocally(t){ const s = jset('kl_left'); s.add(t); store.set('kl_left', JSON.stringify([...s])); }
 // 別の端末のキーを受け取る。この端末のリストは、新しいキーの側に合流させる
 // .210：ただし、この端末にもともとあったグループは kl_hold に入れて保留する（勝手にリンク側へ送らない。あとで holdSheet で聞く）
-function adoptCode(code){ if (pid() !== code) { const mine = getLists().map(l => l.t); if (mine.length) store.set('kl_hold', JSON.stringify(mine)); else store.del('kl_hold'); store.set('kl_pid', code); store.del('kl_synced'); store.del('kl_left'); holdAsked = false; } syncedAt = 0; }
+function adoptCode(code){ if (pid() !== code) { const mine = getLists().map(l => l.t); if (mine.length) store.set('kl_hold', JSON.stringify(mine)); else store.del('kl_hold'); store.set('kl_pid', code); store.del('kl_synced'); store.del('kl_left'); store.del('kl_ai'); store.del('kl_ai_at'); holdAsked = false; } syncedAt = 0; }
 function firstFree(){ const h = jset('kl_hold'), ls = getLists(); return (ls.find(l => !h.has(l.t)) || ls[0] || {}).t || null; }   // .210：保留中でない最初のグループ（リンクで来たグループを先に開く）
 
 // .222：表示名・ID・QRを1枚の横長カードの画像にする。画面ではこの画像をそのまま見せる（長押しで写真に保存できる）
@@ -2400,7 +2401,7 @@ async function onbAct(a, btn){
     if (pc) { adoptCode(pc); const r = await syncProfile(true); if (r && r.invalid) { toast('This ID was not found'); return; } store.set('kl_idok', '1'); setTimeout(() => toast((me ? `Signed in as “${me}”` : 'Signed in') + '\n' + fmtId(pid()), true, 3800), 450);   /* .301：IDで入ったら、だれで入ったかを名前とIDで見せる（ちがうIDに気づけるように） */ const ls = getLists(); if (token && !ls.some(l => l.t === token)) { onboard(); return; } if (ls.length) { token = firstFree(); if (me) { start(); return; } } onboard(); return; }   // .280：招待で来た人は、そのグループの参加の画面へ
     const m = ($('o_link').value||'').match(UUID_RE);
     if (!m) { toast('This link looks wrong'); return; }
-    if (!pid() && store.get('kl_idok') === 'inv') store.del('kl_idok');   // .427：はじめての人の招待の画面へ
+    if (!pid() && ['inv', 'have'].includes(store.get('kl_idok'))) store.del('kl_idok');   // .427：はじめての人の招待の画面へ
     token = m[0].toLowerCase(); onboard(); return;
   }
   if (!nm) { toast('Enter your name'); return; }
@@ -3290,7 +3291,7 @@ let setPg = '', setTop = 0;
 // .273：枠や下線の「いまここ」の印は、キーボードで動かしているときだけ
 document.addEventListener('keydown', ev => { if (/^(Tab|Arrow.*|Enter| )$/.test(ev.key) && !ev.metaKey && !ev.ctrlKey && !ev.altKey) document.documentElement.classList.add('kbd'); }, true);   // 画面写真の ⌘⇧4 などでは出さない
 document.addEventListener('pointerdown', () => document.documentElement.classList.remove('kbd'), true);
-function setGo(k){ const m = $('main'); setPg = k; delOn = false; render(true); m.scrollTop = k ? 0 : setTop; const f = k ? $('setback') : m.querySelector('.smenu button'); if (f) f.focus({preventScroll:true}); if (k === 'upd') checkUpdate(false, true); }
+function setGo(k){ const m = $('main'); setPg = k; delOn = false; if (k === 'ai' && aiSt.c === pid()) aiLoad(); render(true); m.scrollTop = k ? 0 : setTop; const f = k ? $('setback') : m.querySelector('.smenu button'); if (f) f.focus({preventScroll:true}); if (k === 'upd') checkUpdate(false, true); }
 // .388：設定の一覧のしるし（字が読めない言語でも、絵だけで探せるように。阿部さん）。24の枠・線1.7・角丸でそろえる
 // .391：使い始めの案内（チュートリアル）。新しくIDを作った人に、本物のリストの上で1つずつ：＋ → 名前を押す → 鉛筆 → 絵。実際に押すと先へ進む。「あとで」で消え、設定の「使い方」からもう一度見られる
 // .424：押す所に動く印。最後は左上の「グループ」を押してもらい、そこから招待する（阿部さん）
@@ -3369,7 +3370,8 @@ let tellOn = false, delOn = false;
 // .443：AI とつなぐ（試し）。鍵は ID ごとで、入っているグループ全部で使える。消してよいかはここで選ぶ。この端末で作ったリンクは控えておき、いつでもコピーできる
 let aiSt = {c: '', v: undefined}, aiArm = '';
 const aiUrl = () => { const k = store.get('kl_ai'); return k ? SUPABASE_URL + '/functions/v1/mcp/' + k : ''; };
-async function aiLoad(){ const c = pid(); if (!c) return; try{ const v = await rpc('ai_link_state', {p_code: c}); aiSt = {c, v: v || null}; if (!v) store.del('kl_ai'); }catch(e){ aiSt = {c, v: undefined, ng: true}; } if (tab === 'set' && setPg === 'ai') render(true); }
+// .456：ほかの端末で作り直したら（作った時刻がちがう）、この端末の古い控えは捨てる
+async function aiLoad(){ const c = pid(); if (!c) return; try{ const v = await rpc('ai_link_state', {p_code: c}); aiSt = {c, v: v || null}; const at = v ? c + '|' + v.created_at : '', had = store.get('kl_ai_at'); if (!v || (had && had !== at)) { store.del('kl_ai'); store.del('kl_ai_at'); } else if (store.get('kl_ai')) store.set('kl_ai_at', at); }catch(e){ aiSt = {c, v: aiSt.c === c ? aiSt.v : undefined, ng: true}; } if (tab === 'set' && setPg === 'ai') render(true); }
 function aiPage(){
   if (pid() && aiSt.c !== pid()) { aiSt = {c: pid(), v: undefined}; aiLoad(); }
   const v = aiSt.v, u = aiUrl();
@@ -3505,7 +3507,7 @@ function loadSets(t){ t = t || token; return rpc('list_sets', {p_token: t}).then
 function setsOf(t){ if (!SETS[t]) try{ const c = JSON.parse(store.get('kl_sets_' + t) || 'null'); if (Array.isArray(c)) SETS[t] = c; }catch(e){} return SETS[t]; }   // .432：前に見たセットの控え（電波が無くても出る）。グループを外すと forgetList で消える
 const setsAsk = new Set();
 function setsLoad(){ setsAsk.clear(); for (const t of shown()) setsGet(t); }
-function setsGet(t){ if (setsAsk.has(t)) return; setsAsk.add(t); loadSets(t).then(() => { if (tab === 'sets') render(); }); }
+function setsGet(t){ if (setsAsk.has(t)) return; setsAsk.add(t); loadSets(t).then(() => { if (tab === 'sets') render(); if (!setsOf(t)) setTimeout(() => { setsAsk.delete(t); if (tab === 'sets' && shown().includes(t)) setsGet(t); }, 5000); }); }   // .456：読めなかったら、5秒あとにもう一度
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && tab === 'sets' && token) setsLoad(); });
 let setT = '', setEd = null;                         // setEd = {id, name, items: []}
 function whoMode(){ const v = store.get('kl_whomode'); return v === '0' ? 0 : v === '2' ? 2 : v === '1' ? 1 : (store.get('kl_whonm') === '1' ? 2 : 1); }   // .349：1＝名前の1文字目だけ、2＝名前ぜんぶ、0＝出さない（押すたびに 1→2→0。阿部さん）
@@ -3523,8 +3525,7 @@ async function setSw(t, id){
   const x = (SETS[t] || []).find(v => v.id === id); if (!x) return;
   const k = 'kl_setin_' + t; let m = {}; try{ m = JSON.parse(store.get(k) || '{}') || {}; }catch(e){}
   if (!setOn(x, t)) {
-    const was = new Set(setIn(x, t).map(i => i.id)); await addSet(t, id); if (!setOn(x, t)) return;
-    setMine(t, x, was); return;
+    await addSet(t, id); return;
   }
   if (t !== token) activate(t);
   const all = setIn(x, t), mine = all.filter(i => (m[id] || []).includes(i.id)), go = mine.length ? mine : all;
@@ -3607,6 +3608,15 @@ function drawSets(){   // 打っている間は、欄を作り直さない（変
   placeCaps();
 }
 document.addEventListener('input', ev => { if (ev.target.id === 'sets_q') { setQ = ev.target.value; $('sets_body').innerHTML = setsBody(); placeCaps(); } });
+// .456：保存の直前に今の中身を取り直し、自分が足した物・消した物だけを当てる（ほかの人や AI が足した物を消さない）。新しいセットの送り直しでは、前の回で届いていたら2つ目を作らない
+async function setMerge(E, nm){
+  const go = {id: E.id, name: nm, items: E.items.slice()}; if (!E.id && !E.sent) return go;
+  const now = await rpc('list_sets', {p_token: E.t}), all = Array.isArray(now) ? now : [];
+  if (!E.id) { const d = all.find(v => !E.known.includes(v.id) && v.name === E.sent.name && v.items.join('\n') === E.sent.items.join('\n')); if (d) go.id = d.id; return go; }
+  const s = all.find(v => v.id === E.id); if (!s) return go;
+  const it = E.items.filter(n => !E.base.includes(n) || s.items.includes(n)).concat(s.items.filter(n => !E.base.includes(n) && !E.items.includes(n)));
+  if (it.length) go.items = it; if (nm === E.name) go.name = s.name; return go;
+}
 function setDone(){ setEd = null; closeSheet(); if (tab === 'sets') render(true); }
 function listNow(t){ const st = stateOf(t); return st ? (st.items || []).filter(i => !i.done).map(i => i.name) : []; }
 // .431：保存がキーボードの下に隠れて、✕ を押して消えてしまった（阿部さん）。メモと同じに、保存は見出しの横、✕ や外側でも保存。名前が無くて保存できなかったときは、もう一度 ✕ で閉じる
@@ -3614,7 +3624,7 @@ let setFail = ''; const setSig = () => $('set_nm') && setEd ? [$('set_nm').value
 const setDirty = () => !!$('set_nm') && !!setEd && setSig() !== setEd.sig && setSig() !== setFail;
 function setEditSheet(id){
   const x = id ? (SETS[setT] || []).find(v => v.id === id) : null; if (id && !x) return;
-  setEd = {id: id || null, name: x ? x.name : '', items: x ? x.items.slice() : []};
+  setEd = {id: id || null, name: x ? x.name : '', items: x ? x.items.slice() : [], base: x ? x.items.slice() : [], t: setT, known: (SETS[setT] || []).map(v => v.id)};
   setFail = ''; setArm = '';
   openSheet(`<div class="sh acts"><b>${id ? 'Edit set' : 'New set'}</b><button class="btn esv" data-act="set_save">Save</button><button class="xbtn" data-act="set_x" aria-label="Close">✕</button></div>
     <div class="sb">
@@ -3631,14 +3641,16 @@ function setEditSheet(id){
 const setEmo = n => emoOf({name: n, category: CAT_OF[n] || CAT_OF[kana(n)] || 'other'});
 let setArm = '', setArmK = '', setArmT = 0; const setArmTo = (n, k) => { setArm = n; setArmK = k || ''; clearTimeout(setArmT); if (n) setArmT = setTimeout(() => setArmTo(''), 6000); drawSetEd(); };
 // .434：入っている物は、リストと同じ縦の並び（写真・名前・ゴミ箱。消すときは「削除」をもう一度）。足した物は一番上に出る（阿部さん）
-function drawSetEd(){
+const setPics = f => { try{ picPhotos = setT === token ? photos : cachedPhotos(setT); return f(); } finally { picPhotos = null; } };   // .456：2つ目のグループのセットでも、そのグループの写真を出す
+const drawSetEd = () => setPics(drawSetEd0), drawSetQ = () => setPics(drawSetQ0);
+function drawSetEd0(){
   if (!setEd || !$('set_in')) return;
   $('set_in').innerHTML = setEd.items.length ? `<div class="sec flat">${setEd.items.map(n => `<div class="row sirow" data-n="${esc(n)}"><span class="emo">${picHtml(n, setEmo(n))}</span><span class="body"><span class="nm ut">${esc(n)}</span></span>${setArm === n && setArmK === 'stk' ? `<button class="xbtn sm" data-act="set_un" aria-label="Cancel">✕</button><button class="ed arm gr" data-act="set_stk" data-n="${esc(n)}">+Stock</button>` : setArm === n ? `<button class="xbtn sm" data-act="set_un" aria-label="Cancel delete">✕</button><button class="ed arm" data-act="set_rm" data-n="${esc(n)}" aria-label="${esc(n)}: delete">Delete</button>` : `${setEd.items.length > 1 ? '<span class="drag sdrag" aria-label="Drag to reorder" role="img">≡</span>' : ''}<button class="ed tr" data-act="set_rm" data-n="${esc(n)}" aria-label="${esc(n)}: delete">${IC.trash}</button>`}</div>`).join('')}</div>` : `<span class="setnone">Nothing yet. Add things above.</span>`;
   const rest = listNow(setT).filter(n => !setEd.items.includes(n));
   $('set_fromw').classList.toggle('hide', !rest.length);
   $('set_from').innerHTML = rest.map(n => hitTile([setEmo(n), n, ''], false, 'set_put')).join(''); fitTiles($('set_from'));
 }
-function drawSetQ(){   // .431：＋の画面と同じ候補。もうセットにある物には ✓
+function drawSetQ0(){   // .431：＋の画面と同じ候補。もうセットにある物には ✓
   const g = $('set_grid'); if (!g || !setEd) return;
   g.innerHTML = itemHits(qOf('set_q'), (stateOf(setT) || state).items || []).map(x => hitTile(x, setEd.items.includes(x[1]), 'set_pick')).join(''); fitTiles(g);
 }
@@ -3650,8 +3662,9 @@ async function addSet(t, id){
   const x = (SETS[t] || []).find(v => v.id === id); if (!x) return;
   if (t !== token) activate(t);
   const cats = {}; for (const n of x.items) cats[n] = CAT_OF[n] || CAT_OF[kana(n)] || '';
+  const was = new Set(setIn(x, t).map(i => i.id));
   const r = await act('add_set', {p_id: id, p_actor: me, p_cats: cats});
-  if (r === null) return;
+  if (r === null) return; setMine(t, x, was);   // .456：＋の画面や声で足したときも、どれを入れたか控える（外すとき、前からあった物を残す）
   toast(+r > 0 ? `“${x.name}”: ${r} added` : `“${x.name}”: all already on the list`);
   if ($('a_grid')) { drawAdd(); if (+r > 0) drawAddDone(x.name); }
 }
@@ -4187,8 +4200,13 @@ document.addEventListener('click', async ev => {
     if (!nm) { setFail = setSig(); toast('Enter a set name'); $('set_nm').focus(); return; }
     if (!setEd.items.length) { setFail = setSig(); toast('Add at least one thing'); return; }
     el.disabled = true;
-    try{ await rpc('save_set', {p_token: setT, p_id: setEd.id, p_name: nm, p_items: setEd.items}); toast(setEd.id ? 'Saved' : `“${nm}” created`); await loadSets(setT); setDone(); }
-    catch(e){ setFail = setSig(); toast(errMsg(e)); el.disabled = false; }
+    const E = setEd, sh = $('sheet'), slow = setTimeout(() => toast('Sending…', false, 65000), 1500); sh.inert = true;   // .456：送っている間に足した物が消えないように、窓を止める
+    try{
+      const go = await setMerge(E, nm); if (go.items.length > 50) { toast('Up to 50 things in a set'); el.disabled = false; return; }
+      if (!E.id) E.sent = go;
+      await rpc('save_set', {p_token: E.t, p_id: go.id, p_name: go.name, p_items: go.items}); clearTimeout(slow); toast(E.id ? 'Saved' : `“${nm}” created`); ping(); await loadSets(E.t); if (setEd === E) setDone();
+    }catch(e){ clearTimeout(slow); setFail = setSig(); toast(errMsg(e)); el.disabled = false; }
+    finally{ clearTimeout(slow); sh.inert = false; }
     return;
   }
   if (a === 'set_del') {
@@ -4210,7 +4228,7 @@ document.addEventListener('click', async ev => {
   if (a === 'ai_make' || a === 'ai_off') {
     const c = pid(), off = a === 'ai_off'; if (el.disabled || !c) return; if (aiSt.v && aiArm !== (off ? 'off' : 'make')) { aiArmTo(off ? 'off' : 'make'); return; }
     el.disabled = true; aiArm = ''; clearTimeout(aiArmTo.t);
-    try{ const k = await rpc(off ? 'ai_link_off' : 'ai_link_make', {p_code: c}); if (off) store.del('kl_ai'); else store.set('kl_ai', k); toast(off ? 'Disconnected' : 'Address ready. Copy it next'); }catch(e){ toast(errMsg(e)); }
+    try{ const k = await rpc(off ? 'ai_link_off' : 'ai_link_make', {p_code: c}); store.del('kl_ai_at'); if (off) store.del('kl_ai'); else store.set('kl_ai', k); toast(off ? 'Disconnected' : 'Address ready. Copy it next'); }catch(e){ toast(errMsg(e)); }
     await aiLoad(); return;
   }
   if (a === 'ai_del') {
@@ -4252,7 +4270,7 @@ document.addEventListener('click', async ev => {
     const to = !i.done; i.done = to; i.done_by = to ? me : null; i.done_at = to ? new Date().toISOString() : null; render();
     { const o = obGet(token); o[i.id] = {d: to, by: me, at: i.done_at}; obSet(token, o); store.set('kl_cache_' + token, JSON.stringify(state)); }   // .210：送る前に、この端末に控える
     sendDone(token, i.id, to);
-    if (to && state.items.length > 1 && !state.items.some(x => !x.done) && Date.now() - fxDoneAt > 600000) { fxDoneAt = Date.now(); logoFx('cart').then(() => toast(tr('All bought. Nice work!'), true, 2600)); }   // .451：全部買えたら カート（10分に1回まで）
+    if (to && state.items.length > 1 && !state.items.some(x => !x.done) && Date.now() - fxDoneAt > 600000) { fxDoneAt = Date.now(); logoFx('cart').then(() => { if (state.items.length && state.items.every(x => x.done)) toast(tr('All bought. Nice work!'), true, 2600); }); }   // .451：全部買えたら カート（10分に1回まで）
     return;
   }
   if (a === 'edit') { ev.stopPropagation(); editSheet(el.dataset.id); return; }
@@ -4539,7 +4557,7 @@ document.addEventListener('input', ev => { if (ev.target.id === 'fs_range') { st
 document.addEventListener('keydown', ev => {
   if (ev.key === 'Escape' && $('webpop')) { ev.preventDefault(); $('webpop').remove(); return; }
   if (ev.key === 'Escape' && $('gdeldlg')) { ev.preventDefault(); delDlgClose(true); return; }
-  if (ev.key === 'Escape' && !ev.isComposing && ev.keyCode !== 229) { const x = document.querySelector('#fs_pop [data-act=fs_cancel]') || ($('back').classList.contains('on') && document.querySelector('#sheet [data-act=close]')); if (x) { ev.preventDefault(); x.click(); } return; }   // .252：Esc で閉じる
+  if (ev.key === 'Escape' && !ev.isComposing && ev.keyCode !== 229) { const x = document.querySelector('#fs_pop [data-act=fs_cancel]') || ($('back').classList.contains('on') && document.querySelector('#sheet [data-act=close], #sheet [data-act=set_x]')); if (x) { ev.preventDefault(); x.click(); } return; }   // .252：Esc で閉じる
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('.row .body[role="button"], #title')) { ev.preventDefault(); ev.target.click(); return; }   // .210：キーボードでも「買った」を切り替えられる
   if (ev.key !== 'Enter' || ev.isComposing || ev.keyCode === 229) return;
   if (ev.target.id === 'a_name') { ev.preventDefault(); document.querySelector('[data-act="a_add"]').click(); }
@@ -4554,7 +4572,7 @@ document.addEventListener('keydown', ev => {
 });
 window.addEventListener('focus', () => { if (token && me && sb) { syncAndApply(false); if (Date.now() - lastPoll > 10000) { refresh(); refreshOthers(); } } });   // .210：パソコンで別の窓から戻ったときも、すぐ取り直す（直前に取っていれば取らない）   // .210：パソコンで画面に戻ったときも（20秒に1回まで）
 document.addEventListener('visibilitychange', () => { if (ADMIN_PAGE) return; if (!document.hidden && !$('onb').classList.contains('hide')) checkUpdate(); if (!document.hidden && token && me) { refresh(); refreshOthers(); checkUpdate(); syncAndApply(false); } });
-window.addEventListener('online', () => { if (!sb) return; if (token && me) { refresh(); refreshOthers(); } });   // .210：ほかのグループも取り直す（送れていない印もここで送る）   // .210：ライブラリなしで開いていたら、つながったら開き直す
+window.addEventListener('online', () => { if (!sb) return; if (token && me) { refresh(); refreshOthers(); if (tab === 'sets') setsLoad(); } });   // .210：ほかのグループも取り直す（送れていない印もここで送る）   // .210：ライブラリなしで開いていたら、つながったら開き直す
 /* ---------- 言語（English / 日本語） ----------
    画面を作る所は英語のまま。日本語を選んだときだけ、出来上がった画面の文字を下の表で置き換える。
    品物の名前・グループ名・メモ・チャットの中身（利用者が入れた文字）は置き換えない。
