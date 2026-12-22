@@ -858,7 +858,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-23.468'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-23.469'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1210,8 +1210,11 @@ function jlCopy(el){
   const out = () => { if (!c.isConnected) return; const d = $('a_done'), b = pick && d && !d.classList.contains('hide') ? d.getBoundingClientRect() : null;
     c.animate([{...T(1.32, 1.32, -5), opacity: 1}, b ? {transform: `translate(${b.left + b.width / 2 - r.left - r.width / 2}px,${b.top + b.height / 2 - r.bottom}px) scale(.25)`, opacity: .2} : {...T(.9, .9), opacity: 0}], {duration: 240, easing: 'ease-in', fill: 'forwards'}).onfinish = () => c.remove(); };
   if (!pick) { setTimeout(out, 520); return; }
-  addHold = Date.now() + 520; clearTimeout(addHoldT); addHoldT = setTimeout(() => { addHold = 0; const n = addPend; addPend = ''; if ($('a_grid')) { drawAdd(); if (n) drawAddDone(n); } out(); }, 520);
+  addHold = Date.now() + 520; clearTimeout(addHoldT); const end = () => { if (gridTouch && Date.now() - gridTouch < 1500) { addHoldT = setTimeout(end, 80); return; } addHold = 0; const n = addPend; addPend = ''; if ($('a_grid')) { drawAdd(); if (n) drawAddDone(n); } }; addHoldT = setTimeout(end, 520); setTimeout(out, 520);
 }
+let gridTouch = 0;   // .469：次の候補に指が触れている間に候補を消すと、押したのに入らなかった
+document.addEventListener('touchstart', ev => { gridTouch = ev.target.closest && ev.target.closest('#a_grid') ? Date.now() : 0; }, {capture: true, passive: true});
+for (const k of ['touchend', 'touchcancel']) document.addEventListener(k, () => { setTimeout(() => { gridTouch = 0; }, 60); }, {capture: true, passive: true});
 // ストックの箱：先に ぷるっ とつぶれてから、爆発・走り去る
 function boxPre(m, B, f){ m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); setTimeout(() => { const x = B(); if (!x) return; x.classList.remove('pop'); f(x, x.querySelector('button')); }, 320); }
 // .449：「コピーしました」「保存しました」は画面の真ん中に大きく。下だと気づかない（阿部さん）
@@ -1357,20 +1360,26 @@ async function refreshOthers(){
 }
 // .282：全部のリストを文字にして送る（共有 → メール・LINE など。共有が無い端末はメール）
 // .468：バックアップ（文字の控え）。グループの窓から、設定 →「あなたの名前とID」のログアウトの上へ（阿部さん）。買う物に加えて、セットとストックも
+// .469：前に見たときの控えだけで作っていたので、家族やAIが足した物が抜けた → 開いたときに全部のグループを同時に取り直し、押したときは長くて2.5秒待つ
+let bakJob = null, bakAt = 0;
+function bakWarm(){
+  if (bakJob || Date.now() - bakAt < 20000) return bakJob; bakAt = Date.now();
+  bakJob = Promise.all(getLists().map(async ({t}) => { await Promise.all([loadSets(t), t === token ? null : rpc('get_state', {p_token: t}).then(st => { if (t === token) return; applyOutbox(t, st); others[t] = st; }).catch(() => { bakAt = 0; })]); })).finally(() => { bakJob = null; });
+  return bakJob;
+}
 async function listsText(){
-  const out = [APP_NAME + ' ' + new Date().toLocaleDateString(lang)];
+  const job = bakWarm(); if (job) await Promise.race([job, new Promise(f => setTimeout(f, 2500))]);
+  const out = [APP_NAME + ' ' + new Date().toLocaleDateString(lang)], one = v => String(v || '').replace(/\s+/g, ' ').trim(), ng = tr('(could not load)');
   for (const l of getLists()) {
-    let st = stateOf(l.t); if (!st) { try{ st = await rpc('get_state', {p_token: l.t}); others[l.t] = st; }catch(e){} }
-    const its = st ? (st.items || []).filter(i => !i.done) : [], sets = setsOf(l.t) || await loadSets(l.t) || [], stk = (st && st.stock) || [], one = v => String(v || '').replace(/\s+/g, ' ').trim();
+    const st = stateOf(l.t), its = st ? (st.items || []).filter(i => !i.done) : [], sets = setsOf(l.t), stk = (st && st.stock) || [];
     out.push('', `【${listName(l.t)}】`);
-    if (!st) out.push(tr('(could not load)')); else if (!its.length) out.push(tr('(nothing to buy)'));
+    if (!st) out.push(ng); else if (!its.length) out.push(tr('(nothing to buy)'));
     for (const i of its) { const n = one(String(i.note || '').replace(/https?:\/\/\S+/g, '')); out.push('・' + i.name + (n ? `（${n}）` : '')); }
-    if (sets.length) { out.push('', `■ ${tr('Sets')}`); for (const x of sets) out.push(`・${one(x.name)}：${(x.items || []).join('、')}`); }
+    if (!sets) out.push('', `■ ${tr('Sets')}`, ng); else if (sets.length) { out.push('', `■ ${tr('Sets')}`); for (const x of sets) out.push(`・${one(x.name)}：${(x.items || []).join('、')}`); }
     if (stk.length) { out.push('', `■ ${tr('Stock')}`); for (const x of stk) out.push(`・${x.name} ×${x.qty}`); }
   }
   return out.join('\n');
 }
-const bakWarm = () => { listsText().catch(() => {}); };   // 押してから読みに行くと、共有の画面が開けないことがあるので、先に読んでおく
 const bakBtn = () => `<button class="btn ghost bic bak1" data-act="l_send" data-m="${navigator.share ? 's' : 'c'}">${IC_SHARE}<span>${esc(tr('Back up first'))}</span></button>`;
 const bakCard = () => `<div class="sec lsend" id="s_bak"><h2 class="uhd">Backup</h2><div class="ubd"><p>Keep your shopping lists, sets and stock as text. It is a record to read, not a file to load back.</p><div class="line shrow">${navigator.share ? `<button class="btn ghost bic" data-act="l_send" data-m="s">${IC_SHARE}<span>Share</span></button>` : `<button class="btn ghost bic" data-act="l_send" data-m="c">${IC_COPY}<span>Copy</span></button>`}<button class="btn ghost bic" data-act="l_send" data-m="m">${IC_MAIL}<span>Email</span></button></div></div></div>`;
 function switchTo(t, keepTab){
@@ -1448,7 +1457,7 @@ async function syncProfile(force){
     }
     { const now = jset('kl_left'); for (const t of [...now]) if (!left.has(t) && !sent.has(t)) left.add(t); for (const t of sent) left.delete(t); }
     store.set('kl_left', JSON.stringify([...left]));
-    const k0 = store.get('kl_synced'), p = await rpc('get_profile', {p_code: code}); if (store.get('kl_synced') !== k0) { setTimeout(() => syncAndApply(true), 300); return null; } const gone = [], came = []; mzMark(p.m === true);
+    const k0 = store.get('kl_synced'), p = await rpc('get_profile', {p_code: code}); if (store.get('kl_synced') !== k0) { setTimeout(() => syncAndApply(true), 300); return null; } const gone = [], came = [], setins = []; mzMark(p.m === true);
     const server = new Map((p.lists||[]).map(l => [String(l.t).toLowerCase(), l.name || ''])), mineS = new Set((p.lists||[]).filter(l => l.p).map(l => String(l.t).toLowerCase()));   // .410
     const known = jset('kl_synced');
     // .210：別の端末のリンクを開いた直後は、この端末にもともとあったグループ（kl_hold）を勝手にサーバーへ送らない。残すかどうかを本人に聞く
@@ -1466,11 +1475,12 @@ async function syncProfile(force){
     for (const l of getLists()) {
       if (server.has(l.t) || hold.has(l.t)) continue;
       if (known.has(l.t)) {                            // 前はサーバーにあった → 別の端末で抜けた
-        forgetList(l.t); gone.push(l.t); store.del('kl_cache_' + l.t); changed = true; if (l.t === token) lostCurrent = true;
+        const si = store.get('kl_setin_' + l.t); if (si) setins.push(si); forgetList(l.t); gone.push(l.t); store.del('kl_cache_' + l.t); changed = true; if (l.t === token) lostCurrent = true;
       } else {                                         // この端末で新しく入った → サーバーに足す
         try{ await rpc('profile_add_list', {p_code: code, p_token: l.t}); server.set(l.t, l.name); }catch(e){}
       }
     }
+    if (came.length === 1 && gone.length === 1 && setins.length && store.get('kl_setin_' + came[0]) == null) store.set('kl_setin_' + came[0], setins[0]);   // .469：招待リンクが新しくなっても、セットから入れた物の控えを残す
     if (came.length === 1) for (const o of gone) { const b = obGet(o); if (Object.keys(b).length) { obSet(came[0], Object.assign(b, obGet(came[0]))); obSet(o, {}); } }
     store.set('kl_synced', JSON.stringify([...server.keys()]));
     if (hold.size) store.set('kl_hold', JSON.stringify([...hold])); else store.del('kl_hold');
@@ -1819,7 +1829,7 @@ function kickAsk(t, k, n){
   document.body.appendChild(d); $('sheet').inert = true; d.querySelector('.gdelno').focus();
 }
 function delDlgClose(back){ const d = $('gdeldlg'); if (!d) return; d.remove(); $('sheet').inert = false; $('main').inert = false; delArm = ''; if (back) { const b = document.querySelector('#g_delbox .gdel,#s_medel .gdel'); if (b) b.focus(); } }
-function ownOf(t){ if (!(t in ownCache)) { ownCache[t] = null; if (pid()) rpc('is_group_owner', {p_token: t, p_code: pid()}).then(x => { ownCache[t] = x === true; }).catch(() => { ownCache[t] = false; }).then(() => { const c = $('g_delbox'); if (c && invTo === t) c.innerHTML = delBoxHtml(t); const m = $('g_members'); if (m && invTo === t) m.innerHTML = withList(t, membersHtml); }); else ownCache[t] = false; } return ownCache[t]; }
+function ownOf(t){ if (!(t in ownCache)) { ownCache[t] = null; if (pid()) rpc('is_group_owner', {p_token: t, p_code: pid()}).then(x => { ownCache[t] = x === true; }).catch(() => { ownCache[t] = false; return 'ng'; }).then(ng => { const c = $('g_delbox'); if (c && invTo === t) c.innerHTML = delBoxHtml(t); const m = $('g_members'); if (m && invTo === t) m.innerHTML = withList(t, membersHtml); if (ng === 'ng') delete ownCache[t]; }); else ownCache[t] = false; } return ownCache[t]; }
 let invTo = null;   // My lists の「Invite to」で選んでいるリスト
 // My groups の下の「グループのこと」：選んだグループの名前・メンバー・招待を1か所で
 function invCardHtml(){
@@ -2718,19 +2728,24 @@ async function stockAct(nm, d, x){
   if (r === null && x && (state.stock||[]).includes(x)) { x.qty = Math.min(99, Math.max(0, x.qty - d)); render(); }
   return r !== null;
 }
-async function outToList(nm){ if (!state.items.some(i => !i.done && i.name === nm)) await act('add_item', {p_name:nm, p_category:CAT_OF[nm] || CAT_OF[kana(nm)] || 'other', p_qty:'', p_actor:me}, `“${nm}” is out. Added to list`); }
+const stkOut = nm => { const x = (state.stock || []).find(v => v.name === nm); return !!x && x.qty === 0; }, outBusy = new Set();   // .469：押す前の数ではなく、送ったあとの数で決める（続けて押すと 0 を見のがした）
+async function outToList(nm){ if (outBusy.has(nm)) return; outBusy.add(nm); try{ if (!state.items.some(i => !i.done && i.name === nm)) await act('add_item', {p_name:nm, p_category:CAT_OF[nm] || CAT_OF[kana(nm)] || 'other', p_qty:'', p_actor:me}, `“${nm}” is out. Added to list`); } finally { outBusy.delete(nm); } }
 const NETERR = 'Offline. Check your connection'; let sayNow = '';
 async function act(fn, args, okMsg){
   noteWrite();
   // .385：電波が悪いときの知らせ。1.5秒＝送信中、8秒＝電波が弱い（まだ送っている）、送れなかったら、はっきり知らせる
   const say = k => { sayNow = k; toast(k, false, 65000); }, hush = () => { clearTimeout(s1); clearTimeout(s2); if (sayNow && $('toast').textContent === tr(sayNow)) $('toast').classList.remove('on'); sayNow = ''; };
   const s1 = setTimeout(() => say('Sending…'), 1500), s2 = setTimeout(() => say('Weak signal. Still sending…'), 8000);
+  const tk = (args && args.p_token) || token, tn = tourN(), pre = tn && tn < 4 && /^add_(item|set)$/.test(fn) ? new Set(((stateOf(tk) || {}).items || []).map(i => i.id)) : null; if (pre) tourAdding++;
   try{
     const r = await rpc(fn, Object.assign({p_token: token}, args)); hush();
     ping(); if (okMsg) toast(okMsg);
     await refresh();
+    if (tk !== token && shown().includes(tk)) { for (let i = 0; i < 20 && othersBusy; i++) await new Promise(f => setTimeout(f, 200)); await refreshOthers(); }   // .469：送っている間に別のグループへ切り替えたとき、足した物が1分出なかった
+    if (pre) tourMine(tk, pre);
     return r === null || r === undefined ? true : r;
   }catch(e){ hush(); const m = errMsg(e); if (m === NETERR) toast('Could not send. Try again where the signal is better', false, 6000); else toast(m); refresh(); return null; }
+  finally{ if (pre) tourAdding--; }
 }
 /* ---------- .210：送れていない「買った」の印（オフラインのお店でも、付けた印が消えない） ----------
    kl_outbox_<token> = {品物のid: {d: 買った/戻した, by: 名前, at: 時刻}}。送れたら消す。同じ物を何度送っても同じ結果になる物（set_done）だけ。 */
@@ -2774,8 +2789,8 @@ function flushOutbox(t){ const o = obGet(t); for (const id in o) if (!obBusy.has
 // 鍵を入れ替える（この端末が覚えている物を、古い鍵 → 新しい鍵へ）
 function swapToken(old, nu){
   const a = getLists(); const x = a.find(l => l.t === old); if (x) { x.t = nu; saveLists(a.filter((l, i) => l.t !== nu || a.indexOf(l) === i)); }
-  try{ const sh = JSON.parse(store.get('kl_show') || '[]'); if (Array.isArray(sh)) setShown(sh.map(t => t === old ? nu : t)); }catch(e){}
-  for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_']) { const v = store.get(k + old); if (v != null) { store.set(k + nu, v); store.del(k + old); } }
+  try{ const sh = JSON.parse(store.get('kl_show') || 'null'); if (Array.isArray(sh)) setShown(sh.map(t => t === old ? nu : t)); }catch(e){}
+  for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_', 'kl_setin_']) { const v = store.get(k + old); if (v != null) { store.set(k + nu, v); store.del(k + old); } }
   const kn = jset('kl_synced'); if (kn.has(old)) { kn.delete(old); kn.add(nu); store.set('kl_synced', JSON.stringify([...kn])); }
   if (others[old]) { others[nu] = others[old]; delete others[old]; }
   if (invTo === old) invTo = nu;
@@ -2793,7 +2808,7 @@ async function tokenGone(){
     const added = getLists().filter(l => !before.has(l.t));
     if (added.length === 1 && !jset('kl_synced').has(old)) {   // .210：古い鍵がサーバーからも消え、新しく来たのが1つだけのときだけ「作り直された」とみなす（別の端末で入った無関係のグループへ移さない）
       obMove(old, added[0].t); forgetList(old); store.del('kl_cache_' + old); store.del('kl_ph_' + old); store.del('kl_ph_at_' + old);
-      try{ const sh = JSON.parse(store.get('kl_show') || '[]'); if (Array.isArray(sh)) setShown(sh.map(t => t === old ? added[0].t : t)); }catch(e){}
+      try{ const sh = JSON.parse(store.get('kl_show') || 'null'); if (Array.isArray(sh)) setShown(sh.map(t => t === old ? added[0].t : t)); }catch(e){}
       toast('Invite link was reset'); switchTo(added[0].t, tab); return;
     }
     leave('List not found.');
@@ -2807,7 +2822,7 @@ async function otherGone(old){
   const added = getLists().filter(l => !before.has(l.t));
   if (added.length === 1 && !jset('kl_synced').has(old)) {   // .210：tokenGone と同じ条件
     const nu = added[0].t; obMove(old, nu); forgetList(old); store.del('kl_cache_' + old); store.del('kl_ph_' + old); store.del('kl_ph_at_' + old);
-    try{ const sh = JSON.parse(store.get('kl_show') || '[]'); if (Array.isArray(sh)) setShown(sh.map(t => t === old ? nu : t)); }catch(e){}
+    try{ const sh = JSON.parse(store.get('kl_show') || 'null'); if (Array.isArray(sh)) setShown(sh.map(t => t === old ? nu : t)); }catch(e){}
     toast('Invite link was reset'); return;
   }
   forgetList(old); store.del('kl_cache_' + old); store.del('kl_ph_' + old); store.del('kl_ph_at_' + old); if (pid()) leftLocally(old);
@@ -2878,7 +2893,7 @@ function render(force){
   $('composer').style.display = tab === 'talk' ? 'block' : 'none';
   if (tab === 'talk') drawChatTo();
   document.body.classList.toggle('talk', tab === 'talk');
-  const m = $('main');
+  const m = $('main'), fk = keyNav && m.contains(document.activeElement) && document.activeElement.closest('[data-act]'), fd = fk ? Object.assign({}, fk.dataset) : null;
   if (tab === 'list') m.innerHTML = listHtml();
   else if (tab === 'talk' || tab === 'hist') { const n = state.events.length + (chatTo==='me' ? 1000 + getMemos().length : 0); m.innerHTML = tab === 'talk' ? chatHtml() : histHtml(); if (render._n !== n || render._tab !== tab) m.scrollTop = m.scrollHeight; render._n = n; }
   else if (tab === 'sets') { if (render._tab !== 'sets') { setQ = ''; setSortOn = false; } drawSets(); }
@@ -2889,8 +2904,10 @@ function render(force){
   else if (render._tab !== 'set') { setPg = ''; tellOn = delOn = false; setTop = 0; m.innerHTML = setHtml(); }
   else if (!(m.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) && !($('fb_text') && $('fb_text').value && setPg === 'fb')) m.innerHTML = setHtml(); // 名前を打っている最中は作り直さない
   if (tab === 'set' && render._tab !== 'set') checkUpdate(false, true);   // .254：設定を開いたら、新しい版があるかを出す
+  if (fd && !m.contains(document.activeElement)) { const e = [...m.querySelectorAll(`[data-act="${fd.act}"]`)].find(x => ['id', 'n', 't'].every(k => x.dataset[k] === fd[k])), f = e && (e.tabIndex >= 0 ? e : e.querySelector('[tabindex="0"]')); if (f) f.focus({preventScroll: true}); }   // .469：キーボードで押したあと、描き直しで今いる所を見失わない
   render._tab = tab;
 }
+let keyNav = false; addEventListener('keydown', () => { keyNav = true; }, true); addEventListener('pointerdown', () => { keyNav = false; }, true);
 let rowStock = null, rowList = '';
 // .251：だれが入れたかの印（阿部さん「あれ自分だっけ？と消してしまう」）。自分が入れた物・買った物・Solo には付けない
 // .291：品名の後ろに小さい字で名前。色はグループの名簿の色（入ったときに空いている色からランダム、かぶらない。グループの画面で自分の色を変えられる）
@@ -2927,7 +2944,7 @@ function rowHtml(i){
     ${stk && !darm && !sarm ? `<button class="stk" data-act="stk_open" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${stk.qty} in Stock. Change"><svg class="stki" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11L16 5.3 27.5 11v13.2L16 29.6 4.5 24.2z"/><path d="M4.5 11L16 16.6 27.5 11M16 16.6v13M10 8.1l11.6 5.6"/></svg>${stk.qty}</button>` : ''}
     ${darm
       ? `<button class="xbtn sm" data-act="unarm" aria-label="Cancel delete">✕</button><button class="ed arm" data-act="del" data-id="${i.id}" aria-label="${esc(i.name)}: delete">Delete</button>`
-      : sarm ? '' : `${i.done && !stock.some(x=>x.name===i.name) ? `<button class="ed mm" data-act="to_stock" data-id="${i.id}" aria-label="${esc(i.name)}: add to Stock">+Stock</button>` : `<button class="ed mo" data-act="edit" data-id="${i.id}" aria-label="${esc(i.name)}: memo and edit">${IC.pen}</button>`}<button class="ed tr" data-act="del" data-id="${i.id}" aria-label="${esc(i.name)}: delete">${IC.trash}</button>`}</div>`;
+      : sarm ? '' : `${i.done && !stock.some(x=>x.name===i.name) ? `<button class="ed mm" data-act="to_stock" data-id="${i.id}" aria-label="${esc(i.name)}: ${esc(tr('Add to Stock'))}">+Stock</button>` : `<button class="ed mo" data-act="edit" data-id="${i.id}" aria-label="${esc(i.name)}: memo and edit">${IC.pen}</button>`}<button class="ed tr" data-act="del" data-id="${i.id}" aria-label="${esc(i.name)}: delete">${IC.trash}</button>`}</div>`;
 }
 function secHtml(key, title, arr, extra){
   const c = collapsed.has(key);
@@ -3331,24 +3348,26 @@ function setGo(k){ const m = $('main'); setPg = k; delOn = false; if (k === 'ai'
 // .391：使い始めの案内（チュートリアル）。新しくIDを作った人に、本物のリストの上で1つずつ：＋ → 名前を押す → 鉛筆 → 絵。実際に押すと先へ進む。「あとで」で消え、設定の「使い方」からもう一度見られる
 // .424：押す所に動く印。最後は左上の「グループ」を押してもらい、そこから招待する（阿部さん）
 // .467：リストの基本を、ひと回り触って覚える形に（阿部さん）。kl_tour＝今の段：1＝＋、2＝追加の画面で2つ入れる、3＝✕で戻る、4＝鉛筆、5＝引いて削除、6＝名前（買った）、7＝購入、8＝左上のグループ、9＝招待、10＝✕で戻る、11＝おしまい。無ければ出さない（前から使っている人・IDで入った人）
-// もう品物がある人（招待で来た人・設定から見直す人）は、本物の品物を消したり買った事にしたりしないよう、4 → 6 → グループ だけ（tourShort）。長い形でも、触ってもらうのは案内の中で入れた品物だけ（kl_tourb＝始めからあった品物）
-let tourUndo = false, tourAt = '', tourGo = false, tourT = 0, tourHad = 0;   // グループの段は、自分用のリストを見ている人と、設定から見直す人だけ（招待で来た人は、もうグループにいる）
+// もう品物がある人（招待で来た人・設定から見直す人）は、本物の品物を消したり買った事にしたりしないよう、4 → 6 → グループ だけ（tourShort）。長い形でも、触ってもらうのは案内の中で入れた品物だけ（kl_tourm。.469：前は「始めからあった物（kl_tourb）以外」を練習の物と数えていて、途中で家族のグループに入ると、家族の本物を消させていた）。kl_tourb＝1 なら短い形、kl_touru＝短い形で印を付けた品物
+let tourUndo = store.get('kl_touru') || '', tourAdding = 0, tourAt = '', tourGo = false, tourT = 0, tourHad = 0;   // グループの段は、自分用のリストを見ている人と、設定から見直す人だけ（招待で来た人は、もうグループにいる）
 const TOUR_ARROW = '<svg viewBox="0 0 44 50" aria-hidden="true"><path d="M22 3L40 23H29V46H15V23H4z"/></svg>';   // .426：指の絵 → 赤い矢印
 const TOUR = {1: 'Let’s start! Tap + and add one thing to buy.', '2a': 'Type “a”. Matching items show up as pictures.', '2b': 'Tap the picture to put it on your list.', '2c': 'It’s on your list! Add one more the same way.', 3: 'Two things are in! Tap ✕ to go back. They stay on your list.',
   4: 'Tap the pencil to add a note, like how many or which store.', '5a': 'To remove one, swipe its row to the left. The trash can works too.', '5b': 'Now tap Delete to remove it.', 6: 'When you’ve bought it, tap its name to check it off.', u: 'Checked off! Tap it again to bring it back.',
   7: 'When you finish shopping, this button clears what you bought. It never charges money.', 8: 'From here you can invite your family to use the same list.', 9: 'Send the invite from here. You can do it later, too.', 10: 'Tap ✕ to go back to your list.'};
 const tourN = () => +store.get('kl_tour') || 0;
-function tourSet(n){ tourUndo = false; tourAt = ''; if (n) store.set('kl_tour', String(n)); else { store.del('kl_tour'); store.del('kl_tourb'); tourHide(); } tourTick(); }
+const tourMark = id => { tourUndo = id; if (id) store.set('kl_touru', id); else store.del('kl_touru'); };
+function tourMine(t, pre){ const st = stateOf(t); if (!st) return; const m = jset('kl_tourm'); for (const i of st.items) if (!pre.has(i.id) && (i.added_by || '') === (me || '')) m.add(i.id); store.set('kl_tourm', JSON.stringify([...m])); }   // act から：案内の中で足せた物
+function tourSet(n){ tourMark(''); tourAt = ''; if (n) store.set('kl_tour', String(n)); else { store.del('kl_tour'); store.del('kl_tourb'); store.del('kl_tourm'); tourHide(); } tourTick(); }
 function tourHide(){ for (const i of ['tour', 'tourr']) { const e = $(i); if (e) e.remove(); } tourAt = ''; }
 function tourTick(){
   let n = tourN(); clearTimeout(tourT); if (!n || SOLO || ADMIN_PAGE) { tourHide(); return; }
   tourT = setTimeout(tourTick, 250);
-  const back = $('back').classList.contains('on'), inAdd = back && !!$('a_name'), inInv = back && !!$('inv_card'), go = k => { store.set('kl_tour', n = k); tourAt = ''; tourUndo = false; };
+  const back = $('back').classList.contains('on'), inAdd = back && !!$('a_name'), inInv = back && !!$('inv_card'), go = k => { store.set('kl_tour', n = k); tourAt = ''; tourMark(''); };
   if ($('app').classList.contains('hide') || tab !== 'list' || $('fs_pop') || $('webpop') || lSort || !(state.household && state.household.name)) { tourHide(); return; }
   if (back && !(inAdd && n < 4) && !(inInv && (n === 9 || n === 10))) { tourHide(); return; }
-  const its = shown().flatMap(t => (stateOf(t) || {}).items || []); let base = store.get('kl_tourb');
-  if (base === null || base === undefined) { base = its.map(i => i.id).join(','); store.set('kl_tourb', base); }
-  const short = !!base, had = new Set(base.split(',')), mine = short ? its : its.filter(i => !had.has(i.id)), grp = tourGo || isMine(token), toGrp = () => go(grp ? 8 : 11);
+  const its = shown().flatMap(t => (stateOf(t) || {}).items || []); const own = jset('kl_tourm'), isOwn = i => own.has(i.id);
+  if (n < 4 && !tourAdding && its.length && !its.some(isOwn)) store.set('kl_tourb', '1');   // 本物の品物がある（あとから読めた・途中で家族のグループに入った・家族が足した、も）→ 短い形
+  const short = !!store.get('kl_tourb'), mine = short ? its : its.filter(isOwn), grp = tourGo || isMine(token), toGrp = () => go(grp ? 8 : 11);
   tourHad = Math.max(tourHad, mine.length);
   if (short && n < 4) go(4);
   if (n === 1 && inAdd) go(2);
@@ -3357,13 +3376,13 @@ function tourTick(){
   if (n > 3 && n < 7 && !mine.length) { if (short || tourHad) toGrp(); else go(1); }
   if (n === 5 && (short || mine.length < Math.max(2, tourHad))) go(6);
   if (n === 6 && !short && mine.some(i => i.done)) go(7);
-  if (n === 6 && short && tourUndo && !its.some(i => i.done)) toGrp();
+  if (n === 6 && short && tourUndo && !its.some(i => i.id === tourUndo && i.done)) toGrp();
   if (n === 6 && short && !tourUndo && !its.some(i => !i.done)) toGrp();
-  if (n === 7 && (short || !its.some(i => i.done))) toGrp();
+  if (n === 7 && (short || !its.some(i => i.done) || its.some(i => i.done && !isOwn(i)))) toGrp();   // 購入は印の付いた物を全部片づけるので、家族が付けた印があるときは押させない
   if (n === 8 && !grp) go(11);
   if ((n === 9 || n === 10) && !inInv) go(11);   // グループの画面を閉じたら、おしまいの札
   const vis = q => [...document.querySelectorAll(q)].find(e => e.offsetWidth), ids = short ? null : new Set(mine.map(i => i.id));
-  const row = q => { for (const e of document.querySelectorAll('#main .row[data-act=toggle]:not(.arow)' + (tourUndo ? '.done' : ':not(.done)'))) if (e.offsetWidth && (!ids || ids.has(e.dataset.id))) { const x = q ? e.querySelector(q) : e; if (x && x.offsetWidth) return x; } return null; };
+  const row = q => { for (const e of document.querySelectorAll('#main .row[data-act=toggle]:not(.arow)' + (tourUndo ? '.done' : ':not(.done)'))) if (e.offsetWidth && (!ids || ids.has(e.dataset.id)) && (!tourUndo || e.dataset.id === tourUndo)) { const x = q ? e.querySelector(q) : e; if (x && x.offsetWidth) return x; } return null; };
   let sub = '', el = null;
   if (n === 1) el = vis('nav .add');
   else if (n === 2) { const tile = !!qOf('a_name') && (vis('#a_grid button:not(.on)') || vis('#a_grid button')); sub = tile ? 'b' : mine.length ? 'c' : 'a'; el = tile || vis('#a_name'); if (addHold > Date.now()) { tourHide(); return; } }
@@ -3393,9 +3412,9 @@ document.addEventListener('click', ev => { const e = ev.target.closest && ev.tar
   if (a === 'tour_next') { ev.stopPropagation(); const sh = !!store.get('kl_tourb'); if (n === 7) { const g = tourGo || isMine(token); tourSet(g ? 8 : 11); } else if (n === 6 && sh) tourSet(tourGo || isMine(token) ? 8 : 11); else tourSet(n === 8 ? 11 : n + 1); return; }
   if (a === 'hs_later') { hsClose(); return; }
   if (a === 'hs_add') { hsAdd(); return; }
-  if (a === 'tour_go') { tourGo = true; tourHad = 0; store.del('kl_tourb'); document.querySelector('nav .tab[data-t=list]').click(); tourSet(1); return; }
+  if (a === 'tour_go') { tourGo = true; tourHad = 0; store.del('kl_tourb'); store.del('kl_tourm'); document.querySelector('nav .tab[data-t=list]').click(); tourSet(1); return; }
   if (!n) return;
-  if (n === 6 && store.get('kl_tourb') && a === 'toggle' && e.matches('#main .row')) { if (!tourUndo && !e.classList.contains('done')) tourUndo = true; }
+  if (n === 6 && store.get('kl_tourb') && a === 'toggle' && e.matches('#main .row')) { if (!tourUndo && !e.classList.contains('done')) tourMark(e.dataset.id); }
   else if (n === 4 && a === 'edit') tourSet(5); else if (n === 9 && a === 'l_share') tourSet(10); else if (n === 8 && a === 'lists') { ev.preventDefault(); ev.stopImmediatePropagation(); lEdit = false; invTo = isMine(token) ? invFirst() || token : token; listsSheet(); tourSet(9); }
 }, true);
 addEventListener('resize', () => tourN() && tourTick()); document.addEventListener('scroll', () => tourN() && tourTick(), true);
@@ -3563,7 +3582,7 @@ function fitSheet(){
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitSheet); visualViewport.addEventListener('scroll', fitSheet); }
 let sheetFrom = null;   // .252：開いている間は後ろを操作できなくし、閉じたら元のボタンへ戻る
-function openSheet(html, full){ { const w = document.getElementById('webpop'); if (w) w.remove(); } if (!$('back').classList.contains('on')) sheetFrom = document.activeElement; $('app').inert = true; $('sheet').removeAttribute('data-tab'); $('sheet').classList.remove('tall', 'top', 'fit'); $('back').classList.remove('top'); $('sheet').classList.toggle('full', !!full); $('sheet').innerHTML = html; $('back').classList.add('on'); $('main').style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; fitSheet(); setTimeout(fitSheet, 350); }
+function openSheet(html, full){ { const w = document.getElementById('webpop'); if (w) w.remove(); } if (!$('back').classList.contains('on')) sheetFrom = document.activeElement; $('app').inert = true; $('sheet').removeAttribute('data-tab'); $('sheet').classList.remove('tall', 'top', 'fit'); $('back').classList.remove('top'); $('sheet').classList.toggle('full', !!full); $('sheet').innerHTML = html; { const h = $('sheet').querySelector('.sh b'); if (h) { h.id = h.id || 'sheet_h'; $('sheet').setAttribute('aria-labelledby', h.id); } else $('sheet').removeAttribute('aria-labelledby'); } $('back').classList.add('on'); $('main').style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; fitSheet(); setTimeout(fitSheet, 350); }
 function closeSheet(){ for (const k in memOpen) delete memOpen[k]; delDlgClose(false); { const w = document.getElementById('webpop'); if (w) w.remove(); } $('app').inert = false; { const f = sheetFrom; sheetFrom = null; if (f && f.isConnected && f !== document.body && !/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) f.focus({preventScroll: true}); } fitSheet._h = 0; if (mic) stopMic(); const b = $('back'); b.classList.remove('on'); $('main').style.overflow = ''; b.style.top = ''; b.style.height = ''; b.style.bottom = ''; document.documentElement.style.overflow = ''; $('sheet').innerHTML = ''; $('sheet').classList.remove('full'); $('sheet').classList.remove('tall'); }
 // シートが開いている間は、後ろの画面を指で動かせないようにする（動かせるのは、シートの中の長い部分だけ）
 document.addEventListener('touchmove', ev => {
@@ -3735,7 +3754,7 @@ async function addSet(t, id){
   const cats = {}; for (const n of x.items) cats[n] = CAT_OF[n] || CAT_OF[kana(n)] || '';
   const was = new Set(setIn(x, t).map(i => i.id));
   const r = await act('add_set', {p_id: id, p_actor: me, p_cats: cats});
-  if (r === null) return; setMine(t, x, was);   // .456：＋の画面や声で足したときも、どれを入れたか控える（外すとき、前からあった物を残す）
+  if (r === null) return null; setMine(t, x, was);   // .456：＋の画面や声で足したときも、どれを入れたか控える（外すとき、前からあった物を残す）
   toast(+r > 0 ? `“${x.name}”: ${r} added` : `“${x.name}”: all already on the list`);
   if ($('a_grid')) { drawAdd(); if (+r > 0) drawAddDone(x.name); }
 }
@@ -3861,10 +3880,10 @@ function startMic(){
       const res = ev.results[n], t = res[0] && res[0].transcript || '', inp = $('a_name') || $('sa_name'); if (!inp) return;
       const draw = stk ? drawStockAdd : drawAdd;
       if (!res.isFinal) { inp.value = t; draw(); continue; }
-      const {items, rest} = splitSpoken(t);
+      const {items, rest} = splitSpoken(t), to = token;   // .469：言ったときのグループへ全部入れる
       if (!stk) { const sx = (SETS[token] || []).find(x => dfold(x.name) === dfold(t.replace(/[\s、。]/g, '')) || (rest && dfold(x.name) === dfold(rest.replace(/[\s、。]/g, '')))); if (sx) { inp.value = ''; draw(); await addSet(token, sx.id); continue; } }   // .234：セットの名前を言ったら、セットごと入れる
       inp.value = rest; draw();
-      for (const nm of items) { if (stk) await act('stock_change', {p_name: nm, p_delta: 1}, `“${nm}” added to Stock`); else await addItem(nm, CAT_OF[nm] || CAT_OF[kana(nm)] || 'other'); }
+      for (const nm of items) { if (stk) await act('stock_change', {p_token: to, p_name: nm, p_delta: 1}, `“${nm}” added to Stock`); else await addItem(nm, CAT_OF[nm] || CAT_OF[kana(nm)] || 'other', to); }
       if (stk) draw();
     }
   };
@@ -3904,10 +3923,10 @@ function noteMissing(name){
     else if (!PHOTO[n] && !PHOTO[kana(n)] && !photos[n]) rpc('note_missing', {p_token: token, p_name: n, p_kind: 'photo'}).catch(()=>{});
   }catch(e){}
 }
-async function addItem(name, cat){
+async function addItem(name, cat, to){
   name = String(name||'').trim();
   if (!name) { toast('Enter a name'); return; }
-  const r = await act('add_item', {p_name:name, p_category:cat||'', p_qty:'', p_actor:me}, `“${name}” added`);
+  const r = await act('add_item', Object.assign({p_name:name, p_category:cat||'', p_qty:'', p_actor:me}, to ? {p_token: to} : {}), `“${name}” added`);
   if (r) { drawAdd(); noteMissing(name); drawAddDone(name); }
   return r;
 }
@@ -3943,7 +3962,7 @@ function editSheet(id){
 /* ---------- 操作 ---------- */
 // .463：6秒で引っ込んだすぐあとに、ボタンのつもりで同じ行を押すと「買った」になっていた → 引っ込んでから1秒は、その行を押しても何もしない
 let armGone = null;
-function arm(key){ armed = key; clearTimeout(armTimer); const off = () => { if (tourN() === 5) { armTimer = setTimeout(off, 6000); return; } armGone = {id: key.split(':')[1], at: Date.now()}; armed = null; render(); }; armTimer = setTimeout(off, 6000); render(); }   // .467：使い始めの案内で読んでいる間は、引っ込めない
+function arm(key){ armed = key; clearTimeout(armTimer); const off = () => { if (armed !== key) return; if (tourN() === 5) { armTimer = setTimeout(off, 6000); return; } armGone = {id: key.split(':')[1], at: Date.now()}; armed = null; render(); }; armTimer = setTimeout(off, 6000); render(); }   // .467：使い始めの案内で読んでいる間は、引っ込めない
 window.addEventListener('click', ev => { if (!armGone || Date.now() - armGone.at > 1000) return; const r = ev.target.closest && ev.target.closest('[data-act=toggle]'); if (r && r.dataset.id === armGone.id) { ev.stopImmediatePropagation(); ev.preventDefault(); } }, true);
 // ---- リスト切り替えの画面：≡ をドラッグして並び替え ----
 document.addEventListener('pointerdown', ev => {
@@ -4067,7 +4086,7 @@ async function swEnd(cancel){
     const x = (state.stock||[]).find(v => v.id === s.id); if (!x) return;
     if (s.dir > 0) {
       if (s.dx > s.w * 0.55) await swList(x.id); else if (s.dx > 56) arm('slist:' + x.id);
-    } else if (big) { armed = null; await act('stock_delete', {p_id: x.id}, 'Removed from Stock'); }
+    } else if (big) { armed = null; if (await act('stock_delete', {p_id: x.id}, 'Removed from Stock') === null) row.style.transform = ''; }
     else if (-s.dx > 56) arm('sdel:' + x.id);
     return;
   }
@@ -4082,7 +4101,7 @@ async function swEnd(cancel){
   }
   if (!cancel && -s.dx > s.w * 0.55) {            // 大きく引いた：そのまま削除
     row.classList.remove('swiping'); row.classList.add('swback'); row.style.transform = 'translateX(-100%)';
-    setTimeout(async () => { swClean(null); if (s.l && s.l !== token) activate(s.l); armed = null; await act('delete_item', {p_id: s.id}, 'Deleted'); }, 170);
+    setTimeout(async () => { swClean(null); if (s.l && s.l !== token) activate(s.l); armed = null; if (await act('delete_item', {p_id: s.id}, 'Deleted') === null) row.style.transform = ''; }, 170);
   } else if (!cancel && -s.dx > 56) {             // 少し引いた：Delete ボタンを出す
     swClean(row); if (s.l && s.l !== token) activate(s.l); arm('del:' + s.id);
   } else {                                         // 戻す
@@ -4258,7 +4277,7 @@ document.addEventListener('click', async ev => {
   if (a === 'l_join') {
     const m = ($('l_link').value||'').match(UUID_RE); if (!m) { toast('This link looks wrong'); return; }
     const t = m[0].toLowerCase(); if (groupFull(t)) { toast(`Up to ${MAX_GROUPS} groups. Remove one first`); return; } el.disabled = true;
-    try{ const st = await rpc('get_state', {p_token: t}); if (!await joinFirst(t)) { el.disabled = false; return; } rememberList(t, st.household && st.household.name); switchTo(t); }
+    try{ const st = await rpc('get_state', {p_token: t}); if (!await joinFirst(t)) { el.disabled = false; return; } switchTo(t); }   // .469：名簿には start() が入れる（先に入れると、前から出ていたグループが表示から外れた）
     catch(e){ toast(errMsg(e)); el.disabled = false; }
     return;
   }
@@ -4323,28 +4342,28 @@ document.addEventListener('click', async ev => {
   if (a === 'set_sw') { if (el.disabled) return; el.disabled = true; try{ await setSw(el.dataset.t, el.dataset.id); } finally { el.disabled = false; } return; }
   if (a === 'set_add') {
     const t = el.dataset.t || token, id = el.dataset.id; el.disabled = true;
-    const inp = $('a_name'); if (inp) inp.value = '';
-    await addSet(t, id); el.disabled = false; return;
+    const inp = $('a_name'), q = inp ? qOf('a_name') : ''; if (inp) inp.value = '';
+    if (await addSet(t, id) === null && inp && inp.isConnected && !inp.value) inp.value = q; el.disabled = false; return;
   }
   if (a === 'close') { if (editDirty() && editFail !== editSig()) { document.querySelector('#sheet [data-act="e_save"]').click(); return; } closeSheet(); return; }   // 12/17 .327：メモと編集は ✕ で閉じても保存（打ったメモが消えない）
   if (a === 'dev_reset' || a === 'dev_reset2') {   // .271
     if (a === 'dev_reset2' && !el.dataset.arm) { el.dataset.arm = '1'; el.textContent = tr('Tap again to sign out'); return; }
     if (el.disabled) return; el.disabled = true; const go = a === 'dev_reset' ? await resetReady() : await resetDevice();
     if (a === 'dev_reset2' && go) return; el.disabled = false;
-    if (!go) toast("Can't sign out yet. Check your connection and try again"); else if (el.isConnected || setPg === 'id') resetSheet();
+    const hs = go ? [] : [...jset('kl_hold')].filter(t => getLists().some(l => l.t === t)); if (hs.length) holdSheet(hs); else if (!go) toast("Can't sign out yet. Check your connection and try again"); else if (el.isConnected || setPg === 'id') resetSheet();
     return; }
   if (a === 'h_drop') { holdDrop(); return; }                                    // .210：保留中のグループを、この端末から外す
   if (a === 'h_keep') { for (const l of getLists()) if (l.p && jset('kl_hold').has(l.t)) { try{ await rpc('my_list_adopt', {p_code: pid(), p_token: l.t}); }catch(e){ toast(errMsg(e)); return; } } store.del('kl_hold'); closeSheet(); syncAndApply(true); return; }   // .210：残す（このとき初めて、自分の一覧に足す）
   if (a === 'f_join') {                                  // .210：上限で止めていた招待リンクのグループに入る
     const t = fullJoin; if (!t) return; if (groupFull(t)) { toast(`Up to ${MAX_GROUPS} groups. Remove one first`); return; } el.disabled = true;
-    try{ const st = await rpc('get_state', {p_token: t}); if (!await joinFirst(t)) { el.disabled = false; return; } fullJoin = null; rememberList(t, st.household && st.household.name); switchTo(t); }
+    try{ const st = await rpc('get_state', {p_token: t}); if (!await joinFirst(t)) { el.disabled = false; return; } fullJoin = null; switchTo(t); }   // .469：名簿には start() が入れる（先に入れると、前から出ていたグループが表示から外れた）
     catch(e){ toast(errMsg(e)); el.disabled = false; if (String(e && e.message).includes('invalid_token')) fullJoin = null; }
     return;
   }
   if (a === 'toggle') {
     const i = state.items.find(x=>x.id===el.dataset.id); if (!i) return;
     const to = !i.done; i.done = to; i.done_by = to ? me : null; i.done_at = to ? new Date().toISOString() : null; render();
-    { const o = obGet(token); o[i.id] = {d: to, by: me, at: i.done_at}; obSet(token, o); store.set('kl_cache_' + token, JSON.stringify(state)); }   // .210：送る前に、この端末に控える
+    { const o = obGet(token); o[i.id] = {d: to, by: me, at: new Date().toISOString()}; obSet(token, o); store.set('kl_cache_' + token, JSON.stringify(state)); }   // .210：送る前に、この端末に控える
     sendDone(token, i.id, to);
     if (to && state.items.length > 1 && !state.items.some(x => !x.done) && Date.now() - fxDoneAt > 600000) { fxDoneAt = Date.now(); logoFx('cart').then(() => { if (state.items.length && state.items.every(x => x.done)) toast(tr('All bought. Nice work!'), true, 2600); }); }   // .451：全部買えたら カート（10分に1回まで）
     return;
@@ -4367,9 +4386,9 @@ document.addEventListener('click', async ev => {
     const d = a === 'sk_inc' ? 1 : -1;
     if (d > 0 && x.qty >= 99) { toast('Max 99'); return; }
     if (d < 0 && x.qty <= 0) return;
-    const nm = stkName, empty = d < 0 && x.qty === 1;
+    const nm = stkName;
     x.qty += d; drawStk(); render();
-    const sent = await stockAct(nm, d, x); drawStk(); if (sent && empty) await outToList(nm); return;
+    const sent = await stockAct(nm, d, x); drawStk(); if (sent && d < 0 && stkOut(nm)) await outToList(nm); return;
   }
   if (a === 'sk_del') { const x = (state.stock||[]).find(v => v.name === stkName); closeSheet(); if (x) await act('stock_delete', {p_id: x.id}, 'Removed from Stock'); return; }
   if (a === 'st_inc' || a === 'st_dec') {
@@ -4377,9 +4396,9 @@ document.addEventListener('click', async ev => {
     const d = a === 'st_inc' ? 1 : -1; const was = x.qty;
     if (d > 0 && was >= 99) { toast('Max 99'); return; }
     x.qty = Math.max(0, x.qty + d); render();
-    const empty = was > 0 && x.qty === 0, nm = x.name;
+    const nm = x.name;
     const sent = await stockAct(nm, d, x);
-    if (sent && empty) await outToList(nm);
+    if (sent && d < 0 && was > 0 && stkOut(nm)) await outToList(nm);
     return;
   }
   if (a === 'st_buy') { const x = (state.stock||[]).find(v=>v.id===el.dataset.id); if (!x) return;
@@ -4401,6 +4420,7 @@ document.addEventListener('click', async ev => {
     { const k = el.querySelector('.cart') || el, r = k.getBoundingClientRect(), pa = k.querySelector('path'); party(r.left + r.width / 2, r.top + r.height / 2, pa ? getComputedStyle(pa).fill : '', r.width, tr('Bought!')); }   // 購入の演出（最後に「購入しました」）
     armed = null; el.disabled = true;
     try{
+      for (const t of shown()) flushOutbox(t);   // .469：まだ送れていない印を先に送る
       if (doneSending.size) await Promise.all([...doneSending]);   // .210：直前に付けた「買った」の印が届いてから消す（順番が入れ替わらないように）
       const back = token, targets = shown().filter(t => { const st = stateOf(t); return !lfold.has(t) && st && st.items.some(i=>i.done); });
       for (const t of targets) { activate(t); await act('clear_done', {}); }
@@ -4410,7 +4430,7 @@ document.addEventListener('click', async ev => {
   }
   if (a === 'clear') { if (armed !== 'clear') { arm('clear'); return; } armed = null; await act('clear_done', {}, 'Cleared'); return; }
   if (a === 'a_cat') { addCat = el.dataset.k; drawAdd(); return; }
-  if (a === 'a_pick') { const n = el.dataset.n, k = el.dataset.k || addCat; el.classList.add('on'); const inp = $('a_name'); const had = !!inp.value || justTyping('a_name'); clearIn(inp, had); await addItem(n, k); return; }   // 打っている途中で絵を押したら、すぐ次を打てるよう入力欄に戻す
+  if (a === 'a_pick') { const n = el.dataset.n, k = el.dataset.k || addCat; el.classList.add('on'); const inp = $('a_name'); const had = !!inp.value || justTyping('a_name'), q = qOf('a_name'); clearIn(inp, had); if (await addItem(n, k) === null) { const i2 = $('a_name'); if (i2 && !i2.value && q) { i2.value = q; drawAdd(); } } return; }   // 打っている途中で絵を押したら、すぐ次を打てるよう入力欄に戻す
   if (a === 'a_add') { const inp = $('a_name'); const n = canon(qOf('a_name')); clearIn(inp); const r = await addItem(n, CAT_OF[n] || CAT_OF[kana(n)] || 'other'); if (r === null) { const i2 = $('a_name'); if (i2 && !i2.value) { i2.value = n; drawAdd(); } } return; }   // .210：送れなかったら、打った名前を戻す
   if (a === 'zoom_close') { const d = $('lb'); if (d) d.remove(); return; }
   if (a === 'm_tap') {
