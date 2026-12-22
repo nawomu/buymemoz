@@ -763,7 +763,7 @@ html.fsw #main .row:not(.irow) .body,html.fsw3 #main .row.srow .body{flex:1 1 ca
 html.cmp.fsw #main .row:not(.irow),html.cmp.fsw3 #main .row.srow{flex-wrap:nowrap}html.cmp.fsw #main .row:not(.irow) .body,html.cmp.fsw3 #main .row.srow .body{flex:1 1 0;min-width:0}
 html.cmp #main .row .emo,html.cmp #main .row .emw,html.cmp #main .row .meta,html.cmp #main .row .body br,html.cmp #main .row .ed.mo,html.cmp #main .row .ed.tr{display:none}
 /* .391：使い始めの案内（チュートリアル）。押す所を線で囲み、そばに小さな吹き出し。画面はふさがない（案内の途中でも、ふつうに使える） */
-#tourr{--tr:#f0322b;position:fixed;z-index:9;pointer-events:none;border:3px solid var(--tr);border-radius:12px;box-shadow:0 0 0 200vmax rgba(0,0,0,.5);animation:tourb .9s ease-in-out infinite}html.light #tourr{--tr:#e0201b;box-shadow:0 0 0 200vmax rgba(20,18,16,.38)}#tourr.rd{border-radius:50%}#tourr.sh{z-index:11}@keyframes tourb{50%{border-color:#fff}}#tourr::before{content:'';position:absolute;inset:-3px;border:4px solid var(--tr);border-radius:inherit;opacity:0;animation:tourw 1.8s ease-out infinite}@keyframes tourw{0%{inset:-3px;opacity:.95}70%,100%{inset:-24px;opacity:0}}
+#tourr{--tr:#f0322b;position:fixed;z-index:9;pointer-events:none;border:3px solid var(--tr);border-radius:12px;box-shadow:0 0 0 200vmax rgba(0,0,0,.5);animation:tourb .9s ease-in-out infinite}html.light #tourr{--tr:#e0201b;box-shadow:0 0 0 200vmax rgba(20,18,16,.38)}#tourr.rd{border-radius:50%}#tourr.ovr{z-index:11}#tour.ovr{z-index:12}@keyframes tourb{50%{border-color:#fff}}#tourr::before{content:'';position:absolute;inset:-3px;border:4px solid var(--tr);border-radius:inherit;opacity:0;animation:tourw 1.8s ease-out infinite}@keyframes tourw{0%{inset:-3px;opacity:.95}70%,100%{inset:-24px;opacity:0}}
 #tourr svg{position:absolute;left:calc(50% - 22px);top:calc(100% + 5px);width:44px;height:50px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45));animation:toura .9s ease-in-out infinite}#tourr svg path{fill:var(--tr);stroke:#fff;stroke-width:2.5;stroke-linejoin:round}#tourr.up svg{top:auto;bottom:calc(100% + 5px);rotate:180deg}@keyframes toura{50%{transform:translateY(9px)}}
 /* .404：ホーム画面に置く案内 */
 .hsic{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 14px}.hsic img{width:60px;height:60px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);display:block}.hsic b{font-size:17px}
@@ -858,7 +858,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-22.466'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-22.467'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -2485,7 +2485,7 @@ function hsTake(){   // 新しいアイコンで、はじめて開いたとき�
   return new Promise(ok => { const f = document.createElement('iframe'); let end = false;
     const fin = () => { if (end) return; end = true; clearTimeout(t); let v = ''; try{ v = (f.contentDocument.cookie.match(/(?:^|; )bmz_hs=([^;]+)/) || [])[1] || ''; }catch(e){} f.remove(); hsCookie('');
       const [p, l, th, tr0] = v.split('.'); if (!/^[0-9A-Z]{16}$/.test(p || '')) { ok(false); return; }
-      if (/^[a-zA-Z-]{2,8}$/.test(l || '')) store.set('kl_lang', l); if (/^(light|dark|auto)$/.test(th || '')) store.set('kl_theme', th); if (/^[1-7]$/.test(tr0 || '')) store.set('kl_tour', tr0);
+      if (/^[a-zA-Z-]{2,8}$/.test(l || '')) store.set('kl_lang', l); if (/^(light|dark|auto)$/.test(th || '')) store.set('kl_theme', th); if (/^([1-9]|1[01])$/.test(tr0 || '')) store.set('kl_tour', tr0);
       store.set('kl_idok', '1'); store.set('kl_hs', 'done'); try{ sessionStorage.setItem('kl_hsp', p); }catch(e){ ok(false); return; } ok(true); };
     const t = setTimeout(fin, 4000); f.hidden = true; f.onload = fin; f.onerror = fin; f.src = hsPath(); document.body.appendChild(f); });
 }
@@ -3323,49 +3323,73 @@ function setGo(k){ const m = $('main'); setPg = k; delOn = false; if (k === 'ai'
 // .388：設定の一覧のしるし（字が読めない言語でも、絵だけで探せるように。阿部さん）。24の枠・線1.7・角丸でそろえる
 // .391：使い始めの案内（チュートリアル）。新しくIDを作った人に、本物のリストの上で1つずつ：＋ → 名前を押す → 鉛筆 → 絵。実際に押すと先へ進む。「あとで」で消え、設定の「使い方」からもう一度見られる
 // .424：押す所に動く印。最後は左上の「グループ」を押してもらい、そこから招待する（阿部さん）
-// kl_tour＝今の段（1〜4、5＝左上のグループ、6＝グループの画面の「招待する」、7＝おしまい）。無ければ出さない（前から使っている人・IDで入った人）
-let tourUndo = false, tourAt = '', tourSkip = false, tourOne = false, tourGo = false, tourT = 0;   // tourOne＝1段目（＋）を見せた。tourSkip＝もう品物があるので2段目から。グループの段は、自分用のリストを見ている人と、設定から見直す人だけ（招待で来た人は、もうグループにいる）
+// .467：リストの基本を、ひと回り触って覚える形に（阿部さん）。kl_tour＝今の段：1＝＋、2＝追加の画面で2つ入れる、3＝✕で戻る、4＝鉛筆、5＝引いて削除、6＝名前（買った）、7＝購入、8＝左上のグループ、9＝招待、10＝✕で戻る、11＝おしまい。無ければ出さない（前から使っている人・IDで入った人）
+// もう品物がある人（招待で来た人・設定から見直す人）は、本物の品物を消したり買った事にしたりしないよう、4 → 6 → グループ だけ（tourShort）。長い形でも、触ってもらうのは案内の中で入れた品物だけ（kl_tourb＝始めからあった品物）
+let tourUndo = false, tourAt = '', tourGo = false, tourT = 0, tourHad = 0;   // グループの段は、自分用のリストを見ている人と、設定から見直す人だけ（招待で来た人は、もうグループにいる）
 const TOUR_ARROW = '<svg viewBox="0 0 44 50" aria-hidden="true"><path d="M22 3L40 23H29V46H15V23H4z"/></svg>';   // .426：指の絵 → 赤い矢印
-const TOUR = {1: ['nav .add', 'Let’s start! Tap + and add one thing to buy.'], 2: ['', 'When you’ve bought it, tap its name to check it off.'], u: ['', 'Checked off! Tap it again to bring it back.'],
-  3: ['', 'Tap the pencil to add a note, like how many or which store.'], 4: ['', 'Tap the picture to use your own photo.'], 5: ['#title', 'From here you can invite your family to use the same list.'], 6: ['#inv_card [data-act=l_share]', '']};
+const TOUR = {1: 'Let’s start! Tap + and add one thing to buy.', '2a': 'Type “a”. Matching items show up as pictures.', '2b': 'Tap the picture to put it on your list.', '2c': 'It’s on your list! Add one more the same way.', 3: 'Two things are in! Tap ✕ to go back. They stay on your list.',
+  4: 'Tap the pencil to add a note, like how many or which store.', '5a': 'To remove one, swipe its row to the left. The trash can works too.', '5b': 'Now tap Delete to remove it.', 6: 'When you’ve bought it, tap its name to check it off.', u: 'Checked off! Tap it again to bring it back.',
+  7: 'When you finish shopping, this button clears what you bought. It never charges money.', 8: 'From here you can invite your family to use the same list.', 9: 'Send the invite from here. You can do it later, too.', 10: 'Tap ✕ to go back to your list.'};
 const tourN = () => +store.get('kl_tour') || 0;
-function tourSet(n){ tourUndo = false; tourAt = ''; if (n) store.set('kl_tour', String(n)); else { store.del('kl_tour'); tourHide(); } tourTick(); }
+function tourSet(n){ tourUndo = false; tourAt = ''; if (n) store.set('kl_tour', String(n)); else { store.del('kl_tour'); store.del('kl_tourb'); tourHide(); } tourTick(); }
 function tourHide(){ for (const i of ['tour', 'tourr']) { const e = $(i); if (e) e.remove(); } tourAt = ''; }
 function tourTick(){
   let n = tourN(); clearTimeout(tourT); if (!n || SOLO || ADMIN_PAGE) { tourHide(); return; }
   tourT = setTimeout(tourTick, 250);
-  const sh6 = n === 6 && $('back').classList.contains('on') && !!$('inv_card');
-  if ($('app').classList.contains('hide') || tab !== 'list' || ($('back').classList.contains('on') && !sh6) || $('fs_pop') || $('webpop') || lSort || !(state.household && state.household.name)) { tourHide(); return; }
-  const its = shown().flatMap(t => (stateOf(t) || {}).items || []), todo = its.some(i => !i.done);
-  if (n === 1 && its.length) { if (!tourOne) tourSkip = true; store.set('kl_tour', n = 2); tourAt = ''; }
-  else if (n === 2 && !its.length) { store.set('kl_tour', n = 1); tourUndo = false; tourAt = ''; }
-  if (n === 2 && tourUndo && !its.some(i => i.done)) { tourUndo = false; store.set('kl_tour', n = 3); }
-  if (n > 1 && n < 5 && !tourUndo && !todo) store.set('kl_tour', n = 5);
-  const tourGrp = tourGo || isMine(token);
-  if ((n === 5 && !tourGrp) || (n === 6 && !sh6)) store.set('kl_tour', n = 7);   // グループの画面を閉じたら、おしまいの札
-  const row = '#main .row[data-act=toggle]:not(.arow)', vis = q => [...document.querySelectorAll(q)].find(e => e.offsetWidth);
-  let el = null; if (n === 1 || n === 5 || n === 6) { el = vis(TOUR[n][0]); if (!el) { tourHide(); return; } } else if (n < 5) { el = vis(tourUndo ? row + '.done .nm' : row + ':not(.done) ' + ({2: '.nm', 3: '.ed.mo', 4: '.emo'})[n]); if (!el) { if (vis(row)) { if (n > 2) store.set('kl_tour', n + 1); } tourHide(); return; } }   // 簡易表示などで、その印が無いときは次へ
-  const k = n + (tourUndo ? 'u' : ''); let b = $('tour');
-  if (!b || tourAt !== k) { tourHide(); tourAt = k; if (n === 1) tourOne = true; b = document.createElement('div'); b.id = 'tour'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', tr('Quick tour')); b.setAttribute('aria-live', 'polite');
-    if (n >= 7) { b.className = 'end mcart mv-roll'; b.innerHTML = `${LOGO_SVG}<b>${esc(tr('You’re all set!'))}</b><p>${esc(tr('You can see it again in Settings → How to use.'))}</p><div class="line"><button class="btn" data-act="tour_end">${esc(tr('Start shopping'))}</button></div>`; }
-    else { if (n === 6) b.hidden = true; else b.innerHTML = `<b class="th">${esc(tr('Tap here'))}</b><p>${esc(tr(TOUR[tourUndo ? 'u' : n][1]))}</p><div class="tn"><small class="ut">${n - (tourSkip ? 1 : 0)} / ${4 - (tourSkip ? 1 : 0) + (tourGrp ? 1 : 0)}</small><button data-act="tour_end">${esc(tr('Later'))}</button>${n === 1 ? '' : `<button class="nx" data-act="tour_next">${esc(tr('Next'))}</button>`}</div>`;
-      const r = document.createElement('div'); r.id = 'tourr'; r.innerHTML = TOUR_ARROW; document.body.appendChild(r); if (n > 1 && n < 5) el.scrollIntoView({block: 'nearest'}); }
-    document.body.appendChild(b); }
-  const W = innerWidth, H = innerHeight, bw = b.offsetWidth, bh = b.offsetHeight;
-  if (n >= 7) { b.style.left = (W - bw) / 2 + 'px'; b.style.top = Math.max(12, (H - bh) / 2) + 'px'; return; }
-  const a = el.getBoundingClientRect(), p = n === 1 ? 3 : 5, cx = a.left + a.width / 2, big = el.closest('.row') || el, rb = Math.max(big.getBoundingClientRect().bottom, a.bottom + p + 60), rt = Math.min(big.getBoundingClientRect().top, a.top - p - 60), up = rb + bh + 24 > H - 70 && rt > bh + 70, x = Math.min(Math.max(12, cx - bw / 2), W - bw - 12), r = $('tourr');
-  r.className = (n === 1 ? 'rd' : n === 6 ? 'sh' : '') + (up ? ' up' : ''); Object.assign(r.style, {left: a.left - p + 'px', top: a.top - p + 'px', width: a.width + p * 2 + 'px', height: a.height + p * 2 + 'px'}); r.style.boxSizing = 'border-box';
-  b.classList.toggle('up', up); b.style.left = x + 'px'; b.style.top = (up ? rt - bh - 10 : rb + 10) + 'px'; b.style.setProperty('--ax', Math.min(Math.max(22, cx - x), bw - 22) + 'px');
+  const back = $('back').classList.contains('on'), inAdd = back && !!$('a_name'), inInv = back && !!$('inv_card'), go = k => { store.set('kl_tour', n = k); tourAt = ''; tourUndo = false; };
+  if ($('app').classList.contains('hide') || tab !== 'list' || $('fs_pop') || $('webpop') || lSort || !(state.household && state.household.name)) { tourHide(); return; }
+  if (back && !(inAdd && n < 4) && !(inInv && (n === 9 || n === 10))) { tourHide(); return; }
+  const its = shown().flatMap(t => (stateOf(t) || {}).items || []); let base = store.get('kl_tourb');
+  if (base === null || base === undefined) { base = its.map(i => i.id).join(','); store.set('kl_tourb', base); }
+  const short = !!base, had = new Set(base.split(',')), mine = short ? its : its.filter(i => !had.has(i.id)), grp = tourGo || isMine(token), toGrp = () => go(grp ? 8 : 11);
+  tourHad = Math.max(tourHad, mine.length);
+  if (short && n < 4) go(4);
+  if (n === 1 && inAdd) go(2);
+  if (n === 2 && mine.length > 1 && addHold < Date.now()) go(3);
+  if ((n === 2 || n === 3) && !inAdd) go(mine.length ? 4 : 1);
+  if (n > 3 && n < 7 && !mine.length) { if (short || tourHad) toGrp(); else go(1); }
+  if (n === 5 && (short || mine.length < Math.max(2, tourHad))) go(6);
+  if (n === 6 && !short && mine.some(i => i.done)) go(7);
+  if (n === 6 && short && tourUndo && !its.some(i => i.done)) toGrp();
+  if (n === 6 && short && !tourUndo && !its.some(i => !i.done)) toGrp();
+  if (n === 7 && (short || !its.some(i => i.done))) toGrp();
+  if (n === 8 && !grp) go(11);
+  if ((n === 9 || n === 10) && !inInv) go(11);   // グループの画面を閉じたら、おしまいの札
+  const vis = q => [...document.querySelectorAll(q)].find(e => e.offsetWidth), ids = short ? null : new Set(mine.map(i => i.id));
+  const row = q => { for (const e of document.querySelectorAll('#main .row[data-act=toggle]:not(.arow)' + (tourUndo ? '.done' : ':not(.done)'))) if (e.offsetWidth && (!ids || ids.has(e.dataset.id))) { const x = q ? e.querySelector(q) : e; if (x && x.offsetWidth) return x; } return null; };
+  let sub = '', el = null;
+  if (n === 1) el = vis('nav .add');
+  else if (n === 2) { const tile = !!qOf('a_name') && (vis('#a_grid button:not(.on)') || vis('#a_grid button')); sub = tile ? 'b' : mine.length ? 'c' : 'a'; el = tile || vis('#a_name'); if (addHold > Date.now()) { tourHide(); return; } }
+  else if (n === 3 || n === 10) el = vis('#sheet .sh .xbtn');
+  else if (n === 4) { el = row('.ed.mo'); if (!el && row()) { go(5); return; } }   // 簡易表示などで、その印が無いときは次へ
+  else if (n === 5) { const d = vis('#main .row.arow .ed.arm[data-act=del]'); sub = d ? 'b' : 'a'; el = d || row(); }
+  else if (n === 6) el = row('.nm');
+  else if (n === 7) el = vis('#bought');
+  else if (n === 8) el = vis('#title');
+  else if (n === 9) el = vis('#inv_card [data-act=l_share]');
+  if (n < 11 && !el) { tourHide(); return; }
+  const k = n + sub + (tourUndo ? 'u' : ''); let b = $('tour');
+  if (!b || tourAt !== k) { tourHide(); tourAt = k; b = document.createElement('div'); b.id = 'tour'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', tr('Quick tour')); b.setAttribute('aria-live', 'polite');
+    if (n >= 11) { b.className = 'end mcart mv-roll'; b.innerHTML = `${LOGO_SVG}<b>${esc(tr('You’re all set!'))}</b><p>${esc(tr('You can see it again in Settings → How to use.'))}</p><div class="line"><button class="btn" data-act="tour_end">${esc(tr('Start shopping'))}</button></div>`; }
+    else { const seq = (short ? [4, 6] : [1, 2, 3, 4, 5, 6, 7]).concat(grp ? [8, 9, 10] : []), hd = n === 2 && sub !== 'b' ? 'Type here' : n === 5 && sub === 'a' ? 'Swipe here' : 'Tap here';
+      b.innerHTML = `<b class="th">${esc(tr(hd))}</b><p>${esc(tr(TOUR[tourUndo ? 'u' : n + sub] || TOUR[n]))}</p><div class="tn"><small class="ut">${seq.indexOf(n) + 1} / ${seq.length}</small><button data-act="tour_end">${esc(tr('Later'))}</button>${n < 4 || n === 10 ? '' : `<button class="nx" data-act="tour_next">${esc(tr('Next'))}</button>`}</div>`;
+      const r = document.createElement('div'); r.id = 'tourr'; r.innerHTML = TOUR_ARROW; document.body.appendChild(r); if (n > 3 && n < 7) el.scrollIntoView({block: 'nearest'}); }
+    if (back) b.classList.add('ovr'); document.body.appendChild(b); }
+  const vv = window.visualViewport, W = innerWidth, H = back && vv && vv.scale < 1.05 ? Math.min(innerHeight, vv.offsetTop + vv.height) + 58 : innerHeight + (back ? 58 : 0), bw = b.offsetWidth, bh = b.offsetHeight;   // 追加の画面では、キーボードの上に収める
+  if (n >= 11) { b.style.left = (W - bw) / 2 + 'px'; b.style.top = Math.max(12, (H - bh) / 2) + 'px'; return; }
+  const a = el.getBoundingClientRect(), round = n === 1 || n === 3 || n === 10, p = round ? 3 : 5, cx = a.left + a.width / 2, big = (el.closest('.row') || el).getBoundingClientRect(), rb = Math.max(big.bottom, a.bottom + p + 60), rt = Math.min(big.top, a.top - p - 60), up = rb + bh + 24 > H - 70 && rt > bh + 70, x = Math.min(Math.max(12, cx - bw / 2), W - bw - 12), r = $('tourr');
+  r.className = (round ? 'rd' : '') + (back ? ' ovr' : '') + (up ? ' up' : ''); Object.assign(r.style, {left: a.left - p + 'px', top: a.top - p + 'px', width: a.width + p * 2 + 'px', height: a.height + p * 2 + 'px'}); r.style.boxSizing = 'border-box';
+  b.classList.toggle('up', up); b.style.left = x + 'px'; b.style.top = (up ? rt - bh - 10 : back ? Math.max(a.bottom + p + 6, Math.min(rb + 10, H - 58 - bh - 8)) : rb + 10) + 'px'; b.style.setProperty('--ax', Math.min(Math.max(22, cx - x), bw - 22) + 'px');
 }
 document.addEventListener('click', ev => { const e = ev.target.closest && ev.target.closest('[data-act]'); if (!e) return; const a = e.dataset.act, n = tourN();
-  if (a === 'tour_end') { const f = n < 7; tourSet(0); if (f) toast(tr('You can see it again in Settings → How to use.')); return; }
-  if (a === 'tour_next') { tourSet(n === 5 ? 7 : n + 1); return; }
+  if (a === 'tour_end') { ev.stopPropagation(); const f = n < 11; tourSet(0); if (f) toast(tr('You can see it again in Settings → How to use.')); return; }
+  if (a === 'tour_next') { ev.stopPropagation(); const sh = !!store.get('kl_tourb'); if (n === 7) { const g = tourGo || isMine(token); tourSet(g ? 8 : 11); } else if (n === 6 && sh) tourSet(tourGo || isMine(token) ? 8 : 11); else tourSet(n === 8 ? 11 : n + 1); return; }
   if (a === 'hs_later') { hsClose(); return; }
   if (a === 'hs_add') { hsAdd(); return; }
-  if (a === 'tour_go') { tourSkip = false; tourGo = true; tourOne = false; document.querySelector('nav .tab[data-t=list]').click(); tourSet(1); return; }
+  if (a === 'tour_go') { tourGo = true; tourHad = 0; store.del('kl_tourb'); document.querySelector('nav .tab[data-t=list]').click(); tourSet(1); return; }
   if (!n) return;
-  if (n === 2 && a === 'toggle' && e.matches('#main .row')) { if (!tourUndo && !e.classList.contains('done')) tourUndo = true; }
-  else if (n === 3 && a === 'edit') tourSet(4); else if (n === 4 && a === 'pic_add') tourSet(5); else if (n === 5 && a === 'lists') { ev.preventDefault(); ev.stopImmediatePropagation(); lEdit = false; invTo = isMine(token) ? invFirst() || token : token; listsSheet(); tourSet(6); }
+  if (n === 6 && store.get('kl_tourb') && a === 'toggle' && e.matches('#main .row')) { if (!tourUndo && !e.classList.contains('done')) tourUndo = true; }
+  else if (n === 4 && a === 'edit') tourSet(5); else if (n === 9 && a === 'l_share') tourSet(10); else if (n === 8 && a === 'lists') { ev.preventDefault(); ev.stopImmediatePropagation(); lEdit = false; invTo = isMine(token) ? invFirst() || token : token; listsSheet(); tourSet(9); }
 }, true);
 addEventListener('resize', () => tourN() && tourTick()); document.addEventListener('scroll', () => tourN() && tourTick(), true);
 const SIC = Object.fromEntries(Object.entries({
@@ -3912,7 +3936,7 @@ function editSheet(id){
 /* ---------- 操作 ---------- */
 // .463：6秒で引っ込んだすぐあとに、ボタンのつもりで同じ行を押すと「買った」になっていた → 引っ込んでから1秒は、その行を押しても何もしない
 let armGone = null;
-function arm(key){ armed = key; clearTimeout(armTimer); armTimer = setTimeout(()=>{ armGone = {id: key.split(':')[1], at: Date.now()}; armed = null; render(); }, 6000); render(); }
+function arm(key){ armed = key; clearTimeout(armTimer); const off = () => { if (tourN() === 5) { armTimer = setTimeout(off, 6000); return; } armGone = {id: key.split(':')[1], at: Date.now()}; armed = null; render(); }; armTimer = setTimeout(off, 6000); render(); }   // .467：使い始めの案内で読んでいる間は、引っ込めない
 window.addEventListener('click', ev => { if (!armGone || Date.now() - armGone.at > 1000) return; const r = ev.target.closest && ev.target.closest('[data-act=toggle]'); if (r && r.dataset.id === armGone.id) { ev.stopImmediatePropagation(); ev.preventDefault(); } }, true);
 // ---- リスト切り替えの画面：≡ をドラッグして並び替え ----
 document.addEventListener('pointerdown', ev => {
@@ -4631,7 +4655,7 @@ const JA = {"Remove “%s” from the group":"「%s」をグループから外�
   "Shopping list app":"買い物リストアプリ","Shopping list, grocery list, shopping memo":"買い物リスト・買い物メモ・お買い物アプリ",
   "For your own records":"個人保存用","Email myself":"自分にメール","Send to myself":"自分に送る",
   "Scan this with your friend’s phone to open BuyMemoZ.":"友だちのスマホで読み取ると、BuyMemoZ が開きます。",   // .393
-  "Later":"あとで","Let’s start! Tap + and add one thing to buy.":"さあ、はじめましょう！ 下の＋を押して、買う物を1つ入れてみましょう。","When you’ve bought it, tap its name to check it off.":"買ったら、名前を押すと「買った」印が付きます。","Checked off! Tap it again to bring it back.":"印が付きました！ もう一度押すと、元に戻ります。","Tap the pencil to add a note, like how many or which store.":"鉛筆を押すと、量やお店のメモを書けます。","Tap the picture to use your own photo.":"絵を押すと、自分の写真に変えられます。","Tap here":"ここをタップ","From here you can invite your family to use the same list.":"ここから、家族を招待して同じリストを使えます。","Start shopping":"買い物をはじめる","I have an invite link":"招待リンクを持っている","Join your family’s or friends’ list.":"家族や友だちのリストに参加します","Join with an invite link":"招待リンクで参加する","Copy the invite link you received.":"届いた招待リンクをコピーします。","Paste it below.":"下の欄に貼り付けます。","You can also just tap the link, or scan the invite QR code with your camera.":"届いたリンクをそのまま押しても、招待のQRをカメラで読んでも参加できます。","Now you are %a people, and Stock has grown!":"%a人になって、ストックが増えました！","Kinds in Stock":"ストックの種類","Everyone in the group can use them.":"グループのみんなで使えます。","One more person makes it %a.":"もう1人入ると、%a種類に増えます。","More about Stock":"ストックについて詳しく","You’re all set!":"準備ができました！","Invite your family and shop from the same list.":"家族を招待して、同じリストでお買い物しましょう。","You can see it again in Settings → How to use.":"設定の「使い方」から、いつでも見られます。","How to use":"使い方","Quick tour":"画面の案内","Shows you around your list, one step at a time.":"リストの使い方を、1つずつ案内します。","Start the tour":"案内を見る","Guide":"使い方ガイド","Every feature, with pictures.":"全部の機能を、画像つきで見られます。","Open the guide":"ガイドを開く",   // .391：使い始めの案内
+  "Later":"あとで","Let’s start! Tap + and add one thing to buy.":"さあ、はじめましょう！ 下の＋を押して、買う物を1つ入れてみましょう。","When you’ve bought it, tap its name to check it off.":"買ったら、名前を押すと「買った」印が付きます。","Checked off! Tap it again to bring it back.":"印が付きました！ もう一度押すと、元に戻ります。","Tap the pencil to add a note, like how many or which store.":"鉛筆を押すと、量やお店のメモを書けます。","Type “a”. Matching items show up as pictures.":"「あ」と打ってみましょう。合う品物が、絵で出ます。","Tap the picture to put it on your list.":"絵を押すと、リストに入ります。","It’s on your list! Add one more the same way.":"リストに入りました！ 同じように、もう1つ入れてみましょう。","Two things are in! Tap ✕ to go back. They stay on your list.":"2つ入りました！ ✕ でリストに戻ります。入れた物は消えません。","To remove one, swipe its row to the left. The trash can works too.":"やめた物は、左に引くと消せます。ゴミ箱の絵でも同じです。","Now tap Delete to remove it.":"「削除」を押すと、消えます。","When you finish shopping, this button clears what you bought. It never charges money.":"買い物が終わったら、ここで買った物を片づけます。お金はかかりません。","Send the invite from here. You can do it later, too.":"ここから、家族に招待を送れます。あとでもかまいません。","Tap ✕ to go back to your list.":"✕ で、リストに戻ります。","Type here":"ここに打つ","Swipe here":"ここを左へ引く","Tap here":"ここをタップ","From here you can invite your family to use the same list.":"ここから、家族を招待して同じリストを使えます。","Start shopping":"買い物をはじめる","I have an invite link":"招待リンクを持っている","Join your family’s or friends’ list.":"家族や友だちのリストに参加します","Join with an invite link":"招待リンクで参加する","Copy the invite link you received.":"届いた招待リンクをコピーします。","Paste it below.":"下の欄に貼り付けます。","You can also just tap the link, or scan the invite QR code with your camera.":"届いたリンクをそのまま押しても、招待のQRをカメラで読んでも参加できます。","Now you are %a people, and Stock has grown!":"%a人になって、ストックが増えました！","Kinds in Stock":"ストックの種類","Everyone in the group can use them.":"グループのみんなで使えます。","One more person makes it %a.":"もう1人入ると、%a種類に増えます。","More about Stock":"ストックについて詳しく","You’re all set!":"準備ができました！","Invite your family and shop from the same list.":"家族を招待して、同じリストでお買い物しましょう。","You can see it again in Settings → How to use.":"設定の「使い方」から、いつでも見られます。","How to use":"使い方","Quick tour":"画面の案内","Shows you around your list, one step at a time.":"リストの使い方を、1つずつ案内します。","Start the tour":"案内を見る","Guide":"使い方ガイド","Every feature, with pictures.":"全部の機能を、画像つきで見られます。","Open the guide":"ガイドを開く",   // .391：使い始めの案内
   "You can hide the cart icon in Settings.":"カートのアイコンは、設定で消せます。",   // .321
   "A new version is here!":"新しい版ができました！",   // .316
   "Let’s try the new version. It only takes a moment.":"さっそく新しい版を使ってみましょう。すぐに終わります。",   // .316
