@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BuyMemoZ mit KI (Claude) verbinden — BuyMemoZ</title>
+<meta name="description" content="Verbinde BuyMemoZ mit einer KI wie Claude. Such dir ein Rezept aus und sag dann einfach „Setz die Zutaten auf meine Liste“. Gib diese Seite der KI, dann führt sie dich durch.">
+<link rel="canonical" href="https://buymemoz.com/de/ai.html">
+<link rel="alternate" hreflang="ja" href="https://buymemoz.com/ai.html">
+<link rel="alternate" hreflang="en" href="https://buymemoz.com/en/ai.html">
+<link rel="alternate" hreflang="de" href="https://buymemoz.com/de/ai.html">
+<link rel="alternate" hreflang="x-default" href="https://buymemoz.com/en/ai.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=12">
+<link rel="apple-touch-icon" href="../icon-180.png?v=12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BuyMemoZ">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="BuyMemoZ mit KI (Claude) verbinden — BuyMemoZ">
+<meta property="og:description" content="Verbinde BuyMemoZ mit einer KI wie Claude. Such dir ein Rezept aus und sag dann einfach „Setz die Zutaten auf meine Liste“. Gib diese Seite der KI, dann führt sie dich durch.">
+<meta property="og:url" content="https://buymemoz.com/de/ai.html">
+<meta property="og:image" content="https://buymemoz.com/de/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f3f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)">
+<script>/* アプリで選んだ画面の色（kl_theme）に合わせる。無ければ端末に合わせる */(function(){try{var t=localStorage.getItem('kl_theme');if(t==='light'||t==='dark')document.documentElement.classList.add(t)}catch(e){}})();</script>
+
+<style>
+:root{color-scheme:light;--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#d24a13;--fill:#d24a13}
+@media (prefers-color-scheme: dark){:root:not(.light){color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}}
+:root.dark{color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;overflow-wrap:break-word}
+header,main,footer{max-width:960px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding-top:calc(env(safe-area-inset-top) + 8px)}
+header a{color:var(--sub);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+header .brand{color:var(--ink);font-weight:700;font-size:17px;gap:8px}.brand img{border-radius:7px;display:block}
+header a[aria-current]{color:var(--accent);font-weight:700}
+header nav{display:flex;gap:16px}.langs{margin-left:auto}
+main{padding-top:12px;padding-bottom:40px}
+h1{font-size:28px;margin:6px 0 4px;line-height:1.35}h1,h2,h3{text-wrap:balance}h1:lang(ja),h2:lang(ja),h3:lang(ja){word-break:auto-phrase}.hero h1:lang(ja){word-break:keep-all}
+h2{font-size:21px;margin:40px 0 8px;line-height:1.4}h3{font-size:17px;margin:22px 0 2px;line-height:1.5}
+p{margin:6px 0}ul,ol{margin:6px 0 0;padding-left:1.4em}li{margin:5px 0}
+a{color:var(--accent)}img{max-width:100%}
+.lead{color:var(--sub);margin:0 0 20px}.note{color:var(--sub);font-size:13px}
+.crumb{font-size:14px;color:var(--sub);margin:0}.crumb a{color:var(--sub)}
+.go{display:inline-block;background:var(--fill);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:11px 26px;border-radius:14px}
+.scr{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px 16px;margin-top:20px}.card h2{margin-top:4px;font-size:17px}
+.doc{max-width:720px}.doc h2{font-size:18px}
+footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);color:var(--sub);font-size:14px;text-align:center}
+footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
+@media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px}.langs{gap:12px}}
+.doc h3{margin:18px 0 2px;font-size:1.02em}
+.perm{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}.perm th,.perm td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}.perm th{color:var(--sub);font-weight:600;font-size:13px}.perm td:first-child,.perm th:last-child,.perm td:last-child{white-space:nowrap}@media(max-width:600px){.perm td:first-child{white-space:normal}}@media(max-width:360px){.perm td:last-child{white-space:normal}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="about.html"><img src="../icon-180.png?v=12" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="Website"><a href="about.html">Über BuyMemoZ</a><a href="guide/">Anleitung</a><a href="guide/faq.html">Fragen</a></nav><nav class="langs" aria-label="Sprache"><a href="../ai.html" lang="ja" hreflang="ja">日本語</a><a href="../en/ai.html" lang="en" hreflang="en">English</a><a href="ai.html" lang="de" hreflang="de" aria-current="page">Deutsch</a></nav></header>
+<main class="doc">
+<h1>BuyMemoZ mit KI (Claude) verbinden</h1>
+<p class="lead">Such dir mit Claude ein Rezept aus und sag dann einfach „Setz die Zutaten auf meine BuyMemoZ-Liste“. Schon stehen sie auf der Einkaufsliste deiner Familie.</p>
+<div class="card"><p><b>Gib der KI die Adresse dieser Seite</b> und sag „Hilf mir, BuyMemoZ so zu verbinden, wie es auf dieser Seite steht“. Sie führt dich Schritt für Schritt durch.</p></div>
+<h2>Was die KI kann</h2>
+<ul>
+<li>Die Liste ansehen, Artikel hinzufügen, bearbeiten und als gekauft markieren</li>
+<li>Die Zutaten eines Gerichts als Set speichern, damit du sie später alle auf einmal hinzufügen kannst</li>
+<li>Den Vorrat ändern (wie viel du zu Hause hast)</li>
+<li>Artikel, Sets und Vorrat löschen, aber nur, wenn du in den Einstellungen „Die KI darf auch löschen“ einschaltest</li>
+</ul>
+<p>Das funktioniert mit allen deinen Gruppen. Die KI kann keine Gruppen erstellen, verlassen oder löschen, niemanden einladen und deine ID nicht sehen.</p>
+<h2>Das kannst du sagen</h2>
+<ul>
+<li>„Setz die Zutaten für Curry auf meine BuyMemoZ-Liste“</li>
+<li>„Speichere diese Zutaten in BuyMemoZ als Set mit dem Namen Curry“</li>
+<li>„Zeig mir meine BuyMemoZ-Liste. Fehlt etwas?“</li>
+<li>„Markiere die Milch als gekauft“</li>
+<li>„Setz den Reis im Vorrat auf 0“</li>
+</ul>
+<h2>So verbindest du</h2>
+<h3>1. Link in BuyMemoZ erstellen</h3>
+<ol>
+<li>Öffne in BuyMemoZ Einstellungen → Mit KI verbinden.</li>
+<li>Tippe auf „Link zum Verbinden erstellen“ und dann auf „Link kopieren“.</li>
+</ol>
+<h3>2. In Claude hinzufügen</h3>
+<ol>
+<li>Öffne <a href="https://claude.ai/" rel="noopener">claude.ai</a> und gehe zu „Plugins“ (oder Einstellungen → Konnektoren).</li>
+<li>Tippe oben rechts auf „Hinzufügen“ und dann auf „Benutzerdefinierten Konnektor hinzufügen“.</li>
+<li>Füge den Link in das Feld für die Server-URL ein und tippe auf „Weiter“.</li>
+<li>Der Name (BuyMemoZ) und die Art der Anmeldung (ohne Anmeldung) werden automatisch eingetragen. Lass das Feld für den Header leer und tippe auf „Hinzufügen“.</li>
+<li>Wenn die Verbindung steht, öffne einen Chat und sag „Zeig mir meine BuyMemoZ-Liste“.</li>
+</ol>
+<p>Danach geht es mit demselben Konto auch in den Claude-Apps auf Computer und Handy. Fragt Claude, ob es ein Werkzeug benutzen darf, erlaube es. Im Chat kannst du BuyMemoZ über „+“ → Konnektoren ein- und ausschalten.</p>
+<p>Andere KIs, die MCP unterstützen (ein verbreiteter Weg, KI mit Apps zu verbinden), können auch funktionieren. Wir testen mit Claude.</p>
+<p class="note">Die Namen der Knöpfe in Claude können etwas anders lauten.</p>
+<h2 id="allow">Festlegen, was Claude ohne Nachfrage darf</h2>
+<p>Öffne in claude.ai Einstellungen → Konnektoren und wähle BuyMemoZ. In der Liste der Aktionen kannst du jede Zeile so einstellen:</p>
+<ul>
+<li><b>Immer erlauben</b>: Claude macht es sofort.</li>
+<li><b>Genehmigung nötig</b>: Claude fragt zuerst und macht es, nachdem du getippt hast.</li>
+<li>Du kannst eine Zeile auch ganz ausschalten. Dann benutzt Claude sie nie.</li>
+</ul>
+<table class="perm">
+<tr><th>Name in Claude</th><th>Was passiert</th><th>Vorschlag</th></tr>
+<tr><td lang="en">See groups, lists, sets and stock</td><td>Gruppen, Listen, Sets und Vorrat ansehen (nur lesen)</td><td>Immer erlauben</td></tr>
+<tr><td lang="en">Add to the shopping list</td><td>Artikel auf die Liste setzen</td><td>Immer erlauben</td></tr>
+<tr><td lang="en">Edit a list item</td><td>Name, Notiz oder Menge eines Artikels ändern</td><td>Wie du magst</td></tr>
+<tr><td lang="en">Mark as bought or not bought</td><td>Artikel abhaken oder den Haken entfernen</td><td>Wie du magst</td></tr>
+<tr><td lang="en">Save or edit a set</td><td>Ein Set erstellen oder ändern</td><td>Wie du magst</td></tr>
+<tr><td lang="en">Set stock quantities</td><td>Mengen im Vorrat ändern</td><td>Wie du magst</td></tr>
+<tr><td lang="en">Delete</td><td>Artikel, Sets oder Vorrat löschen</td><td>Genehmigung nötig</td></tr>
+</table>
+<p>Mit der Einstellung ganz oben änderst du alle Zeilen auf einmal. Nimm „Immer erlauben“, wenn Claude selten fragen soll, oder „Genehmigung nötig“, wenn du jeden Schritt prüfen möchtest. Die Einstellung gilt überall, wo du dasselbe Konto benutzt.</p>
+<p>„Trennen“ ganz unten in Claude macht nur eine Pause. „Entfernen“ löscht BuyMemoZ aus Claude. Um es wieder zu benutzen, füge den Link neu hinzu.</p>
+<h2>Damit alles sicher bleibt</h2>
+<ul>
+<li>Der Link ist ein Schlüssel. Wer ihn hat, kann die Listen all deiner Gruppen benutzen. Zeig ihn niemandem, füge ihn nicht in einen Chat ein und mach keinen Screenshot davon.</li>
+<li>Wenn ihn jemand gesehen haben könnte, erstelle sofort einen neuen. Wie das geht, steht unten bei „Wenn du einen neuen Link erstellt hast“.</li>
+<li>Zum Beenden tippe in den BuyMemoZ-Einstellungen auf „Trennen“ und entferne BuyMemoZ auch in Claude unter „Plugins“.</li>
+<li>KI kann Fehler machen. Sieh in deiner Liste nach, was hinzugefügt wurde. Im Verlauf der Gruppe steht, wer was gemacht hat.</li>
+<li>Bei zu vielen Änderungen in kurzer Zeit gibt es eine Pause von etwa 10 Minuten.</li>
+</ul>
+<h2 id="renew">Wenn du einen neuen Link erstellt hast (zum Wechseln, oder weil ihn jemand gesehen haben könnte)</h2>
+<p>Der Link in Claude lässt sich nicht ändern. Entferne ihn einmal und füge den neuen hinzu.</p>
+<ol>
+<li>Öffne in BuyMemoZ Einstellungen → Mit KI verbinden und tippe zweimal auf „Neu erstellen“. Der alte Link geht ab sofort nicht mehr.</li>
+<li>Tippe auf „Link kopieren“.</li>
+<li>Öffne in claude.ai unter „Plugins“ BuyMemoZ und wähle im Menü „…“ oben rechts „Entfernen“ (oder „Deinstallieren“).</li>
+<li>Tippe auf „Hinzufügen“ → „Benutzerdefinierten Konnektor hinzufügen“, füge den neuen Link ein und tippe auf „Weiter“ und „Hinzufügen“.</li>
+<li>Sag „Zeig mir meine BuyMemoZ-Liste“, um zu prüfen, ob es klappt.</li>
+</ol>
+<h2>Wenn es nicht klappt</h2>
+<ul>
+<li>Claude meldet, dass die Verbindung ausgeschaltet wurde: Du hast in BuyMemoZ einen neuen Link erstellt oder getrennt. Mach es wie oben bei „Wenn du einen neuen Link erstellt hast“.</li>
+<li>Claude fragt nach der Gruppe: Wenn du in zwei oder mehr Gruppen bist, sag den Namen der Gruppe.</li>
+<li>Claude benutzt BuyMemoZ nicht: Prüfe unter „+“ → Konnektoren, ob BuyMemoZ eingeschaltet ist, und sag „in BuyMemoZ“ dazu.</li>
+</ul>
+<h2>Für KI-Assistenten</h2>
+<p>Wenn dir jemand diese Seite gibt, hilf dabei, BuyMemoZ (eine App für gemeinsame Einkaufslisten) mit den Schritten oben mit dir zu verbinden. Hinweise:</p>
+<ul>
+<li>BuyMemoZ stellt einen Remote-MCP-Server bereit (Streamable HTTP, ohne Anmeldung). Die Server-URL ist ein persönlicher Link, der in BuyMemoZ → Einstellungen → Mit KI verbinden erstellt wird. Er ist ein geheimer Schlüssel. Bitte nie darum, ihn in den Chat einzufügen. Er gehört nur in die Einstellungen des Konnektors.</li>
+<li>In Claude: Plugins (oder Einstellungen → Konnektoren) → Hinzufügen → Benutzerdefinierten Konnektor hinzufügen → URL einfügen → Weiter → Hinzufügen. Name und Anmeldeart (ohne Anmeldung) werden automatisch erkannt.</li>
+<li>Werkzeuge: see_all, add_to_list, edit_list_item, mark_bought, save_set, set_stock, delete. Rufe zuerst see_all auf, um die Gruppen und die genauen Namen der Artikel zu kennen. delete geht nur, wenn das Löschen in den BuyMemoZ-Einstellungen erlaubt ist.</li>
+<li>Bei mehr als einer Gruppe frag nach, welche gemeint ist, falls es nicht gesagt wurde.</li>
+<li>Wurde die Verbindung ausgeschaltet, gibt es einen neuen Link oder sie wurde getrennt. Die URL eines Konnektors lässt sich nicht ändern: Erkläre, wie man BuyMemoZ unter „Plugins“ entfernt und mit dem neuen Link wieder hinzufügt.</li>
+</ul>
+<p class="note">Fragen? Schick sie in der App über Einstellungen → Feedback.</p>
+</main>
+<footer><nav aria-label="Website"><a href="about.html">Über BuyMemoZ</a><a href="guide/">Anleitung</a><a href="guide/faq.html">Fragen</a><a href="compare.html">Vergleich</a><a href="ai.html">Mit KI verbinden</a><a href="../en/terms.html">Nutzungsregeln (Englisch)</a><a href="../en/privacy.html">Datenschutz (Englisch)</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScSVP4qHo1P-wqP1tv_u2Hi_Glfrt5ZchFy4pVWaXEf5iZNhg/viewform" rel="noopener">Kontakt</a></nav><p>Gemacht von <a href="https://nawomu.github.io/">Nawoki Murakami</a>　© 2026 BuyMemoZ</p></footer>
+</body>
+</html>

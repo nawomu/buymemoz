@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script>(function(){var A={"en": "en/ai.html", "de": "en/ai.html"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
+<script>(function(){var A={"en": "en/ai.html", "de": "de/ai.html"},q=new URLSearchParams(location.search).get('lang'),t=q||(location.hash==='#en'?'en':''),i;
 if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
 if(t&&!/^ja/i.test(t))location.replace((/^de/i.test(t)?A.de:A.en)+(location.hash==='#en'?'':location.hash))})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,6 +11,7 @@ if(t&&!/^ja/i.test(t))location.replace((/^de/i.test(t)?A.de:A.en)+(location.hash
 <link rel="canonical" href="https://buymemoz.com/ai.html">
 <link rel="alternate" hreflang="ja" href="https://buymemoz.com/ai.html">
 <link rel="alternate" hreflang="en" href="https://buymemoz.com/en/ai.html">
+<link rel="alternate" hreflang="de" href="https://buymemoz.com/de/ai.html">
 <link rel="alternate" hreflang="x-default" href="https://buymemoz.com/en/ai.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=12">
 <link rel="apple-touch-icon" href="icon-180.png?v=12">
@@ -55,11 +56,11 @@ footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(env
 footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
 @media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px}.langs{gap:12px}}
 .doc h3{margin:18px 0 2px;font-size:1.02em}
-.perm{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}.perm th,.perm td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}.perm th{color:var(--sub);font-weight:600;font-size:13px}.perm td:first-child,.perm th:last-child,.perm td:last-child{white-space:nowrap}@media(max-width:600px){.perm td:first-child{white-space:normal}}
+.perm{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}.perm th,.perm td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}.perm th{color:var(--sub);font-weight:600;font-size:13px}.perm td:first-child,.perm th:last-child,.perm td:last-child{white-space:nowrap}@media(max-width:600px){.perm td:first-child{white-space:normal}}@media(max-width:360px){.perm td:last-child{white-space:normal}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="about.html"><img src="icon-180.png?v=12" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="サイトの案内"><a href="about.html">紹介</a><a href="guide/">使い方</a><a href="guide/faq.html">よくある質問</a></nav><nav class="langs" aria-label="言葉"><a href="ai.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="en/ai.html" lang="en" hreflang="en">English</a></nav></header>
+<header><a class="brand" href="about.html"><img src="icon-180.png?v=12" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="サイトの案内"><a href="about.html">紹介</a><a href="guide/">使い方</a><a href="guide/faq.html">よくある質問</a></nav><nav class="langs" aria-label="言葉"><a href="ai.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="en/ai.html" lang="en" hreflang="en">English</a><a href="de/ai.html" lang="de" hreflang="de">Deutsch</a></nav></header>
 <main class="doc">
 <h1>BuyMemoZ を AI（Claude）とつなぐ</h1>
 <p class="lead">Claude とレシピを決めたら、「材料を BuyMemoZ のリストに入れて」と言うだけ。家族の買い物リストに、そのまま入ります。</p>
@@ -152,6 +153,6 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <p class="note">わからないことは、アプリの「設定」→「要望・感想」から送ってください。</p>
 </main>
 <footer><nav aria-label="サイトの案内"><a href="about.html">紹介</a><a href="guide/">使い方</a><a href="guide/faq.html">よくある質問</a><a href="compare.html">機能の比べ表</a><a href="ai.html">AIとつなぐ</a><a href="terms.html">きまり</a><a href="privacy.html">プライバシー</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScSVP4qHo1P-wqP1tv_u2Hi_Glfrt5ZchFy4pVWaXEf5iZNhg/viewform" rel="noopener">連絡</a></nav><p>作った人：<a href="https://nawomu.github.io/">Nawoki Murakami</a>　© 2026 BuyMemoZ</p></footer>
-<script>(function(){var n=navigator.language||'',T={"en": ["en/ai.html", "This page is also in English"]};if(/^ja/i.test(n)||document.referrer.indexOf(location.origin+'/')===0)return;var l=/^de/i.test(n)&&T.de?'de':'en',p=document.createElement('p'),a=document.createElement('a');p.className='card';p.lang=l;p.style.marginTop=0;a.href=T[l][0];a.textContent=T[l][1]+' ›';p.appendChild(a);var m=document.querySelector('main');m.insertBefore(p,m.firstChild)})();</script>
+<script>(function(){var n=navigator.language||'',T={"en": ["en/ai.html", "This page is also in English"], "de": ["de/ai.html", "Diese Seite gibt es auch auf Deutsch"]};if(/^ja/i.test(n)||document.referrer.indexOf(location.origin+'/')===0)return;var l=/^de/i.test(n)&&T.de?'de':'en',p=document.createElement('p'),a=document.createElement('a');p.className='card';p.lang=l;p.style.marginTop=0;a.href=T[l][0];a.textContent=T[l][1]+' ›';p.appendChild(a);var m=document.querySelector('main');m.insertBefore(p,m.firstChild)})();</script>
 </body>
 </html>
