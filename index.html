@@ -241,6 +241,7 @@ body:has(#back.on) #app{opacity:.25;filter:blur(2px)}   /* 12/17 .331：窓を�
 .fsl input{flex:1;min-width:0;height:34px;accent-color:#f26b35}
 .fsdemo{margin:8px 0 0;background:var(--bg)}
 .fsdemo .row{border-top:0;min-height:54px;padding-right:10px}
+.phall{margin-top:14px}.ownh{grid-column:1/-1;display:flex;align-items:center;margin-top:6px}.ownh .glab{margin:0}.ownp{grid-column:1/-1;margin:0;color:var(--sub);font-size:13px}.ownb{display:flex;flex-direction:column;gap:10px;margin-top:16px}.ownb .ownp{margin-top:-4px}
 .tile.typed{border-style:dashed;border-color:var(--accent)}
 .tile .e .noemo{width:44px;height:44px;vertical-align:middle}
 .tile.on{border-color:var(--accent);background:var(--soft)}
@@ -862,7 +863,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-23.482'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-23.483'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1208,7 +1209,7 @@ function jlTap(a, el){
   else if (a === 'toggle' && !el.classList.contains('done') && d.id) { jelly('[data-act=toggle][data-id=' + q(d.id) + ']', 'jr'); setTimeout(() => jelly('#bought'), 120); }   // 買った（線を引いた）：行と、下の購入ボタンが ぷるん
   else if (a === 'clear_now') jelly('#bought');                               // 購入
   else if (a === 'tab') jelly('nav [data-t=' + q(d.t) + '] .ic');             // 下のタブの絵
-  else if ((a === 'sa_pick' || el.closest('#a_grid')) && (d.n || d.id)) jlCopy(el);   // 品物を選ぶ（リスト・ストック）。足すと絵の並びがすぐ変わるので、押した絵の写しを その場で ぷるん とさせて消す
+  else if ((a === 'sa_pick' || el.closest('#a_grid')) && (d.n || d.id) && a !== 'own_open') jlCopy(el);   // 品物を選ぶ（リスト・ストック）。足すと絵の並びがすぐ変わるので、押した絵の写しを その場で ぷるん とさせて消す
   if (/^(st_inc|st_dec|sk_inc|sk_dec|e_sk_inc|e_sk_dec|sw_stk|to_stock|set_stk)$/.test(a)) setTimeout(() => { jelly('nav [data-t=stock] .ic'); if (!boxBusy) jelly('.sbox .bx'); }, 90);   // ストックの数が変わった：下のストックの絵と、ストックの画面の箱も ぷるん
   if (a === 'st_buy' && !el.classList.contains('onl')) setTimeout(() => jelly('nav [data-t=list] .ic'), 90);   // ストックからリストに入れた：下のリストの絵が ぷるん
   if (a === 'st_inc' || a === 'st_dec') { jelly('[data-act=' + a + '][data-id=' + q(d.id) + ']'); jelly('[data-act=st_dec][data-id=' + q(d.id) + '] + .sq', 'jn'); }   // ストックの −・数・＋
@@ -2706,15 +2707,19 @@ function drawEditPhoto(){
   const e = u || f ? '' : emoOf({name: editName, category: CAT_OF[editName] || CAT_OF[kana(editName)] || 'other'});   // .196：写真も無ければ、行と同じ絵文字を見せる（前は絵文字の品物でも「＋」になっていた）
   b.innerHTML = u ? `<img src="${esc(u)}" alt="">` : f ? `<img src="img/${f}.jpg" alt="">` : e === NOEMO ? `<span class="phadd"><small>${esc(tr('Add photo'))}</small>${NOEMO}</span>` : `<span class="phemo">${e}</span>`;   // .285：絵が無いときは「写真を追加」と書く b.classList.toggle('has', !!(u || f));
   $('e_phdel').classList.toggle('hide', !u);
+  { const oa = $('own_all'); if (oa) oa.classList.toggle('hide', !u || getLists().filter(l => l.t !== token).length < 1); }
 }
 document.addEventListener('change', async ev => {
+  if (ev.target.id === 'ph_all') { ev.target.checked ? store.set('kl_ph_all', '1') : store.del('kl_ph_all'); return; }
   if (ev.target.id !== 'e_file' && ev.target.id !== 'g_file' && ev.target.id !== 'g_cam') return;
   const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
   if (!f) return;
   try{
     const data = await shrinkPhoto(f);
     photos[editName] = data; drawEditPhoto();
+    const all = $('ph_all') && $('ph_all').checked, nm = editName;
     const ok = await act('set_photo', {p_name: editName, p_data: data}, 'Photo added');
+    if (ok && all) photoToAll(nm, data);
     if (!ok) { delete photos[editName]; drawEditPhoto(); }
     else if ($('ph_sheet')) closeSheet();   // 写真だけの画面から入れたときは、入ったら閉じる
   }catch(e){ toast('Could not use this image'); }
@@ -3315,12 +3320,18 @@ function webPop(){
 }
 // .445：リストの写真を押した窓にも、一番上に固定（画鋲）。写真の左上の画鋲が何か分かるように（阿部さん）。.446：形はリストの並べ替えの「固定」と同じ。ほかのボタンは縦に（阿部さん「デザインを揃えた方がいい」）。.450：固定は写真の左（リストの行と同じ順）
 
-function photoSheet(n, id, t){
+// .483：同じ写真を、自分が入っているほかのグループにも入れる（ボタンを押した時と、チェックを入れて写真を入れた時だけ。自動では入れない）
+async function photoToAll(nm, d){
+  const ts = getLists().filter(l => l.t !== token).map(l => l.t); if (!okPhoto(d) || !ts.length) return; let ok = 0;
+  for (const t of ts) { try{ await rpc('set_photo', {p_token: t, p_name: nm, p_data: d}); ok++; store.del('kl_ph_at_' + t); }catch(e){} }
+  toast(ok === ts.length ? 'Added to your other groups' : ok ? 'Some groups are full. Added to the others' : 'Could not add. The other groups may be full');
+}
+function photoSheet(n, id, t, own){
   editName = n; editId = null; const st = id && stateOf(t), it = st && st.items.find(x => x.id === id && !x.done);
   openSheet(`<div class="sh"><b>Photo · ${esc(n)}</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
-    <div class="sb" id="ph_sheet"><div class="phf">${it ? `<button class="pinck${it.pinned ? ' on' : ''}" id="ph_pin" data-act="l_pin" data-id="${id}" data-t="${t}" aria-pressed="${!!it.pinned}" aria-label="${esc(n)}: pin to top"><i>${IC.pin}</i>Pin</button>` : ''}<button class="phb" id="e_phb" data-act="ph_pick" aria-label="Choose a photo"></button><div class="phbtns"><button class="mini" data-act="ph_cam">${IC.cam}Take photo</button><button class="mini" data-act="ph_pick">Choose</button><button class="mini" data-act="e_search">Search web</button><button class="mini hide" id="e_phdel" data-act="e_photo_del">Remove</button></div></div></div>`);
+    <div class="sb" id="ph_sheet"><div class="phf">${it ? `<button class="pinck${it.pinned ? ' on' : ''}" id="ph_pin" data-act="l_pin" data-id="${id}" data-t="${t}" aria-pressed="${!!it.pinned}" aria-label="${esc(n)}: pin to top"><i>${IC.pin}</i>Pin</button>` : ''}<button class="phb" id="e_phb" data-act="ph_pick" aria-label="Choose a photo"></button><div class="phbtns"><button class="mini" data-act="ph_cam">${IC.cam}Take photo</button><button class="mini" data-act="ph_pick">Choose</button><button class="mini" data-act="e_search">Search web</button><button class="mini hide" id="e_phdel" data-act="e_photo_del">Remove</button></div></div>${getLists().length > 1 ? `<label class="wpno phall"><input type="checkbox" id="ph_all"${store.get('kl_ph_all') === '1' ? ' checked' : ''}> ${esc(tr('Also add this photo to my other groups'))}</label>` : ''}${own ? `<div class="ownb"><button class="btn ghost hide" id="own_all" data-act="own_all">${esc(tr('Use in my other groups too'))}</button>${inCatalog(n) ? '' : `<button class="btn ghost" data-act="own_hide">${esc(tr('Remove from Our items'))}</button><p class="ownp">${esc(tr('It no longer shows up as a suggestion. Your list and stock don\'t change.'))}</p>`}</div>` : ''}</div>`);
   $('sheet').classList.add('top'); $('back').classList.add('top');
-  drawEditPhoto();
+  drawEditPhoto(); if (own) ownBack = true;
 }
 // List の 📦 を押したとき：その場で Stock の数を直す・Stock から外す
 let stkName = '';
@@ -3656,8 +3667,8 @@ function fitSheet(){
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitSheet); visualViewport.addEventListener('scroll', fitSheet); }
 let sheetFrom = null;   // .252：開いている間は後ろを操作できなくし、閉じたら元のボタンへ戻る
-function openSheet(html, full){ { const w = document.getElementById('webpop'); if (w) w.remove(); } if (!$('back').classList.contains('on')) sheetFrom = document.activeElement; $('app').inert = true; $('sheet').removeAttribute('data-tab'); $('sheet').classList.remove('tall', 'top', 'fit'); $('back').classList.remove('top'); $('sheet').classList.toggle('full', !!full); $('sheet').innerHTML = html; { const h = $('sheet').querySelector('.sh b'); if (h) { h.id = h.id || 'sheet_h'; $('sheet').setAttribute('aria-labelledby', h.id); } else $('sheet').removeAttribute('aria-labelledby'); } $('back').classList.add('on'); $('main').style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; fitSheet(); setTimeout(fitSheet, 350); }
-function closeSheet(){ for (const k in memOpen) delete memOpen[k]; delDlgClose(false); { const w = document.getElementById('webpop'); if (w) w.remove(); } $('app').inert = false; { const f = sheetFrom; sheetFrom = null; if (f && f.isConnected && f !== document.body && !/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) f.focus({preventScroll: true}); } fitSheet._h = 0; if (mic) stopMic(); const b = $('back'); b.classList.remove('on'); $('main').style.overflow = ''; b.style.top = ''; b.style.height = ''; b.style.bottom = ''; document.documentElement.style.overflow = ''; $('sheet').innerHTML = ''; $('sheet').classList.remove('full'); $('sheet').classList.remove('tall'); }
+function openSheet(html, full){ ownBack = false; { const w = document.getElementById('webpop'); if (w) w.remove(); } if (!$('back').classList.contains('on')) sheetFrom = document.activeElement; $('app').inert = true; $('sheet').removeAttribute('data-tab'); $('sheet').classList.remove('tall', 'top', 'fit'); $('back').classList.remove('top'); $('sheet').classList.toggle('full', !!full); $('sheet').innerHTML = html; { const h = $('sheet').querySelector('.sh b'); if (h) { h.id = h.id || 'sheet_h'; $('sheet').setAttribute('aria-labelledby', h.id); } else $('sheet').removeAttribute('aria-labelledby'); } $('back').classList.add('on'); $('main').style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; fitSheet(); setTimeout(fitSheet, 350); }
+function closeSheet(){ for (const k in memOpen) delete memOpen[k]; delDlgClose(false); { const w = document.getElementById('webpop'); if (w) w.remove(); } $('app').inert = false; { const f = sheetFrom; sheetFrom = null; if (f && f.isConnected && f !== document.body && !/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) f.focus({preventScroll: true}); } fitSheet._h = 0; if (mic) stopMic(); const b = $('back'); b.classList.remove('on'); $('main').style.overflow = ''; b.style.top = ''; b.style.height = ''; b.style.bottom = ''; document.documentElement.style.overflow = ''; $('sheet').innerHTML = ''; $('sheet').classList.remove('full'); $('sheet').classList.remove('tall'); if (ownBack) { ownBack = false; addSheet(true); } }
 // シートが開いている間は、後ろの画面を指で動かせないようにする（動かせるのは、シートの中の長い部分だけ）
 document.addEventListener('touchmove', ev => {
   if (!$('back').classList.contains('on')) return;
@@ -3847,14 +3858,24 @@ function drawAddDone(nm){
   { const x = document.querySelector('#sheet .sh > .xbtn'); if (x && !x.classList.contains('dn')) { x.classList.add('dn'); x.removeAttribute('aria-label'); x.textContent = tr('Done'); } }   // .472：1つ入れたら ✕ が「完了」に変わる（✕ だと、入れた物が消えそうで押せない）
   e.innerHTML = `<span class="adk" aria-hidden="true">✓</span><span class="adt"><span class="adl">${esc(tr('Added to the list:'))}</span>${addDone.map((x, n) => n ? `<span class="ut">${esc(x)}</span>` : `<b class="ut${nm ? ' adnew' : ''}">${esc(x)}</b>`).join('<span class="ads">・</span>')}</span>`;
 }
-function addSheet(){
+// .483：「うちの品物」＝写真を付けた物と、一覧に無いのに買った・ストックにある物。＋の画面で字を打つ前に並ぶ。「編集」で、写真を変える・ここから消す
+let ownEdit = false, ownBack = false;
+const inCatalog = n => !!(CAT_OF[n] || CAT_OF[kana(n)] || PHOTO[n] || PHOTO[kana(n)]);
+function ownItems(){
+  const hid = new Set(state.hides || []), ic = state.item_cats || {}, seen = new Set(), out = [];
+  const add = n => { if (!n || seen.has(n) || hid.has(n)) return; if (!okPhoto(photos[n]) && inCatalog(n)) return; seen.add(n); const i = {name: n, category: ic[n] || CAT_OF[n] || CAT_OF[kana(n)] || 'other'}; out.push([emoOf(i), n, catOf(i)]); };
+  for (const n in (photos || {})) add(n); for (const n of buyFreq().keys()) add(n); for (const x of state.stock || []) add(x.name); for (const i of state.items || []) if (i.done) add(i.name);
+  return out.sort((a, b) => yomiOf(a[1]).localeCompare(yomiOf(b[1]), CAT_LANG)).slice(0, 60);
+}
+function addSheet(keep){
+  if (!keep) ownEdit = false;
   addDone = []; addHold = 0; addPend = ''; clearTimeout(addHoldT);
   openSheet(`<div class="sh"><b>Add item</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
     <div class="sb"><div class="chips hide" id="a_to"></div><div class="line f"><input type="text" id="a_name" placeholder="Item name" maxlength="80" enterkeyhint="done" autocomplete="off">${SR ? '<button class="btn ghost mic" id="a_mic" data-act="a_mic" aria-label="Voice input" aria-pressed="false">' + IC.mic + '</button>' : ''}<button class="btn" data-act="a_add">Add</button></div>
     <div class="adone hide" id="a_done" role="status" aria-live="polite"></div><div class="chips" id="a_chips"></div><div class="grid" id="a_grid"></div></div>`);
   $('sheet').classList.add('top'); $('back').classList.add('top');
   drawAddTo(); drawAdd();
-  $('a_name').focus();
+  if (!keep) $('a_name').focus();
   const t0 = token; loadSets(t0).then(() => { if (token === t0 && $('a_grid')) drawAdd(); });   // .234：セットも候補に出す
 }
 // まとめ表示のときだけ、どのリストに入れるかを選ぶチップを出す
@@ -3876,8 +3897,9 @@ function itemHits(text, items){
     const r = (a.startsWith(qf) || b.startsWith(qf) || CANON[q] === n) ? 0 : (da.startsWith(qd) || db.startsWith(qd)) ? 1 : (a.includes(qf) || b.includes(qf)) ? 2 : (da.includes(qd) || db.includes(qd)) ? 3 : -1;
     if (r < 0) return; seen.add(n); hits.push([r,e,n,k]);
   };
-  for (const i of items) push(emoOf(i), i.name, catOf(i));
-  { const ic = state.item_cats || {}, own = n => { const i = {name: n, category: ic[n] || CAT_OF[n] || CAT_OF[kana(n)] || 'other'}; push(emoOf(i), n, catOf(i)); };   // .481：前に買った物・ストックの物は、一覧に無くても候補に出す（「ソイ」→ ソイプロテイン）
+  const hid = new Set(state.hides || []);   // .483：「うちの品物」から消した名前は、候補に出さない（買う物に入っている間は出る）
+  for (const i of items) if (!(i.done && hid.has(i.name))) push(emoOf(i), i.name, catOf(i));
+  { const ic = state.item_cats || {}, own = n => { if (hid.has(n)) return; const i = {name: n, category: ic[n] || CAT_OF[n] || CAT_OF[kana(n)] || 'other'}; push(emoOf(i), n, catOf(i)); };   // .481：前に買った物・ストックの物は、一覧に無くても候補に出す（「ソイ」→ ソイプロテイン）
     for (const n of buyFreq().keys()) own(n); for (const x of state.stock || []) own(x.name); for (const n in (photos || {})) own(n); }
   for (const C of catsFor(q)) for (const k in C) for (const [e,n] of C[k]) push(e,n,k);   // .210：英語のときは英語の一覧
   const yk = yomiOf, fq = buyFreq();   // .234：よく買う物を上に（前から付いている「買った」の記録を数えるだけ）
@@ -3909,6 +3931,8 @@ function drawAdd(){
   const sets = q ? setHits(q) : [];
   $('a_grid').innerHTML = (all.length || sets.length) ? sets.map(x => `<button class="tile set" data-act="set_add" data-id="${x.id}" data-t="${token}"><span class="e">${IC.stack}</span><span class="t${lwc(x.name)}">${esc(x.name)}</span><small class="ts">Set · ${x.items.length}</small></button>`).join('') + all.map(x => hitTile(x, onList.has(x[1]), 'a_pick')).join('')
     : `<p style="grid-column:1/-1;color:var(--sub);font-size:14px">${q ? 'No match. Tap Add to add it as typed.' : addHint()}</p>`;
+  if (!q && !ADD_BROWSE) { const own = ownItems(); if (!own.length) ownEdit = false;
+    if (own.length) $('a_grid').insertAdjacentHTML('beforeend', `<div class="ownh"><span class="glab">${esc(tr('Our items'))}</span><button class="mini" data-act="own_edit" aria-pressed="${ownEdit}">${esc(tr(ownEdit ? 'Done' : 'Edit'))}</button></div>${ownEdit ? `<p class="ownp">${esc(tr('Tap an item to change its photo or remove it from here.'))}</p>` : ''}` + own.map(x => hitTile(x, !ownEdit && onList.has(x[1]), ownEdit ? 'own_open' : 'a_pick')).join('')); }
   fitTiles($('a_grid'));
 }
 // .251：英語・ドイツ語の長い1語（Toothpaste・Mouthwash など）は、字の途中で切らずに、枠に入るまで字を小さくする（12px の 7割まで）。それでも入らない語だけハイフンで分ける
@@ -4004,7 +4028,7 @@ async function addItem(name, cat, to){
   name = String(name||'').trim();
   if (!name) { toast('Enter a name'); return; }
   const r = await act('add_item', Object.assign({p_name:name, p_category:cat||'', p_qty:'', p_actor:me}, to ? {p_token: to} : {}), `“${name}” added`);
-  if (r) { drawAdd(); noteMissing(name); drawAddDone(name); }
+  if (r) { if ((state.hides || []).includes(name)) { state.hides = state.hides.filter(x => x !== name); rpc('hide_item', {p_token: to || token, p_name: name, p_hide: false}).catch(() => {}); } drawAdd(); noteMissing(name); drawAddDone(name); }
   return r;
 }
 let editId = null, editName = '', editWas = null;
@@ -4507,6 +4531,10 @@ document.addEventListener('click', async ev => {
   }
   if (a === 'clear') { if (armed !== 'clear') { arm('clear'); return; } armed = null; await act('clear_done', {}, 'Cleared'); return; }
   if (a === 'a_cat') { addCat = el.dataset.k; drawAdd(); return; }
+  if (a === 'own_edit') { ownEdit = !ownEdit; drawAdd(); return; }
+  if (a === 'own_open') { photoSheet(el.dataset.n, null, null, true); return; }
+  if (a === 'own_hide') { const nm = editName; if (!await act('hide_item', {p_name: nm}, 'Removed')) return; state.hides = [...new Set([...(state.hides || []), nm])]; delete photos[nm]; closeSheet(); return; }
+  if (a === 'own_all') { el.disabled = true; await photoToAll(editName, photos[editName]); el.disabled = false; return; }
   if (a === 'a_pick') { const n = el.dataset.n, k = el.dataset.k || addCat; el.classList.add('on'); const inp = $('a_name'); const had = !!inp.value || justTyping('a_name'), q = qOf('a_name'); clearIn(inp, had); if (await addItem(n, k) === null) { const i2 = $('a_name'); if (i2 && !i2.value && q) { i2.value = q; drawAdd(); } } return; }   // 打っている途中で絵を押したら、すぐ次を打てるよう入力欄に戻す
   if (a === 'a_add') { const inp = $('a_name'); const n = canon(qOf('a_name')); clearIn(inp); const r = await addItem(n, CAT_OF[n] || CAT_OF[kana(n)] || 'other'); if (r === null) { const i2 = $('a_name'); if (i2 && !i2.value) { i2.value = n; drawAdd(); } } return; }   // .210：送れなかったら、打った名前を戻す
   if (a === 'zoom_close') { const d = $('lb'); if (d) d.remove(); return; }
@@ -4829,7 +4857,7 @@ const JA = {"Remove “%s” from the group":"「%s」をグループから外�
   'Once a day, opening the app is counted (totals only: phone or computer, app or browser, language). Nothing that identifies you or your device is sent.':'1日1回、アプリを開いたことを数えます（合計だけ：スマホかパソコンか、アプリかブラウザか、言語）。あなたや端末を見分ける情報は送りません。',
   'Feedback':'要望・感想','Missing an item or a picture? Something hard to use? Tell us.':'足りない品物や絵、使いにくい所があれば教えてください。','Write here':'ここに書く','Up to 500 characters, twice a day. Only the text is sent. No name, no group. We can\'t reply, so please don\'t write personal details.':'500文字まで、1日2回まで。送るのは文だけです。名前やグループは送りません。返事はできないので、個人の情報は書かないでください。','Write something first':'先に何か書いてください','Thank you. Sent':'ありがとうございます。送りました',
   'Feedback you send is stored as text, with the app version, device type and language.':'送った要望は、文と、アプリの版・端末の種類・言葉だけを保存します。',
-  'Edit':'編集','Tap a name to rename it and see its members. Drag ≡ to reorder. The trash button removes a group from your devices only. It stays for the other members.':'名前を押すと、名前の変更とメンバーが開きます。≡ をドラッグで並び替え。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。','Tap a name to rename it and see its members. The trash button removes a group from your devices only. It stays for the other members.':'名前を押すと、名前の変更とメンバーが開きます。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。','Tap a name to open that group. Tap the circles to show several groups together. Invite shows the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前を押すとそのグループが開きます。丸を押すと、いくつかのグループを並べて表示します。「招待」で、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Invite shows the link and QR code of that group. Edit is for renaming, reordering and removing.':'「招待」で、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。',
+  'Edit':'編集','Our items':'うちの品物','Also add this photo to my other groups':'この写真を、ほかのグループにも入れる','Tap an item to change its photo or remove it from here.':'品物を押すと、写真を変えたり、ここから消したりできます。','Use in my other groups too':'ほかのグループでも使う','Remove from Our items':'「うちの品物」から消す','It no longer shows up as a suggestion. Your list and stock don\'t change.':'追加の候補に出なくなります。リストとストックは変わりません。','Removed':'消しました','Added to your other groups':'ほかのグループにも入れました','Some groups are full. Added to the others':'写真がいっぱいのグループがありました。ほかには入れました','Could not add. The other groups may be full':'入れられませんでした。ほかのグループの写真がいっぱいかもしれません','Tap a name to rename it and see its members. Drag ≡ to reorder. The trash button removes a group from your devices only. It stays for the other members.':'名前を押すと、名前の変更とメンバーが開きます。≡ をドラッグで並び替え。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。','Tap a name to rename it and see its members. The trash button removes a group from your devices only. It stays for the other members.':'名前を押すと、名前の変更とメンバーが開きます。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。','Tap a name to open that group. Tap the circles to show several groups together. Invite shows the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前を押すとそのグループが開きます。丸を押すと、いくつかのグループを並べて表示します。「招待」で、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Invite shows the link and QR code of that group. Edit is for renaming, reordering and removing.':'「招待」で、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。',
   'Share with family':'家族と共有する','Open the shared version':'共有する版を開く','This is the simple version for one person. The shared version adds groups and invites. Your list and stock stay as they are.':'これは一人用のシンプル版です。共有する版では、グループと招待が使えます。リストとストックはそのまま引き継がれます。','Getting your list ready…':'リストを用意しています…','Try again':'もう一度','This link did not work.':'このリンクは使えませんでした。','(no name)':'（名前なし）','Save the new name first':'先に新しい名前を保存してください','Memo is up to 200 characters':'メモは200文字までです',
   'Tap the circles to choose which groups to show. Edit is for renaming, reordering and removing.':'丸で、表示するグループを選びます。名前の変更・並び替え・外すは「編集」から。','Edit is for renaming, reordering and removing.':'名前の変更・並び替え・外すは「編集」から。','Tap a name or Invite to show the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前か「招待」を押すと、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Drag ≡ to reorder. The trash button removes an item.':'≡ をドラッグで並び替え。ゴミ箱で外します。',
   'join my shopping group':'買い物グループへの招待','Open this link to join our shopping group:':'このリンクを開くと、買い物グループに入れます：','my devices link':'自分の端末のリンク','Open this on my other device:':'もう1台の端末で開く：','a simple shopping list':'シンプルな買い物メモ','Shopping list invite':'買い物リストへの招待',
