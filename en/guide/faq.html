@@ -39,6 +39,7 @@ header a{color:var(--sub);text-decoration:none;font-size:14px;display:inline-fle
 header .brand{color:var(--ink);font-weight:700;font-size:17px;gap:8px}.brand img{border-radius:7px;display:block}
 header a[aria-current]{color:var(--accent);font-weight:700}
 header nav{display:flex;gap:16px}.langs{margin-left:auto}
+header .site .app{margin-left:auto;align-self:center;min-height:34px;padding:0 14px;border-radius:999px;background:var(--fill);color:#fff;font-weight:700;white-space:nowrap}
 main{padding-top:12px;padding-bottom:40px}
 h1{font-size:28px;margin:6px 0 4px;line-height:1.35}h1,h2,h3{text-wrap:balance}h1:lang(ja),h2:lang(ja),h3:lang(ja){word-break:auto-phrase}.hero h1:lang(ja){word-break:keep-all}
 h2{font-size:21px;margin:40px 0 8px;line-height:1.4}h3{font-size:17px;margin:22px 0 2px;line-height:1.5}
@@ -52,12 +53,12 @@ a{color:var(--accent)}img{max-width:100%}
 .doc{max-width:720px}.doc h2{font-size:18px}
 footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);color:var(--sub);font-size:14px;text-align:center}
 footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
-@media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px}.langs{gap:12px}}
+@media(max-width:600px){header .site{order:3;width:100%;margin-top:-8px;flex-wrap:wrap;gap:0 16px}header .site a{white-space:nowrap}header .site .app{margin-bottom:6px}.langs{gap:12px}}
 .doc h2{margin:28px 0 2px}
 </style>
 </head>
 <body>
-<header><a class="brand" href="../about.html"><img src="../../icon-180.png?v=12" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="Site"><a href="../about.html">About</a><a href="./">Guide</a><a href="faq.html" aria-current="page">Questions</a></nav><nav class="langs" aria-label="Language"><a href="../../guide/faq.html" lang="ja" hreflang="ja">日本語</a><a href="faq.html" lang="en" hreflang="en" aria-current="page">English</a><a href="../../de/guide/faq.html" lang="de" hreflang="de">Deutsch</a></nav></header>
+<header><a class="brand" href="../about.html"><img src="../../icon-180.png?v=12" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="Site"><a href="../about.html">About</a><a href="./">Guide</a><a href="faq.html" aria-current="page">Questions</a><a class="app" href="../../">Open app</a></nav><nav class="langs" aria-label="Language"><a href="../../guide/faq.html" lang="ja" hreflang="ja">日本語</a><a href="faq.html" lang="en" hreflang="en" aria-current="page">English</a><a href="../../de/guide/faq.html" lang="de" hreflang="de">Deutsch</a></nav></header>
 <main class="doc">
 <p class="crumb"><a href="./">User guide</a></p>
 <h1>Questions and answers</h1>
