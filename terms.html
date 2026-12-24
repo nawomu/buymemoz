@@ -40,7 +40,7 @@ header a{color:var(--sub);text-decoration:none;font-size:14px;display:inline-fle
 header .brand{color:var(--ink);font-weight:700;font-size:17px;gap:8px}.brand img{border-radius:7px;display:block}
 header a[aria-current]{color:var(--accent);font-weight:700}
 header nav{display:flex;gap:16px}.langs{margin-left:auto}
-header .site .app{margin-left:auto;align-self:center;min-height:34px;padding:0 14px;border-radius:999px;background:var(--fill);color:#fff;font-weight:700;white-space:nowrap}
+header .site .app{position:relative;margin-left:auto;align-self:center;min-height:34px;padding:0 14px;border-radius:999px;background:var(--fill);color:#fff;font-weight:700;white-space:nowrap}header .site .app::after{content:'';position:absolute;inset:-5px 0}
 main{padding-top:12px;padding-bottom:40px}
 h1{font-size:28px;margin:6px 0 4px;line-height:1.35}h1,h2,h3{text-wrap:balance}h1:lang(ja),h2:lang(ja),h3:lang(ja){word-break:auto-phrase}.hero h1:lang(ja){word-break:keep-all}
 h2{font-size:21px;margin:40px 0 8px;line-height:1.4}h3{font-size:17px;margin:22px 0 2px;line-height:1.5}
