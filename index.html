@@ -863,7 +863,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-24.490'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-24.491'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1168,7 +1168,7 @@ async function logoFx(kind, swap){
     size(u0 * .3, 0);
     document.body.insertBefore(old, logo);                                      // 写しを、ロゴのすぐ下に
     old.querySelectorAll('#main, .sb, #onb').forEach((e, i) => { if (sc[i]) e.scrollTop = sc[i]; });   // 中の位置もそのまま
-    const dim = t => document.documentElement.classList.contains('light') ? old.style.filter = `brightness(${1 - .3 * t})` : cv.style.background = `rgba(255,255,255,${.2 * t})`;   // .490：黒い画面は、暗くしても見えない。白いもやで灰色にする（阿部さん）
+    const dim = t => document.documentElement.classList.contains('light') ? old.style.filter = `brightness(${1 - .3 * t})` : (old.style.filter = `brightness(${1 - .04 * t})`, cv.style.background = `rgba(255,255,255,${.05 * t})`);   // .491：黒い画面は、ごく少し暗く＋うすい白いもや（阿部さんが試しの画面で決めた）
     if (isZ) await tw(140, dim);   // .476：Z はオレンジを出さない。少し暗くなって、すぐ Z の形の穴が広がる（阿部さん）
     else await tw(360, t => { size(u0 * (.3 + .7 * back(t)), Math.min(1, t * 2)); dim(t); });   // 今の画面が少し暗くなり、ロゴがポンと出る
     const sw = swap ? Promise.resolve().then(swap).catch(() => {}) : null;      // 写しの下で、次の画面へ
