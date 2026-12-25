@@ -584,8 +584,8 @@ html:not(.kbd) .smenu button:focus-visible,html:not(.kbd) nav .tab:focus-visible
 .cdeck .c1{--r:22.5deg;--d:-1}.cdeck .c2{--r:7.5deg;--d:1}.cdeck .c3{--r:-7.5deg;--d:-1}.cdeck .c4{--r:-22.5deg;--d:1}
 .cdeck .cd svg{width:24px;height:24px}
 @keyframes c-idle{0%,74%,100%{transform:rotate(var(--r))}78%,84%,90%,93%{transform:none}81%,87%{transform:translateX(calc(var(--d) * 22px)) rotate(calc(var(--d) * 7deg))}}   /* .478：たまに、縦にそろう → 切る → また開く */
-.cdeck.shuf .cd{animation:c-shuf 1.15s ease-in-out forwards}
-@keyframes c-shuf{0%{transform:rotate(var(--r))}20%,48%,76%,100%{transform:none}34%,62%{transform:translateX(calc(var(--d) * 26px)) rotate(calc(var(--d) * 8deg))}}
+.cdeck.shuf .cd{animation:c-shuf .72s ease-in-out forwards}
+@keyframes c-shuf{0%{transform:rotate(var(--r))}30%,78%,100%{transform:none}54%{transform:translateX(calc(var(--d) * 26px)) rotate(calc(var(--d) * 8deg))}}
 .g21 .ghd{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--sub);line-height:24px}.g21 .ghd b{font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
 .g21 .grw{display:flex;gap:6px;height:84px;margin:4px 0 12px;perspective:500px}
 .g21 .gk{flex:0 1 56px;min-width:0;height:84px;box-sizing:border-box;border-radius:8px;background:#fff;border:1.5px solid #d9d2c6;overflow:hidden;color:#2b2114;animation:g-in .3s cubic-bezier(.2,1.3,.4,1) both}
@@ -750,6 +750,10 @@ html.cmp .sxr .body{display:flex;align-items:baseline;gap:8px}html.cmp .sxr .nm{
 .setexh{display:flex;align-items:center;justify-content:space-between;gap:8px}.setexh b{font-size:15px}.setexa{display:inline-flex;align-items:center;gap:1px;font-size:15px;font-weight:700;color:var(--sub)}
 .setexc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.setexi{display:inline-flex;align-items:center;gap:5px;background:var(--soft);border-radius:8px;padding:3px 8px 3px 3px;font-size:13px}.setexi .emo{width:22px;height:22px;line-height:22px;font-size:14px;border-radius:6px;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;flex:none}.setexi .emo img{width:100%;height:100%;object-fit:cover}
 .setexd{margin:8px 0 0;color:var(--sub);font-size:12.5px;line-height:1.6}   /* .327：セットの「例」の見本 */
+/* .493：セットの絵を選ぶ（名前の左の四角 → 下に選ぶ所が開く）。編集の行は、絵を押すと写真、鉛筆で名前 */
+.snl{display:flex;gap:8px;align-items:center}.snl input{flex:1;min-width:0}.spb{flex:none;width:44px;height:44px;border-radius:10px;border:0;padding:1px;background:var(--soft);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1px;box-sizing:border-box;cursor:pointer;color:var(--sub);font:inherit}.spb > i{font-style:normal;font-size:13px;line-height:20px;overflow:hidden;min-width:0;min-height:0;text-align:center}.spb.one{display:block;padding:0}.spb.one > i{display:block;width:100%;height:100%;font-size:28px;line-height:44px}.spb img{width:100%;height:100%;object-fit:cover;display:block;border-radius:3px}.spb.one img{border-radius:10px}.spb.non{display:flex;align-items:center;justify-content:center}.spb.non svg{width:24px;height:24px}
+#set_pp{margin:8px 0 12px;padding:10px;border-radius:12px;background:var(--soft)}#set_pp.hide{display:none}#set_pp .phbtns{margin-bottom:8px}#set_pp .glab{margin-top:6px}.spg{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0 8px}.spg button{width:44px;height:44px;border:0;border-radius:10px;background:transparent;font-size:26px;line-height:1;padding:0;cursor:pointer}.spg button.on{background:color-mix(in srgb,var(--sacc) 35%,transparent)}
+.sirow .emo[data-act]{cursor:pointer}.sirow .srn{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit}
 #set_in{margin:4px 0 14px}#set_in .sec{margin:0}#set_from{margin:6px 0 14px}.sirow .ed.arm{margin-right:8px}
 .btn.danger{color:#d9786a}
 .tile.set{border-color:var(--sacc)}
@@ -863,7 +867,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-25.492'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-25.493'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -2716,6 +2720,7 @@ document.addEventListener('change', async ev => {
   if (ev.target.id !== 'e_file' && ev.target.id !== 'g_file' && ev.target.id !== 'g_cam') return;
   const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
   if (!f) return;
+  if (setPicPick) { setPicPick = false; if (setEd && $('set_pb')) { try{ setPicSet('p', await shrinkPhoto(f)); }catch(e){ toast('Could not use this image'); } return; } }   // .493：セットの絵にする写真（保存の時に送る）
   try{
     const data = await shrinkPhoto(f);
     photos[editName] = data; drawEditPhoto();
@@ -3670,7 +3675,7 @@ function fitSheet(){
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitSheet); visualViewport.addEventListener('scroll', fitSheet); }
 let sheetFrom = null;   // .252：開いている間は後ろを操作できなくし、閉じたら元のボタンへ戻る
 function openSheet(html, full){ ownBack = false; $('sheet').classList.remove('ecn'); { const w = document.getElementById('webpop'); if (w) w.remove(); } if (!$('back').classList.contains('on')) sheetFrom = document.activeElement; $('app').inert = true; $('sheet').removeAttribute('data-tab'); $('sheet').classList.remove('tall', 'top', 'fit'); $('back').classList.remove('top'); $('sheet').classList.toggle('full', !!full); $('sheet').innerHTML = html; { const h = $('sheet').querySelector('.sh b'); if (h) { h.id = h.id || 'sheet_h'; $('sheet').setAttribute('aria-labelledby', h.id); } else $('sheet').removeAttribute('aria-labelledby'); } $('back').classList.add('on'); $('main').style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; fitSheet(); setTimeout(fitSheet, 350); }
-function closeSheet(){ for (const k in memOpen) delete memOpen[k]; delDlgClose(false); { const w = document.getElementById('webpop'); if (w) w.remove(); } $('app').inert = false; { const f = sheetFrom; sheetFrom = null; if (f && f.isConnected && f !== document.body && !/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) f.focus({preventScroll: true}); } fitSheet._h = 0; if (mic) stopMic(); const b = $('back'); b.classList.remove('on'); $('main').style.overflow = ''; b.style.top = ''; b.style.height = ''; b.style.bottom = ''; document.documentElement.style.overflow = ''; $('sheet').innerHTML = ''; $('sheet').classList.remove('full'); $('sheet').classList.remove('tall'); if (ownBack) { ownBack = false; addSheet(true); } }
+function closeSheet(){ if (setBack) { const k = setBack; setBack = null; setTimeout(() => { setT = k.t; setEditSheet(k.id, k); }, 0); } for (const k in memOpen) delete memOpen[k]; delDlgClose(false); { const w = document.getElementById('webpop'); if (w) w.remove(); } $('app').inert = false; { const f = sheetFrom; sheetFrom = null; if (f && f.isConnected && f !== document.body && !/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) f.focus({preventScroll: true}); } fitSheet._h = 0; if (mic) stopMic(); const b = $('back'); b.classList.remove('on'); $('main').style.overflow = ''; b.style.top = ''; b.style.height = ''; b.style.bottom = ''; document.documentElement.style.overflow = ''; $('sheet').innerHTML = ''; $('sheet').classList.remove('full'); $('sheet').classList.remove('tall'); if (ownBack) { ownBack = false; addSheet(true); } }
 // シートが開いている間は、後ろの画面を指で動かせないようにする（動かせるのは、シートの中の長い部分だけ）
 document.addEventListener('touchmove', ev => {
   if (!$('back').classList.contains('on')) return;
@@ -3713,8 +3718,19 @@ async function setSw(t, id){
 }
 // .434：リスト・ストックと同じ行にそろえた（前は名前と写真の2段の札で、この画面だけ形がちがった）。押すと開いて、中の品物を1つずつリストへ入れたり外したりできる
 const setOpen = new Set();
-function setPic(ns){
-  const ps = ns.map(n => picHtml(n, setEmo(n))).filter(p => p !== NOEMO).slice(0, 4), one = ps.length === 1;
+// .493：セットの絵を自分で選ぶ。pic＝''（おまかせ：中の品物4つ）・'e:絵文字'・'n:品名'（その品物の絵）・'p'（自分の写真。写真の表に '@set:<id>' の名前で入る）
+const SETKEY = id => '@set:' + id, isSetKey = n => String(n).startsWith('@set:');
+const SET_EMO = ['🍲','🥘','🍛','🍜','🍝','🍣','🍱','🍙','🍚','🍳','🥗','🥪','🍞','🍕','🍔','🌮','🥟','🍤','🍖','🍗','🥩','🐟','🥞','🍰','🎂','🍪','🍎','🥤','🍺','🍷','☕','🍼','🧺','🧹','🧴','🛁','🐶','🐱','🎉','🎄','🎍','⛺'];
+function setPicOne(x){
+  const p = x.pic || '';
+  if (p === 'p') { const u = x.picData || (picPhotos || photos)[SETKEY(x.id)]; return okPhoto(u) ? `<img src="${esc(u)}" alt="">` : ''; }
+  if (p.startsWith('e:')) return esc(p.slice(2));
+  if (p.startsWith('n:')) { const h = picHtml(p.slice(2), setEmo(p.slice(2))); return h === NOEMO ? '' : h; }
+  return '';
+}
+const setPicList = x => { const o = setPicOne(x); return o ? [o] : x.items.map(n => picHtml(n, setEmo(n))).filter(p => p !== NOEMO).slice(0, 4); };
+function setPic(x){
+  const ps = setPicList(x), one = ps.length === 1;
   return ps.length ? `<span class="emo sxpic${one ? ' one' : ''}" data-act="set_open" aria-hidden="true">${ps.map(p => `<i>${p}</i>`).join('')}</span>` : `<span class="emo sxpic non" data-act="set_open" aria-hidden="true">${IC.stack}</span>`;
 }
 const setSwBtn = (on, act, nm, extra) => `<button class="ed mm${act === 'set_sw' ? ' scls' : ''}${on ? ' onl' : ''}" data-act="${act}" ${extra} aria-label="${esc(nm)}: ${esc(tr(on ? 'Off list' : 'Add to list'))}"><span>${on ? '✓' : '＋'}</span>${MLI}</button>`;
@@ -3743,7 +3759,7 @@ async function setAddCk(t, id){
 function setMine(t, x, was){ const k = 'kl_setin_' + t; let m = {}; try{ m = JSON.parse(store.get(k) || '{}') || {}; }catch(e){} const old = m[x.id] || []; m[x.id] = setIn(x, t).map(i => i.id).filter(i => !was.has(i) || old.includes(i)); store.set(k, JSON.stringify(m)); }
 function setCard(x, t){
   const ns = x.items, op = setOpen.has(x.id), at = `data-id="${x.id}" data-t="${t}"`, on = setOn(x, t);
-  return `<div class="scard" ${at}><div class="row srow sxr${op ? ' open' : ''}${op && !on ? ' pick' : ''}" ${at}>${setPic(ns)}<span class="body scnm" role="button" tabindex="0" data-act="set_open" aria-expanded="${op}"><span class="nm ut">${esc(x.name)}</span><span class="sxsub ut">${esc(ns.join('・'))}</span></span><button class="ed mo" data-act="set_edit" ${at} aria-label="${esc(x.name)}: ${esc(tr('Edit set'))}">${IC.pen}</button>${setSwBtn(on, 'set_sw', x.name, at)}</div>${op ? setCkRows(x, t, at) : ''}</div>`;
+  return `<div class="scard" ${at}><div class="row srow sxr${op ? ' open' : ''}${op && !on ? ' pick' : ''}" ${at}>${setPic(x)}<span class="body scnm" role="button" tabindex="0" data-act="set_open" aria-expanded="${op}"><span class="nm ut">${esc(x.name)}</span><span class="sxsub ut">${esc(ns.join('・'))}</span></span><button class="ed mo" data-act="set_edit" ${at} aria-label="${esc(x.name)}: ${esc(tr('Edit set'))}">${IC.pen}</button>${setSwBtn(on, 'set_sw', x.name, at)}</div>${op ? setCkRows(x, t, at) : ''}</div>`;
 }
 // .435：セットはレシピとして増えていく（阿部さん）。↑↓ を押すと、並べ方（作った順・新しい順・あいうえお順）と、探す欄。8個をこえたら、探す欄はいつも上に出す。探すのは名前と材料の両方。並べ方はこの端末だけで、グループのほかの人の並びは変わらない
 const SETQ_N = 8; let setSortOn = false, setQ = '';
@@ -3794,26 +3810,29 @@ async function setMerge(E, nm){
   const it = E.items.filter(n => !E.base.includes(n) || s.items.includes(n)).concat(s.items.filter(n => !E.base.includes(n) && !E.items.includes(n)));
   if (it.length) go.items = it; if (nm === E.name) go.name = s.name; return go;
 }
-function setDone(){ setEd = null; closeSheet(); if (tab === 'sets') render(true); }
+function setDone(){ setBack = null; setEd = null; closeSheet(); if (tab === 'sets') render(true); }
 function listNow(t){ const st = stateOf(t); return st ? (st.items || []).filter(i => !i.done).map(i => i.name) : []; }
 // .431：保存がキーボードの下に隠れて、✕ を押して消えてしまった（阿部さん）。メモと同じに、保存は見出しの横、✕ や外側でも保存。名前が無くて保存できなかったときは、もう一度 ✕ で閉じる
-let setFail = ''; const setSig = () => $('set_nm') && setEd ? [$('set_nm').value.trim(), $('set_q').value.trim(), ...setEd.items].join('\n') : '';
+let setFail = ''; const setSig = () => $('set_nm') && setEd ? [$('set_nm').value.trim(), $('set_q').value.trim(), ...setEd.items, '\u0001' + (setEd.pic || '') + (setEd.picData ? setEd.picData.length : '')].join('\n') : '';
 const setDirty = () => !!$('set_nm') && !!setEd && setSig() !== setEd.sig && setSig() !== setFail;
-function setEditSheet(id){
+let setBack = null, setRen = '', setPicPick = false;   // setBack：品物の写真の窓へ行く前の、編集の途中の中身（戻ったら続きから）
+function setEditSheet(id, keep){
   const x = id ? (SETS[setT] || []).find(v => v.id === id) : null; if (id && !x) return;
-  setEd = {id: id || null, name: x ? x.name : '', items: x ? x.items.slice() : [], base: x ? x.items.slice() : [], t: setT, known: (SETS[setT] || []).map(v => v.id)};
-  setFail = ''; setArm = '';
+  setEd = {id: id || null, name: x ? x.name : '', items: x ? x.items.slice() : [], base: x ? x.items.slice() : [], t: setT, known: (SETS[setT] || []).map(v => v.id), pic: x ? x.pic || '' : '', pic0: x ? x.pic || '' : '', picData: null};
+  if (keep) Object.assign(setEd, {name: keep.nmv, items: keep.items, base: keep.base, known: keep.known, pic: keep.pic, pic0: keep.pic0, picData: keep.picData, sent: keep.sent});
+  setFail = ''; setArm = ''; setRen = '';
   openSheet(`<div class="sh acts"><b>${id ? 'Edit set' : 'New set'}</b><button class="btn esv" data-act="set_save">Save</button><button class="xbtn" data-act="set_x" aria-label="Close">✕</button></div>
     <div class="sb">
-      <div class="f"><label for="set_nm">Set name</label><input type="text" id="set_nm" maxlength="40" placeholder="e.g. Tomato pasta" value="${esc(setEd.name)}" autocomplete="off" enterkeyhint="done"></div>
+      <div class="f"><label for="set_nm">Set name</label><div class="snl"><button class="spb" id="set_pb" data-act="set_pic" aria-label="Set picture" aria-expanded="false"></button><input type="text" id="set_nm" maxlength="40" placeholder="e.g. Tomato pasta" value="${esc(setEd.name)}" autocomplete="off" enterkeyhint="done"></div></div>
+      <div id="set_pp" class="hide"><div class="phbtns"><button class="mini" data-act="set_pic_auto">Auto (4 items)</button><button class="mini" data-act="set_pic_cam">${IC.cam}Take photo</button><button class="mini" data-act="set_pic_file">Choose</button></div><label class="glab">Dish pictures</label><div class="spg" id="set_pe"></div><label class="glab" for="set_pq">From item pictures</label><input type="text" id="set_pq" maxlength="40" placeholder="Search pictures" autocomplete="off" enterkeyhint="search"><div class="grid" id="set_pg"></div></div>
       <div class="line" id="set_ql"><input type="text" id="set_q" maxlength="80" placeholder="Add an item" autocomplete="off" enterkeyhint="done"><button class="btn ghost" data-act="set_put_q">Add</button></div>
       <div class="grid" id="set_grid"></div>
       <label class="glab">In this set</label><div id="set_in"></div>
       <div id="set_fromw"><label class="glab">From the list (tap to add)</label><div class="grid" id="set_from"></div>${id ? '' : '<div class="setmk"><button class="btn sec" data-act="set_all">Make from the list</button></div>'}</div>
       ${id ? `<div class="setmk"><button class="btn ghost danger" data-act="set_del">Delete set</button></div>` : '<p class="setcamp sm">On the ＋ screen, type or say the set name to find it.</p>'}
     </div>`, true);
-  $('sheet').dataset.tab = 'sets'; drawSetEd(); setEd.sig = setSig();
-  if (!id) $('set_nm').focus();
+  $('sheet').dataset.tab = 'sets'; drawSetEd(); setEd.sig = keep ? keep.sig : setSig();
+  if (!id && !keep) $('set_nm').focus();
 }
 const setEmo = n => emoOf({name: n, category: CAT_OF[n] || CAT_OF[kana(n)] || 'other'});
 let setArm = '', setArmK = '', setArmT = 0; const setArmTo = (n, k) => { setArm = n; setArmK = k || ''; clearTimeout(setArmT); if (n) setArmT = setTimeout(() => setArmTo(''), 6000); drawSetEd(); };
@@ -3822,11 +3841,27 @@ const setPics = f => { try{ picPhotos = setT === token ? photos : cachedPhotos(s
 const drawSetEd = () => setPics(drawSetEd0), drawSetQ = () => setPics(drawSetQ0);
 function drawSetEd0(){
   if (!setEd || !$('set_in')) return;
-  $('set_in').innerHTML = setEd.items.length ? `<div class="sec flat">${setEd.items.map(n => `<div class="row sirow" data-n="${esc(n)}"><span class="emo">${picHtml(n, setEmo(n))}</span><span class="body"><span class="nm ut">${esc(n)}</span></span>${setArm === n && setArmK === 'stk' ? `<button class="xbtn sm" data-act="set_un" aria-label="Cancel">✕</button><button class="ed arm gr" data-act="set_stk" data-n="${esc(n)}">+Stock</button>` : setArm === n ? `<button class="xbtn sm" data-act="set_un" aria-label="Cancel delete">✕</button><button class="ed arm" data-act="set_rm" data-n="${esc(n)}" aria-label="${esc(n)}: delete">Delete</button>` : `${setEd.items.length > 1 ? '<span class="drag sdrag" aria-label="Drag to reorder" role="img">≡</span>' : ''}<button class="ed tr" data-act="set_rm" data-n="${esc(n)}" aria-label="${esc(n)}: delete">${IC.trash}</button>`}</div>`).join('')}</div>` : `<span class="setnone">Nothing yet. Add items above.</span>`;
+  $('set_in').innerHTML = setEd.items.length ? `<div class="sec flat">${setEd.items.map(n => `<div class="row sirow" data-n="${esc(n)}"><span class="emo" data-act="set_ph" role="button" tabindex="0" aria-label="${esc(n)}: ${esc(tr('Choose a photo'))}">${picHtml(n, setEmo(n))}</span><span class="body">${setRen === n ? `<input type="text" class="srn" id="set_rn" maxlength="80" value="${esc(n)}" autocomplete="off" enterkeyhint="done" aria-label="${esc(tr('Rename'))}">` : `<span class="nm ut" data-act="set_ren">${esc(n)}</span>`}</span>${setArm === n && setArmK === 'stk' ? `<button class="xbtn sm" data-act="set_un" aria-label="Cancel">✕</button><button class="ed arm gr" data-act="set_stk" data-n="${esc(n)}">+Stock</button>` : setArm === n ? `<button class="xbtn sm" data-act="set_un" aria-label="Cancel delete">✕</button><button class="ed arm" data-act="set_rm" data-n="${esc(n)}" aria-label="${esc(n)}: delete">Delete</button>` : `${setRen === n ? '' : `<button class="ed mo" data-act="set_ren" aria-label="${esc(n)}: ${esc(tr('Rename'))}">${IC.pen}</button>`}${setEd.items.length > 1 ? '<span class="drag sdrag" aria-label="Drag to reorder" role="img">≡</span>' : ''}<button class="ed tr" data-act="set_rm" data-n="${esc(n)}" aria-label="${esc(n)}: delete">${IC.trash}</button>`}</div>`).join('')}</div>` : `<span class="setnone">Nothing yet. Add items above.</span>`;
+  { const b = $('set_pb'), ps = setPicList(setEd); if (b) { b.className = 'spb' + (ps.length === 1 ? ' one' : '') + (ps.length ? '' : ' non'); b.innerHTML = ps.length ? ps.map(p => `<i>${p}</i>`).join('') : IC.stack; } }
+  if ($('set_pp') && !$('set_pp').classList.contains('hide')) drawSetPp0();
   const rest = listNow(setT).filter(n => !setEd.items.includes(n));
   $('set_fromw').classList.toggle('hide', !rest.length);
   $('set_from').innerHTML = rest.map(n => hitTile([setEmo(n), n, ''], false, 'set_put')).join(''); fitTiles($('set_from'));
 }
+function drawSetPp0(){   // 絵を選ぶ所：料理の絵と、品物の絵（打たなければ、このセットの品物）
+  const g = $('set_pg'); if (!g || !setEd) return; const q = qOf('set_pq').trim();
+  $('set_pe').innerHTML = SET_EMO.map(e => `<button data-act="set_pic_e" data-e="${e}"${setEd.pic === 'e:' + e ? ' class="on"' : ''} aria-label="${e}">${e}</button>`).join('');
+  const xs = q ? itemHits(q, (stateOf(setT) || state).items || []) : setEd.items.map(n => [setEmo(n), n, '']);
+  g.innerHTML = xs.filter(x => picHtml(x[1], x[0]) !== NOEMO).map(x => hitTile(x, setEd.pic === 'n:' + x[1], 'set_pic_n')).join(''); fitTiles(g);
+}
+const drawSetPp = () => setPics(drawSetPp0);
+function setPicSet(v, d){ if (!setEd) return; setEd.pic = v; setEd.picData = d || null; const pp = $('set_pp'); if (pp) pp.classList.add('hide'); const b = $('set_pb'); if (b) b.setAttribute('aria-expanded', 'false'); drawSetEd(); }
+function setRenDo(){   // 名前を直す（Enter か、欄の外を押す）。同じ名前がもうあれば、1つにする
+  const i = $('set_rn'), o = setRen; if (!setEd || !o) return; const v = i ? canon(i.value.trim()) : ''; setRen = '';
+  if (v && v !== o) { setEd.items = setEd.items.includes(v) ? setEd.items.filter(n => n !== o) : setEd.items.map(n => n === o ? v : n); if (setEd.pic === 'n:' + o) setEd.pic = 'n:' + v; }
+  drawSetEd();
+}
+document.addEventListener('focusout', ev => { if (ev.target.id === 'set_rn') setTimeout(() => { if (setRen && document.activeElement !== $('set_rn')) setRenDo(); }, 0); });
 function drawSetQ0(){   // .431：＋の画面と同じ候補。もうセットにある物には ✓
   const g = $('set_grid'); if (!g || !setEd) return;
   g.innerHTML = itemHits(qOf('set_q'), (stateOf(setT) || state).items || []).map(x => hitTile(x, setEd.items.includes(x[1]), 'set_pick')).join(''); fitTiles(g);
@@ -3865,7 +3900,7 @@ let ownEdit = false, ownBack = false;
 const inCatalog = n => !!(CAT_OF[n] || CAT_OF[kana(n)] || PHOTO[n] || PHOTO[kana(n)]);
 function ownItems(){
   const hid = new Set(state.hides || []), ic = state.item_cats || {}, seen = new Set(), out = [];
-  const add = n => { if (!n || seen.has(n) || hid.has(n)) return; if (!okPhoto(photos[n]) && inCatalog(n)) return; seen.add(n); const i = {name: n, category: ic[n] || CAT_OF[n] || CAT_OF[kana(n)] || 'other'}; out.push([emoOf(i), n, catOf(i)]); };
+  const add = n => { if (!n || seen.has(n) || hid.has(n) || isSetKey(n)) return; if (!okPhoto(photos[n]) && inCatalog(n)) return; seen.add(n); const i = {name: n, category: ic[n] || CAT_OF[n] || CAT_OF[kana(n)] || 'other'}; out.push([emoOf(i), n, catOf(i)]); };
   for (const n in (photos || {})) add(n); for (const n of buyFreq().keys()) add(n); for (const x of state.stock || []) add(x.name); for (const i of state.items || []) add(i.name);   // .489：リストに入れた時から「うちの品物」（前は、買った後から）
   return out.sort((a, b) => yomiOf(a[1]).localeCompare(yomiOf(b[1]), CAT_LANG)).slice(0, 60);
 }
@@ -3902,7 +3937,7 @@ function itemHits(text, items){
   const hid = new Set(state.hides || []);   // .483：「うちの品物」から消した名前は、候補に出さない（買う物に入っている間は出る）
   for (const i of items) if (!(i.done && hid.has(i.name))) push(emoOf(i), i.name, catOf(i));
   { const ic = state.item_cats || {}, own = n => { if (hid.has(n)) return; const i = {name: n, category: ic[n] || CAT_OF[n] || CAT_OF[kana(n)] || 'other'}; push(emoOf(i), n, catOf(i)); };   // .481：前に買った物・ストックの物は、一覧に無くても候補に出す（「ソイ」→ ソイプロテイン）
-    for (const n of buyFreq().keys()) own(n); for (const x of state.stock || []) own(x.name); for (const n in (photos || {})) own(n); }
+    for (const n of buyFreq().keys()) own(n); for (const x of state.stock || []) own(x.name); for (const n in (photos || {})) if (!isSetKey(n)) own(n); }
   for (const C of catsFor(q)) for (const k in C) for (const [e,n] of C[k]) push(e,n,k);   // .210：英語のときは英語の一覧
   const yk = yomiOf, fq = buyFreq();   // .234：よく買う物を上に（前から付いている「買った」の記録を数えるだけ）
   hits.sort((x,y)=> ((x[0]>1)-(y[0]>1)) || ((fq.get(y[2])||0)-(fq.get(x[2])||0)) || (x[0]-y[0]) || yk(x[2]).localeCompare(yk(y[2]), catLoc(q)));
@@ -4391,6 +4426,13 @@ document.addEventListener('click', async ev => {
   if (a === 'set_all') { for (const n of listNow(setT)) { if (setEd.items.length >= 50) break; setPut(n, true); } return; }
   if (a === 'set_put') { setPut(el.dataset.n); return; }
   if (a === 'set_pick' || a === 'set_put_q') { const n = a === 'set_pick' ? el.dataset.n : qOf('set_q'); clearIn($('set_q')); setPut(n); return; }
+  if (a === 'set_pic') { const pp = $('set_pp'), on = pp.classList.toggle('hide'); el.setAttribute('aria-expanded', String(!on)); if (!on) { drawSetPp(); pp.scrollIntoView({block: 'nearest'}); } return; }
+  if (a === 'set_pic_auto') { setPicSet(''); return; }
+  if (a === 'set_pic_e') { setPicSet('e:' + el.dataset.e); return; }
+  if (a === 'set_pic_n') { setPicSet('n:' + el.dataset.n); return; }
+  if (a === 'set_pic_cam' || a === 'set_pic_file') { setPicPick = true; $(a === 'set_pic_cam' ? 'g_cam' : 'g_file').click(); return; }
+  if (a === 'set_ren') { if (!setEd) return; setRen = el.closest('.sirow').dataset.n; setArm = ''; drawSetEd(); const i = $('set_rn'); if (i) { i.focus(); i.select(); } return; }
+  if (a === 'set_ph') { if (!setEd) return; const n = el.closest('.sirow').dataset.n; if (setRen) setRenDo(); if (setT !== token) activate(setT); const keep = Object.assign({}, setEd, {nmv: $('set_nm').value}); photoSheet(n, null, token, false); setBack = keep; return; }   // 品物の写真の窓へ。閉じると、編集の続きに戻る
   if (a === 'set_un') { setArmTo(''); return; }
   if (a === 'set_stk') { await setStk(el.dataset.n); return; }
   if (a === 'set_rm') { if (setEd && (setArm !== el.dataset.n || setArmK)) { setArmTo(el.dataset.n); return; } if (setEd) { setArm = ''; setEd.items = setEd.items.filter(n => n !== el.dataset.n); drawSetEd(); } return; }
@@ -4403,7 +4445,11 @@ document.addEventListener('click', async ev => {
     try{
       const go = await setMerge(E, nm); if (go.items.length > 50) { toast('Up to 50 items in a set'); el.disabled = false; return; }
       if (!E.id) E.sent = go;
-      await rpc('save_set', {p_token: E.t, p_id: go.id, p_name: go.name, p_items: go.items}); clearTimeout(slow); toast(E.id ? 'Saved' : `“${nm}” created`); ping(); await loadSets(E.t); if (setEd === E) setDone();
+      const sid = (await rpc('save_set', {p_token: E.t, p_id: go.id, p_name: go.name, p_items: go.items})) || go.id;
+      if (sid && ((E.pic || '') !== (E.pic0 || '') || E.picData)) { const k = SETKEY(sid);   // .493：絵が変わった時だけ送る。自分の写真は、写真の表へ（枚数に数える）
+        try{ if (E.pic === 'p' && E.picData) { await rpc('set_photo', {p_token: E.t, p_name: k, p_data: E.picData}); if (E.t === token) photos[k] = E.picData; else store.del('kl_ph_at_' + E.t); }
+          await rpc('set_set_pic', {p_token: E.t, p_id: sid, p_pic: E.pic || ''}); if (E.pic !== 'p' && E.t === token) delete photos[k]; E.pic0 = E.pic; E.picData = null; }catch(e){ toast(errMsg(e)); } }
+      clearTimeout(slow); toast(E.id ? 'Saved' : `“${nm}” created`); ping(); await loadSets(E.t); if (setEd === E) setDone();
     }catch(e){ clearTimeout(slow); setFail = setSig(); toast(errMsg(e)); el.disabled = false; }
     finally{ clearTimeout(slow); sh.inert = false; }
     return;
@@ -4562,7 +4608,7 @@ document.addEventListener('click', async ev => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { g21Open(); return; }
     m.classList.add('shuf'); cardT = setTimeout(async () => { const ok = () => document.querySelector('.cdeck') && tab === 'sets' && !$('back').classList.contains('on');
       if (ok()) await logoFx('z', () => { if (ok()) g21Open(); });   // .473：重なって切ったあと、Z が広がって遊びの画面へ
-      cardT = 0; const x = document.querySelector('.cdeck'); if (x) x.classList.remove('shuf'); }, 1150); return;
+      cardT = 0; const x = document.querySelector('.cdeck'); if (x) x.classList.remove('shuf'); }, 720); return;   // .493：切るのは1回（前は2回。阿部さん「1回でいい」）
   }
   if (a === 'g_hit' || a === 'g_stay') { g21Act(a === 'g_hit'); return; }
   if (a === 'b_tap') {
@@ -4611,8 +4657,8 @@ document.addEventListener('click', async ev => {
   }
   if (a === 'e_photo') { $('e_file').click(); return; }
   if (a === 'pic_add') { ev.stopPropagation(); const r = tab === 'list' && el.closest('.row[data-act=toggle]'); photoSheet(el.dataset.n, r && r.dataset.id, r && (r.dataset.l || token)); return; }
-  if (a === 'ph_cam') { $('g_cam').click(); return; }
-  if (a === 'ph_pick') { $('g_file').click(); return; }   // Stock の＋の絵：そのまま写真を選ぶ
+  if (a === 'ph_cam') { setPicPick = false; $('g_cam').click(); return; }
+  if (a === 'ph_pick') { setPicPick = false; $('g_file').click(); return; }   // Stock の＋の絵：そのまま写真を選ぶ
   if (a === 'web_x') { const w = $('webpop'); if (w) w.remove(); return; }
   if (a === 'e_search' && !store.get('kl_webok')) { webPop(); return; }   // 12/17：はじめに手順の小さい画面
   if (a === 'e_search' || a === 'web_go') {              // 品名で画像検索を別画面に開く。保存するのは使う人自身（アプリは画像を取りに行かない）
@@ -4763,7 +4809,7 @@ async function sendMsg(){
   if (!r) i.value = v;
 }
 document.addEventListener('input', ev => { if (ev.target.id === 'fs_range') { store.set('kl_fs', ev.target.value); applyFs(); ev.target.parentElement.style.setProperty('--p', fsPos(fsNow())); const t = $('fs_pct'); if (t) t.textContent = Math.round(fsNow()*100) + '%'; return; }   // 動かしている間、下の見本の大きさがそのまま変わる
-  if (ev.target.id === 'a_name') drawAdd(); else if (ev.target.id === 'set_q') drawSetQ(); else if (ev.target.id === 'sa_name') drawStockAdd(); });
+  if (ev.target.id === 'a_name') drawAdd(); else if (ev.target.id === 'set_q') drawSetQ(); else if (ev.target.id === 'set_pq') drawSetPp(); else if (ev.target.id === 'sa_name') drawStockAdd(); });
 document.addEventListener('keydown', ev => {
   if (ev.key === 'Escape' && $('webpop')) { ev.preventDefault(); $('webpop').remove(); return; }
   if (ev.key === 'Escape' && $('gdeldlg')) { ev.preventDefault(); delDlgClose(true); return; }
@@ -4773,7 +4819,8 @@ document.addEventListener('keydown', ev => {
   if (ev.target.id === 'a_name') { ev.preventDefault(); document.querySelector('[data-act="a_add"]').click(); }
   else if (ev.target.id === 'e_note' || ev.target.id === 'e_name') { ev.preventDefault(); document.querySelector('[data-act="e_save"]').click(); }
   else if (ev.target.id === 'set_q') { ev.preventDefault(); document.querySelector('[data-act="set_put_q"]').click(); }
-  else if (ev.target.id === 'set_nm') { ev.preventDefault(); ev.target.blur(); }
+  else if (ev.target.id === 'set_nm' || ev.target.id === 'set_pq') { ev.preventDefault(); ev.target.blur(); }
+  else if (ev.target.id === 'set_rn') { ev.preventDefault(); setRenDo(); }
   else if (ev.target.id === 'sa_name') { ev.preventDefault(); document.querySelector('[data-act="sa_add"]').click(); }
   else if (ev.target.id === 'msg') { ev.preventDefault(); sendMsg(); }
   else if (/^(l_new|l_link|g_name|s_me|o_link|o_dname|o_house|o_me|o_sameid|o_new2)$/.test(ev.target.id)) {   // .378：その欄のすぐあとのボタン（次の欄があれば、そこへ）
@@ -4822,7 +4869,7 @@ const JA = {"Remove “%s” from the group":"「%s」をグループから外�
   'Your purchase history appears here.':'買った物がここに出ます。','Write a message to members, or a private memo, below.':'下から、メンバーへの連絡や自分用のメモを書けます。',
   'Only me':'自分だけ','Private memo (this device only)':'自分用メモ（この端末だけ）','Private memos. Members can\'t see them.':'自分用メモ。メンバーには見えません。','Saved on this device only.':'この端末だけに保存します。','You':'自分','Someone':'だれか',
   'Fruit & Veg':'野菜・果物','Meat & Fish':'肉・魚','Deli & Frozen':'惣菜・冷凍','Dairy & Eggs':'乳製品・卵','Bread, Rice, Noodles':'パン・米・麺','Seasoning':'調味料','Cans & Dry':'缶詰・乾物','Drinks':'飲み物','Home & Health':'日用品','Other':'その他',
-  'My groups':'グループ','Groups':'グループ','New group':'新しいグループ','Open my groups':'グループを開く','Open my group':'自分のグループを開く','Invite':'招待','Launch offer':'スタートダッシュ・キャンペーン中','Open during the campaign: Sets, up to 50 per group. The campaign may end without notice. After that, the free amount may go down and more may need a paid plan. Sets you already made will stay.':'キャンペーンで開放中：セット（1グループ50個まで）。キャンペーンは予告なく終わることがあります。終わったあとは無料で作れる数が減り、それを超える分は有料プランになる予定です。作ってあるセットは消えません。','Launch offer: up to 50 sets per group for now.':'スタートダッシュ・キャンペーン中：セットを1グループ50個まで開放中（予告なく終わることがあります）。','Sets':'セット','Make from the list':'買い物リストから作る','Pick items':'品物を選んで作る','No sets yet.':'セットはまだありません。','A set is things you often buy together, like the ingredients for a hot pot.':'セットは、いつも一緒に買う物のまとまりです（鍋の材料など）。','Tap Add to put the whole set on the list. Things already on the list are skipped.':'「追加」で、セットの品物をまとめてリストに入れます。もうリストにある品物は入れません。','On the ＋ screen, type or say the set name to find it.':'＋の画面で、セットの名前を打つか言うと、候補に出ます。','Tap a set\'s name to change or delete it.':'セットの名前を押すと、変更・削除ができます。','Edit set':'セットを編集する','Make a set':'セットを作る','See history':'りれきを見る','New set':'新しいセット','Set name':'セットの名前','e.g. Tomato pasta':'例：ほうとう鍋','In this set':'セットに入っている品物','Add an item':'品物を追加','From the list (tap to add)':'リストから（押すと入ります）','Make set':'セットを作る','Delete set':'セットを削除','Back to sets':'セットの一覧に戻る','Nothing yet. Add items above.':'まだありません。上の欄から追加してください。','Up to 50 items in a set':'1つのセットは50品まで','Enter a set name':'セットの名前を入れてください','Add at least one item':'品物を1つ以上入れてください','Set deleted':'セットを削除しました','Up to 50 sets in a group':'セットは1グループ50個まで','This set was deleted':'このセットは削除されています','You can have up to 2 groups, including ones you joined by invite.':'グループは2つまで持てます（招待されて入ったグループも数えます）。','This QR code adds members to “':'「','”.':'」にメンバーを追加するQRコードです。','Each group has its own code and link. Send the link, or let family scan the code. Anyone with the link can join.':'QRコードとリンクはグループごとに違います。リンクを送るか、QRコードを読んでもらいます。リンクを知っている人は誰でも入れます。','Invite people to this group. Whoever opens the link becomes a member and uses this list with you: they see it, add things and mark them bought.':'このグループにメンバーを招待します。リンクを開いた人はメンバーになり、このリストを一緒に使えます（見る・足す・買った印を付ける）。','Tap a circle to show that group on the List screen. Turn on two or more to see them together.':'丸で、リストの画面に出すグループを選べます。2つ以上選ぶと、まとめて並びます。','Each group is its own list, for example one for family and one just for you. Make more with New group.':'グループごとに別のリストです（家族用・自分用など）。「新しいグループ」で増やせます。','Tap the group name at the top left to come back here any time.':'左上のグループ名を押すと、いつでもこの画面に来られます。','Edit is for renaming, reordering and removing. Removing only takes it off your devices. It stays for the other members.':'名前の変更・並び替え・外すは「編集」から。外しても自分の端末から消えるだけで、ほかのメンバーには残ります。','Members':'メンバー','Copy link':'リンクをコピー','Email':'メール','Email ID to me':'IDを自分にメール','Open link':'リンクを開く',
+  'My groups':'グループ','Groups':'グループ','New group':'新しいグループ','Open my groups':'グループを開く','Open my group':'自分のグループを開く','Invite':'招待','Launch offer':'スタートダッシュ・キャンペーン中','Open during the campaign: Sets, up to 50 per group. The campaign may end without notice. After that, the free amount may go down and more may need a paid plan. Sets you already made will stay.':'キャンペーンで開放中：セット（1グループ50個まで）。キャンペーンは予告なく終わることがあります。終わったあとは無料で作れる数が減り、それを超える分は有料プランになる予定です。作ってあるセットは消えません。','Launch offer: up to 50 sets per group for now.':'スタートダッシュ・キャンペーン中：セットを1グループ50個まで開放中（予告なく終わることがあります）。','Sets':'セット','Make from the list':'買い物リストから作る','Pick items':'品物を選んで作る','No sets yet.':'セットはまだありません。','A set is things you often buy together, like the ingredients for a hot pot.':'セットは、いつも一緒に買う物のまとまりです（鍋の材料など）。','Tap Add to put the whole set on the list. Things already on the list are skipped.':'「追加」で、セットの品物をまとめてリストに入れます。もうリストにある品物は入れません。','On the ＋ screen, type or say the set name to find it.':'＋の画面で、セットの名前を打つか言うと、候補に出ます。','Tap a set\'s name to change or delete it.':'セットの名前を押すと、変更・削除ができます。','Edit set':'セットを編集する','Make a set':'セットを作る','See history':'りれきを見る','New set':'新しいセット','Set name':'セットの名前','Set picture':'セットの絵','Auto (4 items)':'おまかせ（品物4つ）','Dish pictures':'料理の絵','From item pictures':'品物の絵から','Search pictures':'絵を探す','Rename':'名前を変える','e.g. Tomato pasta':'例：ほうとう鍋','In this set':'セットに入っている品物','Add an item':'品物を追加','From the list (tap to add)':'リストから（押すと入ります）','Make set':'セットを作る','Delete set':'セットを削除','Back to sets':'セットの一覧に戻る','Nothing yet. Add items above.':'まだありません。上の欄から追加してください。','Up to 50 items in a set':'1つのセットは50品まで','Enter a set name':'セットの名前を入れてください','Add at least one item':'品物を1つ以上入れてください','Set deleted':'セットを削除しました','Up to 50 sets in a group':'セットは1グループ50個まで','This set was deleted':'このセットは削除されています','You can have up to 2 groups, including ones you joined by invite.':'グループは2つまで持てます（招待されて入ったグループも数えます）。','This QR code adds members to “':'「','”.':'」にメンバーを追加するQRコードです。','Each group has its own code and link. Send the link, or let family scan the code. Anyone with the link can join.':'QRコードとリンクはグループごとに違います。リンクを送るか、QRコードを読んでもらいます。リンクを知っている人は誰でも入れます。','Invite people to this group. Whoever opens the link becomes a member and uses this list with you: they see it, add things and mark them bought.':'このグループにメンバーを招待します。リンクを開いた人はメンバーになり、このリストを一緒に使えます（見る・足す・買った印を付ける）。','Tap a circle to show that group on the List screen. Turn on two or more to see them together.':'丸で、リストの画面に出すグループを選べます。2つ以上選ぶと、まとめて並びます。','Each group is its own list, for example one for family and one just for you. Make more with New group.':'グループごとに別のリストです（家族用・自分用など）。「新しいグループ」で増やせます。','Tap the group name at the top left to come back here any time.':'左上のグループ名を押すと、いつでもこの画面に来られます。','Edit is for renaming, reordering and removing. Removing only takes it off your devices. It stays for the other members.':'名前の変更・並び替え・外すは「編集」から。外しても自分の端末から消えるだけで、ほかのメンバーには残ります。','Members':'メンバー','Copy link':'リンクをコピー','Email':'メール','Email ID to me':'IDを自分にメール','Open link':'リンクを開く',
   'Rename, invite, see members, reorder, add or remove groups.':'名前の変更・招待・メンバー・並び替え・追加や削除。',
   'Changes the name for every member.':'全員の画面で名前が変わります。','People who have added or bought something in this group.':'このグループで追加や購入をした人の名前です。',
   'Invite opens the name, members, link and QR code of that group. The trash button removes a group from your devices only. It stays for the other members.':'「招待」で、そのグループの名前・メンバー・リンク・QRコードが開きます。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。',
