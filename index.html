@@ -145,8 +145,9 @@ html:not(.whonm) .row .whos{display:inline;max-width:none;margin-left:6px}html:n
 .empty{text-align:center;color:var(--sub);padding:56px 20px}.empty .eb{display:block;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .empty .big{font-size:52px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 10px calc(env(safe-area-inset-bottom) + 6px)}
-nav .in{max-width:640px;height:56px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:center}
+nav .in{max-width:640px;height:56px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center}
 nav button.tab{width:100%;padding:6px 0;font-size:12px;color:var(--sub)}
+@media(max-width:389px){#app nav button.tab.on{font-size:12.5px}}@media(max-width:359px){#app nav button.tab.on{font-size:11px}}html:lang(de) #app nav button.tab[data-t=set]{font-size:min(12px,2.75vw);letter-spacing:-.3px;white-space:nowrap}   /* .498：Einstellungen が長く、＋の中心が左へずれていた */
 html.solo #title{visibility:hidden;pointer-events:none}html.solo .ev.buy .who > span:first-child{visibility:hidden}html.solo .ev.buy .hwho{display:none}.hby b{font-weight:600}html.solo .ev.buy .who > span.hwho + span{visibility:hidden}html.solo .olang{display:none}
 nav button.tab .ic{display:block;font-size:22px}
 .zbox{width:1.15em;height:1.15em;vertical-align:-0.22em;display:inline-block}
@@ -402,7 +403,7 @@ input[type=text]:focus{padding-right:42px}
 .linv.on i{transform:rotate(-135deg);margin-bottom:-1px}
 @keyframes card-flash{0%{box-shadow:0 0 0 2px var(--accent)}100%{box-shadow:0 0 0 2px transparent}}
 #inv_card .line{gap:6px}#inv_card .line .btn{min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap;font-size:15px}#inv_card .line .btn[data-act=s_copy]{flex:1.7!important}#inv_card .qr{width:84px;max-width:none;flex:none;margin:0;padding:4px;min-height:0}.invq{display:flex;gap:12px;align-items:center;margin-top:10px}.invt{flex:1;min-width:0}.linvp .invt p{margin:0;font-size:12.5px;line-height:1.5}#inv_card .greset{margin:6px 0 0;padding:4px 0;border:0;border-radius:0;font-size:12.5px;text-decoration:underline;text-underline-offset:2px}#inv_card .greset.arm{text-decoration:none;font-weight:700}
-.who .wr{flex:none;margin-left:auto;display:flex;align-items:center;gap:8px;max-width:55%}
+.who .wt{white-space:nowrap}.who .wr{flex:none;margin-left:auto;display:flex;align-items:center;gap:8px;max-width:55%}
 .ltag{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px;font-weight:600;line-height:19px}
 .lhead{display:flex;align-items:center;width:100%;margin:8px 0 2px;padding:0 0 0 6px;font:inherit;font-size:calc(14px * var(--fs,1));font-weight:700;color:var(--sub);letter-spacing:.3px;text-align:left;background:transparent;border:0}
 .lhead .lhn{flex:0 1 auto;min-width:0;padding:8px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -871,7 +872,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-25.497'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-25.498'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1158,6 +1159,7 @@ async function mineStart(msg){   // はじめての人・グループが1つも�
 }
 function groupFull(t){ return groupsOnly().length >= (window.KL_TEST_MAX || MAX_GROUPS) && !(t && getLists().some(l => l.t === t)); }
 function forgetList(t){ store.del('kl_sets_' + t); store.del('kl_setin_' + t); delete SETS[t]; saveLists(getLists().filter(l=>l.t!==t)); }
+function dropLocal(t){ forgetList(t); for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_']) store.del(k + t); delete others[t]; }   // .498：グループをこの端末から外す時の片づけは、ここだけ（写真の控えが残る所があった）
 /* ---------- 複数のリストをまとめて表示 ----------
    kl_show = List 画面に並べるリスト（2つ以上で「まとめ表示」）。
    token   = 今さわっているリスト。＋・Stock・History・Chat・Settings はこのリストが相手。
@@ -1343,7 +1345,7 @@ async function syncProfile(force){
     for (const l of getLists()) {
       if (server.has(l.t) || hold.has(l.t)) continue;
       if (known.has(l.t)) {                            // 前はサーバーにあった → 別の端末で抜けた
-        const si = store.get('kl_setin_' + l.t); if (si) setins.push(si); forgetList(l.t); gone.push(l.t); store.del('kl_cache_' + l.t); changed = true; if (l.t === token) lostCurrent = true;
+        const si = store.get('kl_setin_' + l.t); if (si) setins.push(si); dropLocal(l.t); gone.push(l.t); changed = true; if (l.t === token) lostCurrent = true;
       } else {                                         // この端末で新しく入った → サーバーに足す
         try{ await rpc('profile_add_list', {p_code: code, p_token: l.t}); server.set(l.t, l.name); }catch(e){}
       }
@@ -1389,7 +1391,7 @@ function holdSheet(held){
 }
 function holdDrop(){
   const held = jset('kl_hold'); store.del('kl_hold');
-  for (const t of held) { forgetList(t); for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_']) store.del(k + t); delete others[t]; }
+  for (const t of held) dropLocal(t);
   closeSheet();
   if (held.has(token)) { const rest = getLists(); if (rest.length) { switchTo(rest[0].t); return; } leave(); return; }
   render(true);
@@ -1658,7 +1660,7 @@ function readToken(){
 function putTokenInUrl(){
   const u = new URL(location.href);
   if (token && store.get('kl_token') !== token) u.searchParams.set('t', token); else { u.searchParams.delete('t'); u.searchParams.delete('f'); u.searchParams.delete('openExternalBrowser'); }
-  try{ history.replaceState(null, '', u.toString()); }catch(e){}
+  try{ history.replaceState(history.state, '', u.toString()); }catch(e){}
 }
 let lEdit = false;   // My groups の Edit（名前の変更・並び替え・外す）を開いているか
 let resetArm = '';   // Reset invite link を1回押した状態のグループ
@@ -1969,7 +1971,7 @@ let goAct = '';
 function readGo(){
   const u = new URL(location.href), g = u.searchParams.get('go'); if (g == null) return;
   goAct = ({add:'add', stock:'stock', chat:'talk'})[g] || ''; if (goAct === 'talk') goAct = '';   // .230：チャットは外した
-  u.searchParams.delete('go'); try{ history.replaceState(null, '', u.toString()); }catch(e){}
+  u.searchParams.delete('go'); try{ history.replaceState(history.state, '', u.toString()); }catch(e){}
 }
 function applyGo(){   // .210：start() の中で、グループが決まってから
   const g = goAct; goAct = ''; if (!g) return;
@@ -2014,7 +2016,7 @@ function boot(){
   { const b = document.querySelector('nav .tab[data-t="talk"]'); if (b) { b.dataset.t = 'set';   // .230：チャットを外して、みんな一人用と同じく右下を「設定」に（右上は Aa だけ）
     b.innerHTML = '<span class="ic"><svg class="ni io" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M19.400 13.500a7.600 7.600 0 0 0 0-3l2-1.500-2-3.500-2.400 1a7.600 7.600 0 0 0-2.600-1.500L14 2.500h-4l-.400 2.500a7.600 7.600 0 0 0-2.600 1.500l-2.400-1-2 3.500 2 1.500a7.600 7.600 0 0 0 0 3l-2 1.500 2 3.500 2.400-1a7.600 7.600 0 0 0 2.600 1.500l.400 2.500h4l.400-2.500a7.600 7.600 0 0 0 2.600-1.500l2.400 1 2-3.500z"/></svg><svg class="ni if" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.400 13.500a7.600 7.600 0 0 0 0-3l2-1.500-2-3.500-2.400 1a7.600 7.600 0 0 0-2.600-1.500L14 2.500h-4l-.400 2.500a7.600 7.600 0 0 0-2.600 1.500l-2.400-1-2 3.500 2 1.500a7.600 7.600 0 0 0 0 3l-2 1.500 2 3.500 2.400-1a7.600 7.600 0 0 0 2.600 1.500l.400 2.500h4l.400-2.500a7.600 7.600 0 0 0 2.600-1.500l2.400 1 2-3.500z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle class="w" cx="12" cy="12" r="3.200"/></svg></span>Settings'; } const g = $('gear'); if (g) g.style.display = 'none'; }
   // .210：電波が無くても開けるように、前に開いたときの控えを使う（sw.js）。テストの localhost では、頼まれたときだけ
-  try{ if ('serviceWorker' in navigator && (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || store.get('kl_sw_test') === '1')) navigator.serviceWorker.register('sw.js').catch(() => {}); }catch(e){}
+  try{ if ('serviceWorker' in navigator && (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || store.get('kl_sw_test') === '1')) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => caches.open('bmz-1')).then(c => Promise.all([...document.scripts].map(x => x.src).filter(u => u.startsWith(location.origin) && /\/(cat|i18n)\//.test(u)).map(async u => { if (!await c.match(u)) await c.add(u); }))).catch(() => {}); }catch(e){}   // .498：はじめて開いた時の辞書と訳も控える（次に圏外で開いても、絵と言葉が出る）
   if (!window.supabase) {   // .210：ライブラリが読めない（オフライン）。前に見たリストの控えがあれば、それを出す。つながったら開き直す
     window.addEventListener('online', () => location.reload());
     me = (store.get('kl_name') || '').slice(0,20); token = readToken();
@@ -2136,7 +2138,7 @@ function onboard(msg){
   if (!pid() && !getLists().length && idst === 'have') {   // .214：ほかの端末で使っている人：前の端末からIDを送ってもらう
     o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1>
       <div class="card" id="o_idhave"><h2>Sign in with your ID</h2>
-        <ol class="steps"><li>On the device you already use, open Settings → Name & ID.</li><li>Scan its QR code with this device. Or tap “Email ID to me” there and open the email here.</li><li>Or type your ID below.</li></ol>
+        <ol class="steps"><li>On the device you already use, open Settings → Name & ID.</li><li>Scan its QR code with this device. Or tap “Email myself” there and open the email here.</li><li>Or type your ID below.</li></ol>
         <div class="f"><label for="o_link">Your ID or link</label><input type="text" id="o_link" autocomplete="off" autocapitalize="characters" placeholder="BMZ-XXXX-XXXX-XXXX-XXXX"></div>
         <button class="btn" data-act="o_paste" style="width:100%">Sign in with my ID</button></div>
       <div class="card"><h2>Lost your old device?</h2>
@@ -2228,7 +2230,6 @@ function memberNames(){
 }
 function namesOf(st){ const n = new Set(); if (!st) return n; for (const e of (st.events||[])) if (e.actor) n.add(e.actor); for (const i of (st.items||[])) for (const x of [i.added_by, i.done_by]) if (x) n.add(x); return n; }   // .215：グループに出てくる呼び名
 function nameTaken(v){ for (const l of getLists()) { const st = stateOf(l.t), roster = (memCache[l.t]||[]).filter(m => !m.me).map(m => m.name); if (v !== me && ((st && namesOf(st).has(v)) || roster.includes(v))) return l.name || listName(l.t); } return null; }   // .215：自分のグループで、ほかの人がもう使っている名前か
-let palOpen = '';   // .291：自分の色を選ぶ丸を出しているグループ
 const memSel = {};   // .314：色を選んでいるメンバー（グループごと）
 const memOpen = {};   // .457：色の四角を開いているグループ（はじめは閉じておく）
 function memLay(){   // .457：色の四角を、選んだ名前がある段のすぐ下へ（名前が何段になっても、タブと四角がつながる）
@@ -2276,6 +2277,16 @@ function showDupq(nm){ const box = $('o_names'); if (!box) return; box.innerHTML
           <p class="dqn">Use another name so everyone can tell you apart (e.g. Dad 2).</p>
           <div class="f"><input type="text" id="o_new2" maxlength="20" autocomplete="off" aria-label="Another name"></div>
           <button class="btn ghost" data-act="o_rename" style="width:100%">Join with this name</button></div>`; box.parentElement.classList.add('asking'); box.scrollIntoView({block:'center'}); }   // .215/.217
+// .498：IDで入る。確かめられなければ前のIDに戻し、出す文を返す（入れたら空）。前は、圏外でも「ログインしました」と出た
+async function signInId(pc){
+  for (let i = 0; syncing && i < 40; i++) await new Promise(f => setTimeout(f, 250));   // 裏の取り直しが終わってから
+  const keep = ['kl_pid', 'kl_synced', 'kl_hold', 'kl_left', 'kl_ai', 'kl_ai_at'].map(k => [k, store.get(k)]), t0 = Date.now();
+  adoptCode(pc); let r = await syncProfile(true);
+  if (!r && Date.now() - t0 < 4000) { await new Promise(f => setTimeout(f, 1500)); r = await syncProfile(true); }
+  if (r && !r.invalid) return '';
+  for (const [k, v] of keep) if (v == null) store.del(k); else store.set(k, v);
+  return r ? 'This ID was not found' : NETERR;
+}
 async function onbAct(a, btn){
   if (a==='o_solo'){ soloStart(); return; }
   if (a==='o_mine'){ mineStart(); return; }
@@ -2285,11 +2296,9 @@ async function onbAct(a, btn){
   if (a==='o_pick'){ $('o_me').value = btn.dataset.n; a = 'o_join'; same = true; }   // 前に使った名前＝自分
   if (a==='o_merge'){   // .216：同一人物 → 前の端末のIDにまとめて、このグループに入る
     const pc = readPcode($('o_sameid').value); if (!pc) { toast('This ID was not found'); return; }
-    const prev = pid(); btn.disabled = true;
+    btn.disabled = true;
     try{
-      for (let i = 0; syncing && i < 40; i++) await new Promise(f => setTimeout(f, 250));   // 裏の取り直しが終わってから
-      adoptCode(pc); let r = await syncProfile(true); if (!r && syncing) { await new Promise(f => setTimeout(f, 1500)); r = await syncProfile(true); }
-      if (!r || r.invalid) { if (prev) store.set('kl_pid', prev); store.del('kl_synced'); toast('This ID was not found'); return; }
+      const ng = await signInId(pc); if (ng) { toast(ng); return; }
       store.set('kl_idok', '1'); if (groupFull(token)) { toast(`Up to ${MAX_GROUPS} groups. Remove one first`); return; }
       const n2 = (($('o_me') ? $('o_me').value : '') || me || '').trim().slice(0,20); if (n2) { me = n2; store.set('kl_name', me); }
       try{ await rpc('join_group', {p_code: pid(), p_token: token, p_name: ''}); mnSet(token, -1); }catch(e){ const m = String(e && e.message); if (m.includes('groups_full') || m.includes('group_members_full')) { toast(errMsg(e)); return; } }   // .217
@@ -2327,7 +2336,7 @@ async function onbAct(a, btn){
   if (a==='o_reset'){ token=null; store.del('kl_token'); putTokenInUrl(); onboard(); return; }
   if (a==='o_paste'){
     const pc = readPcode($('o_link').value);
-    if (pc) { adoptCode(pc); const r = await syncProfile(true); if (r && r.invalid) { toast('This ID was not found'); return; } store.set('kl_idok', '1'); setTimeout(() => toast((me ? `Signed in as “${me}”` : 'Signed in') + '\n' + fmtId(pid()), true, 3800), 450);   /* .301：IDで入ったら、だれで入ったかを名前とIDで見せる（ちがうIDに気づけるように） */ const ls = getLists(); if (token && !ls.some(l => l.t === token)) { onboard(); return; } if (ls.length) { token = firstFree(); if (me) { start(); return; } } onboard(); return; }   // .280：招待で来た人は、そのグループの参加の画面へ
+    if (pc) { if (btn) btn.disabled = true; let ng; try{ ng = await signInId(pc); }finally{ if (btn) btn.disabled = false; } if (ng) { toast(ng); return; } store.set('kl_idok', '1'); setTimeout(() => toast((me ? `Signed in as “${me}”` : 'Signed in') + '\n' + fmtId(pid()), true, 3800), 450);   /* .301：IDで入ったら、だれで入ったかを名前とIDで見せる（ちがうIDに気づけるように） */ const ls = getLists(); if (token && !ls.some(l => l.t === token)) { onboard(); return; } if (ls.length) { token = firstFree(); if (me) { start(); return; } } onboard(); return; }   // .280：招待で来た人は、そのグループの参加の画面へ
     const m = ($('o_link').value||'').match(UUID_RE);
     if (!m) { toast('This link looks wrong'); return; }
     if (!pid() && ['inv', 'have'].includes(store.get('kl_idok'))) store.del('kl_idok');   // .427：はじめての人の招待の画面へ
@@ -2555,23 +2564,26 @@ function drawEditPhoto(){
   const u = okPhoto(photos[editName]) ? photos[editName] : '';   // .210
   const f = PHOTO[editName] || PHOTO[kana(editName)];      // 自分の写真が無ければ、もともと入っている絵を見せる（押せば自分の写真に変えられる）
   const e = u || f ? '' : emoOf({name: editName, category: CAT_OF[editName] || CAT_OF[kana(editName)] || 'other'});   // .196：写真も無ければ、行と同じ絵文字を見せる（前は絵文字の品物でも「＋」になっていた）
-  b.innerHTML = u ? `<img src="${esc(u)}" alt="">` : f ? `<img src="img/${f}.jpg" alt="">` : e === NOEMO ? `<span class="phadd"><small>${esc(tr('Add photo'))}</small>${NOEMO}</span>` : `<span class="phemo">${e}</span>`;   // .285：絵が無いときは「写真を追加」と書く b.classList.toggle('has', !!(u || f));
+  b.innerHTML = u ? `<img src="${esc(u)}" alt="">` : f ? `<img src="img/${f}.jpg" alt="">` : e === NOEMO ? `<span class="phadd"><small>${esc(tr('Add photo'))}</small>${NOEMO}</span>` : `<span class="phemo">${e}</span>`;   // .285：絵が無いときは「写真を追加」と書く
   $('e_phdel').classList.toggle('hide', !u);
   { const oa = $('own_all'); if (oa) oa.classList.toggle('hide', !u || getLists().filter(l => l.t !== token).length < 1); }
 }
+const photoBack = (nm, was) => { if (was) photos[nm] = was; else delete photos[nm]; drawEditPhoto(); };   // .498：送れなかった時は、前の写真に戻す（前は画面から消えた）
 document.addEventListener('change', async ev => {
   if (ev.target.id === 'ph_all') { ev.target.checked ? store.set('kl_ph_all', '1') : store.del('kl_ph_all'); return; }
-  if (ev.target.id !== 'e_file' && ev.target.id !== 'g_file' && ev.target.id !== 'g_cam') return;
+  if (ev.target.id !== 'g_file' && ev.target.id !== 'g_cam') return;
   const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
   if (!f) return;
   if (setPicPick) { setPicPick = false; if (setEd && $('set_pb')) { try{ setPicSet('p', await shrinkPhoto(f)); }catch(e){ toast('Could not use this image'); } return; } }   // .493：セットの絵にする写真（保存の時に送る）
+  const nm = editName, tk = token;   // .498：待つ間に別の品物の窓を開いても、押した時の品物に付ける
   try{
     const data = await shrinkPhoto(f);
-    photos[editName] = data; drawEditPhoto();
-    const all = $('ph_all') && $('ph_all').checked, nm = editName;
-    const ok = await act('set_photo', {p_name: editName, p_data: data}, 'Photo added');
+    if (tk !== token) return;
+    const was = photos[nm]; photos[nm] = data; drawEditPhoto();
+    const all = $('ph_all') && $('ph_all').checked;
+    const ok = await act('set_photo', {p_token: tk, p_name: nm, p_data: data}, 'Photo added');
     if (ok && all) photoToAll(nm, data);
-    if (!ok) { delete photos[editName]; drawEditPhoto(); }
+    if (!ok) { if (tk === token) photoBack(nm, was); }
     else if ($('ph_sheet')) closeSheet();   // 写真だけの画面から入れたときは、入ったら閉じる
   }catch(e){ toast('Could not use this image'); }
 });
@@ -2612,13 +2624,20 @@ function noteWrite(){ refTick(); const now = Date.now(); myWrites.push(now); whi
   if (myWrites.length >= 150 && now - warnedAt > 600000) { warnedAt = now; setTimeout(() => toast('Too many changes in a short time. If this goes on, the group will be paused'), 1200); } }
 // .210：在庫を使い切ったら、買うものリストに自動で入れる（Stock の画面・📦 の画面・MEMO の画面のどれで減らしても同じ）
 // .252：送れなかったときは画面の数を元に戻す（送れていない数を、入ったように見せない）
+// .498：並べ替えを送る。終わったら（送れなくても）取り直す＝先に出ていた取り直しで古い順に戻ったままにしない。続けて並べ替えた時は最後の1回だけ
+let ordN = 0;
+function sendOrder(t, fn, ids){
+  const n = ++ordN; noteWrite();
+  return rpc(fn, {p_token: t, p_ids: ids}).then(() => ping()).catch(e => toast(errMsg(e))).then(() => { if (n === ordN) t === token ? refresh() : setTimeout(refreshOthers, 300); });
+}
 async function stockAct(nm, d, x){
   const r = await act('stock_change', {p_name: nm, p_delta: d});
   if (r === null && x && (state.stock||[]).includes(x)) { x.qty = Math.min(99, Math.max(0, x.qty - d)); render(); }
-  return r !== null;
+  return r;   // 送れたら、サーバーの数が入った行
 }
-const stkOut = nm => { const x = (state.stock || []).find(v => v.name === nm); return !!x && x.qty === 0; }, outBusy = new Set();   // .469：押す前の数ではなく、送ったあとの数で決める（続けて押すと 0 を見のがした）
-async function outToList(nm){ if (outBusy.has(nm)) return; outBusy.add(nm); try{ if (!state.items.some(i => !i.done && i.name === nm)) await act('add_item', {p_name:nm, p_category:CAT_OF[nm] || CAT_OF[kana(nm)] || 'other', p_qty:'', p_actor:me, p_item_id:iidOf(nm)}, `“${nm}” is out. Added to list`); } finally { outBusy.delete(nm); } }
+const stkOut = nm => { const x = (state.stock || []).find(v => v.name === nm); return !!x && x.qty === 0; }, isOut = (r, nm) => typeof r.qty === 'number' ? r.qty === 0 : stkOut(nm), outBusy = new Set();   // .469：押す前の数ではなく、送ったあとの数で決める（続けて押すと 0 を見のがした）
+// .498：t＝減らした時のグループ。送っている間に別のグループへ切り替えても、元のリストに入れる
+async function outToList(nm, t){ const k = t + nm; if (outBusy.has(k)) return; outBusy.add(k); try{ if (!((stateOf(t) || {}).items || []).some(i => !i.done && i.name === nm)) await act('add_item', {p_token:t, p_name:nm, p_category:CAT_OF[nm] || CAT_OF[kana(nm)] || 'other', p_qty:'', p_actor:me, p_item_id:iidOf(nm)}, `“${nm}” is out. Added to list`); } finally { outBusy.delete(k); } }
 const NETERR = 'Offline. Check your connection'; let sayNow = '';
 async function act(fn, args, okMsg){
   noteWrite();
@@ -2679,9 +2698,11 @@ function flushOutbox(t){ const o = obGet(t); for (const id in o) if (!obBusy.has
 function swapToken(old, nu){
   const a = getLists(); const x = a.find(l => l.t === old); if (x) { x.t = nu; saveLists(a.filter((l, i) => l.t !== nu || a.indexOf(l) === i)); }
   try{ const sh = JSON.parse(store.get('kl_show') || 'null'); if (Array.isArray(sh)) setShown(sh.map(t => t === old ? nu : t)); }catch(e){}
-  for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_', 'kl_setin_']) { const v = store.get(k + old); if (v != null) { store.set(k + nu, v); store.del(k + old); } }
+  for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_', 'kl_setin_', 'kl_sets_']) { const v = store.get(k + old); if (v != null) { store.set(k + nu, v); store.del(k + old); } }
   const kn = jset('kl_synced'); if (kn.has(old)) { kn.delete(old); kn.add(nu); store.set('kl_synced', JSON.stringify([...kn])); }
   if (others[old]) { others[nu] = others[old]; delete others[old]; }
+  if (SETS[old]) { SETS[nu] = SETS[old]; delete SETS[old]; }
+  { const c = myCol(); if (c[old]) { c[nu] = c[old]; delete c[old]; store.set('kl_wcol', JSON.stringify(c)); } for (const k in lfoldBy) if (lfoldBy[k].delete(old)) lfoldBy[k].add(nu); lfoldSave(); const m = mnGet(); if (old in m) { m[nu] = m[old]; delete m[old]; store.set('kl_mn', JSON.stringify(m)); } }   // .498：自分だけの色・たたみ・人数の覚えも移す
   if (invTo === old) invTo = nu;
   if (token === old) { token = nu; store.set('kl_token', nu); putTokenInUrl(); subscribe(); }
 }
@@ -2696,7 +2717,7 @@ async function tokenGone(){
     if (token !== old) return;
     const added = getLists().filter(l => !before.has(l.t));
     if (added.length === 1 && !jset('kl_synced').has(old)) {   // .210：古い鍵がサーバーからも消え、新しく来たのが1つだけのときだけ「作り直された」とみなす（別の端末で入った無関係のグループへ移さない）
-      obMove(old, added[0].t); forgetList(old); store.del('kl_cache_' + old); store.del('kl_ph_' + old); store.del('kl_ph_at_' + old);
+      obMove(old, added[0].t); dropLocal(old);
       try{ const sh = JSON.parse(store.get('kl_show') || 'null'); if (Array.isArray(sh)) setShown(sh.map(t => t === old ? added[0].t : t)); }catch(e){}
       toast('Invite link was reset'); switchTo(added[0].t, tab); return;
     }
@@ -2710,17 +2731,17 @@ async function otherGone(old){
   if (old === token) return;
   const added = getLists().filter(l => !before.has(l.t));
   if (added.length === 1 && !jset('kl_synced').has(old)) {   // .210：tokenGone と同じ条件
-    const nu = added[0].t; obMove(old, nu); forgetList(old); store.del('kl_cache_' + old); store.del('kl_ph_' + old); store.del('kl_ph_at_' + old);
+    const nu = added[0].t; obMove(old, nu); dropLocal(old);
     try{ const sh = JSON.parse(store.get('kl_show') || 'null'); if (Array.isArray(sh)) setShown(sh.map(t => t === old ? nu : t)); }catch(e){}
     toast('Invite link was reset'); return;
   }
-  forgetList(old); store.del('kl_cache_' + old); store.del('kl_ph_' + old); store.del('kl_ph_at_' + old); if (pid()) leftLocally(old);
+  dropLocal(old); if (pid()) leftLocally(old);
   toast('List not found');
 }
 function leave(msg){
   clearInterval(timer);
   try{ if (chan) sb.removeChannel(chan); }catch(e){} chan = null;
-  if (token) { store.del('kl_cache_'+token); forgetList(token); if (pid()) leftLocally(token); }
+  if (token) { dropLocal(token); if (pid()) leftLocally(token); }
   const rest = getLists();
   if (rest.length) { if (msg) toast(msg); switchTo(rest[0].t); return; }
   token = null; store.del('kl_token'); putTokenInUrl();
@@ -2754,7 +2775,7 @@ const NOEMO = (() => {   // ホーム画面のアイコン（LOGO_SVG）と同�
 })();
 const emoOf = i => EMO[i.name] || EMO[kana(i.name)] || (catOf(i) === 'other' ? NOEMO : (CAT_MAP[catOf(i)] || CUST[catOf(i)] || {}).e || NOEMO);   // .374：自分の分類でも止まらない
 const LOCALE = X_CAT ? LX.locale : CAT_LANG === 'ja' ? 'ja-JP' : CAT_LANG === 'de' ? 'de-DE' : ({gb:'en-GB', au:'en-AU', in:'en-IN'}[EN_REG] || 'en-US');   // .239
-const fmtTime = d => new Date(d).toLocaleTimeString(LOCALE, {hour:'2-digit', minute:'2-digit'});
+const fmtTime = d => new Date(d).toLocaleTimeString(LOCALE, {hour:'numeric', minute:'2-digit'});
 const fmtDay = d => new Date(d).toLocaleDateString(LOCALE, {month:'long', day:'numeric', weekday:'short'});
 
 function render(force){
@@ -3202,7 +3223,7 @@ function stkSheet(n){
 function drawStk(){
   const b = $('sk_body'); if (!b) return;
   const x = (state.stock||[]).find(v => v.name === stkName); if (!x) { closeSheet(); return; }
-  b.innerHTML = `<div class="sknm"><span class="emo">${picHtml(x.name, emoOf({name:x.name, category:CAT_OF[x.name] || 'other'}))}</span>${esc(x.name)}</div>
+  b.innerHTML = `<div class="sknm"><span class="emo">${picHtml(x.name, emoOf({name:x.name, category:CAT_OF[x.name] || CAT_OF[kana(x.name)] || 'other'}))}</span>${esc(x.name)}</div>
     <div class="skq"><button data-act="sk_dec" aria-label="Minus 1"${x.qty===0?' disabled':''}>−</button><b class="${x.qty===0?'q0':x.qty===1?'q1':''}" id="sk_q">${x.qty}</b><button data-act="sk_inc" aria-label="Plus 1">＋</button></div>
     <div class="skbuy"><span>Buy</span>${buyUrl(x.name) ? `<button data-act="sk_shop" data-s="link">🔗 My link</button>` : ''}<button data-act="sk_shop" data-s="amazon">Amazon</button>${CAT_LANG !== 'ja' ? '' : '<button data-act="sk_shop" data-s="rakuten">楽天</button>'}</div>
     <p class="skhint" id="sk_hint">${buyWent === x.name ? 'Bought it? Tap ＋ to count it.' : ''}</p>
@@ -3210,7 +3231,7 @@ function drawStk(){
 }
 function stockAddSheet(){
   openSheet(`<div class="sh"><b>Add to Stock${shown().length > 1 ? ' · ' + esc(listName(token)) : ''}</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
-    <div class="sb"><div class="line f"><input type="text" id="sa_name" placeholder="Item name" maxlength="80" enterkeyhint="done" autocomplete="off">${SR ? '<button class="btn ghost mic" id="a_mic" data-act="a_mic" aria-label="Voice input" aria-pressed="false">' + IC.mic + '</button>' : ''}<button class="btn" data-act="sa_add">Add</button></div>
+    <div class="sb"><div class="line f"><input type="text" id="sa_name" name="sa_name_search" placeholder="Item name" maxlength="80" enterkeyhint="done" autocomplete="off">${SR ? '<button class="btn ghost mic" id="a_mic" data-act="a_mic" aria-label="Voice input" aria-pressed="false">' + IC.mic + '</button>' : ''}<button class="btn" data-act="sa_add">Add</button></div>
     <div id="sa_body"></div></div>`);
   $('sheet').classList.add('top'); $('back').classList.add('top'); $('sheet').dataset.tab = 'stock';
   drawStockAdd(); $('sa_name').focus();
@@ -3510,7 +3531,19 @@ function fitSheet(){
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitSheet); visualViewport.addEventListener('scroll', fitSheet); }
 let sheetFrom = null;   // .252：開いている間は後ろを操作できなくし、閉じたら元のボタンへ戻る
-function openSheet(html, full){ ownBack = false; $('sheet').classList.remove('ecn'); { const w = document.getElementById('webpop'); if (w) w.remove(); } if (!$('back').classList.contains('on')) sheetFrom = document.activeElement; $('app').inert = true; $('sheet').removeAttribute('data-tab'); $('sheet').classList.remove('tall', 'top', 'fit'); $('back').classList.remove('top'); $('sheet').classList.toggle('full', !!full); $('sheet').innerHTML = html; { const h = $('sheet').querySelector('.sh b'); if (h) { h.id = h.id || 'sheet_h'; $('sheet').setAttribute('aria-labelledby', h.id); } else $('sheet').removeAttribute('aria-labelledby'); } $('back').classList.add('on'); $('main').style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; fitSheet(); setTimeout(fitSheet, 350); }
+// .498：窓が開いている時の「戻る」は、窓の外を押したのと同じ（書いた物は保存して閉じる）。前は、アプリの外へ出て書きかけが消えた。
+// 窓を開く時に履歴を1つだけ足す。✕ で閉じても足した1つは残し、次の窓で使い回す。窓が無い時の「戻る」は、その1つを飛ばす
+let onGuard = !!(history.state && history.state.sh);
+function backGuard(){ if (onGuard) return; try{ history.pushState({sh: 1}, ''); onGuard = true; }catch(e){} }
+window.addEventListener('popstate', ev => {
+  if (ev.state && ev.state.sh) { onGuard = true; return; }
+  const was = onGuard; onGuard = false; if (!was) return;
+  ev.stopImmediatePropagation();
+  if (!$('back') || !$('back').classList.contains('on')) { history.back(); return; }
+  const top = $('webpop') || $('gdeldlg'); if (top) { top.id === 'webpop' ? top.remove() : delDlgClose(true); backGuard(); return; }
+  $('back').click(); setTimeout(() => { if ($('back').classList.contains('on')) backGuard(); }, 600);   // 保存できずに窓が残った時
+});
+function openSheet(html, full){ backGuard(); ownBack = false; $('sheet').classList.remove('ecn'); { const w = document.getElementById('webpop'); if (w) w.remove(); } if (!$('back').classList.contains('on')) sheetFrom = document.activeElement; $('app').inert = true; $('sheet').removeAttribute('data-tab'); $('sheet').classList.remove('tall', 'top', 'fit'); $('back').classList.remove('top'); $('sheet').classList.toggle('full', !!full); $('sheet').innerHTML = html; { const h = $('sheet').querySelector('.sh b'); if (h) { h.id = h.id || 'sheet_h'; $('sheet').setAttribute('aria-labelledby', h.id); } else $('sheet').removeAttribute('aria-labelledby'); } $('back').classList.add('on'); $('main').style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; fitSheet(); setTimeout(fitSheet, 350); }
 function closeSheet(){ if (setBack) { const k = setBack; setBack = null; setTimeout(() => { setT = k.t; setEditSheet(k.id, k); }, 0); } for (const k in memOpen) delete memOpen[k]; delDlgClose(false); { const w = document.getElementById('webpop'); if (w) w.remove(); } $('app').inert = false; { const f = sheetFrom; sheetFrom = null; if (f && f.isConnected && f !== document.body && !/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) f.focus({preventScroll: true}); } fitSheet._h = 0; if (mic) stopMic(); const b = $('back'); b.classList.remove('on'); $('main').style.overflow = ''; b.style.top = ''; b.style.height = ''; b.style.bottom = ''; document.documentElement.style.overflow = ''; $('sheet').innerHTML = ''; $('sheet').classList.remove('full'); $('sheet').classList.remove('tall'); if (ownBack) { ownBack = false; addSheet(true); } }
 // シートが開いている間は、後ろの画面を指で動かせないようにする（動かせるのは、シートの中の長い部分だけ）
 document.addEventListener('touchmove', ev => {
@@ -3529,12 +3562,11 @@ function setsGet(t){ if (setsAsk.has(t)) return; setsAsk.add(t); loadSets(t).the
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && tab === 'sets' && token) setsLoad(); });
 let setT = '', setEd = null;                         // setEd = {id, name, items: []}
 function whoMode(){ const v = store.get('kl_whomode'); return v === '0' ? 0 : v === '2' ? 2 : v === '1' ? 1 : (store.get('kl_whonm') === '1' ? 2 : 1); }   // .349：1＝名前の1文字目だけ、2＝名前ぜんぶ、0＝出さない（押すたびに 1→2→0。阿部さん）
-const whoOn = () => whoMode() === 2;   // .293：入れた人の名前を出すか（この端末だけ。ふだんは色の帯だけ）
 function whoBtn(t){ const st = stateOf(t); if (SOLO || !st || !(st.items||[]).some(i => i.added_by && (i.added_by !== me || showMe(t)) && !i.done)) return ''; const m = whoMode(); return `<button class="lwho${m ? ' on m' + m : ''}" data-act="who_nm" aria-pressed="${m ? 'true' : 'false'}" aria-label="${esc(tr('Show who added'))}"><i class="wck"></i>${IC.user}</button>`; }
 function hdBtns(t, sort){ return `<span class="lbtns">${sortBtn(t, sort)}</span>`; }
 const SET_EX_JA = [['白菜','Napa cabbage'],['豆腐','Tofu'],['ねぎ','Green onion'],['豚肉','Pork'],['しいたけ','Shiitake']];
 const SET_EX_W = [['パスタ','Pasta'],['トマト缶','Canned tomatoes'],['にんにく','Garlic'],['玉ねぎ','Onion'],['オリーブオイル','Olive oil']];   // .350：日本語は鍋、ほかの言葉はどこの家でも作るトマトパスタ（阿部さん）
-function setExHtml(ls){ return ls && !ls.length ? `<div class="setex" aria-label="${esc(tr('Example'))}"><span class="setext">Example</span><div class="setexh"><b>${CAT_LANG === 'ja' ? 'Hot pot ingredients' : 'Tomato pasta'}</b><span class="setexa" aria-hidden="true">＋${MLI}</span></div><div class="setexc">${(CAT_LANG === 'ja' ? SET_EX_JA : SET_EX_W).map(([j, e]) => `<span class="setexi"><span class="emo">${picHtml(j, emoOf({name: j, category: CAT_OF[j] || 'other'}))}</span>${esc(tr(e))}</span>`).join('')}</div><p class="setexd">Put things you always buy together in a set. One tap puts them all on the list, another tap takes them off (things already on it are skipped).</p></div>` : ''; }   // .327：まだセットが無いときだけ、作るボタンの下に「例」の見本
+function setExHtml(ls){ return ls && !ls.length ? `<div class="setex" aria-label="${esc(tr('Example'))}"><span class="setext">Example</span><div class="setexh"><b>${CAT_LANG === 'ja' ? 'Hot pot ingredients' : 'Tomato pasta'}</b><span class="setexa" aria-hidden="true">＋${MLI}</span></div><div class="setexc">${(CAT_LANG === 'ja' ? SET_EX_JA : SET_EX_W).map(([j, e]) => `<span class="setexi"><span class="emo">${picHtml(j, emoOf({name: j, category: CAT_OF[j] || CAT_OF[kana(j)] || 'other'}))}</span>${esc(tr(e))}</span>`).join('')}</div><p class="setexd">Put things you always buy together in a set. One tap puts them all on the list, another tap takes them off (things already on it are skipped).</p></div>` : ''; }   // .327：まだセットが無いときだけ、作るボタンの下に「例」の見本
 // .432：セットは下のメニューの画面に（前は小さい窓）。グループごとに、名前・材料の写真・「追加」。名前や写真を押すと中身を直す。簡易表示では写真の代わりに品名を1行で
 // .434：ストックの「＋リスト」と同じに、押すと全部リストへ、もう一度押すと外れる。外すのは、このセットから入れた物だけ（前からリストにあった物は残す）。どれを入れたかの控えが無いとき（ほかの人が入れたなど）は、セットの物を外す
 const setIn = (x, t) => { const s = new Set(x.items.flatMap(n => [n, canon(n)])); return ((stateOf(t) || {}).items || []).filter(i => !i.done && s.has(i.name)); };
@@ -3744,7 +3776,7 @@ function addSheet(keep){
   if (!keep) ownEdit = false;
   addDone = []; addHold = 0; addPend = ''; clearTimeout(addHoldT);
   openSheet(`<div class="sh"><b>Add item</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
-    <div class="sb"><div class="chips hide" id="a_to"></div><div class="line f"><input type="text" id="a_name" placeholder="Item name" maxlength="80" enterkeyhint="done" autocomplete="off">${SR ? '<button class="btn ghost mic" id="a_mic" data-act="a_mic" aria-label="Voice input" aria-pressed="false">' + IC.mic + '</button>' : ''}<button class="btn" data-act="a_add">Add</button></div>
+    <div class="sb"><div class="chips hide" id="a_to"></div><div class="line f"><input type="text" id="a_name" name="a_name_search" placeholder="Item name" maxlength="80" enterkeyhint="done" autocomplete="off">${SR ? '<button class="btn ghost mic" id="a_mic" data-act="a_mic" aria-label="Voice input" aria-pressed="false">' + IC.mic + '</button>' : ''}<button class="btn" data-act="a_add">Add</button></div>
     <div class="adone hide" id="a_done" role="status" aria-live="polite"></div><div class="chips" id="a_chips"></div><div class="grid" id="a_grid"></div></div>`);
   $('sheet').classList.add('top'); $('back').classList.add('top');
   drawAddTo(); drawAdd();
@@ -3907,7 +3939,8 @@ function noteMissing(name){
 async function addItem(name, cat, to){
   name = String(name||'').trim();
   if (!name) { toast('Enter a name'); return; }
-  const r = await act('add_item', Object.assign({p_name:name, p_category:cat||'', p_qty:'', p_actor:me, p_item_id:iidOf(name)}, to ? {p_token: to} : {}), `“${name}” added`);
+  const had = ((stateOf(to || token) || {}).items || []).some(i => !i.done && i.name === name);   // .498：もうある物に「追加しました」と出さない
+  const r = await act('add_item', Object.assign({p_name:name, p_category:cat||'', p_qty:'', p_actor:me, p_item_id:iidOf(name)}, to ? {p_token: to} : {}), had ? 'This item is already on the list' : `“${name}” added`);
   if (r) { if ((state.hides || []).includes(name)) { state.hides = state.hides.filter(x => x !== name); rpc('hide_item', {p_token: to || token, p_name: name, p_hide: false}).catch(() => {}); } drawAdd(); noteMissing(name); drawAddDone(name); }
   return r;
 }
@@ -3928,7 +3961,7 @@ function editSheet(id){
   openSheet(`<div class="sh acts"><b>Memo &amp; Edit</b><button class="btn esv" data-act="e_save">Save</button><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
     <div class="sb">
       <div class="egrid">
-        <label class="elab" for="e_name">Name</label><input type="text" id="e_name" class="enm" maxlength="80" value="${esc(i.name)}" enterkeyhint="done" autocomplete="off">
+        <label class="elab" for="e_name">Name</label><input type="text" id="e_name" name="e_name_search" class="enm" maxlength="80" value="${esc(i.name)}" enterkeyhint="done" autocomplete="off">
         <label class="elab" for="e_note">Memo</label><input type="text" id="e_note" maxlength="700" value="${esc(memo)}" placeholder="e.g. 2 packs, low-fat, a link" enterkeyhint="done" autocomplete="off">
         <span class="elab">At home</span><div class="estk"><div class="eskq"><span class="eski">${BOX_SVG}</span>${(q => `<button data-act="e_sk_dec" id="e_skm" aria-label="Stock minus 1"${q<=0?' disabled':''}>−</button><b id="e_stk">${q}</b>`)(((state.stock||[]).find(v => v.name === i.name)||{qty:0}).qty)}<button data-act="e_sk_inc" aria-label="Stock plus 1">＋</button></div><p class="ehint">Add it to Stock to keep track of how many you have.</p></div>
         <label class="elab" for="e_cat">Category</label><select id="e_cat">${catOpts(catOf(i))}</select>
@@ -3978,14 +4011,14 @@ document.addEventListener('pointerdown', ev => {
           const ids = [...box.querySelectorAll('.irow')].map(r => r.dataset.id), t = row.dataset.l || token, st = stateOf(t);
           if (st && st.items) for (const x of st.items) { const i = ids.indexOf(x.id); if (i >= 0) x.pos = i + 1; }
           if (t === token) { try{ store.set('kl_cache_' + t, JSON.stringify(state)); }catch(e){} }
-          noteWrite(); rpc('set_item_order', {p_token: t, p_ids: ids}).then(() => ping()).catch(e => toast(errMsg(e)));
+          sendOrder(t, 'set_item_order', ids);
           render(true); return;
         }
         if (RS === '.srow') {                               // Stock：そのグループの並び順を覚える
           const ids = [...box.querySelectorAll('.srow')].map(r => r.dataset.id), t = row.dataset.l || token, st = stateOf(t);
           if (st && st.stock) for (const x of st.stock) { const i = ids.indexOf(x.id); if (i >= 0) x.pos = i + 1; }
           if (t === token) { try{ store.set('kl_cache_' + t, JSON.stringify(state)); }catch(e){} }
-          rpc('stock_reorder', {p_token: t, p_ids: ids}).then(() => ping()).catch(e => toast(errMsg(e)));
+          sendOrder(t, 'stock_reorder', ids);
           render(true); return;
         }
         const order = [...box.querySelectorAll('.lrow')].map(r => r.dataset.t), ls = getLists();
@@ -4046,11 +4079,16 @@ async function swStock(id){
   if ((state.stock||[]).some(v => v.name === it.name)) { render(); stkSheet(it.name); }   // もう Stock にある：数を直す画面を開く（引くたびに増えない）
   else await act('stock_change', {p_name: it.name, p_delta: 1}, `“${it.name}” added to Stock`);
 }
+const offMemo = new Map();
 async function swList(id){
   armed = null; const x = (state.stock||[]).find(v => v.id === id); if (!x) return;
   const it = state.items.find(i => !i.done && i.name === x.name);
-  if (it) await act('delete_item', {p_id: it.id}, `“${x.name}” off the list`);
-  else await act('add_item', {p_name:x.name, p_category:CAT_OF[x.name] || CAT_OF[kana(x.name)] || 'other', p_qty:'', p_actor:me, p_item_id:iidOf(x.name)}, `“${x.name}” added to list`);
+  const tk = token, k = tk + x.name, was = offMemo.get(k);   // .498：押しまちがえて外しても、もう一度押せばメモ・リンク・分類も戻る（この画面を開いている間）
+  if (it) { if (await act('delete_item', {p_id: it.id}, `“${x.name}” off the list`) !== null) offMemo.set(k, it); }
+  else if (await act('add_item', {p_name:x.name, p_category:CAT_OF[x.name] || CAT_OF[kana(x.name)] || 'other', p_qty:'', p_actor:me, p_item_id:iidOf(x.name)}, `“${x.name}” added to list`) !== null && was) {
+    offMemo.delete(k); const nw = ((stateOf(tk) || {}).items || []).find(i => !i.done && i.name === x.name);
+    if (nw && !nw.note && !nw.url && (was.note || was.url || was.qty || was.category !== nw.category)) await act('update_item', {p_token: tk, p_id: nw.id, p_name: null, p_item_id: null, p_category: was.category || null, p_qty: was.qty || null, p_note: was.note || null, p_url: was.url || null, p_priority: null});
+  }
 }
 async function swEnd(cancel){
   const s = sw; sw = null; if (!s || !s.on) return;
@@ -4161,13 +4199,11 @@ function justTyping(id){ const i = $(id); return !!i && (document.activeElement 
 document.addEventListener('click', async ev => {
   if (Date.now() - swipedAt < 350) { ev.preventDefault(); return; }   // スワイプ直後のタップ扱いを無視
   // 行の中の「自分で入れた写真」をタップ → 画面に大きく出す。もう一度タップで閉じる
-  if (ev.target.matches && ev.target.matches('.zoomable img[src^="data:"]')) { const d = document.createElement('div'); d.id = 'lb'; d.setAttribute('data-act', 'zoom_close'); const im = document.createElement('img'); im.alt = ''; im.src = ev.target.src; d.appendChild(im); document.body.appendChild(d); return; }   // .210：innerHTML に入れない
   const el = ev.target.closest('[data-act]'); if (!el) { if (ev.target.id === 'back') { if (setDirty()) document.querySelector('#sheet [data-act="set_save"]').click(); else if (editDirty() && editFail !== editSig()) document.querySelector('#sheet [data-act="e_save"]').click(); else closeSheet(); } return; }
   const a = el.dataset.act;
   jlTap(a, el);
   if (a === 'link') return;
   { const lr = el.closest('[data-l]'); if (lr && lr.dataset.l && lr.dataset.l !== token) activate(lr.dataset.l); }   // ほかのリストの行や見出しをさわった
-  if (a === 'l_focus') return;
   if (a.startsWith('o_')) { onbAct(a, el); return; }
   if (a === 'p_tell') { closeSheet(); tab = 'set'; setPg = ''; render(); tellOn = true; render(true); perkGo(true); setTimeout(() => { const h = $('s_tell'); if (h) h.scrollIntoView({block: 'start'}); }, 60); return; }
   if (a === 'mz_try') { mzTry(el.dataset.k); return; }
@@ -4191,9 +4227,8 @@ document.addEventListener('click', async ev => {
     rpc('set_item_pin', {p_token: t, p_id: it.id, p_pinned: it.pinned}).then(() => pinIds ? rpc('set_item_order', {p_token: t, p_ids: pinIds}) : 0).then(() => ping()).catch(e => { toast(errMsg(e)); refresh(); }); return; }
   if (a === 'l_sortby') { const t = el.dataset.t, st = stateOf(t); if (!st) return; const ci = k => CATS.findIndex(c=>c.k===k), yk = yomiOf;   // .242：あいうえお順／優先度順。指で並べた順として残す
     const arr = st.items.slice().sort(el.dataset.m === 'abc' ? (x,y) => yk(x.name).localeCompare(yk(y.name), CAT_LANG) : el.dataset.m === 'new' ? (x,y) => new Date(y.created_at || 0) - new Date(x.created_at || 0) : (x,y) => (ci(catOf(x))-ci(catOf(y))) || (subOf(x)-subOf(y)) || (x.created_at < y.created_at ? -1 : 1));
-    arr.forEach((x, n) => x.pos = n + 1); render(true); noteWrite(); rpc('set_item_order', {p_token: t, p_ids: arr.map(x => x.id).slice(0, 500)}).then(() => ping()).catch(e => toast(errMsg(e))); return; }
-  if (a === 'l_pri') { ev.stopPropagation(); const t = el.dataset.t, st = stateOf(t), it = st && st.items.find(x => x.id === el.dataset.id), v = +el.dataset.p; if (!it || it.priority === v) return; it.priority = v; render(true); noteWrite(); rpc('update_item', {p_token: t, p_id: it.id, p_priority: v}).then(() => ping()).catch(e => toast(errMsg(e))); return; }
-  if (a === 'l_sortreset') { const t = el.dataset.t, st = stateOf(t); if (st) for (const x of st.items) x.pos = null; render(true); noteWrite(); rpc('set_item_order', {p_token: t, p_ids: []}).then(() => ping()).catch(e => toast(errMsg(e))); return; }
+    arr.forEach((x, n) => x.pos = n + 1); render(true); sendOrder(t, 'set_item_order', arr.map(x => x.id).slice(0, 500)); return; }
+  if (a === 'l_sortreset') { const t = el.dataset.t, st = stateOf(t); if (st) for (const x of st.items) x.pos = null; render(true); sendOrder(t, 'set_item_order', []); return; }
   if (a === 'l_fold') { const t = el.dataset.t; lfold.has(t) ? lfold.delete(t) : lfold.add(t); render(true); placeCaps(); return; }
   if (a === 'l_invite') {                                // その行のすぐ下に「名前・メンバー・招待」を開く／もう一度で閉じる（開くのは1つだけ）
     invTo = invTo === el.dataset.t ? '' : el.dataset.t;
@@ -4212,7 +4247,6 @@ document.addEventListener('click', async ev => {
   if (a === 'c_mdel') { store.set('kl_memos', JSON.stringify(getMemos().filter(m=>m.at!==el.dataset.at))); render(); return; }
   if (a === 'l_pick' && lEdit) { invTo = invTo === el.dataset.t ? '' : el.dataset.t; listsSheet(); const g = $('g_name'); if (g) { try{ g.focus(); g.select(); }catch(e){} } return; }   // Edit 中：名前を押すと、その行の下に名前の変更とメンバー
   if (a === 'l_pick') { const b = el.closest('.lrow').querySelector('.linv'); if (b) b.click(); return; }   // 名前を押す＝Invite と同じ（その行の下に招待が開く／閉じる）。リストには飛ばない
-  if (a === 'l_pick_old') { const t = el.dataset.t; setShown([t]); if (t === token) { closeSheet(); render(true); return; } switchTo(t, tab); return; }
   if (a === 'l_show') {                                  // 丸をタップ：まとめ表示に入れる／外す
     const t = el.dataset.t; let sh = shown();
     if (sh.includes(t)) {
@@ -4230,12 +4264,11 @@ document.addEventListener('click', async ev => {
     if (armed !== 'lleave:' + t) { armed = 'lleave:' + t; clearTimeout(armTimer); armTimer = setTimeout(() => { armed = null; if ($('inv_card')) listsSheet(); }, 6000); listsSheet(); return; }
     armed = null; clearTimeout(armTimer);
     if (t === token) { leave(); if (token && $('app') && !$('app').classList.contains('hide')) { /* 残りのリストに切り替わった */ } return; }
-    forgetList(t); store.del('kl_cache_' + t); store.del('kl_ph_' + t); store.del('kl_ph_at_' + t); delete others[t]; if (pid()) leftLocally(t);
+    dropLocal(t); if (pid()) leftLocally(t);
     listsSheet(); render(true); syncAndApply(true); toast('Removed from your devices'); return;
   }
   if (a === 'a_mic') { micOn ? stopMic() : startMic(); return; }
   if (a === 'a_to') { activate(el.dataset.t); drawAddTo(); drawAdd(); const t0 = token; if (!SETS[t0]) loadSets(t0).then(() => { if (token === t0) drawAdd(); }); return; }
-  if (a === 'l_mine') { el.disabled = true; try{ const t = await makeMine(), prev = shown(); setShown(getLists().map(l => l.t).filter(x => x === t || prev.includes(x))); listsSheet(); refreshOthers(); render(true); toast(`“${listName(t)}” created`); }catch(e){ toast(errMsg(e)); el.disabled = false; } return; }   // .410
   if (a === 'l_share') {   // .410：自分用のリストを、中身ごとグループにする
     const t = el.dataset.t, nm = listName(t);
     if (groupFull()) { toast(`Up to ${MAX_GROUPS} groups. Remove one first`); return; }
@@ -4286,12 +4319,13 @@ document.addEventListener('click', async ev => {
     el.disabled = true;
     const E = setEd, sh = $('sheet'), slow = setTimeout(() => toast('Sending…', false, 65000), 1500); sh.inert = true;   // .456：送っている間に足した物が消えないように、窓を止める
     try{
-      const go = await setMerge(E, nm); if (go.items.length > 50) { toast('Up to 50 items in a set'); el.disabled = false; return; }
+      let picNg = ''; const go = await setMerge(E, nm); if (go.items.length > 50) { toast('Up to 50 items in a set'); el.disabled = false; return; }
       if (!E.id) E.sent = go;
       const sid = (await rpc('save_set', {p_token: E.t, p_id: go.id, p_name: go.name, p_items: go.items})) || go.id;
       if (sid && ((E.pic || '') !== (E.pic0 || '') || E.picData)) { const k = SETKEY(sid);   // .493：絵が変わった時だけ送る。自分の写真は、写真の表へ（枚数に数える）
         try{ if (E.pic === 'p' && E.picData) { await rpc('set_photo', {p_token: E.t, p_name: k, p_data: E.picData}); if (E.t === token) photos[k] = E.picData; else store.del('kl_ph_at_' + E.t); }
-          await rpc('set_set_pic', {p_token: E.t, p_id: sid, p_pic: E.pic || ''}); if (E.pic !== 'p' && E.t === token) delete photos[k]; E.pic0 = E.pic; E.picData = null; }catch(e){ toast(errMsg(e)); } }
+          await rpc('set_set_pic', {p_token: E.t, p_id: sid, p_pic: E.pic || ''}); if (E.pic !== 'p' && E.t === token) delete photos[k]; E.pic0 = E.pic; E.picData = null; }catch(e){ picNg = errMsg(e); } }
+      if (picNg) { clearTimeout(slow); ping(); E.id = sid; E.name = go.name; E.base = go.items.slice(); setFail = setSig(); el.disabled = false; toast(picNg); loadSets(E.t); return; }   // .498：絵だけ送れなかった時は「保存しました」と出さず、窓を残す
       clearTimeout(slow); toast(E.id ? 'Saved' : `“${nm}” created`); ping(); await loadSets(E.t); if (setEd === E) setDone();
     }catch(e){ clearTimeout(slow); setFail = setSig(); toast(errMsg(e)); el.disabled = false; }
     finally{ clearTimeout(slow); sh.inert = false; }
@@ -4307,10 +4341,10 @@ document.addEventListener('click', async ev => {
   if (a === 'sets_sort') { setSortOn = !setSortOn; if (!setSortOn) setQ = ''; render(true); return; }
   if (a === 'sets_by') { store.set('kl_setsort', el.dataset.m); render(true); return; }
   if (a === 'set_open') { const id = el.closest('.sxr').dataset.id; setOff.delete(id); setOpen.has(id) ? setOpen.delete(id) : setOpen.add(id); render(true); return; }
-  if (a === 'set_ck' || a === 'set_ckall') {
+  if (a === 'set_ck') {
     const t = el.dataset.t, id = el.dataset.id, x = (SETS[t] || []).find(v => v.id === id); if (!x) return;
-    const o = setOff.get(id) || new Set(), left = setLeft(x, t);
-    if (a === 'set_ck') { const n = el.dataset.n; o.has(n) ? o.delete(n) : o.add(n); } else { const full = left.every(n => !o.has(n)); for (const n of left) full ? o.add(n) : o.delete(n); }
+    const o = setOff.get(id) || new Set();
+    const n = el.dataset.n; o.has(n) ? o.delete(n) : o.add(n);
     setOff.set(id, o); render(true); return;
   }
   if (a === 'ai_make' || a === 'ai_off') {
@@ -4327,11 +4361,6 @@ document.addEventListener('click', async ev => {
   if (a === 'ai_copy') { try{ await navigator.clipboard.writeText(aiUrl()); toast('Copied'); }catch(e){ toast('Could not copy'); } return; }
   if (a === 'set_inl') { toast('On the list'); return; }   // .441：もうリストにある物。四角はチェックが外れたまま（押しても二重に入らない）
   if (a === 'set_addck') { if (el.disabled) return; el.disabled = true; try{ await setAddCk(el.dataset.t, el.dataset.id); } finally { el.disabled = false; } return; }
-  if (a === 'set_it') {
-    const t = el.dataset.t, n = el.dataset.n; if (el.disabled) return; el.disabled = true; if (t !== token) activate(t);
-    const it = state.items.filter(i => !i.done && (i.name === n || i.name === canon(n)));
-    try{ if (it.length) for (const i of it) await act('delete_item', {p_id: i.id}, `“${n}” off the list`); else await act('add_item', {p_name: n, p_category: CAT_OF[n] || CAT_OF[kana(n)] || 'other', p_qty: '', p_actor: me, p_item_id:iidOf(n)}, `“${n}” added to list`); } finally { el.disabled = false; }
-    return; }
   if (a === 'set_sw') { if (el.disabled) return; el.disabled = true; try{ await setSw(el.dataset.t, el.dataset.id); } finally { el.disabled = false; } return; }
   if (a === 'set_add') {
     const t = el.dataset.t || token, id = el.dataset.id; el.disabled = true;
@@ -4381,7 +4410,7 @@ document.addEventListener('click', async ev => {
     if (d < 0 && x.qty <= 0) return;
     const nm = stkName;
     x.qty += d; drawStk(); render();
-    const sent = await stockAct(nm, d, x); drawStk(); if (sent && d < 0 && stkOut(nm)) await outToList(nm); return;
+    const tk = token, sent = await stockAct(nm, d, x); drawStk(); if (sent && d < 0 && isOut(sent, nm)) await outToList(nm, tk); return;
   }
   if (a === 'sk_del') { const x = (state.stock||[]).find(v => v.name === stkName); closeSheet(); if (x) await act('stock_delete', {p_id: x.id}, 'Removed from Stock'); return; }
   if (a === 'st_inc' || a === 'st_dec') {
@@ -4390,19 +4419,16 @@ document.addEventListener('click', async ev => {
     if (d > 0 && was >= 99) { toast('Max 99'); return; }
     x.qty = Math.max(0, x.qty + d); render();
     const nm = x.name;
-    const sent = await stockAct(nm, d, x);
-    if (sent && d < 0 && was > 0 && stkOut(nm)) await outToList(nm);
+    const tk = token, sent = await stockAct(nm, d, x);
+    if (sent && d < 0 && was > 0 && isOut(sent, nm)) await outToList(nm, tk);
     return;
   }
-  if (a === 'st_buy') { const x = (state.stock||[]).find(v=>v.id===el.dataset.id); if (!x) return;
-    const it = state.items.find(i => !i.done && i.name === x.name);   // もう List にあるなら、押すと List から外す（Stock はそのまま）
-    if (it) { await act('delete_item', {p_id: it.id}, `“${x.name}” off the list`); return; }
-    await act('add_item', {p_name:x.name, p_category:CAT_OF[x.name] || CAT_OF[kana(x.name)] || 'other', p_qty:'', p_actor:me, p_item_id:iidOf(x.name)}, `“${x.name}” added to list`); return; }
+  if (a === 'st_buy') { await swList(el.dataset.id); return; }   // もうリストにあるなら、押すとリストから外す（ストックはそのまま）
   if (a === 'st_edit') { const t = el.dataset.t; stEdit = stEdit === t ? '' : t; armed = null; render(true); return; }
   if (a === 'st_sortby') {   // .388：リストと同じに、カテゴリー順・あいうえお順。指で並べた順として残す
     const t = el.dataset.t, st = stateOf(t); if (!st || !st.stock) return; const yk = yomiOf, ic = st.item_cats || {}, ct = n => catIx(catOf({category: ic[n] || CAT_OF[n] || CAT_OF[kana(n)] || 'other'})), az = (x,y) => yk(x.name).localeCompare(yk(y.name), CAT_LANG);
     const arr = st.stock.slice().sort(el.dataset.m === 'abc' ? az : (x,y) => (ct(x.name)-ct(y.name)) || (subOf(x)-subOf(y)) || az(x,y));
-    arr.forEach((x, n) => x.pos = n + 1); armed = null; render(true); noteWrite(); rpc('stock_reorder', {p_token: t, p_ids: arr.map(x => x.id).slice(0, 500)}).then(() => ping()).catch(e => toast(errMsg(e))); return; }
+    arr.forEach((x, n) => x.pos = n + 1); armed = null; render(true); sendOrder(t, 'stock_reorder', arr.map(x => x.id).slice(0, 500)); return; }
   if (a === 'st_del') { const id = el.dataset.id; if (armed !== 'sdel:'+id) { arm('sdel:'+id); return; } armed = null; await act('stock_delete', {p_id:id}, 'Removed from Stock'); return; }
   if (a === 'sw_stk') { ev.stopPropagation(); armed = null; clearTimeout(armTimer); await swStock(el.dataset.id); return; }
   if (a === 'sw_list') { ev.stopPropagation(); clearTimeout(armTimer); await swList(el.dataset.id); return; }
@@ -4410,6 +4436,7 @@ document.addEventListener('click', async ev => {
   if (a === 'del') { ev.stopPropagation(); const id = el.dataset.id; if (armed !== 'del:'+id) { arm('del:'+id); return; } armed = null; await act('delete_item', {p_id:id}, 'Deleted'); return; }
   if (a === 'memo') { ev.stopPropagation(); editSheet(el.dataset.id); return; }
   if (a === 'clear_now') {
+    if (navigator.onLine === false) { toast('Could not send. Try again where the signal is better', false, 6000); return; }   // .498：圏外では「購入しました」の演出を出さない（印は残っている）
     { const k = el.querySelector('.cart') || el, r = k.getBoundingClientRect(), pa = k.querySelector('path'); party(r.left + r.width / 2, r.top + r.height / 2, pa ? getComputedStyle(pa).fill : '', r.width, tr('Bought!')); }   // 購入の演出（最後に「購入しました」）
     armed = null; el.disabled = true;
     try{
@@ -4429,7 +4456,6 @@ document.addEventListener('click', async ev => {
   if (a === 'own_all') { el.disabled = true; await photoToAll(editName, photos[editName]); el.disabled = false; return; }
   if (a === 'a_pick') { const n = el.dataset.n, k = el.dataset.k || addCat; el.classList.add('on'); const inp = $('a_name'); const had = !!inp.value || justTyping('a_name'), q = qOf('a_name'); clearIn(inp, had); if (await addItem(n, k) === null) { const i2 = $('a_name'); if (i2 && !i2.value && q) { i2.value = q; drawAdd(); } } return; }   // 打っている途中で絵を押したら、すぐ次を打てるよう入力欄に戻す
   if (a === 'a_add') { const inp = $('a_name'); const n = canon(qOf('a_name')); clearIn(inp); const r = await addItem(n, CAT_OF[n] || CAT_OF[kana(n)] || 'other'); if (r === null) { const i2 = $('a_name'); if (i2 && !i2.value) { i2.value = n; drawAdd(); } } return; }   // .210：送れなかったら、打った名前を戻す
-  if (a === 'zoom_close') { const d = $('lb'); if (d) d.remove(); return; }
   if (a === 'm_tap') {
     // タップ → 煙を出して右へ走り去る → 煙が消えたら案内の文 → 左から戻ってきて真ん中で止まり、またガタゴト。消すのは Settings から
     if (mascotBusy) return; mascotBusy = true;
@@ -4444,7 +4470,6 @@ document.addEventListener('click', async ev => {
   }
   if (a === 'fs_pop') { fsPopOpen(); return; }
   if (a === 'fs_cmp') { const v = ({'1':'2','2':'0'})[store.get('kl_cmp')] || '1'; store.set('kl_cmp', v); applyFs(); render(true); toast(tr(v === '1' ? 'Compact view 1' : v === '2' ? 'Compact view 2' : 'Normal view'), true, 1100); return; }   // .371：簡易表示1・簡易表示2・通常表示。短めに出す   // .370：通常 → 簡易 → 簡易＋小さい絵 → 通常   // .258：1回で切り替え。まちがえて押しても戻し方が分かるように知らせる
-  if (a === 'fs_ok') { fsPopClose(true); return; }
   if (a === 'fs_cancel') { fsPopClose(true); return; }   // .365：✕・外をタップ・Esc で閉じても、動かした大きさのまま（決定ボタンはやめた。阿部さん）
   if (a === 'c_tap') {
     const m = document.querySelector('.cdeck'); if (!m || cardT) return;
@@ -4496,9 +4521,8 @@ document.addEventListener('click', async ev => {
     if (d > 0 && q >= 99) { toast('Max 99'); return; }
     if (d < 0 && q <= 0) return;
     if (x) x.qty = q + d; drawEStk(q + d);
-    const sent = await stockAct(nm, d, x); drawEStk(); if (sent && d < 0 && q === 1) await outToList(nm); return;
+    const tk = token, sent = await stockAct(nm, d, x); drawEStk(); if (sent && d < 0 && isOut(sent, nm)) await outToList(nm, tk); return;
   }
-  if (a === 'e_photo') { $('e_file').click(); return; }
   if (a === 'pic_add') { ev.stopPropagation(); const r = tab === 'list' && el.closest('.row[data-act=toggle]'); photoSheet(el.dataset.n, r && r.dataset.id, r && (r.dataset.l || token)); return; }
   if (a === 'ph_cam') { setPicPick = false; $('g_cam').click(); return; }
   if (a === 'ph_pick') { setPicPick = false; $('g_file').click(); return; }   // Stock の＋の絵：そのまま写真を選ぶ
@@ -4507,11 +4531,10 @@ document.addEventListener('click', async ev => {
   if (a === 'e_search' || a === 'web_go') {              // 品名で画像検索を別画面に開く。保存するのは使う人自身（アプリは画像を取りに行かない）
     if (a === 'web_go') { const c = $('web_no'); if (c && c.checked) store.set('kl_webok', '1'); const w = $('webpop'); if (w) w.remove(); }
     const q = (($('e_name') || {}).value || ($('ph_sheet') ? editName : '') || '').trim(); if (!q) { toast('Enter a name first'); return; }
-    document.querySelectorAll('#sheet .mini[data-act=ph_pick],#sheet .mini[data-act=e_photo]').forEach(b => b.classList.add('nudge'));   // 戻ってきたら「選ぶ」が目に入るように
+    document.querySelectorAll('#sheet .mini[data-act=ph_pick]').forEach(b => b.classList.add('nudge'));   // 戻ってきたら「選ぶ」が目に入るように
     window.open('https://www.google.com/search?udm=2&q=' + encodeURIComponent(q), '_blank', 'noopener'); return;
   }
-  if (a === 'e_photo_del') { const nm = editName; delete photos[nm]; drawEditPhoto(); await act('delete_photo', {p_name: nm}, 'Photo removed'); return; }
-  if (a === 'e_pri') { el.parentElement.querySelectorAll('button').forEach(b=>{ b.classList.toggle('on', b===el); b.setAttribute('aria-pressed', b===el); }); return; }   // .210：読み上げにも選んだ方を伝える
+  if (a === 'e_photo_del') { const nm = editName, tk = token, was = photos[nm]; delete photos[nm]; drawEditPhoto(); if (await act('delete_photo', {p_name: nm}, 'Photo removed') === null && tk === token) photoBack(nm, was); return; }
   if (a === 'e_save') {
     const id = editId; const nm = $('e_name').value.trim();
     editFail = '';   // .376：保存できなかったら、次の ✕ は保存せずに閉じる
@@ -4527,15 +4550,12 @@ document.addEventListener('click', async ev => {
     const r = await act('update_item', {p_id:id, p_name: nm !== w.name ? nm : null, p_item_id: nm !== w.name ? iidOf(nm) : null, p_category: eCatV() !== w.cat ? eCatV() : null,
       p_qty: mc ? '' : null, p_note: mc ? note.slice(0,200) : null, p_url: mc ? url : null, p_priority: null}, 'Saved');
     el.disabled = false; if (r) { closeSheet(); return; }
-    if ($('e_name')) { editFail = editSig(); toast('Not saved. Tap ✕ again to close without saving'); }
-    await refresh(); if (editId === id && $('e_name') && !state.items.some(i => i.id === id)) closeSheet(); return;   // もう消された品物なら閉じる
-  }
-  if (a === 'e_del') {
-    if (!el.classList.contains('arm')) { el.classList.add('arm'); el.textContent = 'Tap again to delete'; setTimeout(()=>{ if (el.isConnected) { el.classList.remove('arm'); el.textContent = 'Delete'; } }, 3000); return; }
-    const id = editId; closeSheet(); await act('delete_item', {p_id:id}, 'Deleted'); return;
+    await refresh(); if (editId !== id || !$('e_name')) return;
+    if (!state.items.some(i => i.id === id)) { closeSheet(); toast('This item is no longer on the list', false, 4000); return; }   // .498：前は、閉じたのに「もう一度 ✕ を押すと」と出た
+    editFail = editSig(); toast('Not saved. Tap ✕ again to close without saving'); return;   // もう消された品物なら閉じる
   }
   if (a === 'send') { sendMsg(); return; }
-  if (a === 's_name') { const v = $('s_me').value.trim().slice(0,20); if (!v) { toast('Enter your name'); return; } { const g = nameTaken(v); if (g) { toast(tr('Someone in “%s” already uses this name. Try “%s 2”.').replace('%s', g).replace('%s', v)); return; } }   /* .215：同じグループで同じ表示名を止める */ if (pid() && v !== me) { try{ await rpc('profile_set_name', {p_code: pid(), p_name: v}); }catch(e){ if (String(e && e.message).includes('name_taken')) { toast(tr('Someone in “%s” already uses this name. Try “%s 2”.').replace('%s', tr('your group')).replace('%s', v)); return; } } }   /* .217：名簿でも確かめる */ me = v; store.set('kl_name', me); toast('Saved'); if (document.activeElement === $('s_me')) $('s_me').blur(); render(true); return; }   // .263：同じページのIDカードの名前もすぐ変える
+  if (a === 's_name') { const v = $('s_me').value.trim().slice(0,20); if (!v) { toast('Enter your name'); return; } { const g = nameTaken(v); if (g) { toast(tr('Someone in “%s” already uses this name. Try “%s 2”.').replace('%s', g).replace('%s', v)); return; } }   /* .215：同じグループで同じ表示名を止める */ if (pid() && v !== me) { try{ await rpc('profile_set_name', {p_code: pid(), p_name: v}); }catch(e){ if (String(e && e.message).includes('name_taken')) { toast(tr('Someone in “%s” already uses this name. Try “%s 2”.').replace('%s', tr('your group')).replace('%s', v)); return; } toast(errMsg(e)); return; } }   /* .217：名簿でも確かめる */ me = v; store.set('kl_name', me); toast('Saved'); if (document.activeElement === $('s_me')) $('s_me').blur(); render(true); return; }   // .263：同じページのIDカードの名前もすぐ変える
   if (a === 's_copy') {
     const u = inviteUrl(el.dataset.t);
     try{ await navigator.clipboard.writeText(u); toast('Copied'); }
@@ -4606,7 +4626,7 @@ document.addEventListener('click', async ev => {
     catch(e){ toast(errMsg(e)); el.disabled = false; const c = $('inv_card'); if (c) c.innerHTML = invCardHtml(); return; }
     invTo = null; delete ownCache[t];
     if (t === token) { leave(); toast('Group deleted'); return; }
-    forgetList(t); store.del('kl_cache_' + t); store.del('kl_ph_' + t); store.del('kl_ph_at_' + t); delete others[t];
+    dropLocal(t);
     listsSheet(); render(true); syncAndApply(true); toast('Group deleted'); return;
   }
   if (a === 'g_kick') { kickAsk(el.dataset.t, el.dataset.k, el.dataset.n); return; }
@@ -4628,6 +4648,7 @@ document.addEventListener('click', async ev => {
     try{
       const nu = String(await rpc('rotate_token', {p_token: t, p_code: pid() || ''})).toLowerCase();
       if (!UUID_RE.test(nu)) throw new Error('bad');
+      if (t === token) { ping(); await new Promise(x => setTimeout(x, 300)); }   // .498：1人外す時と同じに、前の鍵の道でほかの人へすぐ知らせる
       swapToken(t, nu); toast('New invite link is ready'); listsSheet(); render(true);
     }catch(e){ toast(errMsg(e)); el.disabled = false; const c = $('inv_card'); if (c) c.innerHTML = invCardHtml(); }
     return;
@@ -4642,7 +4663,6 @@ document.addEventListener('click', async ev => {
     }catch(e){ toast(errMsg(e)); el.disabled = false; }
     return;
   }
-  if (a === 's_leave') { if (armed !== 'leave') { arm('leave'); return; } armed = null; leave(); return; }
 });
 async function sendMsg(){
   const i = $('msg'); const v = i.value.trim(); if (!v) return;
@@ -4677,94 +4697,94 @@ window.addEventListener('online', () => { if (!sb) return; if (token && me) { re
    画面を作る所は英語のまま。日本語を選んだときだけ、出来上がった画面の文字を下の表で置き換える。
    品物の名前・グループ名・メモ・チャットの中身（利用者が入れた文字）は置き換えない。
    表に無い文は英語のまま出る（壊れない）。足すときは JA に1行足すだけ。 */
-const JA = {"Remove “%s” from the group":"「%s」をグループから外す","Remove “%s” from this group?":"「%s」を外しますか？","The list stays as it is. The invite link changes, and everyone else moves to the new one automatically.":"リストはそのまま残ります。招待リンクは新しくなり、ほかの人は自動で新しい方に切り替わります。","Removed from the group":"グループから外しました","Only the person who made this group can do this":"これは、グループを作った人だけができます",
-"Want to invite someone? Everything on this list stays, and you all use it together.":"家族や友だちを呼びますか？ 今の中身はそのまま、みんなで使えます。","Invite to this list":"このリストに招待する","%s’s list":"%sのリスト","Just me":"自分用","A list just for me":"自分用のリスト","“%s” is yours alone until you invite someone.":"「%s」は、招待するまで自分だけのリストです。","On top of that, you can have up to 2 groups with family or friends, including ones you joined by invite.":"このほかに、家族や友だちと使うグループを2つまで持てます（招待で入ったグループも含む）。","Use this list with your family":"このリストを家族と使う","List name":"リストの名前",  "No app to download. It runs right here in your browser.":"アプリのダウンロードはいりません。このままブラウザで使えます。",
+const JA = {"Me":"わたし","This item is no longer on the list":"この品物は、もうリストにありません","Remove “%s” from the group":"「%s」をグループから外す","Remove “%s” from this group?":"「%s」を外しますか？","The list stays as it is. The invite link changes, and everyone else moves to the new one automatically.":"リストはそのまま残ります。招待リンクは新しくなり、ほかの人は自動で新しい方に切り替わります。","Removed from the group":"グループから外しました","Only the person who made this group can do this":"これは、グループを作った人だけができます",
+"Want to invite someone? Everything on this list stays, and you all use it together.":"家族や友だちを呼びますか？ 今の中身はそのまま、みんなで使えます。","Invite to this list":"このリストに招待する","%s’s list":"%sのリスト","Just me":"自分用","“%s” is yours alone until you invite someone.":"「%s」は、招待するまで自分だけのリストです。","On top of that, you can have up to 2 groups with family or friends, including ones you joined by invite.":"このほかに、家族や友だちと使うグループを2つまで持てます（招待で入ったグループも含む）。","Use this list with your family":"このリストを家族と使う","List name":"リストの名前",  "No app to download. It runs right here in your browser.":"アプリのダウンロードはいりません。このままブラウザで使えます。",
   "A gift for you!":"プレゼントが届きました！","A thank-you for the referral. You can now keep more.":"紹介のお礼です。使える数が増えました。",
-  "Open the link to see the list and join. It runs in your browser, so there is no app to download. Free, no sign-up.":"リンクを開くと、リストを見て参加できます。ブラウザで動くので、アプリのダウンロードはいりません。無料・登録なし。","A simple shopping list, BuyMemoZ. It runs in your browser, so there is no app to download. Free, no sign-up.":"シンプルな買い物リスト「BuyMemoZ」です。ブラウザで動くので、アプリのダウンロードはいりません。無料・登録なし。","To use the same list together, send a group invite instead. It shares the app and your list in one go.":"同じリストを一緒に使うなら、グループへの招待を送りましょう。アプリの紹介も、リストの共有も、これ1つでできます。","Invite family to your group":"家族をグループに招待する","One link shares the app and your list":"アプリの紹介も共有も、これ1つで","To share only the app":"アプリだけを教えるとき","A simple shopping list, BuyMemoZ. It runs in your browser, so there is no app to download. Free, no sign-up:":"シンプルな買い物リスト「BuyMemoZ」です。ブラウザで動くので、アプリのダウンロードはいりません。無料・登録なし：",
-  "Put it on your home screen":"ホーム画面に置こう！","No app to download. BuyMemoZ runs in your browser. Put a link (icon) to it on your home screen, and it opens in one tap, like an app.":"アプリのダウンロードはいりません。BuyMemoZ はブラウザで動きます。ホーム画面にリンク（アイコン）を置くと、アプリのように1回で開けます。","At the bottom of the screen, tap %m or %d, then tap %s Share":"画面の下の %m か %d を押し、%s「共有」を選ぶ","In Safari, tap %s Share":"Safari の %s「共有」を押す","Next to the address, tap %s Share":"住所の欄の横の %s「共有」を押す","Choose %p “Add to Home Screen”. If you don’t see it, tap %v or scroll down":"%p「ホーム画面に追加」を選ぶ。見えないときは、%v を押すか下へ動かす","Tap “Add” at the top right":"右上の「追加」を押す","In Chrome, tap %o at the top right":"Chrome の右上の %o を押す","Choose “Add to Home screen” or “Install app”":"「ホーム画面に追加」か「アプリをインストール」を選ぶ","If the new icon asks for your ID, choose “I already have an ID” and enter this one.":"新しいアイコンでIDを聞かれたら、「IDを持っている」を選んで、このIDを入れてください。","That’s it! From now on, open BuyMemoZ from this icon.":"これで完了！次からはアイコンで開こう！","You can do this in your phone’s browser. Let’s open it there first.":"スマホのブラウザで開くと、ホーム画面に置けます。まずブラウザで開きましょう。","Open in the browser":"ブラウザで開く","You can do this in Safari. Open buymemoz.com in Safari first.":"Safari で開くと、ホーム画面に置けます。まず Safari で buymemoz.com を開きましょう。","You can do this in Chrome. Open buymemoz.com in Chrome first.":"Chrome で開くと、ホーム画面に置けます。まず Chrome で buymemoz.com を開きましょう。","Add to home screen":"ホーム画面に追加","You can see this again in Settings → Use like an app on your phone.":"この案内は、設定 →「スマホでアプリのように使う」でまた見られます。","You are using it from the icon now.":"今、アイコンから開いて使っています。",
+  "Open the link to see the list and join. It runs in your browser, so there is no app to download. Free, no sign-up.":"リンクを開くと、リストを見て参加できます。ブラウザで動くので、アプリのダウンロードはいりません。無料・登録なし。","A simple shopping list, BuyMemoZ. It runs in your browser, so there is no app to download. Free, no sign-up.":"シンプルな買い物リスト「BuyMemoZ」です。ブラウザで動くので、アプリのダウンロードはいりません。無料・登録なし。","Invite family to your group":"家族をグループに招待する","A simple shopping list, BuyMemoZ. It runs in your browser, so there is no app to download. Free, no sign-up:":"シンプルな買い物リスト「BuyMemoZ」です。ブラウザで動くので、アプリのダウンロードはいりません。無料・登録なし：",
+  "Put it on your home screen":"ホーム画面に置こう！","No app to download. BuyMemoZ runs in your browser. Put a link (icon) to it on your home screen, and it opens in one tap, like an app.":"アプリのダウンロードはいりません。BuyMemoZ はブラウザで動きます。ホーム画面にリンク（アイコン）を置くと、アプリのように1回で開けます。","At the bottom of the screen, tap %m or %d, then tap %s Share":"画面の下の %m か %d を押し、%s「共有」を選ぶ","In Safari, tap %s Share":"Safari の %s「共有」を押す","Next to the address, tap %s Share":"アドレス欄の横の %s「共有」を押す","Choose %p “Add to Home Screen”. If you don’t see it, tap %v or scroll down":"%p「ホーム画面に追加」を選ぶ。見えないときは、%v を押すか下へ動かす","Tap “Add” at the top right":"右上の「追加」を押す","In Chrome, tap %o at the top right":"Chrome の右上の %o を押す","Choose “Add to Home screen” or “Install app”":"「ホーム画面に追加」か「アプリをインストール」を選ぶ","If the new icon asks for your ID, choose “I already have an ID” and enter this one.":"新しいアイコンでIDを聞かれたら、「IDを持っている」を選んで、このIDを入れてください。","That’s it! From now on, open BuyMemoZ from this icon.":"これで完了！次からはアイコンで開こう！","You can do this in your phone’s browser. Let’s open it there first.":"スマホのブラウザで開くと、ホーム画面に置けます。まずブラウザで開きましょう。","Open in the browser":"ブラウザで開く","You can do this in Safari. Open buymemoz.com in Safari first.":"Safari で開くと、ホーム画面に置けます。まず Safari で buymemoz.com を開きましょう。","You can do this in Chrome. Open buymemoz.com in Chrome first.":"Chrome で開くと、ホーム画面に置けます。まず Chrome で buymemoz.com を開きましょう。","Add to home screen":"ホーム画面に追加","You can see this again in Settings → Use like an app on your phone.":"この案内は、設定 →「スマホでアプリのように使う」でまた見られます。","You are using it from the icon now.":"今、アイコンから開いて使っています。",
   "Shopping list app":"買い物リストアプリ","Shopping list, grocery list, shopping memo":"買い物リスト・買い物メモ・お買い物アプリ",
   "For your own records":"個人保存用","Email myself":"自分にメール","Send to myself":"自分に送る",
   "Scan this with your friend’s phone to open BuyMemoZ.":"友だちのスマホで読み取ると、BuyMemoZ が開きます。",   // .393
-  "Later":"あとで","Let’s start! Tap + and add one thing to buy.":"さあ、はじめましょう！ 下の＋を押して、買う物を1つ入れてみましょう。","When you’ve bought it, tap its name to check it off.":"買ったら、名前を押すと「買った」印が付きます。","Checked off! Tap it again to bring it back.":"印が付きました！ もう一度押すと、元に戻ります。","Tap the pencil to add a note, like how many or which store.":"鉛筆を押すと、量やお店のメモを書けます。","Type “a”. Matching items show up as pictures.":"「あ」と打ってみましょう。合う品物が、絵で出ます。","Tap the picture to put it on your list.":"絵を押すと、リストに入ります。","It’s on your list! Add one more the same way.":"リストに入りました！ 同じように、もう1つ入れてみましょう。","Two things are in! Tap Done to go back. They stay on your list.":"2つ入りました！「完了」でリストに戻ります。入れた物は消えません。","To remove one, swipe its row to the left. The trash can works too.":"やめた物は、左に引くと消せます。ゴミ箱の絵でも同じです。","Now tap Delete to remove it.":"「削除」を押すと、消えます。","Done shopping? This button clears what you bought. It’s not a payment button.":"買い物が終わったら、ここで買った物を片づけます。お金はかかりません。","Send the invite from here. You can do it later, too.":"ここから、家族に招待を送れます。あとでもかまいません。","Tap ✕ to go back to your list.":"✕ で、リストに戻ります。","Type here":"ここに打つ","Swipe here":"ここを左へ引く","Tap here":"ここをタップ","From here you can invite your family to use the same list.":"ここから、家族を招待して同じリストを使えます。","Someone bought":"だれかが買いました","Go to my list":"買い物をはじめる","I have an invite link":"招待リンクを持っている","Join your family’s or friends’ list.":"家族や友だちのリストに参加します","Join with an invite link":"招待リンクで参加する","Copy the invite link you received.":"届いた招待リンクをコピーします。","Paste it below.":"下の欄に貼り付けます。","You can also just tap the link, or scan the invite QR code with your camera.":"届いたリンクをそのまま押しても、招待のQRをカメラで読んでも参加できます。","Your group now has %a people, and Stock has grown!":"%a人になって、ストックが増えました！","Different items in Stock":"ストックの種類","Everyone in the group can use them.":"グループのみんなで使えます。","One more person makes it %a.":"もう1人入ると、%a種類に増えます。","More about Stock":"ストックについて詳しく","You’re all set!":"準備ができました！","Invite your family and shop from the same list.":"家族を招待して、同じリストでお買い物しましょう。","You can see it again in Settings → How to use.":"設定の「使い方」から、いつでも見られます。","How to use":"使い方","Quick tour":"画面の案内","Shows you around your list, one step at a time.":"リストの使い方を、1つずつ案内します。","Start the tour":"案内を見る","Guide":"使い方ガイド","Every feature, with pictures.":"全部の機能を、画像つきで見られます。","Open the guide":"ガイドを開く",   // .391：使い始めの案内
+  "Later":"あとで","Let’s start! Tap + and add one thing to buy.":"さあ、はじめましょう！ 下の＋を押して、買う物を1つ入れてみましょう。","When you’ve bought it, tap its name to check it off.":"買ったら、名前を押すと「買った」印が付きます。","Checked off! Tap it again to bring it back.":"印が付きました！ もう一度押すと、元に戻ります。","Tap the pencil to add a note, like how many or which store.":"鉛筆を押すと、量やお店のメモを書けます。","Type “a”. Matching items show up as pictures.":"「あ」と打ってみましょう。合う品物が、絵で出ます。","Tap the picture to put it on your list.":"絵を押すと、リストに入ります。","It’s on your list! Add one more the same way.":"リストに入りました！ 同じように、もう1つ入れてみましょう。","Two things are in! Tap Done to go back. They stay on your list.":"2つ入りました！「完了」でリストに戻ります。入れた物は消えません。","To remove one, swipe its row to the left. The trash can works too.":"やめた物は、左に引くと消せます。ゴミ箱の絵でも同じです。","Now tap Delete to remove it.":"「削除」を押すと、消えます。","Done shopping? This button clears what you bought. It’s not a payment button.":"買い物が終わったら、ここで買った物を片づけます。お金はかかりません。","Send the invite from here. You can do it later, too.":"ここから、家族に招待を送れます。あとでもかまいません。","Tap ✕ to go back to your list.":"✕ で、リストに戻ります。","Type here":"ここに打つ","Swipe here":"ここを左へ引く","Tap here":"ここをタップ","From here you can invite your family to use the same list.":"ここから、家族を招待して同じリストを使えます。","Someone bought":"だれかが買いました","Go to my list":"買い物をはじめる","I have an invite link":"招待リンクを持っている","Join your family’s or friends’ list.":"家族や友だちのリストに参加します","Join with an invite link":"招待リンクで参加する","Copy the invite link you received.":"届いた招待リンクをコピーします。","Paste it below.":"下の欄に貼り付けます。","You can also just tap the link, or scan the invite QR code with your camera.":"届いたリンクをそのまま押しても、招待のQRをカメラで読んでも参加できます。","Your group now has %a people, and Stock has grown!":"%a人になって、ストックが増えました！","Different items in Stock":"ストックの種類","Everyone in the group can use them.":"グループのみんなで使えます。","One more person makes it %a.":"もう1人入ると、%a種類に増えます。","More about Stock":"ストックについて詳しく","You’re all set!":"準備ができました！","You can see it again in Settings → How to use.":"設定の「使い方」から、いつでも見られます。","How to use":"使い方","Quick tour":"画面の案内","Shows you around your list, one step at a time.":"リストの使い方を、1つずつ案内します。","Start the tour":"案内を見る","Guide":"使い方ガイド","Every feature, with pictures.":"全部の機能を、画像つきで見られます。","Open the guide":"ガイドを開く",   // .391：使い始めの案内
   "You can hide the cart icon in Settings.":"カートのアイコンは、設定で消せます。",   // .321
-  "A new version is here!":"新しい版ができました！",   // .316
-  "Let’s try the new version. It only takes a moment.":"さっそく新しい版を使ってみましょう。すぐに終わります。",   // .316
+     // .316
+     // .316
   "Update now":"今すぐ更新",   // .316
   "Show my color and name in the list too":"自分の色と名前も、リストに出す",   // .316
-  "Your color is the same on everyone’s screen.":"自分の色は、全員の画面で同じ色です。",   // .314
-  "Choose a name, then a color.":"名前を選んでから、色を選びます。",   // .314
+     // .314
+     // .314
   "Your ID is ready. You can change your name here. You can also change it later in Settings → Name & ID.":"IDはもうできています。名前はここで直せます。あとから「設定 → あなたの名前とID」でも変えられます。",   // .314
-  "This color is only on your screen.":"この色は、あなたの画面だけです。",   // .313
+     // .313
   "Tap a name to change its color. Your own color is shown to everyone; other people\u2019s colors change only on your screen.":"名前を押すと色を変えられます。自分の色は全員に同じ色で出ます。ほかの人の色は、あなたの画面だけで変わります。",   // .313
-  "Recommend BuyMemoZ to your friends. To use a list together, invite them from “Groups” at the top left.":"BuyMemoZ を友だちにすすめましょう。同じリストを一緒に使うなら、左上の「グループ」から招待できます。",   // .313
+     // .313
   "Enter an item. Matching items show up here with pictures.":"品物の名前を入れると、合う品物が画像でここに出ます。","You can also add items by voice with the mic.":"マイクで、声でも入れられます。",   // .312
-  "Share ID":"IDを共有","Only for you. Don't show it to anyone, not even family.":"あなた専用です。家族にも見せないでください。","You need it on another device or a new phone.":"別の端末や機種変更のときに必要です。","Without it, your lists can't move over.":"無いと引き継げず、最初からやり直しになります。",   // .311
+     // .311
   'List':'リスト','Stock':'ストック','History':'りれき','Chat':'チャット','Settings':'設定','Offline':'オフライン',
   'Category':'分類','Priority':'優先度','High':'高','Mid':'中','Low':'低','Add':'追加','Add item':'品物を追加','Done shopping':'買い物を終える','Clear':'消す','Tap again to clear':'もう一度で消す',
-  'Nothing to buy.':'買う物はありません。','Tap + to add.':'＋ で追加できます。','Your list is empty.':'買う物はまだありません。','Jot things down as they come to mind.':'思いついた時に、すぐメモ。','What you add shows up for everyone in the group.':'追加すると、グループのみんなにすぐ届きます。','Keep track of what you have left at home.':'シャンプーなど、家にある物の残りをメモ。','Use one up, take one off. Buy one, it goes up by one.':'使い切ったら減らす。買うと増えます。','Save':'保存','Send':'送信','Create':'作る','Reset':'戻す','Remove':'外す','Choose':'選ぶ','Delete':'削除','Cancel':'やめる','Done':'完了','Start':'始める','Join':'参加する','Leave':'抜ける','Share':'共有','Show':'表示','Enter':'決定',
-  'Memo':'メモ','Photo':'写真','Name':'名前','Qty':'数','Buy':'買う','Buy ›':'買う ›','+ List':'＋ リスト','✓ List':'✓ リスト','+Stock':'＋ストック','🔗 My link':'🔗 自分のリンク','at home':'家にある数',
-  '📷 Take':'📷 撮る','📷 Take photo':'📷 写真を撮る','Take':'撮る','Take photo':'写真を撮る','Search web':'ネットで探す','🗑 Remove from Stock':'🗑 ストックから外す','Remove from Stock':'ストックから外す','Add to Stock':'ストックに追加','Add to':'追加先',
+  'Your list is empty.':'買う物はまだありません。','Jot things down as they come to mind.':'思いついた時に、すぐメモ。','What you add shows up for everyone in the group.':'追加すると、グループのみんなにすぐ届きます。','Keep track of what you have left at home.':'シャンプーなど、家にある物の残りをメモ。','Use one up, take one off. Buy one, it goes up by one.':'使い切ったら減らす。買うと増えます。','Save':'保存','Send':'送信','Create':'作る','Reset':'戻す','Remove':'外す','Choose':'選ぶ','Delete':'削除','Cancel':'やめる','Done':'完了','Start':'始める','Join':'参加する','Leave':'抜ける','Share':'共有','Show':'表示','Enter':'決定',
+  'Memo':'メモ','Photo':'写真','Name':'名前','Qty':'数','Buy':'買う','+ List':'＋ リスト','+Stock':'＋ストック','🔗 My link':'🔗 自分のリンク','at home':'家にある数',
+  'Take':'撮る','Take photo':'写真を撮る','Search web':'ネットで探す','Remove from Stock':'ストックから外す','Add to Stock':'ストックに追加','Add to':'追加先',
   'Search web, then:':'ネットで探したら：','Tap a picture to make it big':'画像をタップして大きくする','Long-press the big picture → "Save to Photos" (it goes into your iPhone\'s Photos)':'大きい画像を長押し →「写真に保存」（iPhone の写真に入ります）','Don\'t use Google\'s "Save" button or "Download". If the screen turns white, tap ✕ at the top left.':'※ Google の「保存」ボタンや「ダウンロード」ではありません。白い画面になったら左上の ✕ で戻れます。','Tap ✕ at the top left to come back':'左上の ✕ で、ここに戻る','Tap "Choose" and pick the saved picture':'「選ぶ」を押して、保存した画像を選ぶ',
   'Bought it? Tap ＋ to count it.':'買いましたか？ ＋ で数に入れます。',
-  'Type a name. Matching items appear here.':'名前を打つと、合う品物がここに出ます。','No match. Tap Add to add it as typed.':'一覧にありません。「追加」で打ったまま入ります。','No match.':'見つかりません。',"Connect AI":'AIとつなぐ',"Decide on a recipe with Claude, then just say “Put the ingredients on my list”. It can also save sets and update your stock.":'Claude とレシピを決めたら、「材料をリストに入れて」と言うだけ。セットの保存や、ストックの数も頼めます。',"Works with every group you are in. Tell the AI which group to use.":'入っているグループ全部で使えます。どのグループに入れるかは、AIに言えば伝わります。',"What the AI can do":'AIができること',"See, add, edit, mark as bought and change stock.":'見る・追加・編集・買ったしるし・ストックの数',"Let the AI delete too":'AIに削除もさせる',"Items, sets and stock. Deleted things can't be brought back.":'品物・セット・ストックが対象です。消した物は元に戻せません。',"The AI can delete now":'AIが削除できるようにしました',"The AI can no longer delete":'AIが削除できないようにしました',"Could not load. Check your connection.":'読み込めませんでした。電波を確かめてください。',"Make a connection address":'つなぐためのリンクを作る',"Copy the address":'リンクをコピー',"This address was made on another device. To see it here, make a new one.":'リンクは別の端末で作りました。ここで見るには、作り直してください。',"Last used":'最後に使った日',"Not used yet":'まだ使っていません',"Tap again. The old address stops":'もう一度押すと、前のリンクは使えなくなります',"Make a new one":'作り直す',"Tap again to disconnect":'もう一度押すと止まります',"Disconnect":'止める',"Set up in Claude":'Claude での設定',"Open claude.ai and go to Plugins (or Settings, then Connectors).":'claude.ai を開き、左の「プラグイン」（または「設定」→「コネクタ」）へ進みます。',"Tap Add, then “Add custom connector”.":'右上の「追加」→「カスタムコネクタを追加」を選びます。',"Paste the address and tap Continue. The name BuyMemoZ and “No sign in” are filled in for you. Tap Add.":'リンクを貼り付けて「続ける」。名前（BuyMemoZ）とサインイン方法（サインインなし）は自動で入るので、そのまま「追加」を押します。',"Say “Show me my BuyMemoZ list” to try it. It also works in the Claude app on your computer and phone.":'「BuyMemoZ のリストを見せて」と言って試します。パソコンやスマホの Claude アプリでも使えます。',"Step-by-step guide. Give this page to the AI and it can guide you.":'くわしいやり方。このページを AI に読ませると、手順を案内してくれます。',"Anyone with this address can use the lists of all your groups. Don't show it to anyone. If it was seen, make a new one.":'このリンクを知っている人は、入っているグループ全部のリストを使えます。人に見せないでください。見られたら「作り直す」を押してください。','Pin to top':'一番上に固定','Unpin':'固定を外す','Pinned to top':'一番上に固定しました','Unpinned':'固定を外しました','Added to the list:':'リストに追加：',"Sign in there with this ID. Email it to yourself so you don't lose it.":'そのときは、このIDでログインします。なくさないよう、自分にメールしておくと安心です。','QR code for signing in':'ログイン用のQRコード','Scan it with the camera on your other device to sign in. You can also keep it as a picture.':'別の端末のカメラで読むと、ログインできます。画像で残しておくこともできます。','For family who will use the same list, send a group invite instead.':'同じリストを一緒に使う家族には、グループへの招待を送ってください。','Use the same list together':'同じリストを一緒に使う','All bought. Nice work!':'全部買えました。おつかれさま！',"Disconnected":'止めました',"Address ready. Copy it next":'リンクができました。次にコピーしてください','On the list':'リストにあります','Check all':'全部チェックする','Uncheck all':'全部のチェックを外す','Already in Stock':'もうストックにあります','Search sets or items':'セットや材料を探す','Date added':'作った順','Not in Stock.':'ストックにありません。',
+  'No match. Tap Add to add it as typed.':'一覧にありません。「追加」で打ったまま入ります。','No match.':'見つかりません。',"Connect AI":'AIとつなぐ',"Decide on a recipe with Claude, then just say “Put the ingredients on my list”. It can also save sets and update your stock.":'Claude とレシピを決めたら、「材料をリストに入れて」と言うだけ。セットの保存や、ストックの数も頼めます。',"Works with every group you are in. Tell the AI which group to use.":'入っているグループ全部で使えます。どのグループに入れるかは、AIに言えば伝わります。',"What the AI can do":'AIができること',"See, add, edit, mark as bought and change stock.":'見る・追加・編集・買ったしるし・ストックの数',"Let the AI delete too":'AIに削除もさせる',"Items, sets and stock. Deleted things can't be brought back.":'品物・セット・ストックが対象です。消した物は元に戻せません。',"The AI can delete now":'AIが削除できるようにしました',"The AI can no longer delete":'AIが削除できないようにしました',"Could not load. Check your connection.":'読み込めませんでした。電波を確かめてください。',"Make a connection address":'つなぐためのリンクを作る',"Copy the address":'リンクをコピー',"This address was made on another device. To see it here, make a new one.":'リンクは別の端末で作りました。ここで見るには、作り直してください。',"Last used":'最後に使った日',"Not used yet":'まだ使っていません',"Tap again. The old address stops":'もう一度押すと、前のリンクは使えなくなります',"Make a new one":'作り直す',"Tap again to disconnect":'もう一度押すと止まります',"Disconnect":'止める',"Set up in Claude":'Claude での設定',"Open claude.ai and go to Plugins (or Settings, then Connectors).":'claude.ai を開き、左の「プラグイン」（または「設定」→「コネクタ」）へ進みます。',"Tap Add, then “Add custom connector”.":'右上の「追加」→「カスタムコネクタを追加」を選びます。',"Paste the address and tap Continue. The name BuyMemoZ and “No sign in” are filled in for you. Tap Add.":'リンクを貼り付けて「続ける」。名前（BuyMemoZ）とサインイン方法（サインインなし）は自動で入るので、そのまま「追加」を押します。',"Say “Show me my BuyMemoZ list” to try it. It also works in the Claude app on your computer and phone.":'「BuyMemoZ のリストを見せて」と言って試します。パソコンやスマホの Claude アプリでも使えます。',"Step-by-step guide. Give this page to the AI and it can guide you.":'くわしいやり方。このページを AI に読ませると、手順を案内してくれます。',"Anyone with this address can use the lists of all your groups. Don't show it to anyone. If it was seen, make a new one.":'このリンクを知っている人は、入っているグループ全部のリストを使えます。人に見せないでください。見られたら「作り直す」を押してください。','Unpin':'固定を外す','Pinned to top':'一番上に固定しました','Unpinned':'固定を外しました','Added to the list:':'リストに追加：',"Sign in there with this ID. Email it to yourself so you don't lose it.":'そのときは、このIDでログインします。なくさないよう、自分にメールしておくと安心です。','QR code for signing in':'ログイン用のQRコード','Scan it with the camera on your other device to sign in. You can also keep it as a picture.':'別の端末のカメラで読むと、ログインできます。画像で残しておくこともできます。','For family who will use the same list, send a group invite instead.':'同じリストを一緒に使う家族には、グループへの招待を送ってください。','Use the same list together':'同じリストを一緒に使う','All bought. Nice work!':'全部買えました。おつかれさま！',"Disconnected":'止めました',"Address ready. Copy it next":'リンクができました。次にコピーしてください','On the list':'リストにあります','Already in Stock':'もうストックにあります','Search sets or items':'セットや材料を探す','Date added':'作った順',
   'Already in Stock. Tap Add to add one more.':'もうストックにあります。「追加」でもう1つ増えます。',
-  'What you have at home. Linked with your List.':'家にある物。リストとつながっています。','Keep count of what you have at home.':'家にある物の数をメモします。','Tap − when you use one. Buying adds one.':'使ったら −。買うと1つ増えます。',
+  
   'Your purchase history appears here.':'買った物がここに出ます。','Write a message to members, or a private memo, below.':'下から、メンバーへの連絡や自分用のメモを書けます。',
   'Only me':'自分だけ','Private memo (this device only)':'自分用メモ（この端末だけ）','Private memos. Members can\'t see them.':'自分用メモ。メンバーには見えません。','Saved on this device only.':'この端末だけに保存します。','You':'自分','Someone':'だれか',
   'Fruit & Veg':'野菜・果物','Meat & Fish':'肉・魚','Deli & Frozen':'惣菜・冷凍','Dairy & Eggs':'乳製品・卵','Bread, Rice, Noodles':'パン・米・麺','Seasoning':'調味料','Cans & Dry':'缶詰・乾物','Drinks':'飲み物','Home & Health':'日用品','Other':'その他',
-  'My groups':'グループ','Groups':'グループ','New group':'新しいグループ','Open my groups':'グループを開く','Open my group':'自分のグループを開く','Invite':'招待','Launch offer':'スタートダッシュ・キャンペーン中','Open during the campaign: Sets, up to 50 per group. The campaign may end without notice. After that, the free amount may go down and more may need a paid plan. Sets you already made will stay.':'キャンペーンで開放中：セット（1グループ50個まで）。キャンペーンは予告なく終わることがあります。終わったあとは無料で作れる数が減り、それを超える分は有料プランになる予定です。作ってあるセットは消えません。','Launch offer: up to 50 sets per group for now.':'スタートダッシュ・キャンペーン中：セットを1グループ50個まで開放中（予告なく終わることがあります）。','Sets':'セット','Make from the list':'買い物リストから作る','Pick items':'品物を選んで作る','No sets yet.':'セットはまだありません。','A set is things you often buy together, like the ingredients for a hot pot.':'セットは、いつも一緒に買う物のまとまりです（鍋の材料など）。','Tap Add to put the whole set on the list. Things already on the list are skipped.':'「追加」で、セットの品物をまとめてリストに入れます。もうリストにある品物は入れません。','On the ＋ screen, type or say the set name to find it.':'＋の画面で、セットの名前を打つか言うと、候補に出ます。','Tap a set\'s name to change or delete it.':'セットの名前を押すと、変更・削除ができます。','Edit set':'セットを編集する','Make a set':'セットを作る','See history':'りれきを見る','New set':'新しいセット','Set name':'セットの名前','Set picture':'セットの絵','Auto (4 items)':'おまかせ（品物4つ）','Dish pictures':'料理の絵','From item pictures':'品物の絵から','Search pictures':'絵を探す','Rename':'名前を変える','e.g. Tomato pasta':'例：ほうとう鍋','In this set':'セットに入っている品物','Add an item':'品物を追加','From the list (tap to add)':'リストから（押すと入ります）','Make set':'セットを作る','Delete set':'セットを削除','Back to sets':'セットの一覧に戻る','Nothing yet. Add items above.':'まだありません。上の欄から追加してください。','Up to 50 items in a set':'1つのセットは50品まで','Enter a set name':'セットの名前を入れてください','Add at least one item':'品物を1つ以上入れてください','Set deleted':'セットを削除しました','Up to 50 sets in a group':'セットは1グループ50個まで','This set was deleted':'このセットは削除されています','You can have up to 2 groups, including ones you joined by invite.':'グループは2つまで持てます（招待されて入ったグループも数えます）。','This QR code adds members to “':'「','”.':'」にメンバーを追加するQRコードです。','Each group has its own code and link. Send the link, or let family scan the code. Anyone with the link can join.':'QRコードとリンクはグループごとに違います。リンクを送るか、QRコードを読んでもらいます。リンクを知っている人は誰でも入れます。','Invite people to this group. Whoever opens the link becomes a member and uses this list with you: they see it, add things and mark them bought.':'このグループにメンバーを招待します。リンクを開いた人はメンバーになり、このリストを一緒に使えます（見る・足す・買った印を付ける）。','Tap a circle to show that group on the List screen. Turn on two or more to see them together.':'丸で、リストの画面に出すグループを選べます。2つ以上選ぶと、まとめて並びます。','Each group is its own list, for example one for family and one just for you. Make more with New group.':'グループごとに別のリストです（家族用・自分用など）。「新しいグループ」で増やせます。','Tap the group name at the top left to come back here any time.':'左上のグループ名を押すと、いつでもこの画面に来られます。','Edit is for renaming, reordering and removing. Removing only takes it off your devices. It stays for the other members.':'名前の変更・並び替え・外すは「編集」から。外しても自分の端末から消えるだけで、ほかのメンバーには残ります。','Members':'メンバー','Copy link':'リンクをコピー','Email':'メール','Email ID to me':'IDを自分にメール','Open link':'リンクを開く',
-  'Rename, invite, see members, reorder, add or remove groups.':'名前の変更・招待・メンバー・並び替え・追加や削除。',
+  'My groups':'グループ','Groups':'グループ','New group':'新しいグループ','Open my group':'自分のグループを開く','Invite':'招待','Launch offer':'スタートダッシュ・キャンペーン中','Launch offer: up to 50 sets per group for now.':'スタートダッシュ・キャンペーン中：セットを1グループ50個まで開放中（予告なく終わることがあります）。','Sets':'セット','Make from the list':'買い物リストから作る','On the ＋ screen, type or say the set name to find it.':'＋の画面で、セットの名前を打つか言うと、候補に出ます。','Edit set':'セットを編集する','Make a set':'セットを作る','See history':'りれきを見る','New set':'新しいセット','Set name':'セットの名前','Set picture':'セットの絵','Auto (4 items)':'おまかせ（品物4つ）','Dish pictures':'料理の絵','From item pictures':'品物の絵から','Search pictures':'絵を探す','Rename':'名前を変える','e.g. Tomato pasta':'例：ほうとう鍋','In this set':'セットに入っている品物','Add an item':'品物を追加','From the list (tap to add)':'リストから（押すと入ります）','Delete set':'セットを削除','Nothing yet. Add items above.':'まだありません。上の欄から追加してください。','Up to 50 items in a set':'1つのセットは50品まで','Enter a set name':'セットの名前を入れてください','Add at least one item':'品物を1つ以上入れてください','Set deleted':'セットを削除しました','Up to 50 sets in a group':'セットは1グループ50個まで','This set was deleted':'このセットは削除されています','You can have up to 2 groups, including ones you joined by invite.':'グループは2つまで持てます（招待されて入ったグループも数えます）。','”.':'」にメンバーを追加するQRコードです。','Tap a circle to show that group on the List screen. Turn on two or more to see them together.':'丸で、リストの画面に出すグループを選べます。2つ以上選ぶと、まとめて並びます。','Each group is its own list, for example one for family and one just for you. Make more with New group.':'グループごとに別のリストです（家族用・自分用など）。「新しいグループ」で増やせます。','Edit is for renaming, reordering and removing. Removing only takes it off your devices. It stays for the other members.':'名前の変更・並び替え・外すは「編集」から。外しても自分の端末から消えるだけで、ほかのメンバーには残ります。','Members':'メンバー','Copy link':'リンクをコピー','Email':'メール','Email ID to me':'IDを自分にメール','Open link':'リンクを開く',
+  
   'Changes the name for every member.':'全員の画面で名前が変わります。','People who have added or bought something in this group.':'このグループで追加や購入をした人の名前です。',
-  'Invite opens the name, members, link and QR code of that group. The trash button removes a group from your devices only. It stays for the other members.':'「招待」で、そのグループの名前・メンバー・リンク・QRコードが開きます。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。',
+  
   'A group is one shared shopping list. Make one for family, one for work, one just for you.':'グループは、みんなで使う買い物メモ1つぶんです。家族用、仕事用、自分用と作れます。',
   'You can show several groups together on one screen, and switch any time.':'いくつかのグループを1つの画面に並べて、いつでも切り替えられます。',
   'Only people with the invite link can see a group. Share the link with no one to keep it private.':'招待リンクを持つ人だけが見られます。誰にも渡さなければ自分だけです。',
-  'Got an invite link from family? Paste it here.':'家族から招待リンクをもらったら、ここに貼ります。','Join with a link':'リンクで参加','Paste the invite link':'招待リンクを貼る','Only one of you needs to send an invite. Your own lists stay as they are.':'招待を送るのは、どちらか1人だけで大丈夫です。自分のリストはそのまま残ります。','Drag to reorder':'ドラッグで並び替え',
-  'My devices':'自分の端末','Use all your groups on your phone and computer. Scan this with your other device, or open the link there.':'スマホとパソコンで同じグループを使えます。もう1台でこのQRコードを読むか、リンクを開きます。',
-  'This is your personal key. Keep it to yourself. To share with family, open My groups and use Invite.':'これはあなた専用の鍵です。人に渡さないでください。家族と共有するときは、グループの「招待」を使います。',
-  'Tell friends about the BuyMemoZ app':'BuyMemoZ を友だちに教える','Shares the app only, not your groups. They start with their own new group.':'アプリだけを教えます。あなたのグループは渡りません。相手は自分のグループから始めます。',
-  'Your name':'あなたの名前','Name & ID':'あなたの名前とID','Free plan':'無料プラン','Change':'変更','Text size':'文字の大きさ','Display size':'表示の大きさ','Shopping list':'買い物リスト','Open':'開く','Before':'前','Original':'元の大きさ','Compact view':'簡易表示','Compact':'簡易','Tap again to go back':'もう一度押すと戻ります','Sort':'並べ替え','Pin':'固定','Drag ≡ to reorder. Tap the pin to keep an item at the very top.':'≡ を動かして並べ替え。画鋲を押して固定すると、いつも一番上に出ます。','On the list, high shows “!” and low shows “↓”. “By priority” puts high items first.':'優先度は、リストで「高」に「！」、「低」に「↓」が付きます。「優先度順」で高い順に並びます。','Move':'並べ替え','Low priority':'優先度：低','High priority':'優先度：高','By category':'カテゴリー順','By priority':'優先度順','A–Z':'あいうえお順','Sort by':'並べる：','Apply size':'決定','Cart & box':'カートと箱','Calculator (trial)':'計算（おためし）','Compare prices per 100 g, work out ratios, and keep a price memo. Everything stays on this device.':'100gあたりの値段の比べ、対比の計算、値段のメモ。どれもこの端末の中だけです。','Hide the cart':'カートを隠す','Show the cart':'カートを出す','The little cart that rolls along under your list.':'リストの下を走る小さなカートです。',
+  'Got an invite link from family? Paste it here.':'家族から招待リンクをもらったら、ここに貼ります。','Paste the invite link':'招待リンクを貼る','Only one of you needs to send an invite. Your own lists stay as they are.':'招待を送るのは、どちらか1人だけで大丈夫です。自分のリストはそのまま残ります。','Drag to reorder':'ドラッグで並び替え',
+  'My devices':'自分の端末',
+  
+  'Tell friends about the BuyMemoZ app':'BuyMemoZ を友だちに教える',
+  'Your name':'あなたの名前','Name & ID':'あなたの名前とID','Free plan':'無料プラン','Change':'変更','Text size':'文字の大きさ','Display size':'表示の大きさ','Shopping list':'買い物リスト','Open':'開く','Before':'前','Original':'元の大きさ','Compact view':'簡易表示','Compact':'簡易','Sort':'並べ替え','Pin':'固定','Move':'並べ替え','By category':'カテゴリー順','A–Z':'あいうえお順','Sort by':'並べる：',
   'Good to know':'アプリの仕様','The invite link is the key to a group. Anyone who has it can read and edit.':'招待リンクはグループの鍵です。持っている人は誰でも読み書きできます。','History shows the latest 100 entries.':'りれきは新しい100件までです。','Stock counts go up to 99.':'ストックの数は99までです。',
   'Up to 10 photos per group. Photos are shrunk before saving.':'写真は1グループ10枚まで。小さくしてから保存します。','Up to 50 sets per group, as a launch offer. If the free amount goes down later, sets you already made stay.':'セットは1グループ50個まで（リリース記念）。のちに無料の数が減っても、作ってあるセットは消えません。',
   'When you add an item that has no picture or is not in the built-in list, only its name is counted, to decide which items and pictures to add next. Your group and your name are not sent with it.':'絵の無い品物や一覧に無い品物を追加したときは、品物の名前だけを数えます（次に追加する品物や絵を決めるため）。グループやあなたの名前は送りません。',
-  'Terms & privacy ›':'利用のきまりとデータの扱い ›','Use like an app on iPhone':'iPhone でアプリのように使う','Open this page in Safari, tap Share, then “Add to Home Screen”. Enter your name again when you open it from the new icon.':'Safari でこのページを開き、共有 →「ホーム画面に追加」。新しいアイコンから開いたら、名前をもう一度入れます。',
-  'Open this page in Safari, tap Share, then “Add to Home Screen”.':'Safari でこのページを開き、共有 →「ホーム画面に追加」を押します。','The new icon may start from the first screen. Then choose “I already have an ID” and enter your ID. If you make a new ID, you start as a different person.':'新しいアイコンは、最初の画面から始まることがあります。そのときは「IDを持っている」を選んで、あなたのIDを入れます。新しくIDを作ると、別の人として始まります。','Save your ID before you delete an icon. It is in Settings → Name & ID.':'アイコンを消す前に、あなたのIDを保存してください。「設定」の「あなたの名前とID」にあります。','To sign in with another ID, or to make a new one. Goes back to the first screen. Your groups and lists are not deleted.':'別のIDで入り直すとき、新しくIDを作るときに使います。最初の画面に戻ります。グループとリストは消えません。','Sign out':'ログアウト','Save this ID first':'先に、このIDを保存してください','You need this ID to come back to your groups. Without it, you can\'t get back in by yourself.':'今のグループに戻るには、このIDが必要です。IDが無いと、自分では戻れません。','This device forgets your name, ID, groups and settings. Other devices and members don\'t change.':'この端末が、名前・ID・グループ・設定を忘れます。ほかの端末やメンバーは変わりません。','To come back, choose “I already have an ID” on the first screen and enter this ID.':'戻るときは、最初の画面で「IDを持っている」を選んで、このIDを入れます。','I saved it. Sign out':'保存したので、ログアウトする','Tap again to sign out':'もう一度押すと、ログアウトします','Can\'t sign out yet. Check your connection and try again':'まだログアウトできません。電波を確かめて、もう一度押してください',
+  'Terms & privacy ›':'利用のきまりとデータの扱い ›',
+  'Save your ID before you delete an icon. It is in Settings → Name & ID.':'アイコンを消す前に、あなたのIDを保存してください。「設定」の「あなたの名前とID」にあります。','Sign out':'ログアウト','Save this ID first':'先に、このIDを保存してください','You need this ID to come back to your groups. Without it, you can\'t get back in by yourself.':'今のグループに戻るには、このIDが必要です。IDが無いと、自分では戻れません。','This device forgets your name, ID, groups and settings. Other devices and members don\'t change.':'この端末が、名前・ID・グループ・設定を忘れます。ほかの端末やメンバーは変わりません。','To come back, choose “I already have an ID” on the first screen and enter this ID.':'戻るときは、最初の画面で「IDを持っている」を選んで、このIDを入れます。','I saved it. Sign out':'保存したので、ログアウトする','Tap again to sign out':'もう一度押すと、ログアウトします','Can\'t sign out yet. Check your connection and try again':'まだログアウトできません。電波を確かめて、もう一度押してください',
   'Login ID for %s':'%sのログインID','To log in with this ID, open this link:':'このIDでログインするときは、次のURLを開きます：','On the first screen, choose “I already have an ID” and enter the ID above.':'最初のログイン画面では、「IDを持っている」を選んで、上のIDを入れます。',
-  'Save your ID. One easy way is to email it to yourself.':'自分にメールするなどして、IDを保存しておいてください。',
+  
   'Login ID':'ログインID','Make a new ID.':'新しくIDを作ります','For a new phone or computer, or if you added the icon again.':'機種変更・パソコン・アイコンの作り直し','Get started':'開始する',
-  'Settings, new version':'設定、新しい版があります','Newest':'新しい順','Delete account':'アカウントを削除','Off list':'リストから外す','Deletes your ID, your name and the groups only you are in. Groups you share stay for the other members, without your name.':'あなたのIDと名前、自分だけのグループを消します。ほかの人と使っているグループは残り、あなたの名前だけが消えます。','Your ID and the groups only you are in are deleted. This cannot be undone.':'あなたのIDと、自分だけのグループが消えます。元に戻せません。','By starting, you agree to the terms and privacy policy':'はじめると、利用のきまりとデータの扱いに同意したことになります','Sending…':'送信中…','Weak signal. Still sending…':'電波が弱いようです。送信を続けています…','Could not send. Try again where the signal is better':'送信できませんでした。電波の良い所で、もう一度お試しください','No connection. Showing what was last received':'通信できません。前に受け取った内容を表示しています',"Launch offer: no ads for now*":"リリース記念！今なら広告なし※","* Ads are planned for the free plan in the future.":"※ 無料プランには、今後広告が付く予定です。","Up to 50 sets in each group, as a launch offer.":"リリース記念で、セットは1グループ50個まで開放中です。","You both get a referral bonus":"ふたりとも、お得な紹介特典がもらえます","Referral bonus":"紹介特典","Refer 1 friend and you both get +%a sets and +%b Stock items.":"お友だちを1人紹介すると、ふたりともセット＋%a・ストック＋%b。","From the 2nd friend on, +%a set for each one. You can refer up to %b friends.":"2人目からは、1人ごとにセット＋%a。%b人まで紹介できます。","You both get the bonus once your friend has used BuyMemoZ for a while. No bonus is given when we judge that it is the same person.":"紹介した方が一定以上ご利用になると、ふたりとも特典を受けられます。同じ方とみなした場合、特典はつきません。","Referrals: %a started, %b earned":"紹介：使い始め %a人・特典 %b人","Tell friends":"友だちに教える","Referral bonus in this group: +%a sets, +%b Stock items.":"このグループの紹介特典：セット＋%a・ストック＋%b",'Not saved. Tap ✕ again to close without saving':'保存できませんでした。もう一度 ✕ を押すと、保存せずに閉じます','This item is already on the list':'同じ名前の品物が、もうリストにあります','This group now':'このグループの今の数','How Stock grows':'ストックの数の決まり','Stock holds 5 different items for each member of the group, up to 20.':'ストックに入れられるのは、メンバー1人につき5種類、20種類までです。','Invite one more member and the group can hold 5 more. Anyone in the group can use them.':'メンバーを1人招待すると、5種類ふえます。グループのだれが使ってもかまいません。','If a member leaves, the number goes down. What is already there stays, and you can add again once you are under the number.':'メンバーが抜けると、入れられる数は減ります。入っている物は消えません。数より少なくなると、また足せます。','Max 10 photos':'写真は10枚までです','Stock is full. Add a member or remove an item':'ストックがいっぱいです。メンバーを招待するか、1つ消してください','5 per member, up to 20':'1人につき5（20まで）','Compact view 1':'簡易表示1','Compact view 2':'簡易表示2','Normal view':'通常表示','Want to send screenshots, or tell us more?':'スクリーンショットを付けて送りたいとき・くわしく伝えたいとき','Use the contact form. It needs a Google sign-in. We cannot promise a reply.':'お問い合わせフォームからどうぞ（Google へのログインが要ります）。お返事はお約束できません。','Open the contact form':'お問い合わせフォームを開く','Group':'グループ',"Categories":"分類","＋ Add a category":"＋ 分類を追加","New category name":"新しい分類の名前","Category “{n}” added":"分類「{n}」を足しました","Category “{n}” deleted":"分類「{n}」を消しました","Up to 5 categories of your own in a group":"自分の分類は1グループ5つまでです","There is already a category with this name":"同じ名前の分類がもうあります","Category names: 1 to 12 characters":"分類の名前は1〜12文字です","This category was deleted":"この分類は消されました","Your own categories are shared with everyone in the group. They come after the built-in ones, before “Other”.":"自分で作った分類は、グループのみんなで同じものを使います。決まった分類のあと、「その他」の前に並びます。","Up to 5 of your own. When you delete one, its items go to “Other”.":"5つまで作れます。消すと、その分類の品物は「その他」になります。","When you change an item’s category, the group remembers it. The next time anyone adds it, it goes there.":"品物の分類を変えると、グループが覚えます。次にだれが足しても、その分類に入ります。","Move up":"上へ","Move down":"下へ","Delete?":"消す？","Category name":"分類の名前","In stock":"在庫数","Add to list":"リストに追加","Version":"バージョン情報","Use like an app on your phone":"スマホでアプリのように使う","Open this page in Chrome, tap ⋮ at the top right, then “Add to Home screen” (or “Install app”).":"Chrome でこのページを開き、右上の ⋮ →「ホーム画面に追加」（または「アプリをインストール」）を押します。","Enter your name again when you open it from the new icon.":"新しいアイコンから開いたときは、名前をもう一度入れてください。","Quick calculations":"かんたん計算","Cart animation":"カートのアニメーション","Choose how the little cart under your list moves. Tap it for a surprise.":"リストの下にいる小さなカートの動きを選べます。押すと何かが起きます。","This ID is only for you. Don't show it to anyone, not even your family.":"このIDは、あなた専用です。家族にも見せないでください。","You need this ID to use BuyMemoZ on another device or a new phone.":"別の端末や新しいスマホでBuyMemoZを使うときに、このIDが必要です。","Without this ID, your groups and lists can't move to a new phone.":"このIDがないと、グループやリストを新しいスマホに引き継げません。","To share lists with your family, don't use this ID. Invite them from “Groups” at the top left of the list screen.":"家族とリストを共有するときは、このIDは使いません。リスト画面の左上「グループ」から招待してください。",'Tap “Groups” at the top left of the list screen to come back here any time.':'リスト画面の左上「グループ」を押すと、いつでもこの画面に来られます。','Save image':'画像で保存','New version released':'新しいバージョンを公開しました','Backup':'バックアップ','Back up first':'先にバックアップする','Save a copy of your shopping lists, sets and stock as text. It’s for your records and can’t be loaded back into the app.':'買い物リスト・セット・ストックを、文字で残せます。読むための控えで、アプリに読みこんで戻すことはできません。','Example':'例','Hot pot ingredients':'鍋の材料','Napa cabbage':'白菜','Tofu':'豆腐','Green onion':'ねぎ','Pork':'豚肉','Shiitake':'しいたけ','Put things you always buy together in a set. One tap puts them all on the list, another tap takes them off (things already on it are skipped).':'いつも一緒に買う物をセットにしておくと、1回押すだけでリストに全部入り、もう一度押すと外れます（もうある品物は入れません）。','Pinned.':'ピン止め。',"Memo & Edit":"メモと編集","Picture":"画像","Add it to Stock to keep track of how many you have.":"ストックに追加すると、在庫を管理できます。","Members of “{g}”":"グループ“{g}”のメンバー","Invite your family and friends to “{g}”!":"さあ、家族や友だちを、グループ“{g}”に招待しましょう！","Tap a name to change its color.":"名前を選んで色を変更できます。","Edit item":"品物を編集","Count it in Stock":"ストックで数える","Count how many you have at home, and you'll see when it's running low.":"家にある数を数えておくと、少なくなった時にすぐ分かります。","Don't show this next time":"次から出さない",'No motion':'動かさない','The cart stays still. Tap it and it still runs off.':'カートは止まったまま出ます。押すと走り去ります。','How the cart moves':'カートの動き','The little cart under your list, and the box under Stock. Tap them for a surprise.':'リストの下のカートと、ストックの下の段ボールです。押すと何かが起きます。','Rattle':'ガタゴト','The wheels turn and it rattles a little.':'タイヤが回って、少しゆれます。','Sway':'ゆらゆら','It tilts slowly from side to side.':'ゆっくり左右に傾きます。','Hop':'ぴょんぴょん','Two little hops, then a big one.':'小さく2回、大きく1回はねます。','Hide':'隠す','Hides the cart and the box.':'カートと段ボールを出しません。','If your lists do not appear: on the first screen choose “I already have an ID” and enter this ID.':'リストが出ないときは、最初の画面で「IDを持っている」を選び、この ID を入れてください。','BuyMemoZ has moved':'BuyMemoZ は引っ越しました','New address':'新しい住所','Your lists, name and settings come with you. Nothing to enter.':'リスト・名前・設定は、そのまま持っていけます。入れ直すものはありません。','Open at the new address':'新しい住所で開く','Home screen: after it opens, add BuyMemoZ to your home screen again, then remove the old icon.':'ホーム画面に置いている人へ：開いたあと、もう一度ホーム画面に追加して、古いアイコンは消してください。','Your ID, just in case':'念のため、あなたの ID','Moved to the new address. Your lists are here.':'新しい住所に引っ越しました。リストはそのままです。','Show who added':'入れた人の名前を出す','Names':'入れた人','Tap your name to change your color. Each member has a different color.':'自分の名前を押すと、色を変えられます。色はメンバーでかぶりません。','Your color':'自分の色','Color':'色','used':'使用中','Color changed':'色を変えました','Another member uses this color':'この色はほかのメンバーが使っています','Could not change. Try again':'変えられませんでした。もう一度お試しください','Only the person who made this group can delete it for everyone. After they remove it from their list, any member can. You can remove it from your devices with Remove.':'全員から削除できるのは、このグループを作った人だけです。作った人がこのグループを外したあとは、メンバーの誰でも削除できます。自分の端末からは「外す」で消せます。','Warning':'注意','The list, stock, history and photos are deleted for every member. This cannot be undone.':'リスト・ストック・履歴・写真が、メンバー全員から消えます。元に戻せません。','Group name':'グループの名前','Change name':'名前を変更','Send all shopping lists as text':'買い物リストをテキストで送る','Every group\'s shopping list, as text. Send it by email, LINE and more.':'すべてのグループの買い物リストを文字にして、メール・LINE などで送ります。','Reorder':'並び替え','Tap a name to change it, see the members, or delete the group.':'名前を押すと、名前の変更・メンバー・グループの削除ができます。','Remove: the group leaves your devices only. The other members keep it.':'外す：自分の端末から消えるだけです。ほかのメンバーには残ります。','Drag ≡ to reorder.':'≡ をドラッグして並び替えます。','Members and invite link':'メンバーと招待リンク','Delete the group':'グループを削除','Delete this group for everyone':'このグループを全員から削除する','Tap again to delete. The list, stock and history are deleted for every member. This cannot be undone':'もう一度押すと削除します。リスト・ストック・履歴が、全員から消えます。元に戻せません','Only the person who made this group can delete it for everyone. You can remove it from your devices with Remove.':'全員から削除できるのは、このグループを作った人だけです。自分の端末からは「外す」で消せます。','Group deleted':'グループを削除しました','Only the person who made this group can delete it':'グループを削除できるのは、作った人だけです','Lists as text':'テキストでリストを出力する','All your lists, as text. Send them by email, LINE and more.':'すべてのリストを文字にして、メール・LINE などで送ります。','Send my lists':'リストを送る','Send all your lists as text by email, LINE and more.':'すべてのリストを文字にして、メール・LINE などで送ります。','(could not load)':'（読み込めませんでした）','(nothing to buy)':'（買う物なし）','My lists':'私のリスト','{n} invites you to the shopping list “{g}”.':'{n}さんから「{g}」の買い物リストへの招待です。','You are invited to the shopping list “{g}”.':'「{g}」の買い物リストへの招待です。','{n} invited you':'{n}さんから招待が届いています','You have an invitation':'招待が届いています','Join “{g}” and use its shopping list together ({c} items).':'「{g}」の買い物リスト（{c}品）を一緒に使えます。','Join the group and use its shopping list together.':'グループに参加して、買い物リストを一緒に使えます。','Not now':'参加しない','BuyMemoZ cart':'BuyMemoZ のカート',
-  'App update':'アプリの更新','New version':'新しい版あり','For a new phone':'機種変更のとき','Terms & privacy':'利用のきまりとデータの扱い','Update to the latest version':'最新版に更新','A new version is ready.':'新しい版があります。','This is the latest version.':'今の版が最新です。','The app updates by itself. Use this button if it has not.':'ふだんは自動で更新します。変わらないときに押してください。','Updated to the latest version':'最新版に更新しました','App':'アプリ','Item names, memos, history and chat. Saved on this device.':'品物の名前・メモ・りれき・チャット。この端末に保存しています。','Appearance':'画面の色（テーマ）','Auto':'自動','Country':'住んでいる国','Light':'白','Dark':'黒','Auto follows this device.':'「自動」は、この端末の設定に合わせます。','List color':'リストの色','Default':'元の色','Red':'赤','Pink':'ピンク','Purple':'むらさき','Blue':'青','Green':'緑','Gray':'グレー','For the List screen and the + button. This device only.':'リストの画面と下の＋の色です。この端末だけに残ります。','Language':'言語',
+  'Settings, new version':'設定、新しい版があります','Newest':'新しい順','Delete account':'アカウントを削除','Off list':'リストから外す','Deletes your ID, your name and the groups only you are in. Groups you share stay for the other members, without your name.':'あなたのIDと名前、自分だけのグループを消します。ほかの人と使っているグループは残り、あなたの名前だけが消えます。','Your ID and the groups only you are in are deleted. This cannot be undone.':'あなたのIDと、自分だけのグループが消えます。元に戻せません。','By starting, you agree to the terms and privacy policy':'はじめると、利用のきまりとデータの扱いに同意したことになります','Sending…':'送信中…','Weak signal. Still sending…':'電波が弱いようです。送信を続けています…','Could not send. Try again where the signal is better':'送信できませんでした。電波の良い所で、もう一度お試しください','No connection. Showing what was last received':'通信できません。前に受け取った内容を表示しています',"Launch offer: no ads for now*":"リリース記念！今なら広告なし※","* Ads are planned for the free plan in the future.":"※ 無料プランには、今後広告が付く予定です。","Up to 50 sets in each group, as a launch offer.":"リリース記念で、セットは1グループ50個まで開放中です。","You both get a referral bonus":"ふたりとも、お得な紹介特典がもらえます","Referral bonus":"紹介特典","Refer 1 friend and you both get +%a sets and +%b Stock items.":"お友だちを1人紹介すると、ふたりともセット＋%a・ストック＋%b。","From the 2nd friend on, +%a set for each one. You can refer up to %b friends.":"2人目からは、1人ごとにセット＋%a。%b人まで紹介できます。","You both get the bonus once your friend has used BuyMemoZ for a while. No bonus is given when we judge that it is the same person.":"紹介した方が一定以上ご利用になると、ふたりとも特典を受けられます。同じ方とみなした場合、特典はつきません。","Referrals: %a started, %b earned":"紹介：使い始め %a人・特典 %b人","Tell friends":"友だちに教える","Referral bonus in this group: +%a sets, +%b Stock items.":"このグループの紹介特典：セット＋%a・ストック＋%b",'Not saved. Tap ✕ again to close without saving':'保存できませんでした。もう一度 ✕ を押すと、保存せずに閉じます','This item is already on the list':'同じ名前の品物が、もうリストにあります','This group now':'このグループの今の数','How Stock grows':'ストックの数の決まり','Stock holds 5 different items for each member of the group, up to 20.':'ストックに入れられるのは、メンバー1人につき5種類、20種類までです。','Invite one more member and the group can hold 5 more. Anyone in the group can use them.':'メンバーを1人招待すると、5種類ふえます。グループのだれが使ってもかまいません。','If a member leaves, the number goes down. What is already there stays, and you can add again once you are under the number.':'メンバーが抜けると、入れられる数は減ります。入っている物は消えません。数より少なくなると、また足せます。','Max 10 photos':'写真は10枚までです','Stock is full. Add a member or remove an item':'ストックがいっぱいです。メンバーを招待するか、1つ消してください','5 per member, up to 20':'1人につき5（20まで）','Compact view 1':'簡易表示1','Compact view 2':'簡易表示2','Normal view':'通常表示','Want to send screenshots, or tell us more?':'スクリーンショットを付けて送りたいとき・くわしく伝えたいとき','Use the contact form. It needs a Google sign-in. We cannot promise a reply.':'お問い合わせフォームからどうぞ（Google へのログインが要ります）。お返事はお約束できません。','Open the contact form':'お問い合わせフォームを開く','Group':'グループ',"Categories":"分類","＋ Add a category":"＋ 分類を追加","New category name":"新しい分類の名前","Category “{n}” added":"分類「{n}」を足しました","Category “{n}” deleted":"分類「{n}」を消しました","Up to 5 categories of your own in a group":"自分の分類は1グループ5つまでです","There is already a category with this name":"同じ名前の分類がもうあります","Category names: 1 to 12 characters":"分類の名前は1〜12文字です","This category was deleted":"この分類は消されました","Your own categories are shared with everyone in the group. They come after the built-in ones, before “Other”.":"自分で作った分類は、グループのみんなで同じものを使います。決まった分類のあと、「その他」の前に並びます。","Up to 5 of your own. When you delete one, its items go to “Other”.":"5つまで作れます。消すと、その分類の品物は「その他」になります。","When you change an item’s category, the group remembers it. The next time anyone adds it, it goes there.":"品物の分類を変えると、グループが覚えます。次にだれが足しても、その分類に入ります。","Move up":"上へ","Move down":"下へ","Delete?":"消す？","Category name":"分類の名前","In stock":"在庫数","Add to list":"リストに追加","Version":"バージョン情報","Use like an app on your phone":"スマホでアプリのように使う","Quick calculations":"かんたん計算","Cart animation":"カートのアニメーション","Choose how the little cart under your list moves. Tap it for a surprise.":"リストの下にいる小さなカートの動きを選べます。押すと何かが起きます。","This ID is only for you. Don't show it to anyone, not even your family.":"このIDは、あなた専用です。家族にも見せないでください。","You need this ID to use BuyMemoZ on another device or a new phone.":"別の端末や新しいスマホでBuyMemoZを使うときに、このIDが必要です。","Without this ID, your groups and lists can't move to a new phone.":"このIDがないと、グループやリストを新しいスマホに引き継げません。","To share lists with your family, don't use this ID. Invite them from “Groups” at the top left of the list screen.":"家族とリストを共有するときは、このIDは使いません。リスト画面の左上「グループ」から招待してください。",'Tap “Groups” at the top left of the list screen to come back here any time.':'リスト画面の左上「グループ」を押すと、いつでもこの画面に来られます。','Save image':'画像で保存','New version released':'新しいバージョンを公開しました','Backup':'バックアップ','Back up first':'先にバックアップする','Save a copy of your shopping lists, sets and stock as text. It’s for your records and can’t be loaded back into the app.':'買い物リスト・セット・ストックを、文字で残せます。読むための控えで、アプリに読みこんで戻すことはできません。','Example':'例','Hot pot ingredients':'鍋の材料','Napa cabbage':'白菜','Tofu':'豆腐','Green onion':'ねぎ','Pork':'豚肉','Shiitake':'しいたけ','Put things you always buy together in a set. One tap puts them all on the list, another tap takes them off (things already on it are skipped).':'いつも一緒に買う物をセットにしておくと、1回押すだけでリストに全部入り、もう一度押すと外れます（もうある品物は入れません）。','Pinned.':'ピン止め。',"Memo & Edit":"メモと編集","Add it to Stock to keep track of how many you have.":"ストックに追加すると、在庫を管理できます。","Members of “{g}”":"グループ“{g}”のメンバー","Invite your family and friends to “{g}”!":"さあ、家族や友だちを、グループ“{g}”に招待しましょう！","Tap a name to change its color.":"名前を選んで色を変更できます。","Don't show this next time":"次から出さない",'No motion':'動かさない','The cart stays still. Tap it and it still runs off.':'カートは止まったまま出ます。押すと走り去ります。','How the cart moves':'カートの動き','Rattle':'ガタゴト','The wheels turn and it rattles a little.':'タイヤが回って、少しゆれます。','Sway':'ゆらゆら','It tilts slowly from side to side.':'ゆっくり左右に傾きます。','Hop':'ぴょんぴょん','Two little hops, then a big one.':'小さく2回、大きく1回はねます。','Hide':'隠す','Hides the cart and the box.':'カートと段ボールを出しません。','If your lists do not appear: on the first screen choose “I already have an ID” and enter this ID.':'リストが出ないときは、最初の画面で「IDを持っている」を選び、この ID を入れてください。','BuyMemoZ has moved':'BuyMemoZ は引っ越しました','New address':'新しい住所','Your lists, name and settings come with you. Nothing to enter.':'リスト・名前・設定は、そのまま持っていけます。入れ直すものはありません。','Open at the new address':'新しい住所で開く','Home screen: after it opens, add BuyMemoZ to your home screen again, then remove the old icon.':'ホーム画面に置いている人へ：開いたあと、もう一度ホーム画面に追加して、古いアイコンは消してください。','Your ID, just in case':'念のため、あなたの ID','Moved to the new address. Your lists are here.':'新しい住所に引っ越しました。リストはそのままです。','Show who added':'入れた人の名前を出す','Names':'入れた人','Your color':'自分の色','Color':'色','used':'使用中','Color changed':'色を変えました','Another member uses this color':'この色はほかのメンバーが使っています','Could not change. Try again':'変えられませんでした。もう一度お試しください','Only the person who made this group can delete it for everyone. After they remove it from their list, any member can. You can remove it from your devices with Remove.':'全員から削除できるのは、このグループを作った人だけです。作った人がこのグループを外したあとは、メンバーの誰でも削除できます。自分の端末からは「外す」で消せます。','The list, stock, history and photos are deleted for every member. This cannot be undone.':'リスト・ストック・履歴・写真が、メンバー全員から消えます。元に戻せません。','Group name':'グループの名前','Change name':'名前を変更','Tap a name to change it, see the members, or delete the group.':'名前を押すと、名前の変更・メンバー・グループの削除ができます。','Remove: the group leaves your devices only. The other members keep it.':'外す：自分の端末から消えるだけです。ほかのメンバーには残ります。','Drag ≡ to reorder.':'≡ をドラッグして並び替えます。','Members and invite link':'メンバーと招待リンク','Delete the group':'グループを削除','Delete this group for everyone':'このグループを全員から削除する','Group deleted':'グループを削除しました','Only the person who made this group can delete it':'グループを削除できるのは、作った人だけです','(could not load)':'（読み込めませんでした）','(nothing to buy)':'（買う物なし）','My lists':'私のリスト','{n} invites you to the shopping list “{g}”.':'{n}さんから「{g}」の買い物リストへの招待です。','You are invited to the shopping list “{g}”.':'「{g}」の買い物リストへの招待です。','{n} invited you':'{n}さんから招待が届いています','You have an invitation':'招待が届いています','Join “{g}” and use its shopping list together ({c} items).':'「{g}」の買い物リスト（{c}品）を一緒に使えます。','Join the group and use its shopping list together.':'グループに参加して、買い物リストを一緒に使えます。','Not now':'参加しない','BuyMemoZ cart':'BuyMemoZ のカート',
+  'New version':'新しい版あり','For a new phone':'機種変更のとき','Terms & privacy':'利用のきまりとデータの扱い','Update to the latest version':'最新版に更新','A new version is ready.':'新しい版があります。','This is the latest version.':'今の版が最新です。','The app updates by itself. Use this button if it has not.':'ふだんは自動で更新します。変わらないときに押してください。','Updated to the latest version':'最新版に更新しました','App':'アプリ','Appearance':'画面の色（テーマ）','Auto':'自動','Country':'住んでいる国','Light':'白','Dark':'黒','Auto follows this device.':'「自動」は、この端末の設定に合わせます。','List color':'リストの色','Default':'元の色','Red':'赤','Pink':'ピンク','Purple':'むらさき','Blue':'青','Green':'緑','Gray':'グレー','For the List screen and the + button. This device only.':'リストの画面と下の＋の色です。この端末だけに残ります。','Language':'言語',
   'A shopping list for your family or group':'家族やグループで使う買い物メモ','First time? Start a new group.':'はじめての方は、新しいグループを作ります。','Already in a group?':'もうグループがありますか？','No sign-up. To use your groups on another device, use “Name & ID”.':'登録はいりません。別の端末でも使うときは「設定」の「あなたの名前とID」を使います。',
   'On a device that has your groups, open Settings → Name & ID and scan the QR code with this device. Or paste a link here.':'グループが入っている端末で 設定 → あなたの名前とID を開き、QRコードをこの端末で読みます。または、ここにリンクを貼ります。',
-  'Join the shared group':'共有のグループに参加','Use another group':'別のグループを使う','Tap a name you used before to start':'前に使った名前を押すと始められます','Getting ready… open Settings again in a moment.':'準備中です。少ししてから設定を開き直してください。','Loading…':'読み込み中…',
+  'Tap a name you used before to start':'前に使った名前を押すと始められます','Getting ready… open Settings again in a moment.':'準備中です。少ししてから設定を開き直してください。','Loading…':'読み込み中…',
   'Group name (e.g. Home, Family)':'グループの名前（例：うち、家族）','Your name (e.g. Dad, Mom)':'あなたの名前（例：パパ、ママ）',
-  'Item name':'品物の名前','Item name (e.g. Shampoo)':'品物の名前（例：シャンプー）','Message or memo':'メッセージやメモ','Message to members':'メンバーへのメッセージ','Search Stock':'ストックを探す','e.g. 2 packs, low-fat, a link':'例：500g、2パック、リンク','e.g. 500g, 2 packs, brand':'例：500g、2パック、銘柄','Paste a link (your ID link or invite link)':'リンクを貼る（あなたのIDのリンク、または招待リンク）','e.g. Private, Parents':'例：自分用、実家','Listening… say item names':'聞いています… 品物の名前をどうぞ',
+  'Item name':'品物の名前','Item name (e.g. Shampoo)':'品物の名前（例：シャンプー）','Message or memo':'メッセージやメモ','Message to members':'メンバーへのメッセージ','e.g. 2 packs, low-fat, a link':'例：500g、2パック','Paste a link (your ID link or invite link)':'リンクを貼る（あなたのIDのリンク、または招待リンク）','e.g. Private, Parents':'例：自分用、実家','Listening… say item names':'聞いています… 品物の名前をどうぞ',
   'Cleared':'消しました','Input log on':'入力の記録を出します','Input log off':'入力の記録を消します','Bought!':'購入しました','Copied':'コピーしました','Could not copy':'コピーできませんでした','Could not check. Are you offline?':'確認できませんでした。オフラインですか？','Could not start the microphone':'マイクを始められませんでした','Could not use this image':'この画像は使えません',
-  'Enter a group name':'グループの名前を入れてください','Enter a name first':'先に名前を入れてください','Enter a name':'名前を入れてください','Enter your name':'あなたの名前を入れてください','Link selected. Copy it':'リンクを選びました。コピーしてください','Max 99':'99までです','Max 300 photos':'写真は300枚までです',
+  'Enter a group name':'グループの名前を入れてください','Enter a name first':'先に名前を入れてください','Enter a name':'名前を入れてください','Enter your name':'あなたの名前を入れてください','Link selected. Copy it':'リンクを選びました。コピーしてください','Max 99':'99までです',
   'Microphone is not allowed':'マイクが許可されていません','No microphone found':'マイクが見つかりません','Removed from your devices':'端末から外しました','Saved':'保存しました','This group was removed on another device':'このグループは別の端末で外されました','This link looks wrong':'リンクが正しくないようです','Up to date':'最新です',
-  'Cart hidden':'カートを隠しました','Cart is back on the List':'カートを出しました','Open Settings to copy the link':'設定からリンクをコピーできます','Already deleted':'もう消えています','Deleted':'削除しました','Memo saved':'メモを保存しました','Photo added':'写真を入れました','Photo removed':'写真を外しました','Removed from Stock':'ストックから外しました',
-  'List not found':'リストが見つかりません','Offline. Check your connection':'通信できませんでした。接続を確認してください','Something went wrong':'うまくいきませんでした','Too long or empty':'長すぎるか、空です','Too busy right now. Try again later':'今は混み合っています。あとでもう一度どうぞ','Please try again in a few minutes':'数分してから、もう一度どうぞ','You can send twice a day. Thank you':'送れるのは1日2回までです。ありがとうございます','Too many messages. Please wait a few minutes':'メッセージが多すぎます。数分待ってください','Message limit for today reached':'今日のメッセージの上限です','Too many changes in a short time. If this goes on, the group will be paused':'短い時間に書き込みが多すぎます。続くと、このグループは止まります','This group is paused. Please contact us':'このグループは止められています。連絡してください','This list is full. Clear some items first':'いっぱいです。先にいくつか消してください','Could not load. Check your connection and reopen.':'読み込めませんでした。接続を確認して開き直してください。','Tap again to delete':'もう一度で削除','To hide this cart, go to Settings.':'カートを隠すには設定へ。',
-  'Send the link, or let family scan the code. Anyone with the link can join.':'リンクを送るか、QRコードを読んでもらいます。リンクを知っている人は誰でも入れます。',
-  'Tap a name to open that group. Tap the circles to show several groups together. Drag ≡ to reorder. Invite opens the name, members, link and QR code of that group. The trash button removes a group from your devices only. It stays for the other members.':'名前を押すとそのグループが開きます。丸を押すと、いくつかのグループを並べて表示します。≡ をドラッグで並び替え。「招待」で、そのグループの名前・メンバー・リンク・QRコードが開きます。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。',
-  'Remove everyone else':'自分以外のメンバーを全員外す','Tap again. Everyone but you is removed and the link changes. The list stays':'もう一度押すと、自分以外の全員が外れ、招待リンクが新しくなります。リストは残ります','If the link got out, make a new one. People who joined with the old link need the new link.':'リンクが外に出たら作り直せます。古いリンクで入った人には、新しいリンクが必要です。','New invite link is ready':'新しい招待リンクができました','Invite link was reset':'招待リンクが作り直されました','List not found.':'リストが見つかりません。',
+  'Open Settings to copy the link':'設定からリンクをコピーできます','Already deleted':'もう消えています','Deleted':'削除しました','Photo added':'写真を入れました','Photo removed':'写真を外しました','Removed from Stock':'ストックから外しました',
+  'List not found':'リストが見つかりません','Offline. Check your connection':'通信できませんでした。接続を確認してください','Something went wrong':'うまくいきませんでした','Too long or empty':'長すぎるか、空です','Too busy right now. Try again later':'今は混み合っています。あとでもう一度どうぞ','Please try again in a few minutes':'数分してから、もう一度どうぞ','You can send twice a day. Thank you':'送れるのは1日2回までです。ありがとうございます','Too many messages. Please wait a few minutes':'メッセージが多すぎます。数分待ってください','Message limit for today reached':'今日のメッセージの上限です','Too many changes in a short time. If this goes on, the group will be paused':'短い時間に書き込みが多すぎます。続くと、このグループは止まります','This group is paused. Please contact us':'このグループは止められています。連絡してください','This list is full. Clear some items first':'いっぱいです。先にいくつか消してください','Could not load. Check your connection and reopen.':'読み込めませんでした。接続を確認して開き直してください。','Tap again to delete':'もう一度で削除',
+  
+  
+  'Remove everyone else':'自分以外のメンバーを全員外す','Tap again. Everyone but you is removed and the link changes. The list stays':'もう一度押すと、自分以外の全員が外れ、招待リンクが新しくなります。リストは残ります','New invite link is ready':'新しい招待リンクができました','Invite link was reset':'招待リンクが作り直されました','List not found.':'リストが見つかりません。',
   'Once a day, opening the app is counted (totals only: phone or computer, app or browser, language). Nothing that identifies you or your device is sent.':'1日1回、アプリを開いたことを数えます（合計だけ：スマホかパソコンか、アプリかブラウザか、言語）。あなたや端末を見分ける情報は送りません。',
   'Feedback':'要望・感想','Missing an item or a picture? Something hard to use? Tell us.':'足りない品物や絵、使いにくい所があれば教えてください。','Write here':'ここに書く','Up to 500 characters, twice a day. Only the text is sent. No name, no group. We can\'t reply, so please don\'t write personal details.':'500文字まで、1日2回まで。送るのは文だけです。名前やグループは送りません。返事はできないので、個人の情報は書かないでください。','Write something first':'先に何か書いてください','Thank you. Sent':'ありがとうございます。送りました',
   'Feedback you send is stored as text, with the app version, device type and language.':'送った要望は、文と、アプリの版・端末の種類・言葉だけを保存します。',
-  'Edit':'編集','Our items':'うちの品物','Add, rename or delete item categories':'品物の分類を追加・修正・削除','To rename or delete a category, open Settings → Categories.':'分類の修正・削除は、設定 →「分類」でできます。','Also add this photo to my other groups':'この写真を、ほかのグループにも入れる','Tap an item to change its photo or remove it from here.':'品物を押すと、写真を変えたり、ここから消したりできます。','Use in my other groups too':'ほかのグループでも使う','Remove from Our items':'「うちの品物」から消す','It no longer shows up as a suggestion. Your list and stock don\'t change.':'追加の候補に出なくなります。リストとストックは変わりません。','Removed':'消しました','Added to your other groups':'ほかのグループにも入れました','Some groups are full. Added to the others':'写真がいっぱいのグループがありました。ほかには入れました','Could not add. The other groups may be full':'入れられませんでした。ほかのグループの写真がいっぱいかもしれません','Tap a name to rename it and see its members. Drag ≡ to reorder. The trash button removes a group from your devices only. It stays for the other members.':'名前を押すと、名前の変更とメンバーが開きます。≡ をドラッグで並び替え。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。','Tap a name to rename it and see its members. The trash button removes a group from your devices only. It stays for the other members.':'名前を押すと、名前の変更とメンバーが開きます。ゴミ箱は自分の端末から外すだけで、ほかのメンバーには残ります。','Tap a name to open that group. Tap the circles to show several groups together. Invite shows the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前を押すとそのグループが開きます。丸を押すと、いくつかのグループを並べて表示します。「招待」で、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Invite shows the link and QR code of that group. Edit is for renaming, reordering and removing.':'「招待」で、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。',
+  'Edit':'編集','Our items':'うちの品物','Add, rename or delete item categories':'品物の分類を追加・修正・削除','To rename or delete a category, open Settings → Categories.':'分類の修正・削除は、設定 →「分類」でできます。','Also add this photo to my other groups':'この写真を、ほかのグループにも入れる','Tap an item to change its photo or remove it from here.':'品物を押すと、写真を変えたり、ここから消したりできます。','Use in my other groups too':'ほかのグループでも使う','Remove from Our items':'「うちの品物」から消す','It no longer shows up as a suggestion. Your list and stock don\'t change.':'追加の候補に出なくなります。リストとストックは変わりません。','Removed':'消しました','Added to your other groups':'ほかのグループにも入れました','Some groups are full. Added to the others':'写真がいっぱいのグループがありました。ほかには入れました','Could not add. The other groups may be full':'入れられませんでした。ほかのグループの写真がいっぱいかもしれません',
   'Share with family':'家族と共有する','Open the shared version':'共有する版を開く','This is the simple version for one person. The shared version adds groups and invites. Your list and stock stay as they are.':'これは一人用のシンプル版です。共有する版では、グループと招待が使えます。リストとストックはそのまま引き継がれます。','Getting your list ready…':'リストを用意しています…','Try again':'もう一度','This link did not work.':'このリンクは使えませんでした。','(no name)':'（名前なし）','Save the new name first':'先に新しい名前を保存してください','Memo is up to 200 characters':'メモは200文字までです',
-  'Tap the circles to choose which groups to show. Edit is for renaming, reordering and removing.':'丸で、表示するグループを選びます。名前の変更・並び替え・外すは「編集」から。','Edit is for renaming, reordering and removing.':'名前の変更・並び替え・外すは「編集」から。','Tap a name or Invite to show the link and QR code of that group. Edit is for renaming, reordering and removing.':'名前か「招待」を押すと、そのグループのリンクとQRコードが出ます。名前の変更・並び替え・外すは「編集」から。','Drag ≡ to reorder. The trash button removes an item.':'≡ をドラッグで並び替え。ゴミ箱で外します。',
-  'join my shopping group':'買い物グループへの招待','Open this link to join our shopping group:':'このリンクを開くと、買い物グループに入れます：','my devices link':'自分の端末のリンク','Open this on my other device:':'もう1台の端末で開く：','a simple shopping list':'シンプルな買い物メモ','Shopping list invite':'買い物リストへの招待',
+  'Edit is for renaming, reordering and removing.':'名前の変更・並び替え・外すは「編集」から。',
+  'join my shopping group':'買い物グループへの招待','a simple shopping list':'シンプルな買い物メモ',
   'Offline. Saved on this device. It will be sent when you are back online':'通信できません。この端末に控えました。つながったら送ります','Not sent yet.':'まだ送れていません。',
-  'Groups on this device':'この端末のグループ','(tap for details)':'（押すと詳しく）','Features and limits':'機能と上限','See features and limits':'機能と上限を見る','What the app can do, how much you can use for free, and plans.':'できること、無料で使える量、プランのご案内。',
+  'Groups on this device':'この端末のグループ','(tap for details)':'（押すと詳しく）','Features and limits':'機能と上限',
   'What you can do':'できること','How much you can use':'使える量','Free':'無料','Paid (planned)':'有料（予定）','Plans':'プラン',
-  'Groups per person':'1人のグループ','Members per group':'1グループのメンバー','Items on a list':'リストの品物','Items in Stock':'ストックの品物','Photos per group':'1グループの写真','Messages per day':'1日のメッセージ',
-  'Share lists with family, live':'家族とリストをすぐ共有','Invite with a link or QR code':'リンクやQRコードで招待','Stock: what you have at home':'ストック：家にある物','History of what was bought':'買った物のりれき','Messages in each group':'グループごとのメッセージ','Photos and memos for items':'品物の写真とメモ','Voice input':'声で入力','Use on your phone and computer with your ID':'IDでスマホとパソコンの両方で使える','Light and dark, list colors':'白い画面・黒い画面、リストの色','9 languages':'9つの言語（日本語・英語・中国語・韓国語など）',
+  'Groups per person':'1人のグループ','Members per group':'1グループのメンバー','Items on a list':'リストの品物','Items in Stock':'ストックの品物','Photos per group':'1グループの写真',
+  'Share lists with family, live':'家族とリストをすぐ共有','Invite with a link or QR code':'リンクやQRコードで招待','Stock: what you have at home':'ストック：家にある物','History of what was bought':'買った物のりれき','Photos and memos for items':'品物の写真とメモ','Voice input':'声で入力','Use on your phone and computer with your ID':'IDでスマホとパソコンの両方で使える','Light and dark, list colors':'白い画面・黒い画面、リストの色','9 languages':'9つの言語（日本語・英語・中国語・韓国語など）',
   'When you reach a limit, the app tells you. Nothing you already have is removed.':'上限に当たったときは、お知らせします。今あるものが消えることはありません。',
   'Everything is free now, with no ads.':'今は、すべて無料で、広告もありません。','Paid plans may come later: one without ads, and one with more room for big families and teams. The free plan will stay.':'あとで有料プランを用意するかもしれません（広告なしのプラン、大家族やチーム向けにたくさん使えるプラン）。無料プランはなくしません。',
-  "You need this ID to use the app on another device, or when you change phones. Without it, your lists can't move over, and you'll have to start again. Keep it to yourself.":'このIDは、別の端末で使うときと、機種変更のときに必要です。IDが無いと引き継げず、最初から作り直すことになります。他人には教えないでください。',
-  "You need this ID when you change phones. Without it, your lists can't move over.":'機種変更のときは、このIDが必要です。IDが無いと引き継げません。',
-  'Save ID as a picture':'IDを画像で保存','Press and hold the picture to save it to your photos.':'画像を長押しすると、写真に保存できます。','To log in on another device or a new phone, use this ID.':'別の端末や新しいスマホでログインする場合、このIDを使います。','Keep it to yourself.':'他人には教えないでください。','Could not make the picture. Please take a screenshot.':'画像を作れませんでした。スクリーンショットを撮ってください。','Someone in this group already uses this name':'このグループに同じ名前の人がいます','This group is full (up to 10 members)':'このグループはいっぱいです（10人まで）','your group':'あなたのグループ','is already in this group. Are you the same person?':'はこのグループにもういます。同一人物ですか？','Same person (you on another device)':'同一人物のとき（別の端末のあなた）','Enter the ID from your other device (Settings → Name & ID). This device will use the same ID, and your groups come together. You stay one person.':'前の端末の「あなたのID」（設定 → あなたの名前とID）を入れてください。この端末も同じ管理IDとしてひも付けます。グループもそろい、ひとりのあなたのままです。','Use the same ID and join':'同じIDにひも付けて入る','Different person':'別の人のとき','Use another name so everyone can tell you apart (e.g. Dad 2).':'みんなが見分けられるように、ほかの名前にしてください（例：パパ2）。','Another name':'ほかの名前','Join with this name':'この名前で入る','Someone in “%s” already uses this name. Try “%s 2”.':'「%s」に同じ名前の人がいます。「%s2」のように変えてください。','First time':'はじめて使う','Sign in with your ID':'IDでログイン','On the device you already use, open Settings → Name & ID.':'いま使っている端末で、設定 →「あなたの名前とID」を開きます。','Scan its QR code with this device. Or tap “Email ID to me” there and open the email here.':'そのQRコードをこの端末で読みます。または、そこで「IDを自分にメール」を押し、届いたメールをこの端末で開きます。','Or type your ID below.':'または、下にIDを入れます。','Lost your old device?':'前の端末が無いとき','If you saved your ID (screenshot or email), type it above. If not, start as new and ask your family to send the group\'s invite link again. Your lists are still there.':'IDを保存していれば（スクリーンショットやメール）、上に入れます。無ければ、新しく始めて、家族にグループの招待リンクをもう一度送ってもらいます。リストはそのまま残っています。','Start as new':'新しく始める','Back':'戻る','I already have an ID':'IDを持っている','You already have a group with this name':'同じ名前のグループがもうあります',"Join your family's group":'家族のグループに入る','Paste the invite link you got from your family. Or scan their invite QR code with this device.':'家族から届いた招待リンクを貼ります。または、家族の招待のQRコードをこの端末で読みます。','Invite link':'招待リンク','Join with the link':'リンクで入る','Make your ID':'あなたのIDを作る','Your ID is your login. Use it to sign in on your other phones and computers.':'IDは「あなた」です。ほかのスマホやパソコンでも、このIDで入れます。','Display name (e.g. Dad, Mom)':'表示名（例：パパ、ママ）','Make my ID':'IDを作る','Already have an ID?':'IDを持っている','Your ID or link':'あなたのID、またはリンク','Sign in with my ID':'ログイン','Your personal login ID is ready':'あなた個人のログインIDを発行しました','Email this ID to yourself to save it.':'このIDを自分にメールして保存してください。','Log in with this ID when you get a new phone or want to see your lists on a computer.':'スマホを買い替えたときや、パソコンで見るときは、このIDでログインします。','If you lose this ID, your data can\'t be carried over. Don\'t show it to anyone, not even your family.':'IDをなくすと、データを引き継げません。家族にも見せないでください。','You can also save it later in Settings → Name & ID.':'あとで設定からも保存できます。','Display name':'表示名','Your ID':'あなたのID','Your personal login ID':'あなた個人のログインID','QR code to invite family':'さあ、みんなで使おう！','Have your family scan this code, or send them the link. They’ll join this list.':'家族や友だちに、このQRコードを読んでもらうか、リンクを送りましょう。入った人と、同じリストをいっしょに使えます。','Your own login ID is in Settings → “Name & ID”. Don\'t show that one.':'あなた個人のログインIDは、設定の「あなたの名前とID」にあります。そちらは人に見せないでください。','Save it now: take a screenshot, or email it to yourself. On another device, scan this code or enter your ID. Keep it to yourself.':'いま保存しておきましょう。スクリーンショットを撮るか、自分にメールで送ります。別の端末では、このQRコードを読むか、IDを入れます。他人には教えないでください。','Copy':'コピー','Next':'次へ','my ID':'わたしのID','My ID:':'わたしのID：','This ID was not found':'このIDは見つかりません','Use BuyMemoZ on your other devices too, like your phone and computer.':'スマホとパソコンなど、自分の別の端末でもBuyMemoZを使えます。','This ID is only for you. Don\'t show this code or ID to anyone, not even family.':'このIDは、あなた専用です。このQRコードとIDは、家族にも見せないでください。','To share lists with family, don\'t use this ID. In the list, tap “Groups” at the top left and use “Invite”.':'家族とリストを共有するときは、このIDは使いません。リストの左上の「グループ」を押して、「招待」を使います。','Scan this code on another device, or sign in there with your ID.':'別の端末でQRコードを読むか、IDでログインします。','Your ID is your key. Keep it to yourself.':'IDはあなた専用の鍵です。他人に教えないでください。','To share with family, tap “Groups” at the top left of the list and use “Invite”.':'家族と共有するときは、リストの左上の「グループ」を押して、「招待」を使います。','This device also has groups that are not in the link you opened:':'この端末には、開いたリンクに入っていないグループもあります：','Remove them from this device? They stay for the other members.':'この端末から外しますか？ ほかのメンバーには残ります。','Remove from this device':'この端末から外す','Keep them too':'残す',
-  'You opened an invite to a new group, but this device already has 2 groups.':'新しいグループの招待を開きましたが、この端末にはもうグループが2つあります。','To join it, remove a group you no longer use in My groups (it stays for the other members), then tap Join.':'入るには、使っていないグループを「グループ」から外してから（ほかのメンバーには残ります）、「参加」を押します。','Join the group from the invite link':'招待リンクのグループに参加',
+  
+  
+  'Save ID as a picture':'IDを画像で保存','Press and hold the picture to save it to your photos.':'画像を長押しすると、写真に保存できます。','To log in on another device or a new phone, use this ID.':'別の端末や新しいスマホでログインする場合、このIDを使います。','Keep it to yourself.':'他人には教えないでください。','Could not make the picture. Please take a screenshot.':'画像を作れませんでした。スクリーンショットを撮ってください。','Someone in this group already uses this name':'このグループに同じ名前の人がいます','This group is full (up to 10 members)':'このグループはいっぱいです（10人まで）','your group':'あなたのグループ','is already in this group. Are you the same person?':'はこのグループにもういます。同一人物ですか？','Same person (you on another device)':'同一人物のとき（別の端末のあなた）','Enter the ID from your other device (Settings → Name & ID). This device will use the same ID, and your groups come together. You stay one person.':'前の端末の「あなたのID」（設定 → あなたの名前とID）を入れてください。この端末も同じ管理IDとしてひも付けます。グループもそろい、ひとりのあなたのままです。','Use the same ID and join':'同じIDにひも付けて入る','Different person':'別の人のとき','Use another name so everyone can tell you apart (e.g. Dad 2).':'みんなが見分けられるように、ほかの名前にしてください（例：パパ2）。','Another name':'ほかの名前','Join with this name':'この名前で入る','Someone in “%s” already uses this name. Try “%s 2”.':'「%s」に同じ名前の人がいます。「%s2」のように変えてください。','First time':'はじめて使う','Sign in with your ID':'IDでログイン','On the device you already use, open Settings → Name & ID.':'いま使っている端末で、設定 →「あなたの名前とID」を開きます。','Scan its QR code with this device. Or tap “Email myself” there and open the email here.':'そのQRコードをこの端末で読みます。または、そこで「自分にメール」を押し、届いたメールをこの端末で開きます。','Or type your ID below.':'または、下にIDを入れます。','Lost your old device?':'前の端末が無いとき','If you saved your ID (screenshot or email), type it above. If not, start as new and ask your family to send the group\'s invite link again. Your lists are still there.':'IDを保存していれば（スクリーンショットやメール）、上に入れます。無ければ、新しく始めて、家族にグループの招待リンクをもう一度送ってもらいます。リストはそのまま残っています。','Start as new':'新しく始める','Back':'戻る','I already have an ID':'IDを持っている','You already have a group with this name':'同じ名前のグループがもうあります',"Join your family's group":'家族のグループに入る','Paste the invite link you got from your family. Or scan their invite QR code with this device.':'家族から届いた招待リンクを貼ります。または、家族の招待のQRコードをこの端末で読みます。','Invite link':'招待リンク','Join with the link':'リンクで入る','Make your ID':'あなたのIDを作る','Your ID is your login. Use it to sign in on your other phones and computers.':'IDは「あなた」です。ほかのスマホやパソコンでも、このIDで入れます。','Display name (e.g. Dad, Mom)':'表示名（例：パパ、ママ）','Make my ID':'IDを作る','Your ID or link':'あなたのID、またはリンク','Sign in with my ID':'ログイン','Your personal login ID is ready':'あなた個人のログインIDを発行しました','Email this ID to yourself to save it.':'このIDを自分にメールして保存してください。','Log in with this ID when you get a new phone or want to see your lists on a computer.':'スマホを買い替えたときや、パソコンで見るときは、このIDでログインします。','If you lose this ID, your data can\'t be carried over. Don\'t show it to anyone, not even your family.':'IDをなくすと、データを引き継げません。家族にも見せないでください。','You can also save it later in Settings → Name & ID.':'あとで設定からも保存できます。','Display name':'表示名','Your ID':'あなたのID','Your personal login ID':'あなた個人のログインID','Have your family scan this code, or send them the link. They’ll join this list.':'家族や友だちに、このQRコードを読んでもらうか、リンクを送りましょう。入った人と、同じリストをいっしょに使えます。','Your own login ID is in Settings → “Name & ID”. Don\'t show that one.':'あなた個人のログインIDは、設定の「あなたの名前とID」にあります。そちらは人に見せないでください。','Copy':'コピー','Next':'次へ','my ID':'わたしのID','My ID:':'わたしのID：','This ID was not found':'このIDは見つかりません','Use BuyMemoZ on your other devices too, like your phone and computer.':'スマホとパソコンなど、自分の別の端末でもBuyMemoZを使えます。','Your ID is your key. Keep it to yourself.':'IDはあなた専用の鍵です。他人に教えないでください。','This device also has groups that are not in the link you opened:':'この端末には、開いたリンクに入っていないグループもあります：','Remove them from this device? They stay for the other members.':'この端末から外しますか？ ほかのメンバーには残ります。','Remove from this device':'この端末から外す','Keep them too':'残す',
+  'To join it, remove a group you no longer use in My groups (it stays for the other members), then tap Join.':'入るには、使っていないグループを「グループ」から外してから（ほかのメンバーには残ります）、「参加」を押します。','Join the group from the invite link':'招待リンクのグループに参加',
   'Close':'閉じる','Close settings':'設定を閉じる','Voice input':'声で入力','Switch group':'グループを切り替え','Clear bought items':'買った物を消す','Add photo':'画像を追加','Choose a photo':'写真を選ぶ','Send to':'送り先','Back to my groups':'グループへ戻る','Cancel delete':'削除をやめる','Minus 1':'1つ減らす','Plus 1':'1つ増やす','Stock minus 1':'ストックを1つ減らす','At home':'家にある数','Stock plus 1':'ストックを1つ増やす','Last 1':'残り1','Empty':'なし','Stock box':'ストックの箱','Play Budget 21':'「予算21」で遊ぶ','Budget 21':'予算21','The numbers are prices. Get closer to 21 than Carty Z, without going over.':'カードの数は値段です。21を超えないように買い足して、カーティZより21に近ければ勝ちです。','Carty Z':'カーティZ','One more':'もう1枚','Stop here':'ここまで','Buy one more?':'もう1枚、買う？','Over budget. You lose.':'予算オーバー！ 負け','Carty Z went over budget. You win!':'カーティZが予算オーバー。勝ち！','Exactly 21! You win!':'ぴったり21！ 勝ち！','You win!':'勝ち！','It’s a tie.':'引き分け','So close! You lose.':'おしい！ 負け','Play again':'もう1回'
 };
 const JA_RE = [

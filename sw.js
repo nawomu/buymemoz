@@ -13,7 +13,7 @@ self.addEventListener('fetch', e => {
   if (!same && !lib) return;
   if (same && (u.searchParams.has('_') || u.searchParams.has('admin') || u.searchParams.has('colors'))) return;
   if (same && /\/cat\/[^/]+\.js$/.test(u.pathname) && u.searchParams.get('v')) {   // .494：品物の辞書は、版（?v=）ごとに中身が変わらない。控えがあれば通信しない（お店の中でも待たない）。古い版の控えは消す
-    e.respondWith(caches.match(r).then(h => h || fetch(r).then(res => { if (res && res.ok) { const copy = res.clone(); e.waitUntil(caches.open(C).then(c => c.put(r, copy).then(() => c.keys()).then(ks => Promise.all(ks.filter(k => { const ku = new URL(k.url); return ku.pathname === u.pathname && ku.search !== u.search; }).map(k => c.delete(k))))).catch(() => {})); } return res; })));
+    e.respondWith(caches.match(r).then(h => h || fetch(r).then(res => { if (res && res.ok) { const copy = res.clone(); e.waitUntil(caches.open(C).then(c => c.put(r, copy).then(() => c.keys()).then(ks => Promise.all(ks.filter(k => { const ku = new URL(k.url); return ku.pathname === u.pathname && ku.search !== u.search; }).map(k => c.delete(k))))).catch(() => {})); } return res; })).catch(err => caches.match(r, {ignoreSearch: true}).then(h => { if (h) return h; throw err; })));   // .498：新しい版が読めない時は、前の版の辞書を使う
     return; }
   const nav = r.mode === 'navigate';
   const key = nav ? u.origin + u.pathname : r;
