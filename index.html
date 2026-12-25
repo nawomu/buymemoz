@@ -201,7 +201,7 @@ body:has(#back.on) #app{opacity:.25;filter:blur(2px)}   /* 12/17 .331：窓を�
 .sh.acts .btn.esv{width:auto;height:auto;flex:none;font-size:16px;min-height:40px;padding:8px 22px}   /* 12/17 .326：メモと編集の保存は見出しの行、✕ の左（スマホでキーボードを出しても、画面を下げずに押せる。阿部さんが試して決めた） */
 .sh.acts .btn.save{width:auto;height:auto;flex:1;font-size:16px;color:var(--accent-ink)}
 .sh{display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
-.sh b{flex:1;font-size:17px}
+.sh b{flex:1;min-width:0;overflow-wrap:anywhere;font-size:17px}
 .sb{flex:1;min-height:0;padding:12px 14px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .f{margin-bottom:12px}
 .phf{display:flex;align-items:center;gap:12px}.phadd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:100%;background:var(--soft);border-radius:14px}.phadd small{font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.1;text-align:center;padding:0 3px}.phadd svg{width:40px;height:40px}
@@ -227,7 +227,7 @@ body:has(#back.on) #app{opacity:.25;filter:blur(2px)}   /* 12/17 .331：窓を�
 .row .meta{font-size:calc(13px * var(--fs,1))}
 .lhead{font-size:calc(14px * var(--fs,1))}
 .tile .t{font-size:calc(12px * var(--fs,1))}
-.tile .t.fit{overflow-wrap:normal;-webkit-hyphens:manual;hyphens:manual}   /* .251：fitTiles が字を小さくして1語を収める */
+.tile .t.own4{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.tile .t.fit{overflow-wrap:normal;-webkit-hyphens:manual;hyphens:manual}   /* .251：fitTiles が字を小さくして1語を収める */
 #set_grid{margin:10px 0 0}#set_grid:empty{display:none}#back.kb #sheet .sb:has(#set_q){padding-bottom:260px}
 .ev.buy .who,.ev.buy .its span{font-size:calc(14px * var(--fs,1))}
 
@@ -851,7 +851,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-25.501'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-26.502'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -911,12 +911,12 @@ const CATALOG_SHOW = CAT_LANG === 'ja' ? CATALOG : catList(LKEYS);   // 候補�
 const catsFor = q => CAT_LANG !== 'ja' && JP_CHR.test(q) ? [CATALOG_SHOW, CATALOG] : [CATALOG_SHOW];   // .210：英語でも日本語の文字を打ったら日本の一覧からも探す
 const catLoc = q => CAT_LANG !== 'ja' && !JP_CHR.test(q) ? CAT_LANG : 'ja';   // 並べる順の言語
 // 名前（別の呼び方・下書き・よみも）→ 絵文字・分類・絵・id。自分の言葉が先、次に日本語、英語、ドイツ語
-const EMO = {}, CAT_OF = {}, ID_OF = {}, PHOTO = {};
+const EMO = {}, CAT_OF = {}, ID_OF = {}, PHOTO = {}, PRIM = new Set();   // PRIM：その品物の「正式な名前」（id と名前。別の呼び方は入れない）
 const iidOf = n => ID_OF[n] || ID_OF[kana(n)] || null;   // .495：行に保存する品物の id（表に無い名前は空）
 { const reg = (n, t) => { for (const v of [n, kana(n)]) if (!ID_OF[v]) { ID_OF[v] = t[0]; EMO[v] = t[2]; CAT_OF[v] = t[1]; if (t[3]) PHOTO[v] = t[3]; } };
   const byId = {}; for (const t of CAT_BASE) byId[t[0]] = t;
   for (const key of [...new Set(LKEYS.concat(['ja', 'us', 'gb', 'au', 'in', 'de']))]) { const N = BC.n[key] || {};
-    for (const t of CAT_BASE) { const s = N[t[0]]; if (!s) continue; for (const n of (s[0] === '~' ? s.slice(1) : s).split('|')) reg(n, t); }
+    for (const t of CAT_BASE) { const s = N[t[0]]; if (!s) continue; const ns = (s[0] === '~' ? s.slice(1) : s).split('|'); PRIM.add(t[0] + ' ' + ns[0]); for (const n of ns) reg(n, t); }
     if (key === 'ja') { for (const id in (BC.yomi || {})) if (byId[id]) reg(BC.yomi[id], byId[id]); for (const a in (BC.same || {})) if (byId[BC.same[a]]) reg(a, byId[BC.same[a]]); } } }
 // 表記ゆれをそろえる：ひらがな・カタカナ・漢字・別の書き方のどれで入れても、同じ品物として扱う（この国の候補だけ。声で入れる時の区切りにも使う）
 const CANON = {};
@@ -1106,15 +1106,15 @@ function slowFetch(u, o){
 const SB_OPT = {auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}, global:{fetch: slowFetch}};
 async function rpc(fn, args){
   if (!sb) throw new Error('Failed to fetch');   // .210：ライブラリが読めずに開いたとき（オフライン）
-  const w = WR_FN.test(fn); if (w) wrOn++;
+  const w = WR_FN.test(fn), ph = /^(set|delete)_photo$/.test(fn) ? phOf(args.p_token) : null; if (w) wrOn++; if (ph) { ph.on++; ph.n++; }
   try{
     const {data, error} = await sb.rpc(fn, args);
     if (error) throw error;
     return data;
-  }finally{ if (w) { wrOn--; wrN++; } }
+  }finally{ if (w) { wrOn--; wrN++; } if (ph) { ph.on--; ph.n++; if (ph.again && !ph.on) { ph.again = false; setTimeout(refresh, 0); } } }
 }
 // .499：書き込みより前に出ていた取り直しの返事には、古い中身が入っている（弱い電波で、付けた✓・数・固定がいったん戻った）→ 捨てて取り直す。5回まで。グループの中身は、必ずこれで取る
-const WR_FN = /^(set_done|set_item_(pin|order)|stock_(change|reorder))$/; let wrOn = 0, wrN = 0;
+const WR_FN = /^(set_done|set_item_(pin|order)|stock_(change|reorder)|rename_household)$/; let wrOn = 0, wrN = 0; const phS = {}, phOf = t => phS[t] || (phS[t] = {on: 0, n: 0, again: false});
 async function freshState(tk, still){
   for (let k = 0; ; k++) { const w = wrN, s = await rpc('get_state', {p_token: tk}); if (k >= 4 || !still() || (w === wrN && !wrOn)) return s; if (wrOn) { await new Promise(f => setTimeout(f, 250)); if (!still()) return s; } }
 }
@@ -2539,8 +2539,10 @@ function updDone(){ try{ if (sessionStorage.getItem('kl_updm')) { sessionStorage
 
 /* ---------- 品物の写真 ---------- */
 async function loadPhotos(at){
-  const tk = token;
-  try{ const p = await rpc('get_photos', {p_token: tk}); if (tk !== token) return; photos = p || {};
+  const tk = token, w = phOf(tk), n0 = w.n;
+  try{ const p = await rpc('get_photos', {p_token: tk}); if (tk !== token) return;
+    if (w.on || w.n !== n0) { photosAt = undefined; if (w.on) w.again = true; else setTimeout(refresh, 0); return; }   // .502：写真を送る前に出た一覧は古い → 捨てて、送り終わってから取り直す
+    photos = p || {};
     if (store.set('kl_ph_'+tk, JSON.stringify(photos)) && at !== undefined) store.set('kl_ph_at_'+tk, JSON.stringify(at)); else store.del('kl_ph_at_'+tk);   // .210：控えが残せたときだけ「いつの分か」を覚える
     render(true); drawAdd(); }catch(e){ if (tk === token) photosAt = undefined; }   // .210：取れなかったら、次の更新でもう一度
 }
@@ -2649,9 +2651,9 @@ async function act(fn, args, okMsg){
   // .385：電波が悪いときの知らせ。1.5秒＝送信中、8秒＝電波が弱い（まだ送っている）、送れなかったら、はっきり知らせる
   const say = k => { sayNow = k; toast(k, false, 65000); }, hush = () => { clearTimeout(s1); clearTimeout(s2); if (sayNow && $('toast').textContent === tr(sayNow)) $('toast').classList.remove('on'); sayNow = ''; };
   const s1 = setTimeout(() => say('Sending…'), 1500), s2 = setTimeout(() => say('Weak signal. Still sending…'), 8000);
-  const tk = (args && args.p_token) || token, tn = tourN(), pre = tn && tn < 4 && /^add_(item|set)$/.test(fn) ? new Set(((stateOf(tk) || {}).items || []).map(i => i.id)) : null; if (pre) tourAdding++;
+  const tk = (args && args.p_token) || token, tn = tourN(), pre = tn && tn < 4 && /^add_(item|set|names)$/.test(fn) ? new Set(((stateOf(tk) || {}).items || []).map(i => i.id)) : null; if (pre) tourAdding++;
   try{
-    const r = await rpc(fn, Object.assign({p_token: token}, args)); hush();
+    const r = args && args.run ? await args.run() : await rpc(fn, Object.assign({p_token: token}, args)); hush();
     ping(); if (okMsg) toast(okMsg);
     await refresh();
     if (tk !== token && shown().includes(tk)) { for (let i = 0; i < 20 && othersBusy; i++) await new Promise(f => setTimeout(f, 200)); await refreshOthers(); }   // .469：送っている間に別のグループへ切り替えたとき、足した物が1分出なかった
@@ -3534,8 +3536,8 @@ const SET_EX_W = [['パスタ','Pasta'],['トマト缶','Canned tomatoes'],['に
 function setExHtml(ls){ return ls && !ls.length ? `<div class="setex" aria-label="${esc(tr('Example'))}"><span class="setext">Example</span><div class="setexh"><b>${CAT_LANG === 'ja' ? 'Hot pot ingredients' : 'Tomato pasta'}</b><span class="setexa" aria-hidden="true">＋${MLI}</span></div><div class="setexc">${(CAT_LANG === 'ja' ? SET_EX_JA : SET_EX_W).map(([j, e]) => `<span class="setexi"><span class="emo">${picHtml(j, emoOf({name: j, category: CAT_OF[j] || CAT_OF[kana(j)] || 'other'}))}</span>${esc(tr(e))}</span>`).join('')}</div><p class="setexd">Put things you always buy together in a set. One tap puts them all on the list, another tap takes them off (things already on it are skipped).</p></div>` : ''; }   // .327：まだセットが無いときだけ、作るボタンの下に「例」の見本
 // .432：セットは下のメニューの画面に（前は小さい窓）。グループごとに、名前・材料の写真・「追加」。名前や写真を押すと中身を直す。簡易表示では写真の代わりに品名を1行で
 // .434：ストックの「＋リスト」と同じに、押すと全部リストへ、もう一度押すと外れる。外すのは、このセットから入れた物だけ（前からリストにあった物は残す）。どれを入れたかの控えが無いとき（ほかの人が入れたなど）は、セットの物を外す
-const setIn = (x, t) => { const s = new Set(x.items.flatMap(n => [n, canon(n)])); return ((stateOf(t) || {}).items || []).filter(i => !i.done && s.has(i.name)); };
-const setOn = (x, t) => { const l = new Set(listNow(t)); return x.items.length > 0 && x.items.every(n => l.has(n) || l.has(canon(n))); };
+const setIn = (x, t) => { const s = new Set(x.items.flatMap(n => { const w = twinOf(n, t); return [n, canon(n)].concat(w ? w.name : []); })); return ((stateOf(t) || {}).items || []).filter(i => !i.done && s.has(i.name)); };
+const setOn = (x, t) => { const l = new Set(listNow(t)); return x.items.length > 0 && x.items.every(n => l.has(n) || l.has(canon(n)) || twinOn(n, t)); };
 async function setSw(t, id){
   const x = (SETS[t] || []).find(v => v.id === id); if (!x) return;
   const k = 'kl_setin_' + t; let m = {}; try{ m = JSON.parse(store.get(k) || '{}') || {}; }catch(e){}
@@ -3570,7 +3572,7 @@ const setSwBtn = (on, act, nm, extra) => `<button class="ed mm${act === 'set_sw'
 // .445：右の「＋リスト／✓」と「全部のチェックを外す」はやめた。左のチェックと下のボタンだけ（阿部さん「連動してない、分かりにくい」）。
 // .439：開いたセットは、最初は全部にチェック。家にある物のチェックを外して、残りをまとめてリストへ（阿部さん）。右の「＋リスト」で1個ずつも足せる（.440）。リストに入ると、チェックが自動で外れて「リストにあります」と出る（.441。重複して入らないか心配にならないように。阿部さん）。右の ✓ を押すとリストから外れ、チェックが戻る。一番上は「全部チェック／全部外す」。開いている間は、名前の行の「＋リスト」（全部足す）は隠す：外した物まで入ってしまうため
 const setOff = new Map();   // セットのid → チェックを外した品物。閉じると元に戻る
-const setLeft = (x, t) => { const l = new Set(listNow(t)); return x.items.filter(n => !l.has(n) && !l.has(canon(n))); };
+const setLeft = (x, t) => { const l = new Set(listNow(t)); return x.items.filter(n => !l.has(n) && !l.has(canon(n)) && !twinOn(n, t)); };
 const setPick = (x, t) => { const o = setOff.get(x.id); return setLeft(x, t).filter(n => !o || !o.has(n)); };
 function setCkRows(x, t, at){
   const left = setLeft(x, t), pick = new Set(setPick(x, t)), ls = new Set(left), st = !pick.size ? 'false' : pick.size === left.length ? 'true' : 'mixed';
@@ -3583,13 +3585,11 @@ async function setAddCk(t, id){
   const x = (SETS[t] || []).find(v => v.id === id); if (!x) return; const go = setPick(x, t); if (!go.length) return;
   if (go.length === x.items.length) return setSw(t, id);   // 全部なら、いつもの「全部追加」
   if (t !== token) activate(t);
-  const was = new Set(setIn(x, t).map(i => i.id)); noteWrite();
-  const r = await Promise.allSettled(go.map(n => rpc('add_item', {p_token: t, p_name: n, p_category: CAT_OF[n] || CAT_OF[kana(n)] || 'other', p_qty: '', p_actor: me, p_item_id:iidOf(n)}))), ng = r.find(v => v.status === 'rejected');
-  ping(); await refresh(); setMine(t, x, was);
-  toast(ng ? errMsg(ng.reason) : `“${x.name}”: ${go.length} added`);
+  const v = await addMany(t, go); if (!v) return; setMine(t, x, null, v.ids);
+  toast(v.bad ? errMsg(v.bad) : `“${x.name}”: ${v.ids.length} added`);
 }
 // このセットから入れた物の控え（外すときに、前からリストにあった物を残すため）
-function setMine(t, x, was){ const k = 'kl_setin_' + t; let m = {}; try{ m = JSON.parse(store.get(k) || '{}') || {}; }catch(e){} const old = m[x.id] || []; m[x.id] = setIn(x, t).map(i => i.id).filter(i => !was.has(i) || old.includes(i)); store.set(k, JSON.stringify(m)); }
+function setMine(t, x, was, ids){ const k = 'kl_setin_' + t; let m = {}; try{ m = JSON.parse(store.get(k) || '{}') || {}; }catch(e){} const old = m[x.id] || []; m[x.id] = ids ? [...new Set(old.concat(ids))] : setIn(x, t).map(i => i.id).filter(i => !was.has(i) || old.includes(i)); store.set(k, JSON.stringify(m)); }
 function setCard(x, t){
   const ns = x.items, op = setOpen.has(x.id), at = `data-id="${x.id}" data-t="${t}"`, on = setOn(x, t);
   return `<div class="scard" ${at}><div class="row srow sxr${op ? ' open' : ''}${op && !on ? ' pick' : ''}" ${at}>${setPic(x)}<span class="body scnm" role="button" tabindex="0" data-act="set_open" aria-expanded="${op}"><span class="nm ut">${esc(x.name)}</span><span class="sxsub ut">${esc(ns.join('・'))}</span></span><button class="ed mo" data-act="set_edit" ${at} aria-label="${esc(x.name)}: ${esc(tr('Edit set'))}">${IC.pen}</button>${setSwBtn(on, 'set_sw', x.name, at)}</div>${op ? setCkRows(x, t, at) : ''}</div>`;
@@ -3709,8 +3709,11 @@ async function addSet(t, id){
   if (t !== token) activate(t);
   const cats = {}, ids = {}; for (const n of x.items) { cats[n] = CAT_OF[n] || CAT_OF[kana(n)] || ''; const d = iidOf(n); if (d) ids[n] = d; }   // .496：品物の id も
   const was = new Set(setIn(x, t).map(i => i.id));
-  const r = await act('add_set', {p_id: id, p_actor: me, p_cats: cats, p_ids: ids});
-  if (r === null) return null; setMine(t, x, was);   // .456：＋の画面や声で足したときも、どれを入れたか控える（外すとき、前からあった物を残す）
+  let r, mine = null;
+  if (x.items.some(n => twinOf(n, t))) {   // 言葉ちがいの同じ品物がある時は、1つずつ（まとめて足すと、同じ品物が2行になる）
+    const v = await addMany(t, x.items); if (!v) return null; mine = v.ids; r = mine.length; if (v.bad) { setMine(t, x, null, mine); toast(errMsg(v.bad)); return null; }
+  } else r = await act('add_set', {p_id: id, p_actor: me, p_cats: cats, p_ids: ids});
+  if (r === null) return null; setMine(t, x, was, mine);   // .456：＋の画面や声で足したときも、どれを入れたか控える（外すとき、前からあった物を残す）
   toast(+r > 0 ? `“${x.name}”: ${r} added` : `“${x.name}”: all already on the list`);
   if ($('a_grid')) { drawAdd(); if (+r > 0) drawAddDone(x.name); }
 }
@@ -3787,7 +3790,7 @@ function itemHits(text, items){
   if (raw && !all.some(x => x[1] === raw)) all.push([NOEMO, raw, CAT_OF[raw] || CAT_OF[kana(raw)] || 'other', 1]);
   return all;
 }
-const hitTile = ([e,n,k,typed], on, act) => `<button class="tile${on?' on':''}${typed?' typed':''}" data-act="${act}" data-n="${esc(n)}" data-k="${k}"><span class="e">${picHtml(n, e)}</span><span class="t${lwc(n)}">${esc(n)}</span></button>`;
+const hitTile = ([e,n,k,typed], on, act) => `<button class="tile${on?' on':''}${typed?' typed':''}" data-act="${act}" data-n="${esc(n)}" data-k="${k}"><span class="e">${picHtml(n, e)}</span><span class="t${lwc(n)}${iidOf(n) ? '' : ' own4'}">${esc(n)}</span></button>`;
 function drawAdd(){
   if (!$('a_chips')) return;
   const q = kana(qOf('a_name')); if (!q && addHold > Date.now()) return;   // .466：ぷるんのあいだは候補を残す。字を打ったらすぐ描き直す
@@ -3806,10 +3809,10 @@ function drawAdd(){
     all = base.concat(extra).map(x=>[x[0],x[1],addCat]);
   }
   const sets = q ? setHits(q) : [];
-  $('a_grid').innerHTML = (all.length || sets.length) ? sets.map(x => `<button class="tile set" data-act="set_add" data-id="${x.id}" data-t="${token}"><span class="e">${IC.stack}</span><span class="t${lwc(x.name)}">${esc(x.name)}</span><small class="ts">Set · ${x.items.length}</small></button>`).join('') + all.map(x => hitTile(x, onList.has(x[1]), 'a_pick')).join('')
+  $('a_grid').innerHTML = (all.length || sets.length) ? sets.map(x => `<button class="tile set" data-act="set_add" data-id="${x.id}" data-t="${token}"><span class="e">${IC.stack}</span><span class="t${lwc(x.name)}">${esc(x.name)}</span><small class="ts">Set · ${x.items.length}</small></button>`).join('') + all.map(x => hitTile(x, onList.has(x[1]) || twinOn(x[1]), 'a_pick')).join('')
     : `<p style="grid-column:1/-1;color:var(--sub);font-size:14px">${q ? 'No match. Tap Add to add it as typed.' : addHint()}</p>`;
   if (!q && !ADD_BROWSE) { const own = ownItems(); if (!own.length) ownEdit = false;
-    if (own.length) $('a_grid').insertAdjacentHTML('beforeend', `<div class="ownh"><span class="glab">${esc(tr('Our items'))}</span><button class="mini" data-act="own_edit" aria-pressed="${ownEdit}">${esc(tr(ownEdit ? 'Done' : 'Edit'))}</button></div>${ownEdit ? `<p class="ownp">${esc(tr('Tap an item to change its photo or remove it from here.'))}</p>` : ''}` + own.map(x => hitTile(x, !ownEdit && onList.has(x[1]), ownEdit ? 'own_open' : 'a_pick')).join('')); }
+    if (own.length) $('a_grid').insertAdjacentHTML('beforeend', `<div class="ownh"><span class="glab">${esc(tr('Our items'))}</span><button class="mini" data-act="own_edit" aria-pressed="${ownEdit}">${esc(tr(ownEdit ? 'Done' : 'Edit'))}</button></div>${ownEdit ? `<p class="ownp">${esc(tr('Tap an item to change its photo or remove it from here.'))}</p>` : ''}` + own.map(x => hitTile(x, !ownEdit && (onList.has(x[1]) || twinOn(x[1])), ownEdit ? 'own_open' : 'a_pick')).join('')); }
   fitTiles($('a_grid'));
 }
 // .251：英語・ドイツ語の長い1語（Toothpaste・Mouthwash など）は、字の途中で切らずに、枠に入るまで字を小さくする（12px の 7割まで）。それでも入らない語だけハイフンで分ける
@@ -3902,12 +3905,36 @@ function noteMissing(name){
     else if (!PHOTO[n] && !PHOTO[kana(n)] && !photos[n]) rpc('note_missing', {p_token: token, p_name: n, p_kind: 'photo'}).catch(()=>{});
   }catch(e){}
 }
+// 言葉がちがうだけの同じ品物（牛乳と Milk）が、もうリストにあれば、その行。行の id で見る。まとめるのは正式な名前どうしだけ（別の呼び方で書いた物は、わざと分けたかもしれないので、別の行のまま）
+function twinOf(n, t){
+  const id = iidOf(n); if (!id || !PRIM.has(id + ' ' + n)) return null;
+  const its = (stateOf(t || token) || {}).items || [], me1 = its.find(i => i.name === n); if (me1 && !me1.done) return null;
+  const tw = its.filter(i => i.name !== n && i.item_id === id && (PRIM.has(id + ' ' + i.name) || !iidOf(i.name)));
+  return tw.find(i => !i.done) || (me1 ? null : tw[0]) || null;
+}
+const twinOn = (n, t) => { const w = twinOf(n, t); return !!w && !w.done; };
+const addAs = (n, t) => { const w = twinOf(n, t); return w ? w.name : n; };
+// セットの品物を1つずつ足す。まとめ先が同じ物は1回だけ。返す ids は、この操作でリストに入った行（前からあった行は入れない）。返事の行から作るので、送っている間にグループを切りかえても、一部だけ失敗しても、控えがずれない
+async function addMany(t, ns){
+  const was = new Set(((stateOf(t) || {}).items || []).filter(i => !i.done).map(i => i.id)), to = new Map(); for (const n of ns) { const v = addAs(n, t); if (!to.has(v)) to.set(v, n); }
+  const ids = []; let bad = null;
+  const r = await act('add_names', {p_token: t, run: async () => {
+    for (const q of await Promise.allSettled([...to].map(([v, n]) => rpc('add_item', {p_token: t, p_name: v, p_category: CAT_OF[n] || CAT_OF[kana(n)] || '', p_qty: '', p_actor: me, p_item_id: iidOf(n)})))) { if (q.status === 'rejected') bad = q.reason; else if (q.value && q.value.id && !was.has(q.value.id)) ids.push(q.value.id); }
+  } });
+  if (r === null) return null;
+  if (bad) {   // 届いたのに返事だけ消えた物もある → 取り直した中身から拾う
+    for (const i of (stateOf(t) || {}).items || []) if (!i.done && to.has(i.name) && !was.has(i.id) && !ids.includes(i.id)) ids.push(i.id);
+    if (!ids.length) { const m = errMsg(bad); toast(m === NETERR ? 'Could not send. Try again where the signal is better' : m, false, 6000); return null; }
+  }
+  return {ids, bad};
+}
 async function addItem(name, cat, to){
   name = String(name||'').trim();
   if (!name) { toast('Enter a name'); return; }
+  const iid = iidOf(name), typed = name; name = addAs(name, to);
   const had = ((stateOf(to || token) || {}).items || []).some(i => !i.done && i.name === name);   // .498：もうある物に「追加しました」と出さない
-  const r = await act('add_item', Object.assign({p_name:name, p_category:cat||'', p_qty:'', p_actor:me, p_item_id:iidOf(name)}, to ? {p_token: to} : {}), had ? 'This item is already on the list' : `“${name}” added`);
-  if (r) { if ((state.hides || []).includes(name)) { state.hides = state.hides.filter(x => x !== name); rpc('hide_item', {p_token: to || token, p_name: name, p_hide: false}).catch(() => {}); } drawAdd(); noteMissing(name); drawAddDone(name); }
+  const r = await act('add_item', Object.assign({p_name:name, p_category:cat||'', p_qty:'', p_actor:me, p_item_id:iid}, to ? {p_token: to} : {}), had ? 'This item is already on the list' : `“${name}” added`);
+  if (r) { if ((state.hides || []).includes(name)) { state.hides = state.hides.filter(x => x !== name); rpc('hide_item', {p_token: to || token, p_name: name, p_hide: false}).catch(() => {}); } drawAdd(); noteMissing(typed); drawAddDone(name); }
   return r;
 }
 let editId = null, editName = '', editWas = null;
