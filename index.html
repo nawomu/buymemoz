@@ -851,7 +851,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-25.500'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-25.501'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1195,10 +1195,11 @@ const lfold = { has: t => lfoldSet().has(t), add: t => { lfoldSet().add(t); lfol
 function lheadHtml(t, n){ const f = lfold.has(t); return `<button class="lhead${t===token?' on':''}${f?' shut':''}" data-act="l_fold" data-t="${t}" aria-expanded="${!f}"><span class="lhx"></span><span class="lhn">${esc(listName(t))}${dupTag(t)}</span>${f ? `<span class="lcnt">${n || 0}</span>` : ''}</button>`; }
 let othersBusy = false, othersAgain = false;
 const othPh = {};
+const haveT = t => { try{ return sessionStorage.getItem('kl_havet') === t; }catch(e){ return false; } };   // .501：この招待で「IDを持っている」を選んだ（IDを写しに行って読み直されても、入力の画面のまま）
 async function refreshOthers(){
   if (othersBusy) { othersAgain = true; return; } othersBusy = true; lastOthers = Date.now();   // .210
   try{
-    let changed = false, pic = false;
+    let changed = false;
     for (const t of shown()) {
       if (t === token) continue;
       try{
@@ -1208,15 +1209,17 @@ async function refreshOthers(){
         applyOutbox(t, st); flushOutbox(t);             // .210
         const j = JSON.stringify(st);
         if (j !== JSON.stringify(others[t] || null)) { others[t] = st; store.set('kl_cache_' + t, j); rememberList(t, st.household && st.household.name); changed = true; }
-        if (st.photos_at !== savedPhotosAt(t) && othPh[t] !== JSON.stringify(st.photos_at)) { try{   // .499：並べて出しているグループの写真も取る（前は、そのグループをさわるまで出なかった）
-          const ph = await rpc('get_photos', {p_token: t}); othPh[t] = JSON.stringify(st.photos_at);   // 端末に残せなくても、同じ版を何度も取らない
-          if (t !== token && store.set('kl_ph_' + t, JSON.stringify(ph || {}))) { store.set('kl_ph_at_' + t, JSON.stringify(st.photos_at)); pic = true; }
-        }catch(e){} }
+        const v = JSON.stringify(st.photos_at);
+        if (st.photos_at !== savedPhotosAt(t) && othPh[t] !== v) { othPh[t] = v;   // .499：並べて出しているグループの写真も取る。.501：待たずに別で取る（写真が届くまで、品物が出なかった）
+          rpc('get_photos', {p_token: t}).then(ph => {
+            if (t === token || !others[t]) { if (othPh[t] === v) delete othPh[t]; return; }
+            if (othPh[t] === v && store.set('kl_ph_' + t, JSON.stringify(ph || {}))) { store.set('kl_ph_at_' + t, v); render(true); }   // 端末に残せなくても、同じ版を何度も取らない
+          }).catch(() => { if (othPh[t] === v) delete othPh[t]; }); }
       }catch(e){
         if (String(e && e.message).includes('invalid_token')) { const w0 = others[t]; delete others[t]; await otherGone(t, w0); changed = true; }   // .210：黙って消さない（今のリストと同じように、新しい鍵を探して乗り換える）
       }
     }
-    if (changed || pic) render(pic);
+    if (changed) render();
   }finally{ othersBusy = false; if (othersAgain) { othersAgain = false; setTimeout(refreshOthers, 100); } }   // .499：途中で頼まれた分は、終わってから1回
 }
 // .282：全部のリストを文字にして送る（共有 → メール・LINE など。共有が無い端末はメール）
@@ -2046,13 +2049,13 @@ function boot2(){
     return;
   }
   token = readToken();
-  if (token && !pid() && /[?&]t=/.test(location.search) && ['inv', 'have'].includes(store.get('kl_idok'))) store.del('kl_idok');   // .499：「招待リンクを持っている」を選んだあとで、届いたリンクを直接押した → 招待の画面へ
+  if (token && !pid() && /[?&]t=/.test(location.search) && ['inv', 'have'].includes(store.get('kl_idok')) && !haveT(token)) store.del('kl_idok');   // .499：「招待リンクを持っている」を選んだあとで、届いたリンクを直接押した → 招待の画面へ
   // .210：知らない招待リンク（?t=）で、もうグループが上限なら、勝手に足さない
   if (token && me && groupFull(token)) { const t = token, sv = ((store.get('kl_token') || '').match(UUID_RE) || [''])[0].toLowerCase(); token = getLists().some(l => l.t === sv) ? sv : getLists()[0].t; start(); { const show = () => $('back').classList.contains('on') || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName) ? toast(`Up to ${MAX_GROUPS} groups. Remove one first`, false, 6000) : fullSheet(t); rpc('get_state', {p_token: t}).then(show, e => String(e && e.message).includes('invalid_token') ? toast('This link did not work.', false, 6000) : show()); } return; }   // .499：無効なリンクのために、グループを外させない
   if (token && me && pid() && getLists().length && !getLists().some(l => l.t === token)) {   // .378：もう使っている人が、ほかのグループの招待を開いた
     const t = token, sv = ((store.get('kl_token') || '').match(UUID_RE) || [''])[0].toLowerCase();
     { const o = $('onb'); o.classList.remove('hide'); o.innerHTML = `<div class="logo">${LOGO_SVG}</div><h1>${APP_NAME}</h1><p class="lead">Getting your list ready…</p>`; }
-    joinFirst(t).then(ok => { if (ok) hsWant(); else token = getLists().some(l => l.t === sv) ? sv : getLists()[0].t; start(); }); return;
+    joinFirst(t).then(ok => { if (ok) hsWant(); else token = getLists().some(l => l.t === sv) ? sv : (getLists()[0] || {}).t || null; if (token) start(); else onboard(); }); return;   // .501：戻る先のグループがもう無い時
   }
   if (token && me) start(); else onboard();
 }
@@ -2326,7 +2329,7 @@ async function onbAct(a, btn){
     const g = $('o_ijoin'), nw = btn.dataset.v === 'n'; g.disabled = false; g.dataset.act = nw ? 'o_join' : 'o_have'; g.textContent = tr(nw ? 'Join' : 'Sign in with my ID');
     $('o_inm').classList.toggle('hide', !nw); if (nw) setTimeout(() => { const i = $('o_me'); if (i && !i.value) i.focus(); }, 50); return; }
   if (a==='o_first'){ store.set('kl_idok', 'new'); onboard(); return; }   // .214
-  if (a==='o_have'){ store.set('kl_idok', 'have'); onboard(); return; }
+  if (a==='o_have'){ if (token) try{ sessionStorage.setItem('kl_havet', token); }catch(e){} store.set('kl_idok', 'have'); onboard(); return; }
   if (a==='o_inv'){ store.set('kl_idok', 'inv'); onboard(); return; }   // .427
   if (a==='o_back'){ store.del('kl_idok'); onboard(); return; }
   if (a==='o_idback'){ idBack = true; onboard(); return; }   // .314：戻れる安心感
@@ -4503,7 +4506,7 @@ document.addEventListener('click', async ev => {
     if (!nm) { editFail = editSig(); toast('Enter a name'); return; }
     if (nm !== (editWas || {}).name && state.items.some(i => i.id !== id && i.name === nm)) { editFail = editSig(); toast('This item is already on the list'); return; }
     // メモの中の https://… は、リンクとして別に取っておく（行に「Open link」が出る）
-    let note = $('e_note').value.trim(); const um = note.match(/https?:\/\/[^\s　、。，．！？（）「」『』【】〈〉《》ぁ-ん]+/i); const url = um ? um[0].slice(0, 500) : '';
+    let note = $('e_note').value.trim(); const um = note.match(/https?:\/\/(?:[^\s　A-Za-z0-9、。，．！？（）「」『』【】〈〉《》ぁ-ん][ぁ-ん]+|[^\s　、。，．！？（）「」『』【】〈〉《》ぁ-ん])+/i); const url = um ? um[0].slice(0, 500) : '';
     if (um) note = (note.slice(0, um.index) + note.slice(um.index + um[0].length)).replace(/\s+/g, ' ').trim();
     if (note.length > 200) { editFail = editSig(); toast('Memo is up to 200 characters'); return; }   // .210：黙って切らない
     el.disabled = true;
