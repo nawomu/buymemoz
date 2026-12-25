@@ -871,7 +871,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-25.494'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-25.495'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -932,6 +932,7 @@ const catsFor = q => CAT_LANG !== 'ja' && JP_CHR.test(q) ? [CATALOG_SHOW, CATALO
 const catLoc = q => CAT_LANG !== 'ja' && !JP_CHR.test(q) ? CAT_LANG : 'ja';   // 並べる順の言語
 // 名前（別の呼び方・下書き・よみも）→ 絵文字・分類・絵・id。自分の言葉が先、次に日本語、英語、ドイツ語
 const EMO = {}, CAT_OF = {}, ID_OF = {}, PHOTO = {};
+const iidOf = n => ID_OF[n] || ID_OF[kana(n)] || null;   // .495：行に保存する品物の id（表に無い名前は空）
 { const reg = (n, t) => { for (const v of [n, kana(n)]) if (!ID_OF[v]) { ID_OF[v] = t[0]; EMO[v] = t[2]; CAT_OF[v] = t[1]; if (t[3]) PHOTO[v] = t[3]; } };
   const byId = {}; for (const t of CAT_BASE) byId[t[0]] = t;
   for (const key of [...new Set(LKEYS.concat(['ja', 'us', 'gb', 'au', 'in', 'de']))]) { const N = BC.n[key] || {};
@@ -2617,7 +2618,7 @@ async function stockAct(nm, d, x){
   return r !== null;
 }
 const stkOut = nm => { const x = (state.stock || []).find(v => v.name === nm); return !!x && x.qty === 0; }, outBusy = new Set();   // .469：押す前の数ではなく、送ったあとの数で決める（続けて押すと 0 を見のがした）
-async function outToList(nm){ if (outBusy.has(nm)) return; outBusy.add(nm); try{ if (!state.items.some(i => !i.done && i.name === nm)) await act('add_item', {p_name:nm, p_category:CAT_OF[nm] || CAT_OF[kana(nm)] || 'other', p_qty:'', p_actor:me}, `“${nm}” is out. Added to list`); } finally { outBusy.delete(nm); } }
+async function outToList(nm){ if (outBusy.has(nm)) return; outBusy.add(nm); try{ if (!state.items.some(i => !i.done && i.name === nm)) await act('add_item', {p_name:nm, p_category:CAT_OF[nm] || CAT_OF[kana(nm)] || 'other', p_qty:'', p_actor:me, p_item_id:iidOf(nm)}, `“${nm}” is out. Added to list`); } finally { outBusy.delete(nm); } }
 const NETERR = 'Offline. Check your connection'; let sayNow = '';
 async function act(fn, args, okMsg){
   noteWrite();
@@ -3586,7 +3587,7 @@ async function setAddCk(t, id){
   if (go.length === x.items.length) return setSw(t, id);   // 全部なら、いつもの「全部追加」
   if (t !== token) activate(t);
   const was = new Set(setIn(x, t).map(i => i.id)); noteWrite();
-  const r = await Promise.allSettled(go.map(n => rpc('add_item', {p_token: t, p_name: n, p_category: CAT_OF[n] || CAT_OF[kana(n)] || 'other', p_qty: '', p_actor: me}))), ng = r.find(v => v.status === 'rejected');
+  const r = await Promise.allSettled(go.map(n => rpc('add_item', {p_token: t, p_name: n, p_category: CAT_OF[n] || CAT_OF[kana(n)] || 'other', p_qty: '', p_actor: me, p_item_id:iidOf(n)}))), ng = r.find(v => v.status === 'rejected');
   ping(); await refresh(); setMine(t, x, was);
   toast(ng ? errMsg(ng.reason) : `“${x.name}”: ${go.length} added`);
 }
@@ -3906,7 +3907,7 @@ function noteMissing(name){
 async function addItem(name, cat, to){
   name = String(name||'').trim();
   if (!name) { toast('Enter a name'); return; }
-  const r = await act('add_item', Object.assign({p_name:name, p_category:cat||'', p_qty:'', p_actor:me}, to ? {p_token: to} : {}), `“${name}” added`);
+  const r = await act('add_item', Object.assign({p_name:name, p_category:cat||'', p_qty:'', p_actor:me, p_item_id:iidOf(name)}, to ? {p_token: to} : {}), `“${name}” added`);
   if (r) { if ((state.hides || []).includes(name)) { state.hides = state.hides.filter(x => x !== name); rpc('hide_item', {p_token: to || token, p_name: name, p_hide: false}).catch(() => {}); } drawAdd(); noteMissing(name); drawAddDone(name); }
   return r;
 }
@@ -4049,7 +4050,7 @@ async function swList(id){
   armed = null; const x = (state.stock||[]).find(v => v.id === id); if (!x) return;
   const it = state.items.find(i => !i.done && i.name === x.name);
   if (it) await act('delete_item', {p_id: it.id}, `“${x.name}” off the list`);
-  else await act('add_item', {p_name:x.name, p_category:CAT_OF[x.name] || CAT_OF[kana(x.name)] || 'other', p_qty:'', p_actor:me}, `“${x.name}” added to list`);
+  else await act('add_item', {p_name:x.name, p_category:CAT_OF[x.name] || CAT_OF[kana(x.name)] || 'other', p_qty:'', p_actor:me, p_item_id:iidOf(x.name)}, `“${x.name}” added to list`);
 }
 async function swEnd(cancel){
   const s = sw; sw = null; if (!s || !s.on) return;
@@ -4329,7 +4330,7 @@ document.addEventListener('click', async ev => {
   if (a === 'set_it') {
     const t = el.dataset.t, n = el.dataset.n; if (el.disabled) return; el.disabled = true; if (t !== token) activate(t);
     const it = state.items.filter(i => !i.done && (i.name === n || i.name === canon(n)));
-    try{ if (it.length) for (const i of it) await act('delete_item', {p_id: i.id}, `“${n}” off the list`); else await act('add_item', {p_name: n, p_category: CAT_OF[n] || CAT_OF[kana(n)] || 'other', p_qty: '', p_actor: me}, `“${n}” added to list`); } finally { el.disabled = false; }
+    try{ if (it.length) for (const i of it) await act('delete_item', {p_id: i.id}, `“${n}” off the list`); else await act('add_item', {p_name: n, p_category: CAT_OF[n] || CAT_OF[kana(n)] || 'other', p_qty: '', p_actor: me, p_item_id:iidOf(n)}, `“${n}” added to list`); } finally { el.disabled = false; }
     return; }
   if (a === 'set_sw') { if (el.disabled) return; el.disabled = true; try{ await setSw(el.dataset.t, el.dataset.id); } finally { el.disabled = false; } return; }
   if (a === 'set_add') {
@@ -4396,7 +4397,7 @@ document.addEventListener('click', async ev => {
   if (a === 'st_buy') { const x = (state.stock||[]).find(v=>v.id===el.dataset.id); if (!x) return;
     const it = state.items.find(i => !i.done && i.name === x.name);   // もう List にあるなら、押すと List から外す（Stock はそのまま）
     if (it) { await act('delete_item', {p_id: it.id}, `“${x.name}” off the list`); return; }
-    await act('add_item', {p_name:x.name, p_category:CAT_OF[x.name] || CAT_OF[kana(x.name)] || 'other', p_qty:'', p_actor:me}, `“${x.name}” added to list`); return; }
+    await act('add_item', {p_name:x.name, p_category:CAT_OF[x.name] || CAT_OF[kana(x.name)] || 'other', p_qty:'', p_actor:me, p_item_id:iidOf(x.name)}, `“${x.name}” added to list`); return; }
   if (a === 'st_edit') { const t = el.dataset.t; stEdit = stEdit === t ? '' : t; armed = null; render(true); return; }
   if (a === 'st_sortby') {   // .388：リストと同じに、カテゴリー順・あいうえお順。指で並べた順として残す
     const t = el.dataset.t, st = stateOf(t); if (!st || !st.stock) return; const yk = yomiOf, ic = st.item_cats || {}, ct = n => catIx(catOf({category: ic[n] || CAT_OF[n] || CAT_OF[kana(n)] || 'other'})), az = (x,y) => yk(x.name).localeCompare(yk(y.name), CAT_LANG);
@@ -4523,7 +4524,7 @@ document.addEventListener('click', async ev => {
     el.disabled = true;
     // .252：変えていない所は null（＝そのまま）。別の人が同時に直した所を、古い中身で上書きしない
     const w = editWas || {}, mc = $('e_note').value !== w.memo;
-    const r = await act('update_item', {p_id:id, p_name: nm !== w.name ? nm : null, p_category: eCatV() !== w.cat ? eCatV() : null,
+    const r = await act('update_item', {p_id:id, p_name: nm !== w.name ? nm : null, p_item_id: nm !== w.name ? iidOf(nm) : null, p_category: eCatV() !== w.cat ? eCatV() : null,
       p_qty: mc ? '' : null, p_note: mc ? note.slice(0,200) : null, p_url: mc ? url : null, p_priority: null}, 'Saved');
     el.disabled = false; if (r) { closeSheet(); return; }
     if ($('e_name')) { editFail = editSig(); toast('Not saved. Tap ✕ again to close without saving'); }
