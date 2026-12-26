@@ -207,6 +207,8 @@ body:has(#back.on) #app{opacity:.25;filter:blur(2px)}   /* 12/17 .331：窓を�
 .phf{display:flex;align-items:center;gap:12px}.phadd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:100%;background:var(--soft);border-radius:14px}.phadd small{font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.1;text-align:center;padding:0 3px}.phadd svg{width:40px;height:40px}
 .phb{flex:none;width:72px;height:72px;border-radius:14px;border:0;padding:0;background:transparent;overflow:hidden;font-size:30px;color:var(--sub);display:flex;align-items:center;justify-content:center}
 .phb img{width:100%;height:100%;object-fit:cover;display:block}
+.phc{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:128px}.phc .lk{border:0;background:transparent;color:var(--sub);font:inherit;font-size:13px;line-height:1.25;padding:8px 0;min-height:36px;width:100%}
+#webpop.cut{background:rgba(0,0,0,.82)}#cut_v{position:relative;overflow:hidden;width:min(100%,calc(100dvh - 236px));aspect-ratio:1;margin:4px auto 10px;border-radius:14%;background:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#cut_v:active{cursor:grabbing}#cut_v canvas{position:absolute;left:0;top:0;max-width:none;pointer-events:none}#webpop.cut .fsr{height:44px;margin:0 0 6px}
    /* .302：写真は上に寄せて、ボタンの横に。ネットで探す説明は下に横いっぱい（行を少なく） */
 #ph_sheet .phb{width:128px;height:128px;border-radius:18px}.phb .phemo{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--soft);font-size:44px;line-height:1}#ph_sheet .phb .phemo{font-size:80px}#ph_sheet .phf{align-items:center}
 .f label{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
@@ -837,7 +839,7 @@ html.light #sheet{box-shadow:0 -8px 28px rgba(0,0,0,.16)}
 <input type="file" id="g_cam" accept="image/*" capture="environment" hidden>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-<script>/* .309：日・英のほかの言葉は、別の辞書ファイル（i18n/xx.js）を本体より先に読む。読めなければ英語。I18_V はファイルごとの版（tools/i18n_ver.py が書く。手で直さない） */var I18_V={"de":"17baba21","es":"af4e3179","fr":"6d315b6a","ko":"418dca33","pt":"60ac85d9","zh-Hans":"706c61e0","zh-Hant":"5505578e"};(function(){var X=["de","ko","zh-Hant","zh-Hans","es","fr","pt"],v=null;try{v=localStorage.getItem("kl_lang")}catch(e){}var n=String(navigator.language||"").toLowerCase(),l=v||(/^zh-(tw|hk|mo|hant)/.test(n)?"zh-Hant":/^zh/.test(n)?"zh-Hans":n.slice(0,2));if(X.indexOf(l)>=0)document.write('<script src="i18n/'+l+'.js?v='+(I18_V[l]||"")+'"><\/script>')})();</script>
+<script>/* .309：日・英のほかの言葉は、別の辞書ファイル（i18n/xx.js）を本体より先に読む。読めなければ英語。I18_V はファイルごとの版（tools/i18n_ver.py が書く。手で直さない） */var I18_V={"de":"a8414178","es":"5acabc05","fr":"4497811a","ko":"e4f057dc","pt":"4b79245b","zh-Hans":"136582fa","zh-Hant":"2c049a1c"};(function(){var X=["de","ko","zh-Hant","zh-Hans","es","fr","pt"],v=null;try{v=localStorage.getItem("kl_lang")}catch(e){}var n=String(navigator.language||"").toLowerCase(),l=v||(/^zh-(tw|hk|mo|hant)/.test(n)?"zh-Hant":/^zh/.test(n)?"zh-Hans":n.slice(0,2));if(X.indexOf(l)>=0)document.write('<script src="i18n/'+l+'.js?v='+(I18_V[l]||"")+'"><\/script>')})();</script>
 <script>
 const CAT_V = {"base":"f1eeea66","ja":"569489ef","us":"735293e7","gb":"071b008e","au":"c5c5d865","in":"31a6fa0b","de":"3188bffe","fr":"565e4176","es":"28311cbd","pt":"bac8781a","ko":"8c6003ab","zh-Hans":"049bdbe7","zh-Hant":"a0f5dc83"};   // 品物の辞書の版（tools/master_dict.py が書く。手で直さない）
 /* .494：品物の辞書（cat/*.js。台帳 catalog/master.json から tools/master_dict.py が作る）を、本体より先に読む。base＝品物、あとは言葉ごとの名前。日本語・英語・ドイツ語はどの言葉の人も読む（家族で言葉がちがうリストの絵と分類のため） */(function(){var X=["de","ko","zh-Hant","zh-Hans","es","fr","pt"],v=null;try{v=localStorage.getItem("kl_lang")}catch(e){}var n=String(navigator.language||"").toLowerCase(),l=v||(/^zh-(tw|hk|mo|hant)/.test(n)?"zh-Hant":/^zh/.test(n)?"zh-Hans":n.slice(0,2)),a=["base","ja","us","gb","au","in","de"];if(X.indexOf(l)>=0&&l!="de")a.push(l);document.write(a.map(function(k){return '<script src="cat/'+k+'.js?v='+(CAT_V[k]||"")+'"><\/script>'}).join(""))})();
@@ -851,7 +853,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-26.510'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-26.511'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -2601,26 +2603,56 @@ async function loadPhotos(at){
     if (store.set('kl_ph_'+tk, JSON.stringify(photos)) && at !== undefined) store.set('kl_ph_at_'+tk, JSON.stringify(at)); else store.del('kl_ph_at_'+tk);   // .210：控えが残せたときだけ「いつの分か」を覚える
     render(true); drawAdd(); }catch(e){ if (tk === token) photosAt = undefined; }   // .210：取れなかったら、次の更新でもう一度
 }
-function shrinkPhoto(file){
+// .511：写真を開く（長い方を1600までに縮めて持つ。透明な所は白）
+function openPhoto(src){
   return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file), img = new Image();
-    img.onload = () => {
-      try{
-        // 一覧では小さく出し、タップで大きく見ても荒れすぎない大きさ（1枚 およそ15〜30KB）
-        const S = 320, c = document.createElement('canvas'); c.width = S; c.height = S;
-        const m = Math.min(img.naturalWidth, img.naturalHeight);
-        c.getContext('2d').drawImage(img, (img.naturalWidth-m)/2, (img.naturalHeight-m)/2, m, m, 0, 0, S, S);
-        URL.revokeObjectURL(url);
-        // サーバーの上限（60,000文字）に収まるまで、画質を少しずつ下げる
-        let out = c.toDataURL('image/jpeg', 0.8);
-        for (const q of [0.7, 0.6, 0.5, 0.4, 0.3]) { if (out.length <= 58000) break; out = c.toDataURL('image/jpeg', q); }
-        if (out.length > 58000) { const d = document.createElement('canvas'); d.width = d.height = 200; d.getContext('2d').drawImage(c, 0, 0, 200, 200); out = d.toDataURL('image/jpeg', 0.6); }
-        resolve(out);
-      }catch(e){ reject(e); }
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('image')); };
+    const url = typeof src === 'string' ? src : URL.createObjectURL(src), img = new Image(), end = () => { if (url !== src) URL.revokeObjectURL(url); };
+    img.onload = () => { try{ const w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, 1600 / Math.max(w, h)), c = document.createElement('canvas'); if (!w || !h) throw new Error('image');
+      c.width = Math.max(1, Math.round(w*k)); c.height = Math.max(1, Math.round(h*k)); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height); end(); resolve(c); }catch(e){ end(); reject(e); } };
+    img.onerror = () => { end(); reject(new Error('image')); };
     img.src = url;
   });
+}
+// 見えている四角を、320の正方形にする。v＝{z: 四角の幅を1とした時の、画像の短い辺の長さ, x, y: 画像の左上の場所}
+function cutOut(im, v){
+  const S = 320, c = document.createElement('canvas'), x = c.getContext('2d'), m = Math.min(im.width, im.height); c.width = c.height = S;   // 一覧では小さく出し、タップで大きく見ても荒れすぎない大きさ（1枚 およそ15〜30KB）
+  x.fillStyle = '#fff'; x.fillRect(0, 0, S, S); x.imageSmoothingQuality = 'high'; x.drawImage(im, v.x*S, v.y*S, im.width/m*v.z*S, im.height/m*v.z*S);
+  let out = c.toDataURL('image/jpeg', 0.8);   // サーバーの上限（60,000文字）に収まるまで、画質を少しずつ下げる
+  for (const q of [0.7, 0.6, 0.5, 0.4, 0.3]) { if (out.length <= 58000) break; out = c.toDataURL('image/jpeg', q); }
+  if (out.length > 58000) { const d = document.createElement('canvas'); d.width = d.height = 200; d.getContext('2d').drawImage(c, 0, 0, 200, 200); out = d.toDataURL('image/jpeg', 0.6); }
+  return out;
+}
+// .511：位置と大きさを合わせる窓。1本の指で動かす・2本の指かつまみで大きさ。いちばん小さくすると写真の全部が入る（余りは白）。保存した時だけ done を呼ぶ（✕・戻る・Esc は、何も変えない）
+let cutOn = null, cutLast = null;   // cutLast：この画面を開いている間だけ、元の写真を持つ（合わせ直す時に、切った外側も出せる）
+async function cutPhoto(src, done, v0){
+  const im = src.getContext ? src : await openPhoto(src), m = Math.min(im.width, im.height), w = im.width/m, h = im.height/m, lo = 1/Math.max(w, h), hi = 4;
+  const v = v0 ? Object.assign({}, v0) : {z: 1, x: (1-w)/2, y: (1-h)/2}, old = $('webpop'); if (old) old.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div id="webpop" class="cut" role="dialog" aria-modal="true" aria-labelledby="webpop_t"><div class="wpcard" tabindex="-1" style="outline:none"><div class="sh"><b id="webpop_t">Position and size</b><button class="xbtn" data-act="web_x" aria-label="Close">✕</button></div>
+    <div id="cut_v" tabindex="0" role="img" aria-label="Position and size"></div><span class="fsr"><input type="range" id="cut_z" min="0" max="1" step="0.001" aria-label="Zoom"></span><button class="btn" data-act="cut_ok">Save</button></div></div>`);
+  const pop = $('webpop'), box = $('cut_v'), rg = $('cut_z'), pt = new Map(); trEl(pop); box.appendChild(im);
+  const fit = (p, l) => l >= 1 ? Math.min(0, Math.max(1-l, p)) : (1-l)/2;
+  const draw = () => { v.x = fit(v.x, w*v.z); v.y = fit(v.y, h*v.z); im.style.width = w*v.z*100 + '%'; im.style.height = h*v.z*100 + '%'; im.style.left = v.x*100 + '%'; im.style.top = v.y*100 + '%';
+    const q = Math.log(v.z/lo) / Math.log(hi/lo); rg.value = q; rg.parentElement.style.setProperty('--p', q); };
+  const zoom = (z, cx, cy) => { z = Math.min(hi, Math.max(lo, z)); const k = z/v.z; v.x = cx - (cx-v.x)*k; v.y = cy - (cy-v.y)*k; v.z = z; };
+  const mid = () => { const b = box.getBoundingClientRect(), a = [...pt.values()], n = a.length; return {x: (a.reduce((s, p) => s+p.x, 0)/n - b.left)/b.width, y: (a.reduce((s, p) => s+p.y, 0)/n - b.top)/b.height, d: n > 1 ? Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y) : 0}; };
+  box.onpointerdown = e => { if (pt.size > 1) return; pt.set(e.pointerId, {x: e.clientX, y: e.clientY}); try{ box.setPointerCapture(e.pointerId); }catch(x){} };
+  box.onpointermove = e => { if (!pt.has(e.pointerId)) return; const a = mid(); pt.set(e.pointerId, {x: e.clientX, y: e.clientY}); const b = mid(); v.x += b.x-a.x; v.y += b.y-a.y; if (a.d && b.d) zoom(v.z*b.d/a.d, b.x, b.y); draw(); };
+  box.onpointerup = box.onpointercancel = box.onlostpointercapture = e => pt.delete(e.pointerId);
+  box.onwheel = e => { e.preventDefault(); const b = box.getBoundingClientRect(); zoom(v.z*Math.exp(-e.deltaY*.002), (e.clientX-b.left)/b.width, (e.clientY-b.top)/b.height); draw(); };
+  box.onkeydown = e => { const d = {ArrowLeft: [-.03, 0], ArrowRight: [.03, 0], ArrowUp: [0, -.03], ArrowDown: [0, .03]}[e.key]; if (!d) return; e.preventDefault(); v.x += d[0]; v.y += d[1]; draw(); };
+  rg.oninput = () => { zoom(lo*Math.pow(hi/lo, +rg.value), .5, .5); draw(); };
+  cutOn = () => { pop.remove(); cutOn = null; let out; try{ out = cutOut(im, v); }catch(e){ toast('Could not use this image'); return; } done(out, im, Object.assign({}, v)); };
+  draw(); pop.firstElementChild.focus({preventScroll: true});
+}
+// 合わせた写真を、その品物に付ける
+async function putPhoto(nm, tk, data, im, v, msg){
+  if (tk !== token) return;
+  const was = photos[nm]; photos[nm] = data; drawEditPhoto(); cutLast = {nm, tk, data, im, v};
+  const all = $('ph_all') && $('ph_all').checked;
+  const ok = await act('set_photo', {p_token: tk, p_name: nm, p_data: data}, msg);
+  if (ok && all) photoToAll(nm, data, tk);
+  if (!ok) { if (tk === token) photoBack(nm, was); }
+  else if ($('ph_sheet') && editName === nm) closeSheet();   // 写真だけの画面から入れたときは、入ったら閉じる
 }
 function drawEditPhoto(){
   const b = $('e_phb'); if (!b) return;
@@ -2628,7 +2660,7 @@ function drawEditPhoto(){
   const f = PHOTO[editName] || PHOTO[kana(editName)];      // 自分の写真が無ければ、もともと入っている絵を見せる（押せば自分の写真に変えられる）
   const e = u || f ? '' : emoOf({name: editName, category: CAT_OF[editName] || CAT_OF[kana(editName)] || 'other'});   // .196：写真も無ければ、行と同じ絵文字を見せる（前は絵文字の品物でも「＋」になっていた）
   b.innerHTML = u ? `<img src="${esc(u)}" alt="">` : f ? `<img src="img/${f}.jpg" alt="">` : e === NOEMO ? `<span class="phadd"><small>${esc(tr('Add photo'))}</small>${NOEMO}</span>` : `<span class="phemo">${e}</span>`;   // .285：絵が無いときは「写真を追加」と書く
-  $('e_phdel').classList.toggle('hide', !u);
+  $('e_phdel').classList.toggle('hide', !u); { const c = $('e_phcut'); if (c) c.classList.toggle('hide', !u); }
   { const oa = $('own_all'); if (oa) oa.classList.toggle('hide', !u || getLists().filter(l => l.t !== token).length < 1); }
 }
 const photoBack = (nm, was) => { if (was) photos[nm] = was; else delete photos[nm]; drawEditPhoto(); };   // .498：送れなかった時は、前の写真に戻す（前は画面から消えた）
@@ -2637,17 +2669,10 @@ document.addEventListener('change', async ev => {
   if (ev.target.id !== 'g_file' && ev.target.id !== 'g_cam') return;
   const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
   if (!f) return;
-  if (setPicPick) { setPicPick = false; if (setEd && $('set_pb')) { try{ setPicSet('p', await shrinkPhoto(f)); }catch(e){ toast('Could not use this image'); } return; } }   // .493：セットの絵にする写真（保存の時に送る）
+  if (setPicPick) { setPicPick = false; if (setEd && $('set_pb')) { const E = setEd; try{ await cutPhoto(f, d => { if (setEd === E && $('set_pb')) setPicSet('p', d); }); }catch(e){ toast('Could not use this image'); } return; } }   // .493：セットの絵にする写真（保存の時に送る）
   const nm = editName, tk = token;   // .498：待つ間に別の品物の窓を開いても、押した時の品物に付ける
   try{
-    const data = await shrinkPhoto(f);
-    if (tk !== token) return;
-    const was = photos[nm]; photos[nm] = data; drawEditPhoto();
-    const all = $('ph_all') && $('ph_all').checked;
-    const ok = await act('set_photo', {p_token: tk, p_name: nm, p_data: data}, 'Photo added');
-    if (ok && all) photoToAll(nm, data, tk);
-    if (!ok) { if (tk === token) photoBack(nm, was); }
-    else if ($('ph_sheet')) closeSheet();   // 写真だけの画面から入れたときは、入ったら閉じる
+    await cutPhoto(f, (d, im, v) => putPhoto(nm, tk, d, im, v, 'Photo added'));   // .511：付ける前に、位置と大きさを合わせる
   }catch(e){ toast('Could not use this image'); }
 });
 
@@ -3230,7 +3255,7 @@ async function photoToAll(nm, d, from){
 function photoSheet(n, id, t, own){
   editName = n; editId = null; const st = id && stateOf(t), it = st && st.items.find(x => x.id === id && !x.done);
   openSheet(`<div class="sh"><b>Photo · ${esc(n)}</b><button class="xbtn" data-act="close" aria-label="Close">✕</button></div>
-    <div class="sb" id="ph_sheet"><div class="phf">${it ? `<button class="pinck${it.pinned ? ' on' : ''}" id="ph_pin" data-act="l_pin" data-id="${id}" data-t="${t}" aria-pressed="${!!it.pinned}" aria-label="${esc(n)}: pin to top"><i>${IC.pin}</i>Pin</button>` : ''}<button class="phb" id="e_phb" data-act="ph_pick" aria-label="Choose a photo"></button><div class="phbtns"><button class="mini" data-act="ph_cam">${IC.cam}Take photo</button><button class="mini" data-act="ph_pick">Choose</button><button class="mini" data-act="e_search">Search web</button><button class="mini hide" id="e_phdel" data-act="e_photo_del">Remove</button></div></div>${getLists().length > 1 ? `<label class="wpno phall"><input type="checkbox" id="ph_all"${store.get('kl_ph_all') === '1' ? ' checked' : ''}> ${esc(tr('Also add this photo to my other groups'))}</label>` : ''}${own ? `<div class="ownb"><button class="btn ghost hide" id="own_all" data-act="own_all">${esc(tr('Use in my other groups too'))}</button>${inCatalog(n) || inCatRow(n) ? '' : `<button class="btn ghost" data-act="own_hide">${esc(tr('Remove from Our items'))}</button><p class="ownp">${esc(tr('It no longer shows up as a suggestion. Your list and stock don\'t change.'))}</p>`}</div>` : ''}</div>`);
+    <div class="sb" id="ph_sheet"><div class="phf">${it ? `<button class="pinck${it.pinned ? ' on' : ''}" id="ph_pin" data-act="l_pin" data-id="${id}" data-t="${t}" aria-pressed="${!!it.pinned}" aria-label="${esc(n)}: pin to top"><i>${IC.pin}</i>Pin</button>` : ''}<div class="phc"><button class="phb" id="e_phb" data-act="ph_pick" aria-label="Choose a photo"></button><button class="lk hide" id="e_phcut" data-act="ph_cut">Position and size</button></div><div class="phbtns"><button class="mini" data-act="ph_cam">${IC.cam}Take photo</button><button class="mini" data-act="ph_pick">Choose</button><button class="mini" data-act="e_search">Search web</button><button class="mini hide" id="e_phdel" data-act="e_photo_del">Remove</button></div></div>${getLists().length > 1 ? `<label class="wpno phall"><input type="checkbox" id="ph_all"${store.get('kl_ph_all') === '1' ? ' checked' : ''}> ${esc(tr('Also add this photo to my other groups'))}</label>` : ''}${own ? `<div class="ownb"><button class="btn ghost hide" id="own_all" data-act="own_all">${esc(tr('Use in my other groups too'))}</button>${inCatalog(n) || inCatRow(n) ? '' : `<button class="btn ghost" data-act="own_hide">${esc(tr('Remove from Our items'))}</button><p class="ownp">${esc(tr('It no longer shows up as a suggestion. Your list and stock don\'t change.'))}</p>`}</div>` : ''}</div>`);
   $('sheet').classList.add('top'); $('back').classList.add('top');
   drawEditPhoto(); if (own) ownBack = true;
 }
@@ -3581,7 +3606,7 @@ function openSheet(html, full){ backGuard(); ownBack = false; $('sheet').classLi
 function closeSheet(){ if (setBack) { const k = setBack; setBack = null; setTimeout(() => { setT = k.t; setEditSheet(k.id, k); }, 0); } for (const k in memOpen) delete memOpen[k]; delDlgClose(false); { const w = document.getElementById('webpop'); if (w) w.remove(); } $('app').inert = false; { const f = sheetFrom; sheetFrom = null; if (f && f.isConnected && f !== document.body && !/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) f.focus({preventScroll: true}); } fitSheet._h = 0; if (mic) stopMic(); const b = $('back'); b.classList.remove('on'); $('main').style.overflow = ''; b.style.top = ''; b.style.height = ''; b.style.bottom = ''; document.documentElement.style.overflow = ''; $('sheet').innerHTML = ''; $('sheet').classList.remove('full'); $('sheet').classList.remove('tall'); if (ownBack) { ownBack = false; addSheet(true); } }
 // シートが開いている間は、後ろの画面を指で動かせないようにする（動かせるのは、シートの中の長い部分だけ）
 document.addEventListener('touchmove', ev => {
-  if (!$('back').classList.contains('on')) return;
+  if (!$('back').classList.contains('on') || ev.target.id === 'cut_z') return;   // .511：写真の大きさのつまみは動かせる
   const sb = ev.target.closest && ev.target.closest('#sheet .sb, #sheet .chips');
   if (!sb || (sb.classList.contains('sb') && sb.scrollHeight <= sb.clientHeight + 1)) ev.preventDefault();
 }, {passive: false});
@@ -4578,6 +4603,8 @@ document.addEventListener('click', async ev => {
   if (a === 'pic_add') { ev.stopPropagation(); const r = tab === 'list' && el.closest('.row[data-act=toggle]'); photoSheet(el.dataset.n, r && r.dataset.id, r && (r.dataset.l || token)); return; }
   if (a === 'ph_cam') { setPicPick = false; $('g_cam').click(); return; }
   if (a === 'ph_pick') { setPicPick = false; $('g_file').click(); return; }   // Stock の＋の絵：そのまま写真を選ぶ
+  if (a === 'cut_ok') { if (cutOn) cutOn(); return; }
+  if (a === 'ph_cut') { const nm = editName, tk = token, u = photoOf(nm), k = cutLast && cutLast.nm === nm && cutLast.tk === tk && cutLast.data === u ? cutLast : null; if (u) cutPhoto(k ? k.im : u, (d, im, v) => putPhoto(nm, tk, d, im, v, 'Saved'), k && k.v).catch(() => toast('Could not use this image')); return; }
   if (a === 'web_x') { const w = $('webpop'); if (w) w.remove(); return; }
   if (a === 'e_search' && !store.get('kl_webok')) { webPop(); return; }   // 12/17：はじめに手順の小さい画面
   if (a === 'e_search' || a === 'web_go') {              // 品名で画像検索を別画面に開く。保存するのは使う人自身（アプリは画像を取りに行かない）
@@ -4766,7 +4793,7 @@ const JA = {"Could not check the ID in this link. Open the link again where the 
   'Category':'分類','Priority':'優先度','High':'高','Mid':'中','Low':'低','Add':'追加','Add item':'品物を追加','Done shopping':'買い物を終える','Clear':'消す','Tap again to clear':'もう一度で消す',
   'Your list is empty.':'買う物はまだありません。','Jot things down as they come to mind.':'思いついた時に、すぐメモ。','What you add shows up for everyone in the group.':'追加すると、グループのみんなにすぐ届きます。','Keep track of what you have left at home.':'シャンプーなど、家にある物の残りをメモ。','Use one up, take one off. Buy one, it goes up by one.':'使い切ったら減らす。買うと増えます。','Save':'保存','Send':'送信','Create':'作る','Reset':'戻す','Remove':'外す','Choose':'選ぶ','Delete':'削除','Cancel':'やめる','Done':'完了','Start':'始める','Join':'参加する','Leave':'抜ける','Share':'共有','Show':'表示','Enter':'決定',
   'Memo':'メモ','Photo':'写真','Name':'名前','Qty':'数','Buy':'買う','+ List':'＋ リスト','+Stock':'＋ストック','🔗 My link':'🔗 自分のリンク','at home':'家にある数',
-  'Take':'撮る','Take photo':'写真を撮る','Search web':'ネットで探す','Remove from Stock':'ストックから外す','Add to Stock':'ストックに追加','Add to':'追加先',
+  'Take':'撮る','Take photo':'写真を撮る','Position and size':'位置と大きさ','Zoom':'拡大・縮小','Search web':'ネットで探す','Remove from Stock':'ストックから外す','Add to Stock':'ストックに追加','Add to':'追加先',
   'Search web, then:':'ネットで探したら：','Tap a picture to make it big':'画像をタップして大きくする','Long-press the big picture → "Save to Photos" (it goes into your iPhone\'s Photos)':'大きい画像を長押し →「写真に保存」（iPhone の写真に入ります）','Don\'t use Google\'s "Save" button or "Download". If the screen turns white, tap ✕ at the top left.':'※ Google の「保存」ボタンや「ダウンロード」ではありません。白い画面になったら左上の ✕ で戻れます。','Tap ✕ at the top left to come back':'左上の ✕ で、ここに戻る','Tap "Choose" and pick the saved picture':'「選ぶ」を押して、保存した画像を選ぶ',
   'Bought it? Tap ＋ to count it.':'買いましたか？ ＋ で数に入れます。',
   'No match. Tap Add to add it as typed.':'一覧にありません。「追加」で打ったまま入ります。','No match.':'見つかりません。',"Connect AI":'AIとつなぐ',"Decide on a recipe with Claude, then just say “Put the ingredients on my list”. It can also save sets and update your stock.":'Claude とレシピを決めたら、「材料をリストに入れて」と言うだけ。セットの保存や、ストックの数も頼めます。',"Works with every group you are in. Tell the AI which group to use.":'入っているグループ全部で使えます。どのグループに入れるかは、AIに言えば伝わります。',"What the AI can do":'AIができること',"See, add, edit, mark as bought and change stock.":'見る・追加・編集・買ったしるし・ストックの数',"Let the AI delete too":'AIに削除もさせる',"Items, sets and stock. Deleted things can't be brought back.":'品物・セット・ストックが対象です。消した物は元に戻せません。',"The AI can delete now":'AIが削除できるようにしました',"The AI can no longer delete":'AIが削除できないようにしました',"Could not load. Check your connection.":'読み込めませんでした。電波を確かめてください。',"Make a connection address":'つなぐためのリンクを作る',"Copy the address":'リンクをコピー',"This address was made on another device. To see it here, make a new one.":'リンクは別の端末で作りました。ここで見るには、作り直してください。',"Last used":'最後に使った日',"Not used yet":'まだ使っていません',"Tap again. The old address stops":'もう一度押すと、前のリンクは使えなくなります',"Make a new one":'作り直す',"Tap again to disconnect":'もう一度押すと止まります',"Disconnect":'止める',"Set up in Claude":'Claude での設定',"Open claude.ai and go to Plugins (or Settings, then Connectors).":'claude.ai を開き、左の「プラグイン」（または「設定」→「コネクタ」）へ進みます。',"Tap Add, then “Add custom connector”.":'右上の「追加」→「カスタムコネクタを追加」を選びます。',"Paste the address and tap Continue. The name BuyMemoZ and “No sign in” are filled in for you. Tap Add.":'リンクを貼り付けて「続ける」。名前（BuyMemoZ）とサインイン方法（サインインなし）は自動で入るので、そのまま「追加」を押します。',"Say “Show me my BuyMemoZ list” to try it. It also works in the Claude app on your computer and phone.":'「BuyMemoZ のリストを見せて」と言って試します。パソコンやスマホの Claude アプリでも使えます。',"Step-by-step guide. Give this page to the AI and it can guide you.":'くわしいやり方。このページを AI に読ませると、手順を案内してくれます。',"Anyone with this address can use the lists of all your groups. Don't show it to anyone. If it was seen, make a new one.":'このリンクを知っている人は、入っているグループ全部のリストを使えます。人に見せないでください。見られたら「作り直す」を押してください。','Unpin':'固定を外す','Pinned to top':'一番上に固定しました','Unpinned':'固定を外しました','Added to the list:':'リストに追加：',"Sign in there with this ID. Email it to yourself so you don't lose it.":'そのときは、このIDでログインします。なくさないよう、自分にメールしておくと安心です。','QR code for signing in':'ログイン用のQRコード','Scan it with the camera on your other device to sign in. You can also keep it as a picture.':'別の端末のカメラで読むと、ログインできます。画像で残しておくこともできます。','For family who will use the same list, send a group invite instead.':'同じリストを一緒に使う家族には、グループへの招待を送ってください。','Use the same list together':'同じリストを一緒に使う','All bought. Nice work!':'全部買えました。おつかれさま！',"Disconnected":'止めました',"Address ready. Copy it next":'リンクができました。次にコピーしてください','On the list':'リストにあります','Already in Stock':'もうストックにあります','Search sets or items':'セットや材料を探す','Date added':'作った順',
