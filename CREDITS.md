@@ -46,3 +46,7 @@ Canva の画像づくり（AI）で作成。実在の商品ではなく、ロゴ
 追加（.119）：塩（img/salt.jpg）、砂糖（img/sugar.jpg）、みそ（img/miso.jpg）、みりん（img/mirin.jpg）、料理酒（img/cooking_sake.jpg）、酢（img/vinegar.jpg）、オリーブオイル（img/olive_oil.jpg）、サラダ油（img/salad_oil.jpg）、ごま油（img/sesame_oil.jpg）、ケチャップ（img/ketchup.jpg）、マヨネーズ（img/mayonnaise.jpg）、ソース（img/sauce.jpg）、めんつゆ（img/mentsuyu.jpg）、ポン酢（img/ponzu.jpg）、だしの素（img/dashi.jpg）、コンソメ（img/consomme.jpg）、鶏がらスープの素（img/torigara.jpg）、こしょう（img/pepper.jpg）、カレールー（img/curry_roux.jpg）、ドレッシング（img/dressing.jpg）、はちみつ（img/honey.jpg）、ジャム（img/jam.jpg）、ツナ缶（img/tuna_can.jpg）、トマト缶（img/tomato_can.jpg）、さば缶（img/saba_can.jpg）、コーン缶（img/corn_can.jpg）、レトルトカレー（img/retort_curry.jpg）、パスタソース（img/pasta_sauce.jpg）、のり（img/nori.jpg）、わかめ（img/wakame.jpg）、かつお節（img/katsuobushi.jpg）、ごま（img/sesame.jpg）
 
 追加（.123）：大根（img/daikon.jpg）、かぶ（img/kabu.jpg）、ほうれん草（img/horenso.jpg）、小松菜（img/komatsuna.jpg）、水菜（img/mizuna.jpg）、ニラ（img/nira.jpg）、春菊（img/shungiku.jpg）、チンゲン菜（img/chingensai.jpg）、白菜（img/hakusai.jpg）、ねぎ（img/negi.jpg）、ごぼう（img/gobo.jpg）、れんこん（img/renkon.jpg）、里芋（img/satoimo.jpg）、もやし（img/moyashi.jpg）
+
+## 自分で描いた絵
+
+- img/sparkling_water.jpg — 炭酸水：ペットボトルの絵（2026-12-28）。出典の表記は不要。
