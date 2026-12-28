@@ -853,7 +853,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-28.512'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-28.513'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1104,7 +1104,7 @@ function errMsg(e){
 }
 // .210：通信の待ち時間に上限をつける（止まった通信が残ると、更新が全部止まり、オフラインの印も出ないため）。写真の一覧だけは長めに待つ
 const RD_FN = /\/rpc\/(get_state|get_photos|get_profile|list_sets|group_members|is_group_owner|ai_link_state)(\?|$)/;   // .504：読むだけの窓口
-function slowFetch(u, o){ return slowFetch1(u, o).then(r => r && r.status >= 502 && r.status <= 504 && RD_FN.test(String(u)) ? new Promise(f => setTimeout(f, 400)).then(() => slowFetch1(u, o)) : r); }   // .504：通信の入り口がまれに 502 を返す → 読むだけの通信は1回だけやり直す（書く通信は、2回入るといけないのでやり直さない）
+function slowFetch(u, o){ return slowFetch1(u, o).then(r => r && r.status >= 502 && r.status <= 504 && RD_FN.test(String(u)) ? new Promise(f => setTimeout(f, 400)).then(() => slowFetch1(u, o)) : r); }   // .504：通信の入り口がまれに 502 を返す → 読むだけの通信は1回だけやり直す（書く通信のやり直しは rpc の中）
 function slowFetch1(u, o){
   o = o || {}; const c = new AbortController(), ms = /\/rpc\/(get_photos|set_photo)/.test(u) ? 60000 : /\/rpc\/(add_|update_|delete_|clear_|stock_|post_|save_|cat_|create_)/.test(u) ? 30000 : 15000;   // .385：足す・変えるは30秒、写真は60秒まで待つ
   const tm = setTimeout(() => c.abort(), ms);
@@ -1115,9 +1115,11 @@ const SB_OPT = {auth:{persistSession:false, autoRefreshToken:false, detectSessio
 async function rpc(fn, args){
   if (!sb) throw new Error('Failed to fetch');   // .210：ライブラリが読めずに開いたとき（オフライン）
   if (fn === 'stock_change' && args.p_item_id === undefined) args = {...args, p_item_id: iidOf(args.p_name)};   // .503：ストックの行にも品物の id
+  if (OP_FN.test(fn) && !args.p_op) args = {...args, p_op: newUuid()};   // .513：操作の番号。1回の操作に1つ。やり直しは同じ番号で送る（データベースは、同じ番号の2回目は何もしないで、1回目の返事を返す）
   const w = WR_FN.test(fn), ph = /^(set|delete)_photo$/.test(fn) ? phOf(args.p_token) : null; if (w) wrOn++; if (ph) { ph.on++; ph.n++; }
   try{
-    let {data, error} = await sb.rpc(fn, args);
+    const t0 = Date.now(); let {data, error} = await sb.rpc(fn, args);
+    if (error && (OP_FN.test(fn) || RE_FN.test(fn)) && errMsg(error) === NETERR && navigator.onLine !== false && Date.now() - t0 < 4000) { await new Promise(f => setTimeout(f, 600)); ({data, error} = await sb.rpc(fn, args)); }   // .513：すぐ失敗した時だけ、1回やり直す
     if (error) throw error;
     if (fn === 'get_state' && data && data.household && data.household.version != null) {   // .504：グループの版の番号。手元より古い返事は捨てて、取り直す（2回まで）
       const t = args.p_token; for (let k = 0; k < 2 && +data.household.version < (revS[t] || 0); k++) { const x = await sb.rpc(fn, args); if (x.error) throw x.error; data = x.data; }
@@ -1127,6 +1129,8 @@ async function rpc(fn, args){
   }finally{ if (w) { wrOn--; wrN++; } if (ph) { ph.on--; ph.n++; if (ph.again && !ph.on) { ph.again = false; setTimeout(refresh, 0); } } }
 }
 // .499：書き込みより前に出ていた取り直しの返事には、古い中身が入っている（弱い電波で、付けた✓・数・固定がいったん戻った）→ 捨てて取り直す。5回まで。グループの中身は、必ずこれで取る
+const OP_FN = /^(add_item|add_set|stock_change|set_done|clear_set_from_list|cat_add)$/;   // .513：2回届くと結果が変わる物。操作の番号を付ける
+const RE_FN = /^(update_item|delete_item|clear_done|stock_delete|save_set|cat_update)$/;      // .513：2回届いても同じ結果の物。番号なしでやり直せる（並べ替え・固定は、後の分を古い分で上書きしないよう、やり直さない）
 const revS = {};   // token → 見たことのある、いちばん新しい版の番号
 const WR_FN = /^(set_done|set_item_(pin|order)|stock_(change|reorder)|rename_household)$/; let wrOn = 0, wrN = 0; const phS = {}, phOf = t => phS[t] || (phS[t] = {on: 0, n: 0, again: false});
 async function freshState(tk, still){
@@ -2751,7 +2755,7 @@ async function act(fn, args, okMsg){
   finally{ if (pre) tourAdding--; }
 }
 /* ---------- .210：送れていない「買った」の印（オフラインのお店でも、付けた印が消えない） ----------
-   kl_outbox_<token> = {品物のid: {d: 買った/戻した, by: 名前, at: 時刻}}。送れたら消す。同じ物を何度送っても同じ結果になる物（set_done）だけ。 */
+   kl_outbox_<token> = {品物のid: {d: 買った/戻した, by: 名前, at: 時刻, op: 操作の番号}}。送れたら消す。後で送り直す時も同じ番号（.513。届いていたのに返事だけ来なかった印を、家族が戻した後で付け直さない）。 */
 function obGet(t){ try{ const o = JSON.parse(store.get('kl_outbox_' + t) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
 function obSet(t, o){ if (Object.keys(o).length) store.set('kl_outbox_' + t, JSON.stringify(o)); else store.del('kl_outbox_' + t); }
 // .252：local＝端末の控えに重ねるとき。控えにはもう印が入っているので「同じ」でも捨てない（捨てると、送る前に開き直した印が消える）。捨てるのはサーバーの中身と比べたときだけ
@@ -2769,12 +2773,13 @@ const doneSending = new Set(), obBusy = new Set(); let offSaid = 0;
 const obLast = new Map();   // .382：同じ品物は、前の送信が終わってから次を送る（買う→すぐ戻す の順番を守る）
 function sendDone(t, id, to){
   const key = t + ':' + id, prev = obLast.get(key); obBusy.add(key);
+  const ob = obGet(t), oe = ob[id] && ob[id].d === to ? ob[id] : null, op = oe && oe.op || newUuid(); if (oe && !oe.op) { oe.op = op; obSet(t, ob); }   // 番号は、待つ前に決める（待つ間に押し直した分と混ぜない）
   const p = (async () => {
     if (prev) { await prev; obBusy.add(key); }
     noteWrite();
     try{
-      await rpc('set_done', {p_token: t, p_id: id, p_done: to, p_actor: me});
-      const o = obGet(t); if (o[id] && o[id].d === to) { delete o[id]; obSet(t, o); }
+      await rpc('set_done', {p_token: t, p_id: id, p_done: to, p_actor: me, p_op: op});
+      const o = obGet(t); if (o[id] && o[id].d === to && (o[id].op || op) === op) { delete o[id]; obSet(t, o); }
       if (t === token) { ping(); refresh(); }
       return true;
     }catch(e){
@@ -4463,7 +4468,7 @@ document.addEventListener('click', async ev => {
   if (a === 'toggle') {
     const i = state.items.find(x=>x.id===el.dataset.id); if (!i) return;
     const to = !i.done; i.done = to; i.done_by = to ? me : null; i.done_at = to ? new Date().toISOString() : null; render();
-    { const o = obGet(token); o[i.id] = {d: to, by: me, at: new Date().toISOString()}; obSet(token, o); store.set('kl_cache_' + token, JSON.stringify(state)); }   // .210：送る前に、この端末に控える
+    { const o = obGet(token); o[i.id] = {d: to, by: me, at: new Date().toISOString(), op: newUuid()}; obSet(token, o); store.set('kl_cache_' + token, JSON.stringify(state)); }   // .210：送る前に、この端末に控える
     sendDone(token, i.id, to);
     if (to && state.items.length > 1 && !state.items.some(x => !x.done) && Date.now() - fxDoneAt > 600000) { fxDoneAt = Date.now(); logoFx('cart').then(() => { if (state.items.length && state.items.every(x => x.done)) toast(tr('All bought. Nice work!'), true, 2600); }); }   // .451：全部買えたら カート（10分に1回まで）
     return;
