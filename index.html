@@ -859,7 +859,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-28.528'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-28.529'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1910,7 +1910,7 @@ function adminPage(){
     <section data-pg="docs" hidden><h1>資料</h1><div id="adm_dp"><p class="sub">ホームでログインすると見られます。</p></div></section>
     <section data-pg="vid" hidden><h1>動画</h1><div id="adm_vd"><p class="sub">ホームでログインすると見られます。</p></div></section></div><div id="toast" role="status" aria-live="polite" style="z-index:60"></div>`;
   const root = document.querySelector('.adm'), lg = $('adm_login');
-  const goPg = k => { if (!root.querySelector('section[data-pg="' + k + '"]')) k = 'home'; root.querySelectorAll('section[data-pg]').forEach(x => { x.hidden = x.dataset.pg !== k; }); root.querySelectorAll('#adm_nav button').forEach(x => x.classList.toggle('on', x.dataset.pg === k)); try{ history.replaceState(null, '', '#' + k); }catch(e){} window.scrollTo(0, 0); if (k === 'db') dbHome(); if (k === 'cat') queueMicrotask(catHome); };
+  const goPg = k => { if (!root.querySelector('section[data-pg="' + k + '"]')) k = 'home'; root.querySelectorAll('section[data-pg]').forEach(x => { x.hidden = x.dataset.pg !== k; }); root.querySelectorAll('#adm_nav button').forEach(x => x.classList.toggle('on', x.dataset.pg === k)); try{ history.replaceState(null, '', '#' + k); }catch(e){} window.scrollTo(0, 0); if (k === 'db') dbHome(); if (k === 'cat') queueMicrotask(() => catHome()); };   // .529：呼ぶ時に探す（読み込み直した時は、まだ catHome の行まで来ていない）
   root.addEventListener('click', ev => { const b = ev.target.closest('button[data-pg]'); if (b) goPg(b.dataset.pg); });
   root.addEventListener('click', ev => { const b = ev.target.closest('#adm_tm'); if (!b) return; const l = !document.documentElement.classList.contains('light'); store.set('kl_admin_theme', l ? 'light' : 'dark'); applyTheme(); b.textContent = l ? '黒い画面にする' : '白い画面にする'; });   // .237
   goPg(location.hash === '#cat' ? 'cat' : 'home');   // 読み込み直すと合言葉を聞き直すので、ホームから（品物と絵だけは合言葉なしで見られるので、そのまま）
@@ -2065,7 +2065,7 @@ function adminPage(){
     more(); };
   root.addEventListener('click', ev => { const a = ev.target.closest('[data-dbre]'), b = ev.target.closest('tr[data-db]'); if (a) { ev.preventDefault(); dbHome(); } else if (b) dbOpen(b.dataset.db); });
   root.addEventListener('keydown', ev => { const b = ev.key === 'Enter' && ev.target.closest && ev.target.closest('tr[data-db]'); if (b) dbOpen(b.dataset.db); });
-  const load = async () => { try{ const d = await rpc('admin_stats', {p_key: key}); if (!d || d.denied) throw new Error('admin_denied'); if (d.locked) throw new Error('admin_locked'); show(d); watch(); docs(); }catch(e){ key = ''; form(false, msg(e)); } };
+  const load = async () => { try{ const d = await rpc('admin_stats', {p_key: key}); if (!d || d.denied) throw new Error('admin_denied'); if (d.locked) throw new Error('admin_locked'); show(d); watch(); docs(); if (toCat) { toCat = false; goPg('cat'); } }catch(e){ key = ''; form(false, msg(e)); } };
   root.addEventListener('click', async ev => {
     const bt = ev.target.closest('[data-blk],[data-limset],[data-plan]');
     if (bt && bt.dataset.plan) { bt.disabled = true; try{ await rpc('admin_set_plan', {p_key: key, p_id: bt.dataset.plan, p_plan: bt.dataset.to}); }catch(e){} watch(); return; }
@@ -2112,7 +2112,7 @@ function adminPage(){
     live = {at, its}; ngImg = new Set(); };
   const nmOf = (x, lg) => { const v = lg === 'all' ? x.nm.ja || x.nm.us || Object.values(x.nm)[0] : lg === 'gb' || lg === 'au' || lg === 'in' ? x.nm[lg] || x.nm.us : x.nm[lg]; return v ? v.a[0] : ''; };
   // .528：「ダメ」のチェック（表 photo_ng）。写真の名前で1枚ずつ。だれかが写真を直すと、直した時が入って、ここから外れる
-  let ngs = null, ngQ = Promise.resolve();
+  let toCat = false, ngs = null, ngQ = Promise.resolve();
   const loadNg = async () => { ngs = null; if (!key) return; try{ const r = await rpc('admin_photo_ng', {p_key: key}); if (r && r.rows) ngs = new Map(r.rows.map(x => [x.photo, x.note])); }catch(e){} };
   const ngMark = f => { $('adm_ngf').textContent = 'ダメ' + (ngs ? '（' + ngs.size + '）' : ''); document.querySelectorAll(`[data-ng="${f}"]`).forEach(c => { c.checked = !!ngs && ngs.has(f); const w = c.closest('.tw'); if (w) w.classList.toggle('ng', c.checked); }); };
   const ngSet = (f, on, note) => { if (!ngs) { toast(key ? 'チェックを読み込めませんでした。「読み直す」を押してください。' : '先に「ホーム」でログインしてください。'); ngMark(f); return; }
@@ -2124,7 +2124,7 @@ function adminPage(){
     const old = st.s; $('adm_src').innerHTML = '<option value="">写真の出どころ：全部</option>' + Object.entries(n).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<option value="${esc(k)}">${esc(k)}（${v}）</option>`).join(''); $('adm_src').value = n[old] ? old : ''; st.s = $('adm_src').value; draw(); };
   const draw = () => { if (!live) return;
     const q = st.q.trim(), qk = kana(q), ql = q.toLowerCase(), L = live.its.filter(x => nmOf(x, curLg)), wp = L.filter(x => x.f).length, fs = new Set(live.its.filter(x => x.f).map(x => x.f));
-    $('adm_sum').innerHTML = `${esc(dt(live.at))} に、公開中のアプリから読みました ・ <a href="#" id="adm_cre" style="color:var(--accent)">読み直す</a><br>${esc(LGN[curLg])}：品物 ${L.length} ・ 写真あり ${wp} ・ 写真なし ${L.length - wp}　／　全部で 品物 ${live.its.length} ・ 写真のファイル ${fs.size}枚<span id="adm_ng"></span>`;
+    $('adm_sum').innerHTML = `${esc(dt(live.at))} に、公開中のアプリから読みました ・ <a href="#" id="adm_cre" style="color:var(--accent)">読み直す</a><br>${esc(LGN[curLg])}：品物 ${L.length} ・ 写真あり ${wp} ・ 写真なし ${L.length - wp}　／　全部で 品物 ${live.its.length} ・ 写真のファイル ${fs.size}枚<span id="adm_ng"></span>${key ? '' : '<br><b style="color:var(--warn)">「ダメ」のチェックは、ログインすると使えます。</b> <a href="#" id="adm_cl" style="color:var(--accent)">ログインする</a>'}`;
     document.querySelectorAll('#adm_lg button').forEach(b => b.classList.toggle('on', b.dataset.lg === curLg)); document.querySelectorAll('#adm_fb button[data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === st.f)); ngMark('');
     const hit = x => (st.f === 'all' || (st.f === 'ng' ? !!ngs && ngs.has(x.f) : (st.f === 'yes') === !!x.f)) && (!st.s || x.src === st.s) && (!q || x.id.includes(ql) || x.f.includes(ql) || x.y.includes(qk) || x.same.some(w => kana(w).includes(qk)) || Object.values(x.nm).some(v => v.a.some(w => w.toLowerCase().includes(ql) || kana(w).includes(qk))));
     let h = ''; shown = [];
@@ -2150,7 +2150,7 @@ function adminPage(){
   $('adm_q').addEventListener('input', ev => { st.q = ev.target.value; draw(); });
   $('adm_body').addEventListener('change', ev => { const f = ev.target.dataset.ng; if (f) ngSet(f, ev.target.checked); });
   $('adm_body').addEventListener('click', ev => { const b = ev.target.closest('[data-it]'); if (b) itOpen(+b.dataset.it); });
-  $('adm_sum').addEventListener('click', ev => { if (ev.target.id === 'adm_cre') { ev.preventDefault(); catHome(); } });
+  $('adm_sum').addEventListener('click', ev => { if (ev.target.id === 'adm_cre') { ev.preventDefault(); catHome(); } if (ev.target.id === 'adm_cl') { ev.preventDefault(); toCat = true; goPg('home'); } });
 }
 // .210：ホーム画面のアイコン長押しのショートカット（?go=add / stock / chat）。最初の1回だけ使い、URL からは消す（t= はそのまま）
 let goAct = '';
