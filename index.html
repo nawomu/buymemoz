@@ -859,7 +859,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-28.526'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-28.527'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1212,7 +1212,8 @@ async function mineStart(msg){   // はじめての人・グループが1つも�
 }
 function groupFull(t){ return groupsOnly().length >= (window.KL_TEST_MAX || MAX_GROUPS) && !(t && getLists().some(l => l.t === t)); }
 function forgetList(t){ store.del('kl_sets_' + t); delete SETS[t]; saveLists(getLists().filter(l=>l.t!==t)); }
-function dropLocal(t){ forgetList(t); for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_']) store.del(k + t); delete others[t]; delete goneN[t]; const m = mnGet(); if (t in m) { delete m[t]; store.set('kl_mn', JSON.stringify(m)); } }
+function dropLocal(t){ forgetList(t); for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_']) store.del(k + t); delete others[t]; delete goneN[t]; const m = mnGet(); if (t in m) { delete m[t]; store.set('kl_mn', JSON.stringify(m)); }
+  const c = myCol(); if (c[t]) { delete c[t]; store.set('kl_wcol', JSON.stringify(c)); } let f = 0; for (const k in lfoldBy) if (lfoldBy[k].delete(t)) f = 1; if (f) lfoldSave(); }   // .527：自分だけの色分け（ほかの人の名前つき）と、たたんだ印も、抜けたら消す
 const inLists = t => getLists().some(l => l.t === t);   // .504：待っている間に外したグループの返事を、控えや名簿に戻さない   // .498：グループをこの端末から外す時の片づけは、ここだけ（写真の控えが残る所があった）
 /* ---------- 複数のリストをまとめて表示 ----------
    kl_show = List 画面に並べるリスト（2つ以上で「まとめ表示」）。
@@ -1537,7 +1538,7 @@ function wipeDevice(){
 function leftLocally(t, id){ if (id) { const k = jset('kl_left_id'); k.add(id); store.set('kl_left_id', JSON.stringify([...k])); } const s = jset('kl_left'); s.add(t); store.set('kl_left', JSON.stringify([...s])); }
 // 別の端末のキーを受け取る。この端末のリストは、新しいキーの側に合流させる
 // .210：ただし、この端末にもともとあったグループは kl_hold に入れて保留する（勝手にリンク側へ送らない。あとで holdSheet で聞く）
-function adoptCode(code){ if (pid() !== code) { const mine = getLists().map(l => l.t); if (mine.length) store.set('kl_hold', JSON.stringify(mine)); else store.del('kl_hold'); store.set('kl_pid', code); store.set('kl_pfs', 'in'); store.del('kl_synced'); store.del('kl_left'); store.del('kl_left_id'); store.del('kl_ai'); store.del('kl_ai_at'); store.del('kl_refc'); store.del('kl_newid'); perks = null; perkT = 0; holdAsked = false; } syncedAt = 0; }
+function adoptCode(code){ if (pid() !== code) { const mine = getLists().map(l => l.t); if (mine.length) store.set('kl_hold', JSON.stringify(mine)); else store.del('kl_hold'); store.set('kl_pid', code); store.set('kl_pfs', 'in'); store.del('kl_synced'); store.del('kl_left'); store.del('kl_left_id'); store.del('kl_ai'); store.del('kl_ai_at'); store.del('kl_refc'); store.del('kl_tick'); store.del('kl_newid'); perks = null; perkT = 0; holdAsked = false; } syncedAt = 0; }
 function firstFree(){ const h = jset('kl_hold'), ls = getLists(); return (ls.find(l => !h.has(l.t)) || ls[0] || {}).t || null; }   // .210：保留中でない最初のグループ（リンクで来たグループを先に開く）
 
 // .222：表示名・ID・QRを1枚の横長カードの画像にする。画面ではこの画像をそのまま見せる（長押しで写真に保存できる）
