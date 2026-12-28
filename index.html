@@ -853,7 +853,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-28.513'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-28.514'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -3019,17 +3019,17 @@ function listHtml(){ const b = listBody(); return b + mascotHtml(b.includes('cla
 // Bought を押したときのクラッカー：紙ふぶきが押した所からはじけて、ひらひら落ちる（1.6秒で消える。操作のじゃまはしない）
 function party(x, y, col, d0, msg){   // 購入を押したとき（.177）：ボタンの中のカートがその場で震えて跳ね → カートだけがぷるんと飛び出す → Z が消えてチェック・小さなきらきら → すっと消える。画面の真ん中に「購入しました」がさらっと出る（.265。前は白い丸が大きく広がった）
   const old = $('party'); if (old) old.remove();
-  const box = document.createElement('div'); box.id = 'party'; box.setAttribute('aria-hidden', 'true');
-  const R = 46, F = 112, tx = Math.min(Math.max(innerWidth / 2, R + 22), innerWidth - R - 22), ty = Math.min(Math.max(y - 98, R + 22), innerHeight - R - 22);   // .488：どの言葉でも、画面の横の真ん中に出る（前はボタンのカートの真上）   // 大きくなったカートの中心：右下のボタンの少し上。F はカートの大きさ（px）
+  const box = document.createElement('div'); box.id = 'party'; box.setAttribute('aria-hidden', 'true'); document.body.appendChild(box);
+  const R = 46, F = 112, UP = msg ? 36 : 4, q = box.getBoundingClientRect(), tx = q.left + q.width / 2, ty = q.top + q.height / 2 - UP;   // .514：カートと「購入しました」を1組にして、いつも画面のど真ん中（縦も横も。置くのは CSS の 50%）。言葉・画面の幅・ボタンの場所では変わらない。UP＝字の分だけカートを上げる量。F はカートの大きさ（px）
   const g = LOGO_SVG.match(/<g transform="[^"]*">(.*)<\/g>/)[1].match(/<(?:path|polygon|circle)[^>]*\/>/g).map(e => e.replace(/ class="[^"]*"/, '')), isZ = e => /fill="#fff"/i.test(e);
   // .247：カートの置き方とチェックは LOGO_SVG から（ホーム画面のアイコンと同じ形。tools/build_icons.py が書く）
   const LT = (LOGO_SVG.match(/<g transform="translate\(90 90\) ([^"]*)">/) || [])[1] || 'scale(1.02) translate(0 -3.5)', CK = (LOGO_SVG.match(/data-ck="([^"]*)"/) || [])[1] || 'M-19 -7L-6 7L19 -19', CKW = (LOGO_SVG.match(/data-ckw="([^"]*)"/) || [])[1] || '9.5';
   const ink = e => e.replace(/(fill|stroke)="#(?!fff)[0-9a-f]{6}"/gi, '$1="var(--pc)"'), star = 'M0 -10Q1.7 -1.7 10 0Q1.7 1.7 0 10Q-1.7 1.7 -10 0Q-1.7 -1.7 0 -10Z';
   const sp = [[-170, 1, 2], [-130, .7, 1], [-90, 1, 0], [-50, .7, 1], [-10, 1, 2]].map(([deg, k, d]) => { const an = deg * Math.PI / 180; return `<g transform="translate(${(Math.cos(an) * (R + 27)).toFixed(1)} ${(Math.sin(an) * (R + 27)).toFixed(1)})"><path class="ck-s" d="${star}" fill="#ffc83d" style="--k:${k};--d:${(1.04 + d * .03).toFixed(2)}s"/></g>`; }).join('');   // .488：きらきらは5つ、上の半円に左右そろえる（前は3つで右寄り）
-  box.innerHTML = `<svg viewBox="-110 -110 220 220" style="left:${tx}px;top:${ty}px;--pc:${col || '#EE6C35'};--sx:${(x - tx).toFixed(1)}px;--sy:${(y - ty).toFixed(1)}px;--s0:${((d0 || 36) * 30 / 36 / F).toFixed(3)}"><g class="ck-w"><g class="ck-g">
-    <g class="ck-j"><g transform="scale(${(F / 180).toFixed(3)})"><g transform="${LT}"><g class="ck-b">${g.filter(e => !isZ(e)).map(ink).join('')}<g class="ck-z">${g.filter(isZ).join('')}</g><path class="ck-c" d="${CK}" style="stroke-width:${CKW}"/></g></g></g></g></g></g>${sp}</svg>${msg ? `<div class="ck-t" style="left:50%;top:48%">${esc(msg)}</div>` : ''}`;
+  box.innerHTML = `<svg viewBox="-110 -110 220 220" style="left:50%;top:calc(50% - ${UP}px);--pc:${col || '#EE6C35'};--sx:${(x - tx).toFixed(1)}px;--sy:${(y - ty).toFixed(1)}px;--s0:${((d0 || 36) * 30 / 36 / F).toFixed(3)}"><g class="ck-w"><g class="ck-g">
+    <g class="ck-j"><g transform="scale(${(F / 180).toFixed(3)})"><g transform="${LT}"><g class="ck-b">${g.filter(e => !isZ(e)).map(ink).join('')}<g class="ck-z">${g.filter(isZ).join('')}</g><path class="ck-c" d="${CK}" style="stroke-width:${CKW}"/></g></g></g></g></g></g>${sp}</svg>${msg ? `<div class="ck-t" style="left:50%;top:calc(50% + 43px)">${esc(msg)}</div>` : ''}`;
   const bt = $('bought'); if (bt && !bt.classList.contains('hide')) { boughtAt = boughtN; bt.classList.add('fxhold'); setTimeout(() => { bt.classList.remove('fxhold'); bt.classList.add('fxgone'); if (!boughtN) bt.classList.add('hide'); }, 820); setTimeout(() => bt.classList.remove('fxgone'), 6000); }   // 消えたボタンは、購入が済んで数が変わるまで出さない（一瞬また出るのを防ぐ）   // .191：ボタンは残して、カートだけ跳ねる（購入で数が 0 になっても、大きくなり始めるまでボタンを残す）
-  document.body.appendChild(box); setTimeout(() => box.remove(), 2800);
+  setTimeout(() => box.remove(), 2800);
 }
 // Stock の下の段ボール：5秒に1回ガタガタ。押すと、びっくり箱・爆発・走り去る、のどれか（Settings でカートと一緒に隠せる）
 let boughtN = 0, boughtAt = -1;   // 購入ボタンの数（演出のあとで隠すか決める）
