@@ -858,7 +858,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-28.523'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-28.524'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -2540,7 +2540,7 @@ async function onbAct(a, btn){
 }
 
 /* .404：ホーム画面に置く案内。アプリを入れないので「次はどこから開くの？」と迷う（阿部さんのママ）。招待で入った人・新しくIDを作った人に、スマホのブラウザのときだけ1回出す
-   kl_hs＝1（これから出す）／done（もう出した）。iPhone のホーム画面のアプリは Safari と保存場所が別だが、追加したときにクッキーだけは写る（模擬 iPhone・iOS 27.2 で確かめた）。
+   kl_hs＝1（これから出す）／done（もう出した）。iPhone のホーム画面のアプリは Safari と保存場所が別だが、追加したときにクッキーだけは写る（模擬 iPhone・iOS 27.2 で確かめた。27.3 では写らない）。
    そこで、案内を出している間だけ ID をクッキーに置き、新しいアイコンで開いたときに受け取ってすぐ消す。クッキーは hs.html だけに付くので、ふだんの通信には入らない */
 const hsOS = () => { const u = navigator.userAgent || ''; return /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(u) ? 'android' : ''; };
 const hsApp = () => navigator.standalone === true || !!(window.matchMedia && ['standalone', 'fullscreen', 'minimal-ui'].some(m => matchMedia('(display-mode: ' + m + ')').matches));
@@ -2548,7 +2548,6 @@ const hsIn = () => { const u = navigator.userAgent || ''; return /\bLine\//i.tes
 const hsSafari = () => { const u = navigator.userAgent || '', m = u.match(/Version\/(\d+)/); return m && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\//.test(u) ? +m[1] : 0; };
 const HS_CK = 'bmz_hs', hsPath = () => new URL('hs.html', location.origin + location.pathname.replace(/[^/]*$/, '')).pathname;
 function hsCookie(v){ try{ document.cookie = HS_CK + '=' + (v || '') + '; path=' + hsPath() + '; max-age=' + (v ? 604800 : 0) + '; SameSite=Strict' + (location.protocol === 'https:' ? '; Secure' : ''); }catch(e){} }
-const hsCarry = () => hsSafari() >= 27;
 function hsPut(){ if (hsOS() === 'ios' && !hsApp() && !hsIn() && !SOLO && !ADMIN_PAGE && !(mzOn() && mzCur()) && pid()) hsCookie([pid(), lang, store.get('kl_theme') || '', store.get('kl_tour') || ''].join('.')); }
 function hsTake(){   // 新しいアイコンで、はじめて開いたとき。クッキーにIDがあれば受け取って true
   return new Promise(ok => { const f = document.createElement('iframe'); let end = false;
@@ -2576,7 +2575,7 @@ function hsBody(){
     return inn === 'line' ? `<p style="margin:0 0 12px">${hsT('You can do this in your phone’s browser. Let’s open it there first.')}</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="${esc(u.toString())}">${hsT('Open in the browser')}</a>`
       : `<p style="margin:0">${hsT(os === 'ios' ? 'You can do this in Safari. Open buymemoz.com in Safari first.' : 'You can do this in Chrome. Open buymemoz.com in Chrome first.')}</p>${hsId()}`; }
   if (os === 'android') return hsEv ? `<button class="btn" data-act="hs_add" style="width:100%">${hsT('Add to home screen')}</button>${end}` : hsOl(HS_AND) + end;
-  return hsOl(hsIosSt()) + end + (hsCarry() ? '' : hsId());
+  return hsOl(hsIosSt()) + end + hsId();   // .524：IDとコピーは、いつも出す。iOS 27.3 では、追加の時にクッキーが写らず、新しいアイコンがIDを聞く（27.2 までは写った）
 }
 function hsWant(){ if (!SOLO && store.get('kl_hs') !== 'done') store.set('kl_hs', '1'); }
 function hsShow(){   // start() の最後。出す条件がそろっていれば、リストの前に1画面はさむ
