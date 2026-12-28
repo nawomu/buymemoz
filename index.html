@@ -522,6 +522,7 @@ html:not(.kbd) .smenu button:focus-visible,html:not(.kbd) nav .tab:focus-visible
 .mascot.idle:not(.pick,.go,.back) .cart{animation:m-rock-i 7s ease-in-out infinite}.mascot.idle:not(.pick,.go,.back) .wh{animation:wspin-i 7s linear infinite}   /* 空のとき：ふだんは止まっていて、たまにガタゴト */
 .mcart{flex:none;line-height:0;margin-left:auto;padding-right:6px}
 .mascot button{position:relative}
+@keyframes m-away{0%{opacity:1}4%,69%{opacity:0;visibility:hidden}69%{filter:blur(6px)}100%{opacity:1;filter:blur(0)}}
 .mascot.go{overflow:visible}
 .mascot.go .cart{transform-origin:50% 45%;animation:m-zoom .32s cubic-bezier(.5,0,.9,.4) forwards}
 .mascot.go .wh,.mascot.back .wh{animation:wspin .14s linear infinite}
@@ -544,7 +545,7 @@ html:not(.kbd) .smenu button:focus-visible,html:not(.kbd) nav .tab:focus-visible
 #party > svg{position:absolute;width:220px;height:220px;margin:-110px 0 0 -110px;overflow:visible}
 #party .ck-g{animation:ck-grow .76s .36s both}   /* .265：白い丸はやめ、カートだけが大きくなる。.512：跳ねるのは1回だけ（ここの数字は tools/cartsim で決めた） */
 #party .ck-j{transform-box:fill-box;transform-origin:50% 100%;animation:ck-jmp .64s linear both}   /* .512：震える → しゃがんでためる → 伸びながら飛び出す（ボタンの中では跳ねない） */
-#bought.fxgone{opacity:0;pointer-events:none}#bought.fxhold{pointer-events:none;animation:ck-btnout .18s .61s ease-out forwards}#bought.fxhold .cart{animation:none}#bought.fxhold .cart > *{visibility:hidden}   /* 購入ボタンの写し：チェックに変わる頃に消える（.512） */
+#bought.fxhold{pointer-events:none;animation:ck-btnout .18s .61s ease-out forwards}#bought.fxhold .cart{animation:none}#bought.fxhold .cart > *{visibility:hidden}   /* 購入ボタンの写し：チェックに変わる頃に消える（.512） */
 #party .ck-w{animation:ck-bye .24s 1.54s ease-in forwards}   /* .488：数字は阿部さんが試しの画面（reports_1222/bought_fx_sim.html）で決めた */
 #party .ck-t{position:absolute;transform:translate(-50%,-50%);padding:12px 20px;border-radius:16px;background:#222;color:#fff;font-size:16px;font-weight:600;white-space:nowrap;opacity:0;animation:ck-txt 1.415s 1.11s ease-out both}html:not(.light) #party .ck-t{background:#3a3734;box-shadow:0 2px 12px rgba(0,0,0,.5)}
 #party .ck-b{transform-box:fill-box;transform-origin:50% 50%}
@@ -853,7 +854,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-28.514'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-28.515'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1038,7 +1039,7 @@ new MutationObserver(() => { jlRun(); stkWatch(); }).observe(document.documentEl
 function jlTap(a, el){
   const q = v => '"' + CSS.escape(String(v || '')) + '"', d = el.dataset;
   if (a === 'add') jelly('nav button.add');                                   // 下の＋
-  else if (a === 'toggle' && !el.classList.contains('done') && d.id) { jelly('[data-act=toggle][data-id=' + q(d.id) + ']', 'jr'); setTimeout(() => jelly('#bought'), 120); }   // 買った（線を引いた）：行と、下の購入ボタンが ぷるん
+  else if (a === 'toggle' && !el.classList.contains('done') && d.id) { jelly('[data-act=toggle][data-id=' + q(d.id) + ']', 'jr'); setTimeout(() => jelly('#bought'), 0); }   // 買った（線を引いた）：行と、下の購入ボタンが ぷるん
   else if (a === 'clear_now') jelly('#bought');                               // 購入
   else if (a === 'tab') jelly('nav [data-t=' + q(d.t) + '] .ic');             // 下のタブの絵
   else if ((a === 'sa_pick' || el.closest('#a_grid')) && (d.n || d.id) && a !== 'own_open') jlCopy(el);   // 品物を選ぶ（リスト・ストック）。足すと絵の並びがすぐ変わるので、押した絵の写しを その場で ぷるん とさせて消す
@@ -2898,7 +2899,7 @@ function render(force){
   $('viewseg').classList.toggle('hide', !GROUPED || tab !== 'list');
   const sub = tab === 'set' && render._tab === 'set' && !!setPg; document.documentElement.classList.toggle('setsub', sub); $('setback').classList.toggle('hide', !sub && tab !== 'hist'); $('title').classList.toggle('hide', sub || tab === 'hist'); $('xbtn').classList.toggle('hide', tab !== 'set' || sub); $('gear').classList.toggle('hide', tab === 'set'); $('fsbtn').classList.toggle('hide', tab === 'set'); $('cmpbtn').classList.toggle('hide', tab !== 'list' && tab !== 'stock' && tab !== 'sets'); if (tab === 'set') fsPopClose(false);   // 右上：ふだんは ⚙、Settings を開いている間は ✕
   $('scr').textContent = ({list:'Shopping list', sets:'Sets', stock:'Stock', hist:'History', set:'Settings'})[tab] || '';
-  { const nd = tab === 'list' ? shown().filter(t=>!lfold.has(t)).reduce((n,t)=>{ const st = stateOf(t); return n + (st ? st.items.filter(i=>i.done).length : 0); }, 0) : 0; const fb = $('bought'); boughtN = nd; if (fb.classList.contains('fxgone') && nd !== boughtAt) fb.classList.remove('fxgone'); fb.classList.toggle('hide', !nd && !fb.classList.contains('fxhold')); if (nd && fb.dataset.n !== String(nd)) { fb.dataset.n = nd; fb.innerHTML = `${LOGO_SVG}Done shopping <b>${nd}</b>`; } }   // 数が変わったときだけ書き換える（毎回書き換えるとカートのゆれが止まる）
+  { const nd = tab === 'list' ? shown().filter(t=>!lfold.has(t)).reduce((n,t)=>{ const st = stateOf(t); return n + (st ? st.items.filter(i=>i.done && !clearing.has(i.id)).length : 0); }, 0) : 0; const fb = $('bought'); boughtN = nd; if (nd) fb.classList.remove('fxhold'); fb.classList.toggle('hide', !nd && !fb.classList.contains('fxhold')); if (nd && fb.dataset.n !== String(nd)) { fb.dataset.n = nd; fb.innerHTML = `${LOGO_SVG}Done shopping <b>${nd}</b>`; } }   // 数が変わったときだけ書き換える（毎回書き換えるとカートのゆれが止まる）
   const m = $('main'), fk = keyNav && m.contains(document.activeElement) && document.activeElement.closest('[data-act]'), fd = fk ? Object.assign({}, fk.dataset) : null, fi = fk ? [...m.querySelectorAll(`[data-act="${fk.dataset.act}"]`)].indexOf(fk) : 0;
   if (tab === 'list') m.innerHTML = listHtml();
   else if (tab === 'hist') { const n = state.events.length; m.innerHTML = histHtml(); if (render._n !== n || render._tab !== tab) m.scrollTop = m.scrollHeight; render._n = n; }
@@ -3011,9 +3012,11 @@ function fsPopClose(keep){
   if (!keep && fsBefore !== null) { store.set('kl_fs', fsBefore); applyFs(); }
   fsBefore = null; render(true); $('app').inert = $('back').classList.contains('on'); if (keyNav) $('fsbtn').focus({preventScroll: true});
 }
+// .515：購入のカートが飛び出す間、リストの下のカートはスッと消えて、「購入しました」が終わってから、ぼんやり出てくる（3.6秒。描き直されても続きから）
+let mascAt = 0; const mascAway = () => { const d = Date.now() - mascAt; return d >= 0 && d < 3600 ? `m-away 3.6s -${d}ms both` : ''; };
 function mascotHtml(idle){
   if (!mascotOn()) return '';
-  return `<div class="mascot${idle ? ' idle' : ''} mv-${cartMv()}${store.get('kl_cartmv') ? ' pick' : ''}"><button data-act="m_tap" aria-label="BuyMemoZ cart">${LOGO_SVG}</button></div>`;
+  return `<div${mascAway() ? ` style="animation:${mascAway()}"` : ''} class="mascot${idle ? ' idle' : ''} mv-${cartMv()}${store.get('kl_cartmv') ? ' pick' : ''}"><button data-act="m_tap" aria-label="BuyMemoZ cart">${LOGO_SVG}</button></div>`;
 }
 function listHtml(){ const b = listBody(); return b + mascotHtml(b.includes('class="empty')); }   // 空のときのカートは、たまにだけ動く
 // Bought を押したときのクラッカー：紙ふぶきが押した所からはじけて、ひらひら落ちる（1.6秒で消える。操作のじゃまはしない）
@@ -3028,11 +3031,13 @@ function party(x, y, col, d0, msg){   // 購入を押したとき（.177）：�
   const sp = [[-170, 1, 2], [-130, .7, 1], [-90, 1, 0], [-50, .7, 1], [-10, 1, 2]].map(([deg, k, d]) => { const an = deg * Math.PI / 180; return `<g transform="translate(${(Math.cos(an) * (R + 27)).toFixed(1)} ${(Math.sin(an) * (R + 27)).toFixed(1)})"><path class="ck-s" d="${star}" fill="#ffc83d" style="--k:${k};--d:${(1.04 + d * .03).toFixed(2)}s"/></g>`; }).join('');   // .488：きらきらは5つ、上の半円に左右そろえる（前は3つで右寄り）
   box.innerHTML = `<svg viewBox="-110 -110 220 220" style="left:50%;top:calc(50% - ${UP}px);--pc:${col || '#EE6C35'};--sx:${(x - tx).toFixed(1)}px;--sy:${(y - ty).toFixed(1)}px;--s0:${((d0 || 36) * 30 / 36 / F).toFixed(3)}"><g class="ck-w"><g class="ck-g">
     <g class="ck-j"><g transform="scale(${(F / 180).toFixed(3)})"><g transform="${LT}"><g class="ck-b">${g.filter(e => !isZ(e)).map(ink).join('')}<g class="ck-z">${g.filter(isZ).join('')}</g><path class="ck-c" d="${CK}" style="stroke-width:${CKW}"/></g></g></g></g></g></g>${sp}</svg>${msg ? `<div class="ck-t" style="left:50%;top:calc(50% + 43px)">${esc(msg)}</div>` : ''}`;
-  const bt = $('bought'); if (bt && !bt.classList.contains('hide')) { boughtAt = boughtN; bt.classList.add('fxhold'); setTimeout(() => { bt.classList.remove('fxhold'); bt.classList.add('fxgone'); if (!boughtN) bt.classList.add('hide'); }, 820); setTimeout(() => bt.classList.remove('fxgone'), 6000); }   // 消えたボタンは、購入が済んで数が変わるまで出さない（一瞬また出るのを防ぐ）   // .191：ボタンは残して、カートだけ跳ねる（購入で数が 0 になっても、大きくなり始めるまでボタンを残す）
+  const bt = $('bought'); clearTimeout(boughtT); if (bt && !bt.classList.contains('hide')) { bt.classList.add('fxhold'); boughtT = setTimeout(() => { bt.classList.remove('fxhold'); if (!boughtN) bt.classList.add('hide'); }, 820); }   // .191：ボタンは残して、カートだけ跳ねる。チェックに変わる頃に消す
+  mascAt = Date.now(); document.querySelectorAll('.mascot').forEach(e => { e.style.animation = mascAway(); });   // .515：後ろのカートは、演出の間だけ隠す
   setTimeout(() => box.remove(), 2800);
 }
 // Stock の下の段ボール：5秒に1回ガタガタ。押すと、びっくり箱・爆発・走り去る、のどれか（Settings でカートと一緒に隠せる）
-let boughtN = 0, boughtAt = -1;   // 購入ボタンの数（演出のあとで隠すか決める）
+let boughtN = 0, boughtT = 0;   // 購入ボタンの数（演出のあとで隠すか決める）
+const clearing = new Set();   // .515：いま片づけている行の id。ボタンの数に入れない（片づけている間に次の印を付けたら、その分のボタンをすぐ出す）
 let boxBusy = false, boxLast = -1, boxPopT = 0;
 // .183：びっくり箱はおみくじ。大当たり 1/10（大きく光る）・いいもの 7/10・はずれ 2/10。同じ絵文字は続けて出さない
 const BOX_WIN = ['💯','👑','💎','🏆','🌈','🍀','🎊','🦄','🌟','💰'];
@@ -4517,17 +4522,19 @@ document.addEventListener('click', async ev => {
   if (a === 'memo') { ev.stopPropagation(); editSheet(el.dataset.id); return; }
   if (a === 'clear_now') {
     if (navigator.onLine === false) { toast('Could not send. Try again where the signal is better', false, 6000); return; }   // .498：圏外では「購入しました」の演出を出さない（印は残っている）
-    armed = null; el.disabled = true; let say = 0;
+    armed = null; el.disabled = true; let say = 0, ids = [];
     try{
       for (const t of shown()) flushOutbox(t);   // .469：まだ送れていない印を先に送る
       if (doneSending.size) { say = setTimeout(() => { say = -1; toast('Sending…', false, 65000); }, 1500); for (let i = 0; i < 12 && doneSending.size; i++) await Promise.all([...doneSending]); if (say === -1) $('toast').classList.remove('on'); clearTimeout(say); }   // .210：直前に付けた「買った」の印が届いてから消す（順番が入れ替わらないように）
       if (shown().some(t => !lfold.has(t) && Object.keys(obGet(t)).some(id => !obBusy.has(t + ':' + id)))) { toast('Could not send. Try again where the signal is better', false, 6000); return; }   // .499：届いていない印があれば片づけない（✓を外した物まで消えた）
       { const k = el.querySelector('.cart') || el, r = k.getBoundingClientRect(), pa = k.querySelector('path'); party(r.left + r.width / 2, r.top + r.height / 2, pa ? getComputedStyle(pa).fill : '', r.width, tr('Bought!')); }   // 購入の演出（最後に「購入しました」）
       const back = token, targets = shown().filter(t => { const st = stateOf(t); return !lfold.has(t) && st && st.items.some(i=>i.done); });
-      const seen = new Map(targets.map(t => [t, stateOf(t).items.filter(i => i.done).map(i => i.id)]));   // .506：押した時に画面にあった行だけを片づける（待つ間に家族が付けた印の行は残す）
+      const seen = new Map(targets.map(t => [t, stateOf(t).items.filter(i => i.done).map(i => i.id)]));
+      ids = [...seen.values()].flat(); ids.forEach(i => clearing.add(i)); render(true); if (targets.length < 2) el.disabled = false;   // .515：次に印を付けた分のボタンが、待たずに出て、押せる
+      // .506：押した時に画面にあった行だけを片づける（待つ間に家族が付けた印の行は残す）
       for (const t of targets) { activate(t); await act('clear_done', {p_ids: seen.get(t)}); }
       if (token !== back && shown().includes(back)) activate(back);
-    } finally { el.disabled = false; if (keyNav && !$('back').classList.contains('on')) setTimeout(() => { const f = document.activeElement, b = document.querySelector('nav [data-act="add"]'); if ((!f || f === document.body || !f.offsetWidth) && b) b.focus({preventScroll: true}); }, 50); }   // 「消しました」の知らせは出さない（演出の「購入しました」があるので）
+    } finally { el.disabled = false; if (ids.length) { ids.forEach(i => clearing.delete(i)); render(true); } if (keyNav && !$('back').classList.contains('on')) setTimeout(() => { const f = document.activeElement, b = document.querySelector('nav [data-act="add"]'); if ((!f || f === document.body || !f.offsetWidth || (f.id === 'bought' && !boughtN)) && b) b.focus({preventScroll: true}); }, 50); }   // 「消しました」の知らせは出さない（演出の「購入しました」があるので）
     return;
   }
   if (a === 'clear') { if (armed !== 'clear') { arm('clear'); return; } armed = null; await act('clear_done', {p_ids: state.items.filter(i => i.done).map(i => i.id)}, 'Cleared'); return; }
