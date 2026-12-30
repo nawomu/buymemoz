@@ -860,7 +860,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-30.550'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-30.551'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -2881,7 +2881,7 @@ function noteWrite(){ refTick(); const now = Date.now(); myWrites.push(now); whi
 // .498：並べ替えを送る。終わったら（送れなくても）取り直す＝先に出ていた取り直しで古い順に戻ったままにしない。続けて並べ替えた時は最後の1回だけ
 let ordN = 0;
 function sendOrder(t, fn, ids){
-  const n = ++ordN; noteWrite();
+  const n = ++ordN; noteWrite(); ids = ids.filter(i => !String(i).startsWith('q-'));   // .551：まだ届いていない行は並び順に入れない
   return rpc(fn, {p_token: t, p_ids: ids}).then(() => ping()).catch(e => toast(errMsg(e))).then(() => { if (n === ordN) t === token ? refresh() : setTimeout(refreshOthers, 300); });
 }
 // .507：同じ品物かは、データベースが付けた品物の鍵（item_key）で見る。名前は表示するだけ。鍵がまだ届いていない古い控えでは、名前で見る（空どうしを「同じ」にしない）
@@ -2893,9 +2893,9 @@ const stkOf = (n, t, k) => sameIn((stateOf(t || token) || {}).stock || [], n, k 
 const stkOfRow = (i, a) => sameIn(a || state.stock || [], i.name, i.item_key);                    // リストの行 → ストックの行
 const listOf = (x, t) => sameIn(((stateOf(t || token) || {}).items || []).filter(i => !i.done), x.name, x.item_key);   // ストックの行 → 買っていないリストの行
 async function stockAct(nm, d, x){   // 前からある行は、行の番号も送る（家族が消した物を、作り直さない）。0になったら、同じ通信の中でリストに入る
-  // .544：圏外なら、端末に控える（電波が戻ると自動で送る）。弱い電波で送れなかった時も同じ。前からある行だけ（新しくストックに入れるのは、まだ送れる時だけ）
-  const t = token, op = newUuid(), can = !!(x && x.id), args = {p_token: t, p_name: nm, p_delta: d, p_id: x ? x.id : null, p_to_list: d < 0, p_category: CAT_OF[nm] || CAT_OF[kana(nm)] || 'other', p_actor: me, p_op: op};
-  if (can && (navigator.onLine === false || !sb || sqGet(t).some(q => q.id === x.id))) { const v = stkLater(t, x, d, args); if (navigator.onLine !== false && sb) flushStkq(t); return v; }   // 前の分がまだ控えにあれば、その後ろに並べる（順番を守る）
+  // .544：圏外なら、端末に控える（電波が戻ると自動で送る）。弱い電波で送れなかった時も同じ。新しく入れるのは stkAdd（.551）
+  const t = token, op = newUuid(), can = !!(x && x.id), args = {p_token: t, p_name: nm, p_delta: d, p_id: x && !x.q ? x.id : null, p_to_list: d < 0, p_category: CAT_OF[nm] || CAT_OF[kana(nm)] || 'other', p_actor: me, p_op: op};
+  if (can && (navigator.onLine === false || !sb || x.q || sqGet(t).some(q => q.id === x.id || (!q.id && (q.name === x.name || keyOf(q.name) === x.item_key))))) { const v = stkLater(t, x, d, args); if (navigator.onLine !== false && sb) flushStkq(t); return v; }   // 前の分がまだ控えにあれば、その後ろに並べる（順番を守る）
   const r = await act('stock_change', {p_token: t, run: async () => { try{ return await rpc('stock_change', args); }catch(e){ if (can && isNetErr(e)) return stkLater(t, x, d, args); throw e; } }});
   if (r && r.q) return r;
   if (r && r.list === 'added') toast(`“${nm}” is out. Added to list`); else if (r && r.list === 'full') toast(errMsg({message: 'list_full', code: 'P0001'}));
@@ -2925,7 +2925,7 @@ function obGet(t){ try{ const o = JSON.parse(store.get('kl_outbox_' + t) || '{}'
 function obSet(t, o){ if (Object.keys(o).length) store.set('kl_outbox_' + t, JSON.stringify(o)); else store.del('kl_outbox_' + t); }
 // .252：local＝端末の控えに重ねるとき。控えにはもう印が入っているので「同じ」でも捨てない（捨てると、送る前に開き直した印が消える）。捨てるのはサーバーの中身と比べたときだけ
 /* ---------- .543：圏外で足した品物（送れるまで端末に控える。「買った」の印の控えと同じ考え方） ----------
-   kl_addq_<token> = [{op: 操作の番号, name, cat, iid, by, at}]。番号は足した時に決め、送り直しも同じ番号（届いていたのに返事だけ来なかった時、2回入らない）。
+   kl_addq_<token> = [{op: 操作の番号, name, cat, iid, by, at, from: どこから（無ければ手で）, sid: セットの番号}]。番号は足した時に決め、送り直しも同じ番号（届いていたのに返事だけ来なかった時、2回入らない）。
    画面には id が 'q-番号' の行として重ねる（q: 1）。この行は、送れるまで「買った」・編集・ストックはできない。消すのはできる。 */
 const isNetErr = e => errMsg(e) === NETERR || !(e && e.code) || /^(PGRST0|5[37])/.test(e.code);
 const LATER = 'Offline. Saved on this device. It will be sent when you are back online';
@@ -2934,16 +2934,20 @@ function aqSet(t, a){ if (a.length) store.set('kl_addq_' + t, JSON.stringify(a))
 function applyAddq(t, st){   // 届いた中身の上に重ねる。同じ品物がもうリストにあれば重ねない（送る時に、その行にまとまる）
   if (!st || !st.items) return; if (st.items.some(i => i.q)) st.items = st.items.filter(i => !i.q);
   for (const q of aqGet(t)) { const k = keyOf(q.name); if (st.items.some(i => !i.done && (i.name === q.name || (i.item_key && i.item_key === k)))) continue;
-    st.items.push({id: 'q-' + q.op, q: 1, name: q.name, category: q.cat || 'other', qty: '', note: '', url: '', priority: 2, done: false, done_by: null, done_at: null, added_by: q.by || '', created_at: q.at, updated_at: q.at, pinned: false, pos: null, item_id: q.iid || null, item_key: k, added_from: 'hand'}); }
+    st.items.push({id: 'q-' + q.op, q: 1, name: q.name, category: q.cat || 'other', qty: '', note: '', url: '', priority: 2, done: false, done_by: null, done_at: null, added_by: q.by || '', created_at: q.at, updated_at: q.at, pinned: false, pos: null, item_id: q.iid || null, item_key: k, added_from: q.from || 'hand', added_set_id: q.sid || null}); }
 }
 function aqShow(t){ const st = stateOf(t); applyAddq(t, st); if (t === token && st) store.set('kl_cache_' + t, JSON.stringify(st)); render(); }
-function addLater(t, name, cat, iid, op){ const a = aqGet(t); if (!a.some(q => q.name === name)) { a.push({op, name, cat: cat || '', iid: iid || null, by: me, at: new Date().toISOString()}); aqSet(t, a); } $('dot').classList.add('off'); aqShow(t); return {q: 1, name}; }
+function addLater(t, name, cat, iid, op, from, sid){ addLaterAll(t, [{name, cat, iid, op}], from, sid); return {q: 1, name}; }
+function addLaterAll(t, xs, from, sid){   // .551：まとめて控える（セット）
+  const a = aqGet(t), at = new Date().toISOString(); let n = 0; for (const x of xs) if (!a.some(q => q.name === x.name)) { a.push(Object.assign({op: x.op || newUuid(), name: x.name, cat: x.cat || '', iid: x.iid || null, by: me, at}, from ? {from} : {}, sid ? {sid} : {})); n++; }
+  aqSet(t, a); $('dot').classList.add('off'); aqShow(t); return n;
+}
 function aqDrop(t, op){ aqSet(t, aqGet(t).filter(q => q.op !== op)); aqShow(t); }
 const aqBusy = new Set();
 async function flushAddq(t){
   if (aqBusy.has(t) || !aqGet(t).length) return; aqBusy.add(t); let sent = 0;
   try{ for (;;) { const q = aqGet(t)[0]; if (!q) break;
-    try{ await rpc('add_item', {p_token: t, p_name: q.name, p_category: q.cat || '', p_qty: '', p_actor: q.by || '', p_item_id: q.iid || null, p_from: 'hand', p_op: q.op}); sent++; }
+    try{ await rpc('add_item', {p_token: t, p_name: q.name, p_category: q.cat || '', p_qty: '', p_actor: q.by || '', p_item_id: q.iid || null, p_from: q.from || 'hand', p_set_id: q.sid || null, p_op: q.op}); sent++; }
     catch(e){ if (isNetErr(e) || String(e && e.message).includes('invalid_token')) break; toast(errMsg(e), false, 6000); }   // いっぱい・止められた等：もう送れないので控えから外し、理由を知らせる
     aqSet(t, aqGet(t).filter(x => x.op !== q.op)); } }
   finally{ aqBusy.delete(t); }
@@ -2951,43 +2955,66 @@ async function flushAddq(t){
 }
 /* ---------- .544：圏外で変えたストックの数（送れるまで端末に控える） ----------
    kl_stkq_<token> = [{op: 操作の番号, id: ストックの行, name, d: +1か-1, cat, by, at}]。1回押すごとに1つ。差で送るので、家族が変えた数と足し合う。
+   .551：id が無い物は、ストックに新しく入れた分（iid＝品物の番号。同じ品物の行が届いていればその行に、無ければ 'q-番号' の行を重ねる）。x: 1 は、ストックから外した分（前の数の控えは捨てる）。
    画面では、行に q0（届いている数）を持たせ、数 = q0 + 控えの差の合計。控えが空になったら q0 を外す。 */
 function sqGet(t){ try{ const a = JSON.parse(store.get('kl_stkq_' + t) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function sqSet(t, a){ if (a.length) store.set('kl_stkq_' + t, JSON.stringify(a)); else store.del('kl_stkq_' + t); }
 function applyStkq(t, st){
-  if (!st || !st.stock) return; const sum = {}; for (const q of sqGet(t)) sum[q.id] = (sum[q.id] || 0) + q.d;
+  if (!st || !st.stock) return; const a = sqGet(t), sum = {}, del = new Set(a.filter(q => q.x).map(q => q.id));
+  if (del.size || st.stock.some(x => x.q)) st.stock = st.stock.filter(x => !x.q && !del.has(x.id));
+  for (const q of a) { if (q.x) continue; let id = q.id;
+    if (!id) { const k = keyOf(q.name); let y = sameIn(st.stock, q.name, k); if (!y) { y = {id: 'q-' + q.op, q: 1, name: q.name, qty: 0, q0: 0, item_id: q.iid || null, item_key: k, pos: null, updated_at: q.at}; st.stock.push(y); } id = y.id; }
+    sum[id] = (sum[id] || 0) + q.d; }
   for (const x of st.stock) { if (x.id in sum) { if (x.q0 == null) x.q0 = x.qty; x.qty = Math.min(99, Math.max(0, x.q0 + sum[x.id])); } else if (x.q0 != null) { x.qty = x.q0; delete x.q0; } }
 }
 function sqShow(t){ const st = stateOf(t); applyStkq(t, st); if (t === token && st) store.set('kl_cache_' + t, JSON.stringify(st)); render(); }
 function stkLater(t, x, d, g){
   const y = ((stateOf(t) || {}).stock || []).find(v => v.id === x.id) || x;
   if (y.q0 == null) y.q0 = y === x ? Math.min(99, Math.max(0, y.qty - d)) : y.qty;   // 押した時に、画面の数はもう変えてある。その前の数が「届いている数」
-  const a = sqGet(t); a.push({op: g.p_op, id: x.id, name: g.p_name, d, cat: g.p_category, by: me, at: new Date().toISOString()}); sqSet(t, a);
-  $('dot').classList.add('off'); sqShow(t);
-  if (Date.now() - offSaid > 60000) { offSaid = Date.now(); toast(LATER, false, 5000); }
+  const a = sqGet(t); a.push({op: g.p_op, id: x.q ? null : x.id, name: g.p_name, d, cat: g.p_category, iid: x.item_id || null, by: me, at: new Date().toISOString()}); sqSet(t, a);
+  $('dot').classList.add('off'); sqShow(t); laterSay();
   return {q: 1};
+}
+const laterSay = () => { if (Date.now() - offSaid > 60000) { offSaid = Date.now(); toast(LATER, false, 5000); } };
+const isOff = () => navigator.onLine === false || !sb;
+// .551：ストックに入れる（リストの行・候補・声・セットの品物から、全部ここを通る）。圏外と弱い電波では控える
+async function stkAdd(t, name, iid, msg){
+  t = t || token; iid = iid || iidOf(name) || null; const op = newUuid();
+  const put = () => { const a = sqGet(t); a.push({op, id: null, name, d: 1, cat: CAT_OF[name] || CAT_OF[kana(name)] || 'other', iid, by: me, at: new Date().toISOString()}); sqSet(t, a); $('dot').classList.add('off'); sqShow(t); return {q: 1}; };
+  if (isOff()) { noteWrite(); toast(LATER, false, 5000); return put(); }
+  return act('stock_change', {p_token: t, run: async () => { try{ return await rpc('stock_change', {p_token: t, p_name: name, p_delta: 1, p_item_id: iid, p_op: op}); }catch(e){ if (isNetErr(e)) return put(); throw e; } }}, v => v && v.q ? LATER : msg);
+}
+// .551：ストックから外す。前の数の控えは捨てて「外す」だけ残す。まだ届いていない行は、控えから抜くだけ
+async function stkDel(t, x, msg){
+  t = t || token; const k = x.item_key || keyOf(x.name), rest = sqGet(t).filter(q => !(q.id === x.id || (!q.id && (q.name === x.name || keyOf(q.name) === k))));
+  if (x.q) { sqSet(t, rest); sqShow(t); toast(msg); return {q: 1}; }
+  const put = () => { sqSet(t, sqGet(t).filter(q => q.id !== x.id).concat({op: newUuid(), id: x.id, name: x.name, x: 1, d: 0, by: me, at: new Date().toISOString()})); $('dot').classList.add('off'); sqShow(t); return {q: 1}; };
+  sqSet(t, rest); if (isOff()) { noteWrite(); put(); laterSay(); return {q: 1}; }
+  return act('stock_delete', {p_token: t, run: async () => { try{ return await rpc('stock_delete', {p_token: t, p_id: x.id}); }catch(e){ if (isNetErr(e)) return put(); throw e; } }}, v => v && v.q ? LATER : msg);
 }
 const sqBusy = new Set();
 async function flushStkq(t){
   if (sqBusy.has(t) || !sqGet(t).length) return; sqBusy.add(t); let sent = 0, chg = 0;
   try{ for (;;) { const q = sqGet(t)[0]; if (!q) break; let r = null;
-    try{ r = await rpc('stock_change', {p_token: t, p_name: q.name, p_delta: q.d, p_id: q.id, p_to_list: q.d < 0, p_category: q.cat || 'other', p_actor: q.by || '', p_op: q.op}); sent++; }
+    try{ r = q.x ? await rpc('stock_delete', {p_token: t, p_id: q.id}) : await rpc('stock_change', {p_token: t, p_name: q.name, p_delta: q.d, p_id: q.id || null, p_item_id: q.iid || iidOf(q.name) || null, p_to_list: q.d < 0, p_category: q.cat || 'other', p_actor: q.by || '', p_op: q.op}); sent++; }
     catch(e){ if (isNetErr(e) || String(e && e.message).includes('invalid_token')) break; toast(errMsg(e), false, 6000); }   // 止められた等：もう送れないので控えから外し、理由を知らせる（数は届いている数に戻る）
-    const x = ((stateOf(t) || {}).stock || []).find(v => v.id === q.id); if (x && r && typeof r.qty === 'number') x.q0 = r.qty;
+    const st = stateOf(t); if (r && typeof r.qty === 'number' && st && st.stock) { const x = st.stock.find(v => v.id === r.id); if (x) x.q0 = r.qty; else if (!q.id) { const y = Object.assign({}, r, {q0: r.qty}); delete y.list; st.stock = st.stock.filter(v => !(v.q && (v.name === q.name || (r.item_key && v.item_key === r.item_key)))); st.stock.push(y); } }   // 新しく入れた分は、返事の行に置きかえる（取り直すまで行が消えない）
     sqSet(t, sqGet(t).filter(v => v.op !== q.op)); chg++;
     if (r && r.list === 'added') toast(`“${q.name}” is out. Added to list`); } }
   finally{ sqBusy.delete(t); }
   if (sent) { ping(); if (t === token) refresh(); else if (shown().includes(t)) refreshOthers(); else sqShow(t); } else if (chg) sqShow(t);
 }
 /* ---------- .545：圏外で直した・消した品物（送れるまで端末に控える） ----------
-   kl_editq_<token> = {品物のid: {k: 'u', f: {変えた所だけ}, at} か {k: 'd', at}}。品物ごとに1つ（後から直した所を重ねる。消したら「消す」だけ残す）。
-   直す・消すは、2回届いても結果が同じなので、番号は要らない。画面では、直した行に e: 1（赤い点）、消した行は出さない。 */
+   kl_editq_<token> = {品物のid: {k: 'u', f: {変えた所だけ}, at} か {k: 'd', at} か {k: 'c', at}}。品物ごとに1つ（後から直した所を重ねる。消したら「消す」だけ残す）。
+   直す・消すは、2回届いても結果が同じなので、番号は要らない。画面では、直した行に e: 1（赤い点）、消した行は出さない。
+   .551：'c' は「購入」で片づけた行。「買った」の印が届いた後に clear_done で送る（applyClear・flushClear）。送る前に家族が印を外した物は、控えを捨てて残す。 */
 function eqGet(t){ try{ const o = JSON.parse(store.get('kl_editq_' + t) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }catch(e){ return {}; } }
 function eqSet(t, o){ if (Object.keys(o).length) store.set('kl_editq_' + t, JSON.stringify(o)); else store.del('kl_editq_' + t); }
 function applyEditq(t, st, local){
   if (!st || !st.items) return; const o = eqGet(t); let chg = false;
   for (const id in o) { const q = o[id], i = st.items.find(x => x.id === id);
     if (!i) { if (!local) { delete o[id]; chg = true; } continue; }   // もう無い品物の分は捨てる（端末の控えでは、消した行はもう抜いてあるので捨てない）
+    if (q.k === 'c') continue;   // 印を重ねた後に見る（applyClear）
     if (!local && Date.now() - Date.parse(q.at || 0) > 86400000 && Date.parse(i.updated_at || 0) > Date.parse(q.at || 0)) { delete o[id]; chg = true; continue; }   // 1日より前の分で、そのあと誰かが直した品物は、あとの人の結果を残す（印と同じ決まり）
     if (q.k === 'd') { st.items = st.items.filter(x => x !== i); continue; }
     const f = q.f || {}; if (f.p_name != null) { i.name = f.p_name; i.item_id = f.p_item_id || null; i.item_key = keyOf(f.p_name); }
@@ -3008,7 +3035,7 @@ function editLater(t, fn, g){
 const eqBusy = new Set();
 async function flushEditq(t){
   if (eqBusy.has(t) || !Object.keys(eqGet(t)).length) return; eqBusy.add(t); let chg = 0;
-  try{ for (const id of Object.keys(eqGet(t))) { const q = eqGet(t)[id]; if (!q) continue; const f = q.f || {}, v = k => f[k] == null ? null : f[k];
+  try{ for (const id of Object.keys(eqGet(t))) { const q = eqGet(t)[id]; if (!q || q.k === 'c') continue; const f = q.f || {}, v = k => f[k] == null ? null : f[k];
     try{ if (q.k === 'd') await rpc('delete_item', {p_token: t, p_id: id}); else await rpc('update_item', {p_token: t, p_id: id, p_name: v('p_name'), p_item_id: v('p_item_id'), p_category: v('p_category'), p_qty: v('p_qty'), p_note: v('p_note'), p_url: v('p_url'), p_priority: null}); }
     catch(e){ if (isNetErr(e) || String(e && e.message).includes('invalid_token')) break; toast(errMsg(e), false, 6000); }   // 同じ名前がもうある等：もう送れないので控えから外し、理由を知らせる
     const o = eqGet(t); if (o[id] && o[id].at === q.at) { delete o[id]; eqSet(t, o); } chg++; } }   // 送っている間にまた直した分は、残して次に送る
@@ -3022,7 +3049,30 @@ async function itemAct(fn, g, okMsg){
   if (can && (!on || eqGet(t)[g.p_id])) { noteWrite(); const v = editLater(t, fn, g); if (on) flushEditq(t); else if (Date.now() - offSaid > 60000) { offSaid = Date.now(); toast(LATER, false, 5000); } return v; }
   return act(fn, {p_token: t, run: async () => { try{ return await rpc(fn, g); }catch(e){ if (can && isNetErr(e)) return editLater(t, fn, g); throw e; } }}, okMsg ? v => v && v.q ? LATER : okMsg : null);
 }
-function applyOutbox(t, st, local){
+// .551：片づけ（購入）を端末に控える
+function clearLater(t, ids){ const o = eqGet(t), at = new Date().toISOString(); for (const id of ids) o[id] = {k: 'c', at}; eqSet(t, o); $('dot').classList.add('off'); const st = stateOf(t); applyClear(t, st, true); if (t === token && st) store.set('kl_cache_' + t, JSON.stringify(st)); render(); laterSay(); return {q: 1}; }
+async function clearIds(t, ids, late, msg){   // 片づけは、ここだけ。late：今は送らず控える
+  if (late) return clearLater(t, ids);
+  return act('clear_done', {p_token: t, run: async () => { try{ return await rpc('clear_done', {p_token: t, p_ids: ids}); }catch(e){ if (isNetErr(e)) return clearLater(t, ids); throw e; } }}, msg ? v => v && v.q ? LATER : msg : null);
+}
+const clBusy = new Set();
+function applyClear(t, st, local){
+  if (!st || !st.items) return; const o = eqGet(t), gone = new Set(); let chg = false;
+  for (const id in o) { if (o[id].k !== 'c') continue; const i = st.items.find(x => x.id === id); if (!i) continue; if (i.done || clBusy.has(t)) gone.add(i); else if (!local) { delete o[id]; chg = true; } }   // 送っている間は、印より前の古い返事が来ても捨てない
+  if (gone.size) st.items = st.items.filter(i => !gone.has(i)); if (chg) eqSet(t, o);
+}
+async function flushClear(t){
+  const ids = Object.keys(eqGet(t)).filter(id => eqGet(t)[id].k === 'c'); if (!ids.length || clBusy.has(t)) return; clBusy.add(t); let ok = false;
+  try{
+    for (let i = 0; i < 12 && doneSending.size; i++) await Promise.all([...doneSending]);
+    const ob = obGet(t), go = ids.filter(id => !ob[id]); if (!go.length) return;   // 「買った」の印がまだ届いていない物は、次の時に
+    noteWrite(); try{ await rpc('clear_done', {p_token: t, p_ids: go}); }catch(e){ if (isNetErr(e) || String(e && e.message).includes('invalid_token')) return; toast(errMsg(e), false, 6000); }
+    const o = eqGet(t); for (const id of go) if (o[id] && o[id].k === 'c') delete o[id]; eqSet(t, o); ok = true;
+  } finally { clBusy.delete(t); }
+  if (ok) { ping(); if (t === token) refresh(); else if (shown().includes(t)) refreshOthers(); }
+}
+function applyOutbox(t, st, local){ applyOutbox0(t, st, local); applyClear(t, st, local); }
+function applyOutbox0(t, st, local){
   applyAddq(t, st); applyStkq(t, st); applyEditq(t, st, local);
   const o = obGet(t); if (!st || !st.items || !Object.keys(o).length) return;
   let gone = false;
@@ -3058,7 +3108,7 @@ function sendDone(t, id, to){
   return p;
 }
 let obMemo = {}; function obWait(t, id){ const raw = store.get('kl_outbox_' + t); if (!raw) return false; if (obMemo.raw !== raw) obMemo = {raw, o: obGet(t)}; return !!obMemo.o[id] && !obBusy.has(t + ':' + id); }   // 行に「まだ送れていない」印を出すか
-function flushOutbox(t){ flushAddq(t); flushStkq(t); flushEditq(t); const o = obGet(t); for (const id in o) if (!obBusy.has(t + ':' + id)) sendDone(t, id, o[id].d); }
+function flushOutbox(t){ flushAddq(t); flushStkq(t); flushEditq(t); const o = obGet(t); for (const id in o) if (!obBusy.has(t + ':' + id)) sendDone(t, id, o[id].d); flushClear(t); }
 // 鍵を入れ替える（この端末が覚えている物を、古い鍵 → 新しい鍵へ）
 function swapToken(old, nu){
   const a = getLists(); const x = a.find(l => l.t === old); if (x) { const y = a.find(l => l.t === nu); if (y) { if (x.id) y.id = x.id; if (x.p) y.p = 1; saveLists(a.filter(l => l !== x)); } else { x.t = nu; saveLists(a); } }
@@ -3920,7 +3970,8 @@ async function setSw(t, id){
     await addSet(t, id); return;
   }
   if (t !== token) activate(t);
-  const n = await act('clear_set_from_list', {p_token: t, p_id: id});   // .508：このセットから入れた物だけを、1回で外す（前からあった物・買った物は残す）
+  if (isOff() || aqGet(t).some(q => q.sid === id)) { const n = setOffLater(t, x); if (!isOff()) flushOutbox(t); toast(n > 0 ? `“${x.name}”: ${n} off the list` : `“${x.name}”: all already on the list`); return; }   // .551
+  const n = await act('clear_set_from_list', {p_token: t, run: async () => { try{ return await rpc('clear_set_from_list', {p_token: t, p_id: id}); }catch(e){ if (isNetErr(e)) return setOffLater(t, x); throw e; } }});   // .508：このセットから入れた物だけを、1回で外す（前からあった物・買った物は残す）
   if (n === null) { loadSets(t).then(() => { if (tab === 'sets') render(); }); return; }
   if (n > 0) toast(`“${x.name}”: ${n} off the list`); else if (setOn(x, t)) toast(`“${x.name}”: all already on the list`);
 }
@@ -3959,7 +4010,7 @@ async function setAddCk(t, id){
   if (go.length === x.items.length) return setSw(t, id);   // 全部なら、いつもの「全部追加」
   if (t !== token) activate(t);
   const v = await addMany(t, go, x.id); if (!v) return;
-  toast(v.bad ? errMsg(v.bad) : `“${x.name}”: ${v.ids.length} added`);
+  toast(v.bad ? errMsg(v.bad) : v.late ? LATER : `“${x.name}”: ${v.ids.length} added`, false, v.late ? 5000 : undefined);
 }
 function setCard(x, t){
   const ns = x.items, op = setOpen.has(x.id), at = `data-id="${x.id}" data-t="${t}"`, on = setOn(x, t);
@@ -4078,11 +4129,13 @@ async function addSet(t, id){
   if (t !== token) activate(t);
   const cats = {}, ids = {}; for (const n of x.items) { cats[n] = CAT_OF[n] || CAT_OF[kana(n)] || ''; const d = iidOf(n); if (d) ids[n] = d; }   // .496：品物の id も
   let r;
+  if (isOff() && !tourN()) { const v = setLater(t, x.items, id); toast(v.late ? LATER : `“${x.name}”: all already on the list`, false, 5000); if ($('a_grid')) { drawAdd(); if (v.late) drawAddDone(x.name); } return v.late; }   // .551
   const lsN = new Set(listNow(t)), diff = n => !lsN.has(n) && lsN.has(canon(n));   // .504
   if (x.items.some(n => twinOf(n, t) || diff(n))) {   // 言葉ちがいの同じ品物がある時は、1つずつ（まとめて足すと、同じ品物が2行になる）
-    const v = await addMany(t, x.items.filter(n => !diff(n)), id); if (!v) return null; r = v.ids.length; if (v.bad) { toast(errMsg(v.bad)); return null; }
-  } else r = await act('add_set', {p_id: id, p_actor: me, p_cats: cats, p_ids: ids});
+    const v = await addMany(t, x.items.filter(n => !diff(n)), id); if (!v) return null; r = v.ids.length; if (v.bad) { toast(errMsg(v.bad)); return null; } if (v.late) r = {q: v.late};
+  } else r = await act('add_set', {p_token: t, run: async () => { try{ return await rpc('add_set', {p_token: t, p_id: id, p_actor: me, p_cats: cats, p_ids: ids}); }catch(e){ if (isNetErr(e) && !tourN()) return {q: setLater(t, x.items, id).late}; throw e; } }});
   if (r === null) return null;
+  if (r && r.q != null) { toast(LATER, false, 5000); if ($('a_grid')) { drawAdd(); if (r.q) drawAddDone(x.name); } return r.q; }
   toast(+r > 0 ? `“${x.name}”: ${r} added` : `“${x.name}”: all already on the list`);
   if ($('a_grid')) { drawAdd(); if (+r > 0) drawAddDone(x.name); }
 }
@@ -4235,7 +4288,7 @@ function startMic(){
       const {items, rest} = splitSpoken(t), to = token;   // .469：言ったときのグループへ全部入れる
       if (!stk) { const sx = (SETS[token] || []).find(x => dfold(x.name) === dfold(t.replace(/[\s、。]/g, '')) || (rest && dfold(x.name) === dfold(rest.replace(/[\s、。]/g, '')))); if (sx) { inp.value = ''; draw(); await addSet(token, sx.id); continue; } }   // .234：セットの名前を言ったら、セットごと入れる
       inp.value = rest; draw();
-      for (const nm of items) { if (stk) await act('stock_change', {p_token: to, p_name: nm, p_delta: 1}, `“${nm}” added to Stock`); else await addItem(nm, CAT_OF[nm] || CAT_OF[kana(nm)] || 'other', to); }
+      for (const nm of items) { if (stk) await stkAdd(to, nm, null, `“${nm}” added to Stock`); else await addItem(nm, CAT_OF[nm] || CAT_OF[kana(nm)] || 'other', to); }
       if (stk) draw();
     }
   };
@@ -4286,17 +4339,33 @@ const twinOn = (n, t) => { const w = twinOf(n, t); return !!w && !w.done; };
 const addAs = (n, t) => { const w = twinOf(n, t); return w ? w.name : n; };
 // セットの品物を1つずつ足す。まとめ先が同じ物は1回だけ。返す ids は、この操作でリストに入った行（前からあった行は入れない）。返事の行から作るので、送っている間にグループを切りかえても、一部だけ失敗しても、控えがずれない
 async function addMany(t, ns, sid){
+  if (isOff() && !tourN()) return setLater(t, ns, sid);   // .551
   const was = new Set(((stateOf(t) || {}).items || []).filter(i => !i.done).map(i => i.id)), to = new Map(); for (const n of ns) { const v = addAs(n, t); if (!to.has(v)) to.set(v, n); }
-  const ids = []; let bad = null;
+  const ids = [], late = []; let bad = null;
   const r = await act('add_names', {p_token: t, run: async () => {
-    for (const q of await Promise.allSettled([...to].map(([v, n]) => rpc('add_item', {p_token: t, p_name: v, p_category: CAT_OF[n] || CAT_OF[kana(n)] || '', p_qty: '', p_actor: me, p_item_id: iidOf(n), p_from: 'set', p_set_id: sid || null})))) { if (q.status === 'rejected') bad = q.reason; else if (q.value && q.value.id && !was.has(q.value.id)) ids.push(q.value.id); }
+    const xs = [...to].map(([v, n]) => ({name: v, cat: CAT_OF[n] || CAT_OF[kana(n)] || '', iid: iidOf(n), op: newUuid()})), rs = await Promise.allSettled(xs.map(x => rpc('add_item', {p_token: t, p_name: x.name, p_category: x.cat, p_qty: '', p_actor: me, p_item_id: x.iid, p_from: 'set', p_set_id: sid || null, p_op: x.op})));
+    for (const [n, q] of rs.entries()) { if (q.status === 'rejected') { if (isNetErr(q.reason) && !tourN()) late.push(xs[n]); else bad = q.reason; } else if (q.value && q.value.id && !was.has(q.value.id)) ids.push(q.value.id); }
+    if (late.length) { addLaterAll(t, late, 'set', sid); for (const x of late) ids.push('q-' + x.op); }   // .551：届かなかった分だけ控える
   } });
   if (r === null) return null;
   if (bad) {   // 届いたのに返事だけ消えた物もある → 取り直した中身から拾う
     for (const i of (stateOf(t) || {}).items || []) if (!i.done && to.has(i.name) && !was.has(i.id) && !ids.includes(i.id)) ids.push(i.id);
     if (!ids.length) { const m = errMsg(bad); toast(m === NETERR ? 'Could not send. Try again where the signal is better' : m, false, 6000); return null; }
   }
-  return {ids, bad};
+  return {ids, bad, late: late.length};
+}
+// .551：セットの品物を、端末に控えて足す（もうリストにある物は飛ばす）
+function setLater(t, ns, sid){
+  noteWrite(); const on = new Set(listNow(t)), xs = new Map();
+  for (const n of ns) { const v = addAs(n, t); if (on.has(v) || on.has(canon(v)) || twinOn(v, t) || xs.has(v)) continue; xs.set(v, {name: v, cat: CAT_OF[n] || CAT_OF[kana(n)] || '', iid: iidOf(n), op: newUuid()}); }
+  addLaterAll(t, [...xs.values()], 'set', sid); return {ids: [...xs.values()].map(x => 'q-' + x.op), bad: null, late: xs.size};
+}
+// .551：圏外で、セットから入れた物を外す。決まりは _clear_set_from_list と同じ：リストに入れてある別のセットにもある物は残す
+function setOffLater(t, x){
+  noteWrite(); const st = stateOf(t) || {}, its = (st.items || []).filter(i => !i.done), mine = its.filter(i => i.added_set_id === x.id);
+  const oth = (setsOf(t) || []).filter(o => o.id !== x.id && its.some(i => i.added_set_id === o.id)), keep = i => oth.some(o => o.items.some(n => n === i.name || (i.item_key && keyOf(n) === i.item_key)));
+  const go = mine.filter(i => !keep(i)); if (go.some(i => i.q)) aqSet(t, aqGet(t).filter(q => !go.some(i => i.id === 'q-' + q.op)));
+  for (const i of go) if (!i.q) editLater(t, 'delete_item', {p_id: i.id}); aqShow(t); return go.length;
 }
 async function addItem(name, cat, to){
   name = String(name||'').trim();
@@ -4464,7 +4533,7 @@ async function xmove(t, to, id, want, ti, K){   // K：'items'＝リスト、'st
 var sw = null, swipedAt = 0;
 // .439：セットを編集する窓の行も、リストと同じに引ける（左＝セットから削除、右＝ストックに足す。見た目が同じなので動きも同じに。阿部さん）
 function setRm(n){ if (!setEd) return; setArm = ''; setEd.items = setEd.items.filter(v => v !== n); drawSetEd(); }
-async function setStk(n){ setArmTo(''); const t = setT; if (stkOf(n, t)) { toast('Already in Stock'); return; } if (t !== token) activate(t); await act('stock_change', {p_name: n, p_delta: 1}, `“${n}” added to Stock`); }
+async function setStk(n){ setArmTo(''); const t = setT; if (stkOf(n, t)) { toast('Already in Stock'); return; } if (t !== token) activate(t); await stkAdd(t, n, null, `“${n}” added to Stock`); }
 function swSetEnd(s, cancel){
   const row = s.row, big = !cancel && Math.abs(s.dx) > s.w * 0.55, n = s.id;
   row.classList.remove('swiping'); row.classList.add('swback'); row.style.transform = big && s.dir < 0 ? 'translateX(-100%)' : '';
@@ -4507,17 +4576,20 @@ function swOnList(s){ const st = s.l && s.l !== token ? stateOf(s.l) : state; if
 async function swStock(id){
   const it = state.items.find(x => x.id === id); if (!it) return;
   const sx = stkOfRow(it); if (sx) { render(); stkSheet(sx.name); }   // もう Stock にある：数を直す画面を開く（引くたびに増えない）
-  else await act('stock_change', {p_name: it.name, p_delta: 1, p_item_id: it.item_id || iidOf(it.name)}, `“${it.name}” added to Stock`);
+  else await stkAdd(token, it.name, it.item_id, `“${it.name}” added to Stock`);
 }
 const offMemo = new Map();
 async function swList(id){
   armed = null; const x = (state.stock||[]).find(v => v.id === id); if (!x) return;
   const an = x.name, it = listOf(x);   // .504：言葉ちがいの同じ品物がリストにあれば、その行
   const tk = token, k = x.id, was = offMemo.get(k);   // .498：押しまちがえて外しても、もう一度押せばメモ・リンク・分類も戻る（この画面を開いている間）
+  if (it && it.q) { aqDrop(tk, it.id.slice(2)); toast(`“${x.name}” off the list`); return; }   // .551：まだ届いていない行は、控えから抜く
+  const cat = CAT_OF[x.name] || CAT_OF[kana(x.name)] || 'other', iid = x.item_id || iidOf(x.name), op = newUuid();
+  if (!it && isOff()) { noteWrite(); addLater(tk, an, cat, iid, op, 'stock'); toast(LATER, false, 5000); return; }
   if (it) { if (await itemAct('delete_item', {p_id: it.id}, `“${x.name}” off the list`) !== null && tab === 'stock') offMemo.set(k, it); }
-  else if (await act('add_item', {p_name:an, p_category:CAT_OF[x.name] || CAT_OF[kana(x.name)] || 'other', p_qty:'', p_actor:me, p_item_id:x.item_id || iidOf(x.name), p_from:'stock'}, `“${x.name}” added to list`) !== null && was) {
+  else if (await act('add_item', {p_token: tk, run: async () => { try{ return await rpc('add_item', {p_token: tk, p_name: an, p_category: cat, p_qty: '', p_actor: me, p_item_id: iid, p_from: 'stock', p_op: op}); }catch(e){ if (isNetErr(e)) return addLater(tk, an, cat, iid, op, 'stock'); throw e; } }}, v => v && v.q ? LATER : `“${x.name}” added to list`) !== null && was) {
     offMemo.delete(k); const nw = listOf(x, tk);
-    if (nw && !nw.note && !nw.url && (was.note || was.url || was.qty || was.category !== nw.category)) await act('update_item', {p_token: tk, p_id: nw.id, p_name: null, p_item_id: null, p_category: was.category || null, p_qty: was.qty || null, p_note: was.note || null, p_url: was.url || null, p_priority: null});
+    if (nw && !nw.q && !nw.note && !nw.url && (was.note || was.url || was.qty || was.category !== nw.category)) await act('update_item', {p_token: tk, p_id: nw.id, p_name: null, p_item_id: null, p_category: was.category || null, p_qty: was.qty || null, p_note: was.note || null, p_url: was.url || null, p_priority: null});
   }
 }
 async function swEnd(cancel){
@@ -4536,7 +4608,7 @@ async function swEnd(cancel){
     const x = (state.stock||[]).find(v => v.id === s.id); if (!x) return;
     if (s.dir > 0) {
       if (s.dx > s.w * 0.55) await swList(x.id); else if (s.dx > 56) arm('slist:' + x.id);
-    } else if (big) { armed = null; if (await act('stock_delete', {p_id: x.id}, 'Removed from Stock') === null) row.style.transform = ''; }
+    } else if (big) { armed = null; if (await stkDel(token, x, 'Removed from Stock') === null) row.style.transform = ''; }
     else if (-s.dx > 56) arm('sdel:' + x.id);
     return;
   }
@@ -4821,12 +4893,12 @@ document.addEventListener('click', async ev => {
     return;
   }
   if (a === 'edit') { ev.stopPropagation(); editSheet(el.dataset.id); return; }
-  if (a === 'to_stock') { ev.stopPropagation(); const i = state.items.find(x=>x.id===el.dataset.id); if (!i) return; el.disabled = true; await act('stock_change', {p_name:i.name, p_delta:1, p_item_id:i.item_id || iidOf(i.name)}, `“${i.name}” added to Stock`); el.disabled = false; return; }
+  if (a === 'to_stock') { ev.stopPropagation(); const i = state.items.find(x=>x.id===el.dataset.id); if (!i) return; el.disabled = true; await stkAdd(token, i.name, i.item_id, `“${i.name}” added to Stock`); el.disabled = false; return; }
   if (a === 'st_addrow') { const t = el.dataset.t; if (t && t !== token) activate(t); stockAddSheet(); return; }
   if (a === 'sa_pick' || a === 'sa_add') {
     const inp = $('sa_name'), n = a === 'sa_pick' ? el.dataset.n : canon(qOf('sa_name')); if (!n) { toast('Enter a name'); return; }
     const had = a === 'sa_add' || !!inp.value || justTyping('sa_name'); clearIn(inp, had);
-    await act('stock_change', {p_name:n, p_delta:1}, `“${n}” added to Stock` + (shown().length > 1 ? ' · ' + listName(token) : '')); noteMissing(n); drawStockAdd(); return;
+    await stkAdd(token, n, null, `“${n}” added to Stock` + (shown().length > 1 ? ' · ' + listName(token) : '')); noteMissing(n); drawStockAdd(); return;
   }
   if (a === 'stk_open') { ev.stopPropagation(); stkSheet(el.dataset.n); return; }
   if (a === 'sk_shop') { const u = shopUrl(el.dataset.s, stkName); if (!u) return;
@@ -4842,7 +4914,7 @@ document.addEventListener('click', async ev => {
     x.qty += d; drawStk(); render();
     await stockAct(nm, d, x); drawStk(); return;
   }
-  if (a === 'sk_del') { const x = (state.stock||[]).find(v => v.name === stkName); closeSheet(); if (x) await act('stock_delete', {p_id: x.id}, 'Removed from Stock'); return; }
+  if (a === 'sk_del') { const x = (state.stock||[]).find(v => v.name === stkName); closeSheet(); if (x) await stkDel(token, x, 'Removed from Stock'); return; }
   if (a === 'st_inc' || a === 'st_dec') {
     const x = (state.stock||[]).find(v=>v.id===el.dataset.id); if (!x) return;
     const d = a === 'st_inc' ? 1 : -1; const was = x.qty;
@@ -4857,30 +4929,29 @@ document.addEventListener('click', async ev => {
     const t = el.dataset.t, st = stateOf(t); if (!st || !st.stock) return; const yk = yomiOf, ct = n => catIx(catOf({category: catFor(n, st)})), az = (x,y) => yk(x.name).localeCompare(yk(y.name), CAT_LANG);
     const arr = st.stock.slice().sort(el.dataset.m === 'abc' ? az : (x,y) => (ct(x.name)-ct(y.name)) || (subOf(x)-subOf(y)) || az(x,y));
     arr.forEach((x, n) => x.pos = n + 1); armed = null; render(true); sendOrder(t, 'stock_reorder', arr.map(x => x.id).slice(0, 500)); return; }
-  if (a === 'st_del') { const id = el.dataset.id; if (armed !== 'sdel:'+id) { arm('sdel:'+id); return; } armed = null; await act('stock_delete', {p_id:id}, 'Removed from Stock'); return; }
+  if (a === 'st_del') { const id = el.dataset.id; if (armed !== 'sdel:'+id) { arm('sdel:'+id); return; } armed = null; const x = (state.stock||[]).find(v => v.id === id); if (x) await stkDel(token, x, 'Removed from Stock'); return; }
   if (a === 'sw_stk') { ev.stopPropagation(); armed = null; clearTimeout(armTimer); await swStock(el.dataset.id); return; }
   if (a === 'sw_list') { ev.stopPropagation(); clearTimeout(armTimer); await swList(el.dataset.id); return; }
   if (a === 'unarm') { ev.stopPropagation(); armed = null; clearTimeout(armTimer); render(); return; }
   if (a === 'del') { ev.stopPropagation(); const id = el.dataset.id; if (armed !== 'del:'+id) { arm('del:'+id); return; } armed = null; await itemAct('delete_item', {p_id:id}, 'Deleted'); return; }
   if (a === 'memo') { ev.stopPropagation(); editSheet(el.dataset.id); return; }
   if (a === 'clear_now') {
-    if (navigator.onLine === false) { toast('Could not send. Try again where the signal is better', false, 6000); return; }   // .498：圏外では「購入しました」の演出を出さない（印は残っている）
-    armed = null; el.disabled = true; let say = 0, ids = [];
+    armed = null; el.disabled = true; let say = 0, ids = [], late = isOff();   // .551：圏外なら、片づけも端末に控える（電波が戻ると、印 → 片づけの順に送る）
     try{
-      for (const t of shown()) flushOutbox(t);   // .469：まだ送れていない印を先に送る
-      if (doneSending.size) { say = setTimeout(() => { say = -1; toast('Sending…', false, 65000); }, 1500); for (let i = 0; i < 12 && doneSending.size; i++) await Promise.all([...doneSending]); if (say === -1) $('toast').classList.remove('on'); clearTimeout(say); }   // .210：直前に付けた「買った」の印が届いてから消す（順番が入れ替わらないように）
-      if (shown().some(t => !lfold.has(t) && Object.keys(obGet(t)).some(id => !obBusy.has(t + ':' + id)))) { toast('Could not send. Try again where the signal is better', false, 6000); return; }   // .499：届いていない印があれば片づけない（✓を外した物まで消えた）
+      if (!late) for (const t of shown()) flushOutbox(t);   // .469：まだ送れていない印を先に送る
+      if (!late && doneSending.size) { say = setTimeout(() => { say = -1; toast('Sending…', false, 65000); }, 1500); for (let i = 0; i < 12 && doneSending.size; i++) await Promise.all([...doneSending]); if (say === -1) $('toast').classList.remove('on'); clearTimeout(say); }   // .210：直前に付けた「買った」の印が届いてから消す（順番が入れ替わらないように）
+      if (shown().some(t => !lfold.has(t) && Object.keys(obGet(t)).some(id => !obBusy.has(t + ':' + id)))) late = true;   // .499：届いていない印があれば、今は送らない（✓を外した物まで消えた）。.551：控えて、印が届いた後に送る
       { const k = el.querySelector('.cart') || el, r = k.getBoundingClientRect(), pa = k.querySelector('path'); party(r.left + r.width / 2, r.top + r.height / 2, pa ? getComputedStyle(pa).fill : '', r.width, tr('Bought!')); }   // 購入の演出（最後に「購入しました」）
       const back = token, targets = shown().filter(t => { const st = stateOf(t); return !lfold.has(t) && st && st.items.some(i=>i.done); });
       const seen = new Map(targets.map(t => [t, stateOf(t).items.filter(i => i.done).map(i => i.id)]));
       ids = [...seen.values()].flat(); ids.forEach(i => clearing.add(i)); render(true); if (targets.length < 2) el.disabled = false;   // .515：次に印を付けた分のボタンが、待たずに出て、押せる
       // .506：押した時に画面にあった行だけを片づける（待つ間に家族が付けた印の行は残す）
-      for (const t of targets) { activate(t); await act('clear_done', {p_ids: seen.get(t)}); }
+      for (const t of targets) { if (!late) activate(t); await clearIds(t, seen.get(t), late); }
       if (token !== back && shown().includes(back)) activate(back);
     } finally { el.disabled = false; if (ids.length) { ids.forEach(i => clearing.delete(i)); render(true); } if (keyNav && !$('back').classList.contains('on')) setTimeout(() => { const f = document.activeElement, b = document.querySelector('nav [data-act="add"]'); if ((!f || f === document.body || !f.offsetWidth || (f.id === 'bought' && !boughtN)) && b) b.focus({preventScroll: true}); }, 50); }   // 「消しました」の知らせは出さない（演出の「購入しました」があるので）
     return;
   }
-  if (a === 'clear') { if (armed !== 'clear') { arm('clear'); return; } armed = null; await act('clear_done', {p_ids: state.items.filter(i => i.done).map(i => i.id)}, 'Cleared'); return; }
+  if (a === 'clear') { if (armed !== 'clear') { arm('clear'); return; } armed = null; await clearIds(token, state.items.filter(i => i.done).map(i => i.id), isOff() || Object.keys(obGet(token)).some(id => !obBusy.has(token + ':' + id)), 'Cleared'); return; }
   if (a === 'a_cat') { addCat = el.dataset.k; drawAdd(); return; }
   if (a === 'own_edit') { ownEdit = !ownEdit; drawAdd(); return; }
   if (a === 'own_open') { photoSheet(el.dataset.n, null, null, true); return; }
