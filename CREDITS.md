@@ -6,25 +6,10 @@
 | --- | --- | --- | --- |
 | apple.jpg | りんご | engin akyurt | https://unsplash.com/photos/a-red-apple-on-a-white-background-iLHCV4ZBH7s |
 | banana.jpg | バナナ | Mockup Graphics | https://unsplash.com/photos/yellow-banana-on-white-background-Kl3467edwsE |
-| cabbage.jpg | キャベツ | Markus Winkler | https://unsplash.com/photos/a-white-cabbage-on-a-white-background-mnvg5fzz-oQ |
-| tomato.jpg | トマト | Mockup Graphics | https://unsplash.com/photos/p2rK7z3YOEU |
-| cherrytomato.jpg | ミニトマト | Tony Chen | https://unsplash.com/photos/a-bunch-of-cherry-tomatoes-on-a-white-surface-GfAS2T7-59Q |
-| shokupan.jpg | 食パン | Behnam Norouzi | https://unsplash.com/photos/toasted-slice-of-white-bread-AhxKrydAHOY |
-| cucumber1.jpg | きゅうり | Mockup Graphics | https://unsplash.com/photos/green-cucumber-on-white-background-k5WO5dCp5MI |
 | egg.jpg | 卵 | personalgraphic.com | https://unsplash.com/photos/a-brown-egg-sitting-on-top-of-a-white-surface-UQawLoFS4uM |
-| onion.jpg | 玉ねぎ | Mockup Graphics | https://unsplash.com/photos/brown-onion-on-white-background-iUGPq02__Gc |
-| mikan.jpg | みかん | Marcos Ramírez | https://unsplash.com/photos/SOdyjl7A0Qk |
 | strawberry.jpg | いちご | William Warby | https://unsplash.com/photos/y7jUXGIVwSI |
-| kiwi.jpg | キウイ | Mehmet Keskin | https://unsplash.com/photos/NdaZlcT4A9Y |
 | avocado.jpg | アボカド | Анна Ширяева | https://unsplash.com/photos/lUJZTE5SagI |
-| asparagus.jpg | アスパラガス | Vitalii Abakumov | https://unsplash.com/photos/L1OohUKNgXg |
-| lettuce.jpg | レタス | Gabriel Mihalcea | https://unsplash.com/photos/5MU_4hPl67Y |
-| eggplant.jpg | なす | Mockup Graphics | https://unsplash.com/photos/wZA_OQVjyaI |
-| broccoli.jpg | ブロッコリー | Leilani Angel | https://unsplash.com/photos/QSbIs4HSNBw |
-| corn.jpg | とうもろこし | Mockup Graphics | https://unsplash.com/photos/cTEIGlRYpuU |
-| ginger.jpg | しょうが | NoonBrew | https://unsplash.com/photos/ziCb4_EKmak |
 | garlic.jpg | にんにく | Fer Troulik | https://unsplash.com/photos/uSP_kh-yOyE |
-| pizza.jpg | ピザ | mostafa mahmoudi | https://unsplash.com/photos/xiApbm9UV-4 |
 
 ## QRコード
 
@@ -58,3 +43,5 @@ Canva の画像づくり（AI）で作成。実在の商品ではなく、ロゴ
 ## 自分で描いた絵
 
 - img/sparkling_water.jpg — 炭酸水：ペットボトルの絵（2026-12-28）。出典の表記は不要。
+
+差しかえ・追加（2026-12-30 の2回目、同じく Meta の Muse で作成。実在の商品ではなく、ロゴや商品名は入れていない）：img/renkon.jpg、img/cut_vegetables.jpg、img/cucumber1.jpg、img/onion.jpg、img/eggplant.jpg、img/corn.jpg、img/cherrytomato.jpg、img/ginger.jpg、img/asparagus.jpg、img/broccoli.jpg、img/kiwi.jpg、img/mikan.jpg、img/tomato.jpg、img/satoimo.jpg、img/bell_pepper.jpg、img/caper.jpg、img/katsuobushi.jpg、img/adhesive_bandage.jpg、img/shokupan.jpg、img/pizza.jpg、img/white_pepper.jpg、img/foundation.jpg、img/lipstick.jpg、img/blush.jpg、img/mascara.jpg、img/eyeshadow.jpg、img/eyeliner.jpg、img/eyebrow_pencil.jpg、img/face_powder.jpg、img/concealer.jpg、img/face_serum.jpg、img/nail_polish.jpg、img/sheet_mask.jpg、img/makeup_sponge.jpg、img/floss_pick_f.jpg、img/floss_pick_y.jpg、img/floss_roll.jpg、img/wet_cat_food.jpg、img/rice.jpg、img/lettuce.jpg、img/atka_mackerel.jpg、img/vitamin_tonic_drink.jpg、img/garbage_bags.jpg、img/mochi.jpg、img/oyakodon_sauce.jpg、img/face_cream.jpg、img/cabbage.jpg。前にこれらの絵に付いていた出どころの行は、絵を置きかえたので当てはまらない。
