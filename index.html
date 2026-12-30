@@ -339,7 +339,7 @@ nav button.tab[data-t=hist].on{color:#c4775a}
 .olang{position:absolute;top:calc(10px + env(safe-area-inset-top) + min(env(safe-area-inset-top), 16px));right:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#39424d);background:transparent;color:var(--sub);font:inherit;font-size:13px}
 
 .skdel{display:block;margin:8px auto 4px;padding:9px 16px;border-radius:999px;border:1px solid #8a4a44;background:transparent;color:#e39a92;font:inherit;font-size:14px}
-.sgrp{margin:0 0 14px;position:relative}.mvcap{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:6px 4px 8px;background:var(--bg);box-shadow:0 -30px 0 0 var(--bg);border-bottom:1px solid var(--line)}.mvt{display:flex;flex-direction:column;min-width:0}.mvt b{color:var(--ink);font-size:21px;line-height:1.25}.mvt span{color:var(--sub);font-size:13px;line-height:1.4}.mvcap .ledit{position:static;height:auto;display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;margin:0;padding:0 22px;border:1.5px solid var(--accent);border-radius:20px;background:var(--accent);color:var(--accent-ink);font-size:17px}.mvbox{min-height:52px}.mvbox.sorting{overflow:visible}.sgrp:has(.dragging){z-index:3}.sgrp:has(.mvbox.xto){z-index:2}.mvbox.xto{box-shadow:0 var(--xh,0) 0 0 var(--card)}.mvbox.xto::before{content:'';position:absolute;inset:-2px -2px calc(-2px - var(--xh,0px)) -2px;border:2px solid var(--accent);border-radius:16px;pointer-events:none;z-index:1}
+.sgrp{margin:0 0 14px;position:relative}.mvcap{--mvs:color-mix(in srgb,var(--accent) 13%,transparent);position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -12px 14px;padding:calc(env(safe-area-inset-top) + 10px + min(env(safe-area-inset-top), 16px)) 14px 12px;background-color:var(--card);background-image:repeating-linear-gradient(-45deg,var(--mvs) 0 7px,transparent 7px 14px);border-bottom:2px solid var(--accent)}html.light .mvcap{--mvs:color-mix(in srgb,var(--accent) 9%,transparent)}.mvt{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}.mvt b{display:inline-flex;align-items:center;gap:8px;max-width:100%;box-sizing:border-box;padding:6px 16px 6px 12px;border:1.5px solid var(--accent);border-radius:999px;background:var(--bg);color:var(--accent);font-size:20px;line-height:1.25}.mvt b .ico{flex:none;width:22px;height:22px}.mvt b .mvn{padding:0;color:inherit;font:inherit}.mvt > span{padding-left:2px;color:var(--ink);font-size:13px;line-height:1.4}.mvcap .ledit{position:static;height:auto;display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:46px;margin:0;padding:0 22px;border:1.5px solid var(--accent);border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:17px}#app:has(.mvcap) > :is(header,nav,#bought){display:none}#app:has(.mvcap) main{padding-top:0;padding-bottom:calc(env(safe-area-inset-bottom) + 120px)}.mvin .mvcap{animation:mvin .24s ease-out}@keyframes mvin{from{transform:translateY(-60%);opacity:0}}@media (prefers-reduced-motion:reduce){.mvin .mvcap{animation:none}}/* .555：移動モードの間は、上（グループ・題・Aa）と下のメニューを出さず、斜線の帯だけにする。帯がある時だけ効くので、消えたまま残らない */.mvbox{min-height:52px}.mvbox.sorting{overflow:visible}.sgrp:has(.dragging){z-index:3}.sgrp:has(.mvbox.xto){z-index:2}.mvbox.xto{box-shadow:0 var(--xh,0) 0 0 var(--card)}.mvbox.xto::before{content:'';position:absolute;inset:-2px -2px calc(-2px - var(--xh,0px)) -2px;border:2px solid var(--accent);border-radius:16px;pointer-events:none;z-index:1}
 .lsort{position:absolute;right:2px;top:0;z-index:2;height:36px;padding:0 8px;border:0;background:transparent;color:var(--accent);font:inherit;font-size:14px;font-weight:600}.lsbar{position:relative;height:34px}.lsbar .lsort{height:34px}
 
 .irow .pinck{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:transparent;color:var(--sub);font:inherit;font-size:10px;padding:0 2px;width:40px}.irow .pinck i{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;color:#fff}.irow .pinck.on i{background:var(--accent);border-color:var(--accent)}.irow .pinck.on{color:var(--accent)}
@@ -860,7 +860,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-30.554'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-31.555'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1679,7 +1679,7 @@ async function masterSetup(key, email, password){
     const x = await q.json(); return x.r === 'ok' ? '' : SETUP_MSG[x.r] || 'できませんでした。少し待ってからもう一度どうぞ。'; }catch(e){ return 'つながりませんでした。電波を確かめてください。'; }
 }
 let mzT = null;   // 横スライド：題のあたりと、品物の行の外だけ。画面の端から始まるものは「戻る」なので見ない
-document.addEventListener('touchstart', ev => { mzT = null; if (!mzOn() || ev.touches.length !== 1 || $('back').classList.contains('on')) return;
+document.addEventListener('touchstart', ev => { mzT = null; if (!mzOn() || lSort || stEdit || ev.touches.length !== 1 || $('back').classList.contains('on')) return;
   const t = ev.touches[0], el = ev.target; if (!el.closest || t.clientX < 28 || t.clientX > innerWidth - 28) return;
   if (!el.closest('header,#main') || el.closest('.row,input,textarea,select,.seg,.chips,[data-drag]')) return;
   for (let e = el; e && e.id !== 'main' && e !== document.body; e = e.parentElement) if (e.scrollWidth > e.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(e).overflowX)) return;
@@ -3447,6 +3447,9 @@ const SUB_DATA = {"0":"りんご|バナナ|みかん|レモン|いちご|キウ�
 const SUB_IX = {}; for (const k in SUB_DATA) for (const n of SUB_DATA[k].split('|')) { for (const v of [n, kana(n), n.toLowerCase()]) if (!(v in SUB_IX)) SUB_IX[v] = +k; }
 const subOf = i => { const n = String(i.name || ''); const v = SUB_IX[n] ?? SUB_IX[kana(n)] ?? SUB_IX[n.toLowerCase()] ?? SUB_IX[canon(n)]; return v == null ? 50 : v; };   // 知らない物は分類の最後
 // .228：並べ替えと固定。固定した物がいちばん上、次に指で並べた順、まだ並べていない物はジャンル順
+// .555：移動モードの出入り。入ったら「戻る」で閉じられるようにし、帯がすっと下りる
+function mvOn(){ backGuard(); const c = document.documentElement.classList; c.add('mvin'); setTimeout(() => c.remove('mvin'), 300); }
+function mvEnd(){ if (!lSort && !stEdit) return false; if (dragOn) return true; lSort = ''; stEdit = ''; armed = null; render(true); return true; }
 let lSort = '';   // 並べ替えモード（押したグループの token。.546：入っている間は、出ているグループ全部が並べ替えになる）
 function itemSort(arr){
   const ci = catIx;
@@ -3458,7 +3461,7 @@ function sortRowHtml(i, t){
 // .547：並べ替え・移動モードに入った事が、ひと目で分かる帯（阿部さん「切り替わったと気づかない人もいる。完了が目立たない。説明があって、完了が大きく」）。
 // 形は、グループの画面の「編集」と同じ（説明の箇条書き .lhelp と、色のついた丸い「完了」）。上に貼りついて、下へ送っても「完了」が見える
 function sortCap(multi, act, t){
-  return `<div class="mvcap"><div class="mvt"><b>Move mode</b><span>Drag ≡ to move items.</span></div><button class="ledit lsort" data-act="${act || 'l_sort'}" data-t="${t || lSort}" aria-pressed="true"><span>Done</span></button></div>`;   // .549：囲みと3行の説明はやめて、大きい題と1行だけ（阿部さん「丁寧すぎる。1行だけでいい。囲みは無くてもいい」）
+  return `<div class="mvcap"><div class="mvt"><b>${IC_SORT}<span class="mvn">Move mode</span></b><span>Drag ≡ to move items.</span></div><button class="ledit lsort" data-act="${act || 'l_sort'}" data-t="${t || lSort}" aria-pressed="true"><span>Done</span></button></div>`;   // .549：囲みと3行の説明はやめて、大きい題と1行だけ（阿部さん「丁寧すぎる。1行だけでいい。囲みは無くてもいい」）
 }
 function sortBlock(t, items){
   return `<div class="lsby"><span class="lsbyi" role="img" aria-label="Sort by">${IC_SORT}</span><button data-act="l_sortreset" data-t="${t}">By category</button><button data-act="l_sortby" data-m="abc" data-t="${t}">A–Z</button><button data-act="l_sortby" data-m="new" data-t="${t}">Newest</button></div><div class="sec flat mvbox" data-l="${t}">${itemSort(items).map(i => sortRowHtml(i, t)).join('')}</div>`;
@@ -3949,7 +3952,7 @@ window.addEventListener('popstate', ev => {
   const was = onGuard; onGuard = false; if (!was) return;
   ev.stopImmediatePropagation();
   const top = $('webpop') || $('gdeldlg') || $('fs_pop'); if (top) { top.id === 'webpop' ? top.remove() : top.id === 'fs_pop' ? fsPopClose(true) : delDlgClose(true); backGuard(); return; }   // .499：削除の確認と表示の大きさは、窓が無くても戻るで閉じる
-  if (!$('back') || !$('back').classList.contains('on')) { history.back(); return; }
+  if (!$('back') || !$('back').classList.contains('on')) { if (mvEnd()) { if (lSort || stEdit) backGuard(); return; } history.back(); return; }   // .555：移動モードの間の「戻る」は、モードを終えるだけ
   $('back').click(); setTimeout(() => { if ($('back').classList.contains('on')) backGuard(); }, 600);   // 保存できずに窓が残った時
 });
 function openSheet(html, full){ backGuard(); ownBack = false; $('sheet').classList.remove('ecn'); { const w = document.getElementById('webpop'); if (w) w.remove(); } if (!$('back').classList.contains('on')) sheetFrom = document.activeElement; $('app').inert = true; $('sheet').removeAttribute('data-tab'); $('sheet').classList.remove('tall', 'top', 'fit'); $('back').classList.remove('top'); $('sheet').classList.toggle('full', !!full); $('sheet').innerHTML = html; { const h = $('sheet').querySelector('.sh b'); if (h) { h.id = h.id || 'sheet_h'; $('sheet').setAttribute('aria-labelledby', h.id); } else $('sheet').removeAttribute('aria-labelledby'); } $('back').classList.add('on'); $('main').style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; fitSheet(); setTimeout(fitSheet, 350); }
@@ -4742,7 +4745,7 @@ document.addEventListener('click', async ev => {
   if (a === 'l_addrow') { const t = el.dataset.t; if (t && t !== token) activate(t); addSheet(); return; }
   if (a === 'add') { { const sh = shown(), to = sh.find(t => !lfoldBy.list.has(t)) || sh[0]; if (sh.length > 1 && to !== token) activate(to); }   // 下の＋は、いつも一番上の「開いている」グループから始める（.472：たたんだリストに入れてしまわない）
     if (tab !== 'list') { tab = 'list'; armed = null; render(); $('main').scrollTop = 0; } addSheet(); return; }   // ＋は List に足すボタン。ほかの画面で押したら、後ろも List に切り替える
-  if (a === 'l_sort') { const t = el.dataset.t; lSort = lSort ? '' : t; armed = null; render(true); return; }
+  if (a === 'l_sort') { const t = el.dataset.t; lSort = lSort ? '' : t; if (lSort) mvOn(); armed = null; render(true); return; }
   if (a === 'l_pin') { ev.stopPropagation(); const t = el.dataset.t, st = stateOf(t), it = st && st.items.find(x => x.id === el.dataset.id); if (!it) return;
     const pinIds = it.pinned ? null : itemSort(st.items.filter(x => !x.done && x.pinned && x.id !== it.id)).map(x => x.id).concat(it.id);   // .342：あとから固定したものは、前から固定していたものの下へ（阿部さん）
     if (String(it.id).startsWith('q-')) { toast(NETERR); return; }   // まだ届いていない品物
@@ -4943,7 +4946,7 @@ document.addEventListener('click', async ev => {
     await stockAct(x.name, d, x); return;
   }
   if (a === 'st_buy') { await swList(el.dataset.id); return; }   // もうリストにあるなら、押すとリストから外す（ストックはそのまま）
-  if (a === 'st_edit') { const t = el.dataset.t; stEdit = stEdit ? '' : t; armed = null; render(true); return; }
+  if (a === 'st_edit') { const t = el.dataset.t; stEdit = stEdit ? '' : t; if (stEdit) mvOn(); armed = null; render(true); return; }
   if (a === 'st_sortby') {   // .388：リストと同じに、カテゴリー順・あいうえお順。指で並べた順として残す
     const t = el.dataset.t, st = stateOf(t); if (!st || !st.stock) return; const yk = yomiOf, ct = n => catIx(catOf({category: catFor(n, st)})), az = (x,y) => yk(x.name).localeCompare(yk(y.name), CAT_LANG);
     const arr = st.stock.slice().sort(el.dataset.m === 'abc' ? az : (x,y) => (ct(x.name)-ct(y.name)) || (subOf(x)-subOf(y)) || az(x,y));
@@ -5192,7 +5195,7 @@ document.addEventListener('input', ev => { if (ev.target.id === 'fs_range') { st
 document.addEventListener('keydown', ev => {
   if (ev.key === 'Escape' && $('webpop')) { ev.preventDefault(); $('webpop').remove(); return; }
   if (ev.key === 'Escape' && $('gdeldlg')) { ev.preventDefault(); delDlgClose(true); return; }
-  if (ev.key === 'Escape' && !ev.isComposing && ev.keyCode !== 229) { const x = document.querySelector('#fs_pop [data-act=fs_cancel]') || ($('back').classList.contains('on') && document.querySelector('#sheet [data-act=close], #sheet [data-act=set_x]')); if (x) { ev.preventDefault(); x.click(); } return; }   // .252：Esc で閉じる
+  if (ev.key === 'Escape' && !ev.isComposing && ev.keyCode !== 229) { const x = document.querySelector('#fs_pop [data-act=fs_cancel]') || ($('back').classList.contains('on') && document.querySelector('#sheet [data-act=close], #sheet [data-act=set_x]')); if (x) { ev.preventDefault(); x.click(); } else if (mvEnd()) ev.preventDefault(); return; }   // .252：Esc で閉じる
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('.row .body[role="button"], .sirow .emo[role="button"], #title')) { ev.preventDefault(); ev.target.click(); return; }   // .210：キーボードでも「買った」を切り替えられる
   if (ev.key !== 'Enter' || ev.isComposing || ev.keyCode === 229) return;
   if (ev.target.id === 'a_name') { ev.preventDefault(); document.querySelector('[data-act="a_add"]').click(); }
