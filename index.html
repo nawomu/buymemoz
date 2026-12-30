@@ -860,7 +860,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-30.544'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-30.545'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1214,7 +1214,7 @@ async function mineStart(msg){   // はじめての人・グループが1つも�
 }
 function groupFull(t){ return groupsOnly().length >= (window.KL_TEST_MAX || MAX_GROUPS) && !(t && getLists().some(l => l.t === t)); }
 function forgetList(t){ store.del('kl_sets_' + t); delete SETS[t]; saveLists(getLists().filter(l=>l.t!==t)); }
-function dropLocal(t){ forgetList(t); for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_', 'kl_addq_', 'kl_stkq_']) store.del(k + t); delete others[t]; delete goneN[t]; const m = mnGet(); if (t in m) { delete m[t]; store.set('kl_mn', JSON.stringify(m)); }
+function dropLocal(t){ forgetList(t); for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_', 'kl_addq_', 'kl_stkq_', 'kl_editq_']) store.del(k + t); delete others[t]; delete goneN[t]; const m = mnGet(); if (t in m) { delete m[t]; store.set('kl_mn', JSON.stringify(m)); }
   const c = myCol(); if (c[t]) { delete c[t]; store.set('kl_wcol', JSON.stringify(c)); } let f = 0; for (const k in lfoldBy) if (lfoldBy[k].delete(t)) f = 1; if (f) lfoldSave(); }   // .527：自分だけの色分け（ほかの人の名前つき）と、たたんだ印も、抜けたら消す
 const inLists = t => getLists().some(l => l.t === t);   // .504：待っている間に外したグループの返事を、控えや名簿に戻さない   // .498：グループをこの端末から外す時の片づけは、ここだけ（写真の控えが残る所があった）
 /* ---------- 複数のリストをまとめて表示 ----------
@@ -2978,8 +2978,51 @@ async function flushStkq(t){
   finally{ sqBusy.delete(t); }
   if (sent) { ping(); if (t === token) refresh(); else if (shown().includes(t)) refreshOthers(); else sqShow(t); } else if (chg) sqShow(t);
 }
+/* ---------- .545：圏外で直した・消した品物（送れるまで端末に控える） ----------
+   kl_editq_<token> = {品物のid: {k: 'u', f: {変えた所だけ}, at} か {k: 'd', at}}。品物ごとに1つ（後から直した所を重ねる。消したら「消す」だけ残す）。
+   直す・消すは、2回届いても結果が同じなので、番号は要らない。画面では、直した行に e: 1（赤い点）、消した行は出さない。 */
+function eqGet(t){ try{ const o = JSON.parse(store.get('kl_editq_' + t) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }catch(e){ return {}; } }
+function eqSet(t, o){ if (Object.keys(o).length) store.set('kl_editq_' + t, JSON.stringify(o)); else store.del('kl_editq_' + t); }
+function applyEditq(t, st, local){
+  if (!st || !st.items) return; const o = eqGet(t); let chg = false;
+  for (const id in o) { const q = o[id], i = st.items.find(x => x.id === id);
+    if (!i) { if (!local) { delete o[id]; chg = true; } continue; }   // もう無い品物の分は捨てる（端末の控えでは、消した行はもう抜いてあるので捨てない）
+    if (!local && Date.now() - Date.parse(q.at || 0) > 86400000 && Date.parse(i.updated_at || 0) > Date.parse(q.at || 0)) { delete o[id]; chg = true; continue; }   // 1日より前の分で、そのあと誰かが直した品物は、あとの人の結果を残す（印と同じ決まり）
+    if (q.k === 'd') { st.items = st.items.filter(x => x !== i); continue; }
+    const f = q.f || {}; if (f.p_name != null) { i.name = f.p_name; i.item_id = f.p_item_id || null; i.item_key = keyOf(f.p_name); }
+    if (f.p_category != null) i.category = f.p_category; if (f.p_qty != null) i.qty = f.p_qty; if (f.p_note != null) i.note = f.p_note; if (f.p_url != null) i.url = f.p_url; i.e = 1; }
+  for (const i of st.items) if (i.e && !(o[i.id] && o[i.id].k === 'u')) delete i.e;
+  if (chg) eqSet(t, o);
+}
+function eqShow(t){ const st = stateOf(t); applyEditq(t, st, true); if (t === token && st) store.set('kl_cache_' + t, JSON.stringify(st)); render(); }
+function editLater(t, fn, g){
+  const o = eqGet(t), id = g.p_id, at = new Date().toISOString();
+  if (fn === 'delete_item') o[id] = {k: 'd', at};
+  else if (!(o[id] && o[id].k === 'd')) { const f = Object.assign({}, o[id] ? o[id].f : {});
+    if (g.p_name != null) { f.p_name = g.p_name; f.p_item_id = g.p_item_id || null; }
+    for (const k of ['p_category', 'p_qty', 'p_note', 'p_url']) if (g[k] != null) f[k] = g[k];
+    o[id] = {k: 'u', f, at}; }
+  eqSet(t, o); $('dot').classList.add('off'); eqShow(t); return {q: 1};
+}
+const eqBusy = new Set();
+async function flushEditq(t){
+  if (eqBusy.has(t) || !Object.keys(eqGet(t)).length) return; eqBusy.add(t); let chg = 0;
+  try{ for (const id of Object.keys(eqGet(t))) { const q = eqGet(t)[id]; if (!q) continue; const f = q.f || {}, v = k => f[k] == null ? null : f[k];
+    try{ if (q.k === 'd') await rpc('delete_item', {p_token: t, p_id: id}); else await rpc('update_item', {p_token: t, p_id: id, p_name: v('p_name'), p_item_id: v('p_item_id'), p_category: v('p_category'), p_qty: v('p_qty'), p_note: v('p_note'), p_url: v('p_url'), p_priority: null}); }
+    catch(e){ if (isNetErr(e) || String(e && e.message).includes('invalid_token')) break; toast(errMsg(e), false, 6000); }   // 同じ名前がもうある等：もう送れないので控えから外し、理由を知らせる
+    const o = eqGet(t); if (o[id] && o[id].at === q.at) { delete o[id]; eqSet(t, o); } chg++; } }   // 送っている間にまた直した分は、残して次に送る
+  finally{ eqBusy.delete(t); }
+  if (chg) { ping(); if (t === token) refresh(); else if (shown().includes(t)) refreshOthers(); else eqShow(t); }
+}
+// 品物を直す・消す：圏外なら控える。弱い電波で送れなかった時も控える。前の分がまだ控えにある品物は、その上に重ねる
+async function itemAct(fn, g, okMsg){
+  const t = g.p_token || token; g = Object.assign({}, g, {p_token: t});
+  const can = !!g.p_id && !String(g.p_id).startsWith('q-'), on = navigator.onLine !== false && !!sb;
+  if (can && (!on || eqGet(t)[g.p_id])) { noteWrite(); const v = editLater(t, fn, g); if (on) flushEditq(t); else if (Date.now() - offSaid > 60000) { offSaid = Date.now(); toast(LATER, false, 5000); } return v; }
+  return act(fn, {p_token: t, run: async () => { try{ return await rpc(fn, g); }catch(e){ if (can && isNetErr(e)) return editLater(t, fn, g); throw e; } }}, okMsg ? v => v && v.q ? LATER : okMsg : null);
+}
 function applyOutbox(t, st, local){
-  applyAddq(t, st); applyStkq(t, st);
+  applyAddq(t, st); applyStkq(t, st); applyEditq(t, st, local);
   const o = obGet(t); if (!st || !st.items || !Object.keys(o).length) return;
   let gone = false;
   for (const id in o) { const i = st.items.find(x => x.id === id); if (local && (!i || i.done === o[id].d)) continue;
@@ -3014,13 +3057,13 @@ function sendDone(t, id, to){
   return p;
 }
 let obMemo = {}; function obWait(t, id){ const raw = store.get('kl_outbox_' + t); if (!raw) return false; if (obMemo.raw !== raw) obMemo = {raw, o: obGet(t)}; return !!obMemo.o[id] && !obBusy.has(t + ':' + id); }   // 行に「まだ送れていない」印を出すか
-function flushOutbox(t){ flushAddq(t); flushStkq(t); const o = obGet(t); for (const id in o) if (!obBusy.has(t + ':' + id)) sendDone(t, id, o[id].d); }
+function flushOutbox(t){ flushAddq(t); flushStkq(t); flushEditq(t); const o = obGet(t); for (const id in o) if (!obBusy.has(t + ':' + id)) sendDone(t, id, o[id].d); }
 // 鍵を入れ替える（この端末が覚えている物を、古い鍵 → 新しい鍵へ）
 function swapToken(old, nu){
   const a = getLists(); const x = a.find(l => l.t === old); if (x) { const y = a.find(l => l.t === nu); if (y) { if (x.id) y.id = x.id; if (x.p) y.p = 1; saveLists(a.filter(l => l !== x)); } else { x.t = nu; saveLists(a); } }
   try{ const sh = JSON.parse(store.get('kl_show') || 'null'); if (Array.isArray(sh)) setShown([...new Set(sh.map(t => t === old ? nu : t))]); }catch(e){}
   { const qa = aqGet(old); if (qa.length) { aqSet(nu, aqGet(nu).concat(qa)); store.del('kl_addq_' + old); } const qs = sqGet(old); if (qs.length) { sqSet(nu, sqGet(nu).concat(qs)); store.del('kl_stkq_' + old); } }
-  for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_', 'kl_sets_']) { const v = store.get(k + old); if (v != null) { const w = store.get(k + nu); if (w == null) store.set(k + nu, v); else if (k === 'kl_outbox_') store.set(k + nu, JSON.stringify(Object.assign(obGet(old), obGet(nu)))); store.del(k + old); } }
+  for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_', 'kl_sets_', 'kl_editq_']) { const v = store.get(k + old); if (v != null) { const w = store.get(k + nu); if (w == null) store.set(k + nu, v); else if (k === 'kl_outbox_') store.set(k + nu, JSON.stringify(Object.assign(obGet(old), obGet(nu)))); store.del(k + old); } }
   // （上の物のうち、印とセットの控えは、捨てずに合わせる）
   if (revS[old]) { revS[nu] = Math.max(revS[nu] || 0, revS[old]); delete revS[old]; }
   const kn = jset('kl_synced'); if (kn.has(old)) { kn.delete(old); kn.add(nu); store.set('kl_synced', JSON.stringify([...kn])); }
@@ -3163,7 +3206,7 @@ function rowHtml(i){
   const memo = (i.done || !i.note) ? '' : `<br><span class="memo has">${esc(i.note)}</span>`;
   const stock = rowStock || state.stock || [];   // .387：メモの字は、行のほかの所と同じく「買った」になる（まちがえてメモの画面が開かない）。直すのは MEMO のボタン
   const stk = stkOfRow(i, stock);
-  const darm = armed === 'del:' + i.id, sarm = armed === 'stk:' + i.id, pend = !!i.q || obWait(rowList || token, i.id);
+  const darm = armed === 'del:' + i.id, sarm = armed === 'stk:' + i.id, pend = !!i.q || !!i.e || obWait(rowList || token, i.id);
   const wb = whoBadge(i), wk = wb ? whoIdx(rowList || token, i.added_by) : -1, pinb = i.pinned && !i.done;
   return `<div class="row${i.done?' done':''}${pend?' pend':''}${wb ? ' wtag' : ''}${darm || sarm ? ' arow' : ''}"${wb ? ` style="--wcol:${WHO_BG[wk]}"` : ''} data-act="toggle" data-id="${i.id}"${rowList?` data-l="${rowList}"`:''}>${sarm ? `<button class="ed arm gr" data-act="sw_stk" data-id="${i.id}">${stk ? 'Stock' : '+Stock'}</button>${cmpPlain() && !i.done ? `<button class="ed arm me" data-act="memo" data-id="${i.id}">Memo</button>` : ''}<button class="xbtn sm" data-act="unarm" aria-label="Cancel">✕</button>` : ''}
     ${sarm ? '' : (p => `<button class="emo${p === NOEMO ? ' addpic' : ''}" data-act="pic_add" data-n="${esc(i.name)}" aria-label="${esc(i.name)}: ${p === NOEMO ? 'add a picture' : 'change the picture'}">${p}${pinb ? '<span class="pinl" role="img" aria-label="Pinned.">' + PIN_RED + '</span>' : ''}</button>`)(picHtml(i.name, emoOf(i), i.item_key))}
@@ -4400,7 +4443,7 @@ async function swList(id){
   armed = null; const x = (state.stock||[]).find(v => v.id === id); if (!x) return;
   const an = x.name, it = listOf(x);   // .504：言葉ちがいの同じ品物がリストにあれば、その行
   const tk = token, k = x.id, was = offMemo.get(k);   // .498：押しまちがえて外しても、もう一度押せばメモ・リンク・分類も戻る（この画面を開いている間）
-  if (it) { if (await act('delete_item', {p_id: it.id}, `“${x.name}” off the list`) !== null && tab === 'stock') offMemo.set(k, it); }
+  if (it) { if (await itemAct('delete_item', {p_id: it.id}, `“${x.name}” off the list`) !== null && tab === 'stock') offMemo.set(k, it); }
   else if (await act('add_item', {p_name:an, p_category:CAT_OF[x.name] || CAT_OF[kana(x.name)] || 'other', p_qty:'', p_actor:me, p_item_id:x.item_id || iidOf(x.name), p_from:'stock'}, `“${x.name}” added to list`) !== null && was) {
     offMemo.delete(k); const nw = listOf(x, tk);
     if (nw && !nw.note && !nw.url && (was.note || was.url || was.qty || was.category !== nw.category)) await act('update_item', {p_token: tk, p_id: nw.id, p_name: null, p_item_id: null, p_category: was.category || null, p_qty: was.qty || null, p_note: was.note || null, p_url: was.url || null, p_priority: null});
@@ -4437,7 +4480,7 @@ async function swEnd(cancel){
   }
   if (!cancel && -s.dx > s.w * 0.55) {            // 大きく引いた：そのまま削除
     row.classList.remove('swiping'); row.classList.add('swback'); row.style.transform = 'translateX(-100%)';
-    setTimeout(async () => { swClean(null); if (s.l && s.l !== token) activate(s.l); armed = null; if (await act('delete_item', {p_id: s.id}, 'Deleted') === null) row.style.transform = ''; }, 170);
+    setTimeout(async () => { swClean(null); if (s.l && s.l !== token) activate(s.l); armed = null; if (await itemAct('delete_item', {p_id: s.id}, 'Deleted') === null) row.style.transform = ''; }, 170);
   } else if (!cancel && -s.dx > 56) {             // 少し引いた：Delete ボタンを出す
     swClean(row); if (s.l && s.l !== token) activate(s.l); arm('del:' + s.id);
   } else {                                         // 戻す
@@ -4747,7 +4790,7 @@ document.addEventListener('click', async ev => {
   if (a === 'sw_stk') { ev.stopPropagation(); armed = null; clearTimeout(armTimer); await swStock(el.dataset.id); return; }
   if (a === 'sw_list') { ev.stopPropagation(); clearTimeout(armTimer); await swList(el.dataset.id); return; }
   if (a === 'unarm') { ev.stopPropagation(); armed = null; clearTimeout(armTimer); render(); return; }
-  if (a === 'del') { ev.stopPropagation(); const id = el.dataset.id; if (armed !== 'del:'+id) { arm('del:'+id); return; } armed = null; await act('delete_item', {p_id:id}, 'Deleted'); return; }
+  if (a === 'del') { ev.stopPropagation(); const id = el.dataset.id; if (armed !== 'del:'+id) { arm('del:'+id); return; } armed = null; await itemAct('delete_item', {p_id:id}, 'Deleted'); return; }
   if (a === 'memo') { ev.stopPropagation(); editSheet(el.dataset.id); return; }
   if (a === 'clear_now') {
     if (navigator.onLine === false) { toast('Could not send. Try again where the signal is better', false, 6000); return; }   // .498：圏外では「購入しました」の演出を出さない（印は残っている）
@@ -4878,7 +4921,7 @@ document.addEventListener('click', async ev => {
     el.disabled = true;
     // .252：変えていない所は null（＝そのまま）。別の人が同時に直した所を、古い中身で上書きしない
     const w = editWas || {}, mc = $('e_note').value !== w.memo;
-    const r = await act('update_item', {p_id:id, p_name: nm !== w.name ? nm : null, p_item_id: nm !== w.name ? iidOf(nm) : null, p_category: eCatV() !== w.cat ? eCatV() : null,
+    const r = await itemAct('update_item', {p_id:id, p_name: nm !== w.name ? nm : null, p_item_id: nm !== w.name ? iidOf(nm) : null, p_category: eCatV() !== w.cat ? eCatV() : null,
       p_qty: mc ? '' : null, p_note: mc ? note.slice(0,200) : null, p_url: mc ? url : null, p_priority: null}, 'Saved');
     el.disabled = false; if (r) { closeSheet(); return; }
     await refresh(); if (editId !== id || !$('e_name')) return;
