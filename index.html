@@ -6,10 +6,10 @@
 <meta name="referrer" content="no-referrer">
 <script>/* .305：検索に載せるのは buymemoz.com のトップだけ。招待（?t=）・ID（?p=）・Solo・管理など、? や # の付いた住所と古い住所は載せない */(function(){if(location.search||location.hash||location.hostname!=="buymemoz.com"){var m=document.createElement("meta");m.name="robots";m.content="noindex,nofollow";document.head.appendChild(m)}})();</script>
 <link rel="canonical" href="https://buymemoz.com/">
-<meta name="description" content="BuyMemoZ は、家族でひとつの買い物リスト（買い物メモ）を共有する買い物リストアプリです。登録なし。リンクか QR コードで家族を招待。スマホでもパソコンでも使えます。A shared shopping and grocery list app for your family. No sign-up.">
+<meta name="description" content="買い物メモアプリ BuyMemoZ は、家族でひとつの買い物リストを共有できます。登録なし。リンクか QR コードで家族を招待。スマホでもパソコンでも使えます。A shared shopping and grocery list app for your family. No sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BuyMemoZ">
-<meta property="og:title" content="BuyMemoZ — 家族で共有の買い物リスト">
+<meta property="og:title" content="買い物メモアプリ BuyMemoZ — 家族で共有の買い物リスト">
 <meta property="og:description" content="家族でひとつの買い物リスト。登録なし。スマホでもパソコンでも。">
 <meta property="og:url" content="https://buymemoz.com/">
 <meta property="og:image" content="https://buymemoz.com/about/og.png">
@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=13">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=13">
 <link rel="alternate icon" type="image/png" sizes="64x64" href="favicon-64.png?v=13">
-<title>BuyMemoZ — 家族で共有の買い物リスト</title>
+<title>買い物メモアプリ BuyMemoZ — 家族で共有の買い物リスト</title>
 <style>
 :root{
   color-scheme:dark;
@@ -382,7 +382,7 @@ input[type=text]:focus{padding-right:42px}
 .sb:not(.lmode) .lrow .ckb{border-right:1px solid var(--line);align-self:stretch;height:auto;min-height:50px}
 .sb:not(.lmode) .lrow .lnm{padding-left:10px}
 .sb:not(.lmode) .linvp{margin-left:51px;border-left:1px solid var(--line);padding:12px 12px 14px}
-.sh.big b{font-size:20px}
+.sh.big b,#sheet .sh.big b{font-size:19px}
 .linvp p{font-size:13px;color:var(--sub);margin:8px 0 0}
 .linv i{display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
 .linv.on{background:var(--accent,#f26b35);color:#fff}
@@ -821,7 +821,7 @@ html.light #sheet{box-shadow:0 -8px 28px rgba(0,0,0,.16)}
 <script>/* .259：下の帯の直し。iPhone のホーム画面から開いたときだけ。広がらない iPhone では3秒後に元の高さに戻す（画面全体が少し動いてしまうのを防ぐ） */(function(){if(navigator.standalone!==true)return;var h=document.documentElement;h.classList.add('ioshs');setTimeout(function(){if(innerHeight>innerWidth&&innerHeight+8<Math.max(screen.height,screen.width))h.classList.remove('ioshs')},3000)})()</script>
 </head>
 <body>
-<noscript><p style="padding:24px;font:16px/1.7 sans-serif">BuyMemoZ は、家族でひとつの買い物リスト（買い物メモ）を共有する買い物リストアプリです。使うには JavaScript をオンにしてください。<br>BuyMemoZ is a shared shopping list for your family. Please turn on JavaScript. <a href="about.html">BuyMemoZ について / About</a></p></noscript>
+<noscript><p style="padding:24px;font:16px/1.7 sans-serif">買い物メモアプリ BuyMemoZ は、家族でひとつの買い物リストを共有できます。使うには JavaScript をオンにしてください。<br>BuyMemoZ is a shared shopping list for your family. Please turn on JavaScript. <a href="about.html">BuyMemoZ について / About</a></p></noscript>
 <div id="onb" class="hide"></div>
 <div id="app" class="hide">
   <header>
@@ -860,7 +860,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-31.556'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-31.557'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1327,6 +1327,14 @@ function switchTo(t, keepTab){
   token = t; tab = keepTab || 'list'; armed = null; collapsed = new Set();
   closeSheet(); start();
 }
+// .557：グループの窓は、押した「グループ」の字と同じ高さに題が来るように開く（字が下へずれて見えた。阿部さん）。上の帯が無い時（パソコンの真ん中の窓・上が隠れている時）は、いつもの高さ
+let topAt = 0;
+function keepTop(){
+  const s = $('sheet'), t = document.querySelector('header .hrow').getBoundingClientRect(), b = s.querySelector('.sh b');
+  if (getComputedStyle($('back')).alignItems === 'center') return;
+  if (b && t.height){ const r = b.getBoundingClientRect(), q = s.getBoundingClientRect(); topAt = Math.max(0, Math.round((t.top + t.height / 2 - (r.top + r.height / 2 - q.top)) * 2) / 2); }
+  if (topAt){ s.style.height = `calc(100% - ${topAt}px)`; s.style.maxHeight = 'none'; }
+}
 function listsSheet(){
   const ls = getLists(), sh = shown();
   const cur = state.household && state.household.name;
@@ -1337,7 +1345,7 @@ function listsSheet(){
       ${lEdit ? '' : `<div class="lcap"><button class="ledit" data-act="l_edit" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.500.500a2.100 2.100 0 0 1 0 3L8.500 19z"/></svg><span>Edit</span></button></div>`}<div class="sec" style="margin-bottom:16px">${ls.map(l=>{ const la = armed === 'lleave:' + l.t; return `<div class="lrow" data-t="${l.t}"><button class="ckb${sh.includes(l.t)?' on':''}" data-act="l_show" data-t="${l.t}" role="checkbox" aria-checked="${sh.includes(l.t)}" aria-label="Show ${esc(l.name||'group')} on the List screen">${ls.length > 1 ? `<span>${esc(tr('Show'))}</span>` : ''}</button><button class="lnm" data-act="l_pick" data-t="${l.t}">${esc(l.name||tr('(no name)'))}${dupTag(l.t, l.name)}</button>${la ? `<button class="xbtn sm" data-act="l_unarm" aria-label="Cancel">✕</button><button class="ed arm" data-act="l_leave" data-t="${l.t}" style="flex:none;height:36px;padding:0 14px;margin:0 8px 0 6px;border-radius:999px;background:#b71c1c;color:#fff;font-size:13px;font-weight:700">Leave</button>` : `<button class="linv${l.t===invTo?' on':''}" data-act="l_invite" data-t="${l.t}" aria-expanded="${l.t===invTo}" aria-label="Invite to ${esc(l.name||'group')}: name, members, link and QR code">${IC.uplus}Invite<i></i></button>${l.p ? '' : `<button class="ltr" data-act="l_leave" data-t="${l.t}" aria-label="Leave ${esc(l.name||'group')}">${IC.trash}</button>`}${ls.length > 1 ? `<span class="drag" aria-label="Drag to reorder" role="button">≡</span>` : ''}`}</div>${l.t === invTo ? `<div class="linvp" id="inv_card">${invCardHtml()}</div>` : ''}`; }).join('')}<button class="laddrow" data-act="l_add"><span class="pl">＋</span>New group</button><button class="laddrow" data-act="l_byl"><span class="pl lk"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3.200-3.200a4.500 4.500 0 0 0-6.400-6.400L12 5.600"/><path d="M14 10a4.500 4.500 0 0 0-6.400 0l-3.200 3.200a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/></svg></span>Join with an invite link</button></div>
       <div style="margin:-8px 4px 14px;color:var(--sub);font-size:13px">${lEdit ? `<ul class="lhelp"><li>Tap a name to change it, see the members, or delete the group.</li><li>Remove: the group leaves your devices only. The other members keep it.</li></ul>` : `<ul class="lhelp">${ls.length === 1 && ls[0].p ? '' : '<li>Tap a circle to show that group on the List screen. Turn on two or more to see them together.</li>'}<li>${ls.some(l => l.p) ? esc(tr('“%s” is yours alone until you invite someone.').replace('%s', () => ls.find(l => l.p).name || tr('(no name)'))) : 'Each group is its own list, for example one for family and one just for you. Make more with New group.'}</li>${ls.length === 1 && ls[0].p ? '' : '<li>Tap “Groups” at the top left of the list screen to come back here any time.</li><li>Edit is for renaming, reordering and removing. Removing only takes it off your devices. It stays for the other members.</li>'}<li>${ls.some(l => l.p) ? 'On top of that, you can have up to 2 groups with family or friends, including ones you joined by invite.' : 'You can have up to 2 groups, including ones you joined by invite.'}</li></ul>`}</div>
     </div>`);
-  $('sheet').classList.add('tall');
+  $('sheet').classList.add('tall'); keepTop();
 }
 function newListSheet(){
   openSheet(`<div class="sh"><b>New group</b><button class="xbtn" data-act="lists" aria-label="Back to my groups">✕</button></div>
@@ -1347,7 +1355,7 @@ function newListSheet(){
         <p>Only people with the invite link can see a group. Share the link with no one to keep it private.</p>
         <p>You can show several groups together on one screen, and switch any time.</p></div>
     </div>`);
-  $('sheet').classList.add('tall');
+  $('sheet').classList.add('tall'); keepTop();
   const i = $('l_new'); if (i) { try{ i.focus(); }catch(e){} }
 }
 // .465：もう使っている人が、もらった招待で入る所。前は「新しいグループ」の中にあって気づけなかった（阿部さん）
@@ -1357,7 +1365,7 @@ function joinLinkSheet(){
       <div class="card"><p style="margin:0 0 10px">Got an invite link from family? Paste it here.</p><div class="line"><input type="text" id="l_link" placeholder="Paste the invite link" autocomplete="off" autocapitalize="off" enterkeyhint="done"><button class="btn" data-act="l_join">Join</button></div>${pasteBtn('l_link')}
         <p>Only one of you needs to send an invite. Your own lists stay as they are.</p></div>
     </div>`);
-  $('sheet').classList.add('tall');
+  $('sheet').classList.add('tall'); keepTop();
   const i = $('l_link'); if (i) { try{ i.focus(); }catch(e){} }
 }
 
@@ -3960,7 +3968,7 @@ window.addEventListener('popstate', ev => {
   if (!$('back') || !$('back').classList.contains('on')) { if (mvEnd()) { if (lSort || stEdit) backGuard(); return; } history.back(); return; }   // .555：移動モードの間の「戻る」は、モードを終えるだけ
   $('back').click(); setTimeout(() => { if ($('back').classList.contains('on')) backGuard(); }, 600);   // 保存できずに窓が残った時
 });
-function openSheet(html, full){ backGuard(); ownBack = false; $('sheet').classList.remove('ecn'); { const w = document.getElementById('webpop'); if (w) w.remove(); } if (!$('back').classList.contains('on')) sheetFrom = document.activeElement; $('app').inert = true; $('sheet').removeAttribute('data-tab'); $('sheet').classList.remove('tall', 'top', 'fit'); $('back').classList.remove('top'); $('sheet').classList.toggle('full', !!full); $('sheet').innerHTML = html; { const h = $('sheet').querySelector('.sh b, .mvcap b'); if (h) { h.id = h.id || 'sheet_h'; $('sheet').setAttribute('aria-labelledby', h.id); } else $('sheet').removeAttribute('aria-labelledby'); } $('back').classList.add('on'); $('main').style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; fitSheet(); setTimeout(fitSheet, 350); }
+function openSheet(html, full){ backGuard(); ownBack = false; $('sheet').classList.remove('ecn'); { const w = document.getElementById('webpop'); if (w) w.remove(); } if (!$('back').classList.contains('on')) sheetFrom = document.activeElement; $('app').inert = true; $('sheet').removeAttribute('data-tab'); $('sheet').classList.remove('tall', 'top', 'fit'); $('sheet').style.height = $('sheet').style.maxHeight = ''; $('back').classList.remove('top'); $('sheet').classList.toggle('full', !!full); $('sheet').innerHTML = html; { const h = $('sheet').querySelector('.sh b, .mvcap b'); if (h) { h.id = h.id || 'sheet_h'; $('sheet').setAttribute('aria-labelledby', h.id); } else $('sheet').removeAttribute('aria-labelledby'); } $('back').classList.add('on'); $('main').style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; fitSheet(); setTimeout(fitSheet, 350); }
 function closeSheet(){ if (setBack) { const k = setBack; setBack = null; setTimeout(() => { setT = k.t; setEditSheet(k.id, k); }, 0); } for (const k in memOpen) delete memOpen[k]; delDlgClose(false); { const w = document.getElementById('webpop'); if (w) w.remove(); } $('app').inert = false; { const f = sheetFrom; sheetFrom = null; if (f && f.isConnected && f !== document.body && !/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) f.focus({preventScroll: true}); } fitSheet._h = 0; if (mic) stopMic(); const b = $('back'); b.classList.remove('on'); $('main').style.overflow = ''; b.style.top = ''; b.style.height = ''; b.style.bottom = ''; document.documentElement.style.overflow = ''; $('sheet').innerHTML = ''; $('sheet').classList.remove('full'); $('sheet').classList.remove('tall'); if (ownBack) { ownBack = false; addSheet(true); } }
 // シートが開いている間は、後ろの画面を指で動かせないようにする（動かせるのは、シートの中の長い部分だけ）
 document.addEventListener('touchmove', ev => {
@@ -5226,7 +5234,7 @@ const JA = {"Could not check the ID in this link. Open the link again where the 
   "A gift for you!":"プレゼントが届きました！","A thank-you for the referral. You can now keep more.":"紹介のお礼です。使える数が増えました。",
   "Open the link to see the list and join. It runs in your browser, so there is no app to download. Free, no sign-up.":"リンクを開くと、リストを見て参加できます。ブラウザで動くので、アプリのダウンロードはいりません。無料・登録なし。","A simple shopping list, BuyMemoZ. It runs in your browser, so there is no app to download. Free, no sign-up.":"シンプルな買い物リスト「BuyMemoZ」です。ブラウザで動くので、アプリのダウンロードはいりません。無料・登録なし。","Invite family to your group":"家族をグループに招待する","A simple shopping list, BuyMemoZ. It runs in your browser, so there is no app to download. Free, no sign-up:":"シンプルな買い物リスト「BuyMemoZ」です。ブラウザで動くので、アプリのダウンロードはいりません。無料・登録なし：",
   "Put it on your home screen":"ホーム画面に置こう！","No app to download. BuyMemoZ runs in your browser. Put a link (icon) to it on your home screen, and it opens in one tap, like an app.":"アプリのダウンロードはいりません。BuyMemoZ はブラウザで動きます。ホーム画面にリンク（アイコン）を置くと、アプリのように1回で開けます。","At the bottom of the screen, tap %m or %d, then tap %s Share":"画面の下の %m か %d を押し、%s「共有」を選ぶ","In Safari, tap %s Share":"Safari の %s「共有」を押す","Next to the address, tap %s Share":"アドレス欄の横の %s「共有」を押す","Choose %p “Add to Home Screen”. If you don’t see it, tap %v or scroll down":"%p「ホーム画面に追加」を選ぶ。見えないときは、%v を押すか下へ動かす","Tap “Add” at the top right":"右上の「追加」を押す","In Chrome, tap %o at the top right":"Chrome の右上の %o を押す","Choose “Add to Home screen” or “Install app”":"「ホーム画面に追加」か「アプリをインストール」を選ぶ","If the new icon asks for your ID, choose “I already have an ID” and enter this one.":"新しいアイコンでIDを聞かれたら、「IDを持っている」を選んで、このIDを入れてください。","That’s it! From now on, open BuyMemoZ from this icon.":"これで完了！次からはアイコンで開こう！","You can do this in your phone’s browser. Let’s open it there first.":"スマホのブラウザで開くと、ホーム画面に置けます。まずブラウザで開きましょう。","Open in the browser":"ブラウザで開く","You can do this in Safari. Open buymemoz.com in Safari first.":"Safari で開くと、ホーム画面に置けます。まず Safari で buymemoz.com を開きましょう。","You can do this in Chrome. Open buymemoz.com in Chrome first.":"Chrome で開くと、ホーム画面に置けます。まず Chrome で buymemoz.com を開きましょう。","Add to home screen":"ホーム画面に追加","You can see this again in Settings → Use like an app on your phone.":"この案内は、設定 →「スマホでアプリのように使う」でまた見られます。","You are using it from the icon now.":"今、アイコンから開いて使っています。",
-  "Shopping list app":"買い物リストアプリ","Shopping list, grocery list, shopping memo":"買い物リスト・買い物メモ・お買い物アプリ",
+  "Shopping list app":"買い物メモアプリ","Shopping list, grocery list, shopping memo":"買い物リスト・買い物メモ・お買い物アプリ",
   "For your own records":"個人保存用","Email myself":"自分にメール","Send to myself":"自分に送る",
   "Scan this with your friend’s phone to open BuyMemoZ.":"友だちのスマホで読み取ると、BuyMemoZ が開きます。",   // .393
   "Later":"あとで","Let’s start! Tap + and add one thing to buy.":"さあ、はじめましょう！ 下の＋を押して、買う物を1つ入れてみましょう。","When you’ve bought it, tap its name to check it off.":"買ったら、名前を押すと「買った」印が付きます。","Checked off! Tap it again to bring it back.":"印が付きました！ もう一度押すと、元に戻ります。","Tap the pencil to add a note, like how many or which store.":"鉛筆を押すと、量やお店のメモを書けます。","Type “a”. Matching items show up as pictures.":"「あ」と打ってみましょう。合う品物が、絵で出ます。","Tap the picture to put it on your list.":"絵を押すと、リストに入ります。","It’s on your list! Add one more the same way.":"リストに入りました！ 同じように、もう1つ入れてみましょう。","Two things are in! Tap Done to go back. They stay on your list.":"2つ入りました！「完了」でリストに戻ります。入れた物は消えません。","To remove one, swipe its row to the left. The trash can works too.":"やめた物は、左に引くと消せます。ゴミ箱の絵でも同じです。","Now tap Delete to remove it.":"「削除」を押すと、消えます。","Done shopping? This button clears what you bought. It’s not a payment button.":"買い物が終わったら、ここで買った物を片づけます。お金はかかりません。","Send the invite from here. You can do it later, too.":"ここから、家族に招待を送れます。あとでもかまいません。","Tap ✕ to go back to your list.":"✕ で、リストに戻ります。","Type here":"ここに打つ","Swipe here":"ここを左へ引く","Tap here":"ここをタップ","From here you can invite your family to use the same list.":"ここから、家族を招待して同じリストを使えます。","Someone bought":"だれかが買いました","Go to my list":"買い物をはじめる","I have an invite link":"招待リンクを持っている","Join your family’s or friends’ list.":"家族や友だちのリストに参加します","Join with an invite link":"招待リンクで参加する","Copy the invite link you received.":"届いた招待リンクをコピーします。","Paste it below.":"下の欄に貼り付けます。","You can also just tap the link, or scan the invite QR code with your camera.":"届いたリンクをそのまま押しても、招待のQRをカメラで読んでも参加できます。","Your group now has %a people, and Stock has grown!":"%a人になって、ストックが増えました！","Different items in Stock":"ストックの種類","Everyone in the group can use them.":"グループのみんなで使えます。","One more person makes it %a.":"もう1人入ると、%a種類に増えます。","More about Stock":"ストックについて詳しく","You’re all set!":"準備ができました！","You can see it again in Settings → How to use.":"設定の「使い方」から、いつでも見られます。","How to use":"使い方","Quick tour":"画面の案内","Shows you around your list, one step at a time.":"リストの使い方を、1つずつ案内します。","Start the tour":"案内を見る","Guide":"使い方ガイド","Every feature, with pictures.":"全部の機能を、画像つきで見られます。","Open the guide":"ガイドを開く",   // .391：使い始めの案内
