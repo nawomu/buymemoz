@@ -860,7 +860,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-30.552'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-30.553'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1215,7 +1215,7 @@ async function mineStart(msg){   // はじめての人・グループが1つも�
 }
 function groupFull(t){ return groupsOnly().length >= (window.KL_TEST_MAX || MAX_GROUPS) && !(t && getLists().some(l => l.t === t)); }
 function forgetList(t){ store.del('kl_sets_' + t); delete SETS[t]; saveLists(getLists().filter(l=>l.t!==t)); }
-function dropLocal(t){ forgetList(t); for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_', 'kl_addq_', 'kl_stkq_', 'kl_editq_']) store.del(k + t); delete others[t]; delete goneN[t]; const m = mnGet(); if (t in m) { delete m[t]; store.set('kl_mn', JSON.stringify(m)); }
+function dropLocal(t){ forgetList(t); for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_', 'kl_addq_', 'kl_stkq_', 'kl_editq_', 'kl_ordq_']) store.del(k + t); delete others[t]; delete goneN[t]; const m = mnGet(); if (t in m) { delete m[t]; store.set('kl_mn', JSON.stringify(m)); }
   const c = myCol(); if (c[t]) { delete c[t]; store.set('kl_wcol', JSON.stringify(c)); } let f = 0; for (const k in lfoldBy) if (lfoldBy[k].delete(t)) f = 1; if (f) lfoldSave(); }   // .527：自分だけの色分け（ほかの人の名前つき）と、たたんだ印も、抜けたら消す
 const inLists = t => getLists().some(l => l.t === t);   // .504：待っている間に外したグループの返事を、控えや名簿に戻さない   // .498：グループをこの端末から外す時の片づけは、ここだけ（写真の控えが残る所があった）
 /* ---------- 複数のリストをまとめて表示 ----------
@@ -2879,10 +2879,28 @@ function noteWrite(){ refTick(); const now = Date.now(); myWrites.push(now); whi
 // .210：在庫を使い切ったら、買うものリストに自動で入れる（Stock の画面・📦 の画面・MEMO の画面のどれで減らしても同じ）
 // .252：送れなかったときは画面の数を元に戻す（送れていない数を、入ったように見せない）
 // .498：並べ替えを送る。終わったら（送れなくても）取り直す＝先に出ていた取り直しで古い順に戻ったままにしない。続けて並べ替えた時は最後の1回だけ
-let ordN = 0;
+// .553：いつも端末に控えてから送る（kl_ordq_<token> = {i: リストの順, s: ストックの順}、中身は {ids, r: 1＝先に並びを元に戻す, op}。グループごとに1つ。一部だけの並べ替え（固定）は、前の控えの上に重ねる。届くか断られたら消す）。圏外なら控えたまま、つながった時に送る
+const ORDFN = {i: 'set_item_order', s: 'stock_reorder'}, ordBusy = new Set();
+function oqGet(t){ try{ const o = JSON.parse(store.get('kl_ordq_' + t) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }catch(e){ return {}; } }
+function oqSet(t, o){ if (Object.keys(o).length) store.set('kl_ordq_' + t, JSON.stringify(o)); else store.del('kl_ordq_' + t); }
+function applyOrdq(t, st){ const o = oqGet(t); for (const [k, a] of [['i', st && st.items], ['s', st && st.stock]]) { if (!o[k] || !a) continue; const m = new Map(o[k].ids.map((id, n) => [id, n + 1])); for (const x of a) if (m.has(x.id)) x.pos = m.get(x.id); else if (o[k].r) x.pos = null; } }
 function sendOrder(t, fn, ids){
-  const n = ++ordN; noteWrite(); ids = ids.filter(i => !String(i).startsWith('q-'));   // .551：まだ届いていない行は並び順に入れない
-  return rpc(fn, {p_token: t, p_ids: ids}).then(() => ping()).catch(e => toast(errMsg(e))).then(() => { if (n === ordN) t === token ? refresh() : setTimeout(refreshOthers, 300); });
+  const all = !ids.length; ids = ids.filter(i => !String(i).startsWith('q-')); noteWrite();   // .551：まだ届いていない行は並び順に入れない
+  if (!ids.length && !all) return Promise.resolve();   // 届いていない行だけの並べ替え。空で送ると「並びを元に戻す」になる
+  const o = oqGet(t), k = fn === ORDFN.s ? 's' : 'i', was = all ? null : o[k], has = new Set(ids);
+  o[k] = {ids: ids.concat(was ? was.ids.filter(i => !has.has(i)) : []).slice(0, 500), op: newUuid()}; if (all || (was && was.r)) o[k].r = 1; oqSet(t, o);
+  if (isOff()) { $('dot').classList.add('off'); laterSay(); return Promise.resolve(); }
+  return flushOrdq(t, true);
+}
+async function flushOrdq(t, say){
+  if (ordBusy.has(t) || !Object.keys(oqGet(t)).length) return;
+  const old = Date.now() - 72000000; if ([...Object.values(obGet(t)), ...Object.values(eqGet(t))].some(q => Date.parse(q.at || 0) < old)) return;   // 並べ替えは行の時刻も動かす。古い印（1日の決まり）が先に届いてから
+  ordBusy.add(t); let sent = false;
+  try{ for (let q, k; (k = Object.keys(oqGet(t))[0]) && (q = oqGet(t)[k]); ) {
+    try{ if (q.r) await rpc(ORDFN[k], {p_token: t, p_ids: []}); if (q.ids.length) await rpc(ORDFN[k], {p_token: t, p_ids: q.ids}); }
+    catch(e){ if (isNetErr(e)) { $('dot').classList.add('off'); if (say) laterSay(); return; } toast(errMsg(e)); }
+    sent = true; const o = oqGet(t); if (o[k] && o[k].op === q.op) { delete o[k]; oqSet(t, o); } } }   // 送っている間にまた並べ替えたら、その分も続けて送る
+  finally{ ordBusy.delete(t); if (sent) { ping(); t === token ? refresh() : setTimeout(refreshOthers, 300); } }
 }
 // .507：同じ品物かは、データベースが付けた品物の鍵（item_key）で見る。名前は表示するだけ。鍵がまだ届いていない古い控えでは、名前で見る（空どうしを「同じ」にしない）
 const nk = n => kana(String(n || '').normalize('NFKC')); let PRIMK = null;   // データベースの _name_key と同じそろえ方
@@ -3018,7 +3036,7 @@ function applyEditq(t, st, local){
     if (!local && Date.now() - Date.parse(q.at || 0) > 86400000 && Date.parse(i.updated_at || 0) > Date.parse(q.at || 0)) { delete o[id]; chg = true; continue; }   // 1日より前の分で、そのあと誰かが直した品物は、あとの人の結果を残す（印と同じ決まり）
     if (q.k === 'd') { st.items = st.items.filter(x => x !== i); continue; }
     const f = q.f || {}; if (f.p_name != null) { i.name = f.p_name; i.item_id = f.p_item_id || null; i.item_key = keyOf(f.p_name); }
-    if (f.p_category != null) i.category = f.p_category; if (f.p_qty != null) i.qty = f.p_qty; if (f.p_note != null) i.note = f.p_note; if (f.p_url != null) i.url = f.p_url; i.e = 1; }
+    if (f.p_category != null) i.category = f.p_category; if (f.p_qty != null) i.qty = f.p_qty; if (f.p_note != null) i.note = f.p_note; if (f.p_url != null) i.url = f.p_url; if (f.p_pinned != null) i.pinned = f.p_pinned; i.e = 1; }
   for (const i of st.items) if (i.e && !(o[i.id] && o[i.id].k === 'u')) delete i.e;
   if (chg) eqSet(t, o);
 }
@@ -3028,7 +3046,7 @@ function editLater(t, fn, g){
   if (fn === 'delete_item') o[id] = {k: 'd', at};
   else if (!(o[id] && o[id].k === 'd')) { const f = Object.assign({}, o[id] ? o[id].f : {});
     if (g.p_name != null) { f.p_name = g.p_name; f.p_item_id = g.p_item_id || null; }
-    for (const k of ['p_category', 'p_qty', 'p_note', 'p_url']) if (g[k] != null) f[k] = g[k];
+    for (const k of ['p_category', 'p_qty', 'p_note', 'p_url', 'p_pinned']) if (g[k] != null) f[k] = g[k];
     o[id] = {k: 'u', f, at}; }
   eqSet(t, o); $('dot').classList.add('off'); eqShow(t); return {q: 1};
 }
@@ -3036,7 +3054,7 @@ const eqBusy = new Set();
 async function flushEditq(t){
   if (eqBusy.has(t) || !Object.keys(eqGet(t)).length) return; eqBusy.add(t); let chg = 0;
   try{ for (const id of Object.keys(eqGet(t))) { const q = eqGet(t)[id]; if (!q || q.k === 'c') continue; const f = q.f || {}, v = k => f[k] == null ? null : f[k];
-    try{ if (q.k === 'd') await rpc('delete_item', {p_token: t, p_id: id}); else await rpc('update_item', {p_token: t, p_id: id, p_name: v('p_name'), p_item_id: v('p_item_id'), p_category: v('p_category'), p_qty: v('p_qty'), p_note: v('p_note'), p_url: v('p_url'), p_priority: null}); }
+    try{ if (q.k === 'd') await rpc('delete_item', {p_token: t, p_id: id}); else { if (f.p_pinned != null) await rpc('set_item_pin', {p_token: t, p_id: id, p_pinned: f.p_pinned}); if (Object.keys(f).some(k => k !== 'p_pinned')) await rpc('update_item', {p_token: t, p_id: id, p_name: v('p_name'), p_item_id: v('p_item_id'), p_category: v('p_category'), p_qty: v('p_qty'), p_note: v('p_note'), p_url: v('p_url'), p_priority: null}); } }
     catch(e){ if (isNetErr(e) || String(e && e.message).includes('invalid_token')) break; toast(errMsg(e), false, 6000); }   // 同じ名前がもうある等：もう送れないので控えから外し、理由を知らせる
     const o = eqGet(t); if (o[id] && o[id].at === q.at) { delete o[id]; eqSet(t, o); } chg++; } }   // 送っている間にまた直した分は、残して次に送る
   finally{ eqBusy.delete(t); }
@@ -3073,7 +3091,7 @@ async function flushClear(t){
 }
 function applyOutbox(t, st, local){ applyOutbox0(t, st, local); applyClear(t, st, local); }
 function applyOutbox0(t, st, local){
-  applyAddq(t, st); applyStkq(t, st); applyEditq(t, st, local);
+  applyAddq(t, st); applyStkq(t, st); applyEditq(t, st, local); applyOrdq(t, st);
   const o = obGet(t); if (!st || !st.items || !Object.keys(o).length) return;
   let gone = false;
   for (const id in o) { const i = st.items.find(x => x.id === id); if (local && (!i || i.done === o[id].d)) continue;
@@ -3108,13 +3126,13 @@ function sendDone(t, id, to){
   return p;
 }
 let obMemo = {}; function obWait(t, id){ const raw = store.get('kl_outbox_' + t); if (!raw) return false; if (obMemo.raw !== raw) obMemo = {raw, o: obGet(t)}; return !!obMemo.o[id] && !obBusy.has(t + ':' + id); }   // 行に「まだ送れていない」印を出すか
-function flushOutbox(t){ flushAddq(t); flushStkq(t); flushEditq(t); const o = obGet(t); for (const id in o) if (!obBusy.has(t + ':' + id)) sendDone(t, id, o[id].d); flushClear(t); }
+function flushOutbox(t){ flushAddq(t); flushStkq(t); flushEditq(t); const o = obGet(t); for (const id in o) if (!obBusy.has(t + ':' + id)) sendDone(t, id, o[id].d); flushClear(t); flushOrdq(t); }
 // 鍵を入れ替える（この端末が覚えている物を、古い鍵 → 新しい鍵へ）
 function swapToken(old, nu){
   const a = getLists(); const x = a.find(l => l.t === old); if (x) { const y = a.find(l => l.t === nu); if (y) { if (x.id) y.id = x.id; if (x.p) y.p = 1; saveLists(a.filter(l => l !== x)); } else { x.t = nu; saveLists(a); } }
   try{ const sh = JSON.parse(store.get('kl_show') || 'null'); if (Array.isArray(sh)) setShown([...new Set(sh.map(t => t === old ? nu : t))]); }catch(e){}
   { const qa = aqGet(old); if (qa.length) { aqSet(nu, aqGet(nu).concat(qa)); store.del('kl_addq_' + old); } const qs = sqGet(old); if (qs.length) { sqSet(nu, sqGet(nu).concat(qs)); store.del('kl_stkq_' + old); } }
-  for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_', 'kl_sets_', 'kl_editq_']) { const v = store.get(k + old); if (v != null) { const w = store.get(k + nu); if (w == null) store.set(k + nu, v); else if (k === 'kl_outbox_') store.set(k + nu, JSON.stringify(Object.assign(obGet(old), obGet(nu)))); store.del(k + old); } }
+  for (const k of ['kl_cache_', 'kl_ph_', 'kl_ph_at_', 'kl_chat_', 'kl_outbox_', 'kl_sets_', 'kl_editq_', 'kl_ordq_']) { const v = store.get(k + old); if (v != null) { const w = store.get(k + nu); if (w == null) store.set(k + nu, v); else if (k === 'kl_outbox_') store.set(k + nu, JSON.stringify(Object.assign(obGet(old), obGet(nu)))); store.del(k + old); } }
   // （上の物のうち、印とセットの控えは、捨てずに合わせる）
   if (revS[old]) { revS[nu] = Math.max(revS[nu] || 0, revS[old]); delete revS[old]; }
   const kn = jset('kl_synced'); if (kn.has(old)) { kn.delete(old); kn.add(nu); store.set('kl_synced', JSON.stringify([...kn])); }
@@ -4727,9 +4745,10 @@ document.addEventListener('click', async ev => {
   if (a === 'l_sort') { const t = el.dataset.t; lSort = lSort ? '' : t; armed = null; render(true); return; }
   if (a === 'l_pin') { ev.stopPropagation(); const t = el.dataset.t, st = stateOf(t), it = st && st.items.find(x => x.id === el.dataset.id); if (!it) return;
     const pinIds = it.pinned ? null : itemSort(st.items.filter(x => !x.done && x.pinned && x.id !== it.id)).map(x => x.id).concat(it.id);   // .342：あとから固定したものは、前から固定していたものの下へ（阿部さん）
+    if (String(it.id).startsWith('q-')) { toast(NETERR); return; }   // まだ届いていない品物
     it.pinned = !it.pinned; if (pinIds) pinIds.forEach((id, n) => { const x = st.items.find(y => y.id === id); if (x) x.pos = n + 1; });
-    render(true); noteWrite(); const pb = $('ph_pin'); if (pb && pb.dataset.id === it.id) { pb.classList.toggle('on', it.pinned); pb.setAttribute('aria-pressed', it.pinned); toast(it.pinned ? 'Pinned to top' : 'Unpinned'); }
-    rpc('set_item_pin', {p_token: t, p_id: it.id, p_pinned: it.pinned}).then(() => pinIds ? rpc('set_item_order', {p_token: t, p_ids: pinIds}) : 0).then(() => ping()).catch(e => toast(errMsg(e))).then(() => { t === token ? refresh() : setTimeout(refreshOthers, 300); }); return; }   // .499：送れた時も取り直す
+    render(true); const pb = $('ph_pin'); if (pb && pb.dataset.id === it.id) { pb.classList.toggle('on', it.pinned); pb.setAttribute('aria-pressed', it.pinned); toast(it.pinned ? 'Pinned to top' : 'Unpinned'); }
+    itemAct('set_item_pin', {p_token: t, p_id: it.id, p_pinned: it.pinned}).then(r => r !== null && pinIds ? sendOrder(t, 'set_item_order', pinIds) : 0).then(() => { t === token ? refresh() : setTimeout(refreshOthers, 300); }); return; }   // .499：送れた時も取り直す。.553：圏外なら「直す」の控えに入る
   if (a === 'l_sortby') { const t = el.dataset.t, st = stateOf(t); if (!st) return; const ci = k => CATS.findIndex(c=>c.k===k), yk = yomiOf;   // .242：あいうえお順／優先度順。指で並べた順として残す
     const arr = st.items.slice().sort(el.dataset.m === 'abc' ? (x,y) => yk(x.name).localeCompare(yk(y.name), CAT_LANG) : el.dataset.m === 'new' ? (x,y) => new Date(y.created_at || 0) - new Date(x.created_at || 0) : (x,y) => (ci(catOf(x))-ci(catOf(y))) || (subOf(x)-subOf(y)) || (x.created_at < y.created_at ? -1 : 1));
     arr.forEach((x, n) => x.pos = n + 1); render(true); sendOrder(t, 'set_item_order', arr.map(x => x.id).slice(0, 500)); return; }
