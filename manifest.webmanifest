@@ -1,7 +1,7 @@
 {
   "name": "BuyMemoZ",
   "short_name": "BuyMemoZ",
-  "description": "A shared shopping memo with simple stock counts for your family or group.",
+  "description": "A shared shopping list with simple stock counts for your family or group.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

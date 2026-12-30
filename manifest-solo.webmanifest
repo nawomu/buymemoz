@@ -1,7 +1,7 @@
 {
   "name": "BuyMemoZ Solo",
   "short_name": "Memo Solo",
-  "description": "A simple shopping memo with stock counts, for one person. No sign-up.",
+  "description": "A simple shopping list with stock counts, for one person. No sign-up.",
   "id": "./?solo=1",
   "start_url": "./?solo=1",
   "scope": "./",
