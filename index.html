@@ -215,7 +215,7 @@ body:has(#back.on) #app{opacity:.25;filter:blur(2px)}   /* 12/17 .331：窓を�
 .f label{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
 .line{display:flex;gap:8px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
-.emv{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.emv > .btn{width:100%}.emv .chips{padding:10px 0 2px;flex-wrap:wrap;overflow:visible}.emv .chips button{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
 .chips button{flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;white-space:nowrap}
 .chips button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
@@ -339,7 +339,7 @@ nav button.tab[data-t=hist].on{color:#c4775a}
 .olang{position:absolute;top:calc(10px + env(safe-area-inset-top) + min(env(safe-area-inset-top), 16px));right:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#39424d);background:transparent;color:var(--sub);font:inherit;font-size:13px}
 
 .skdel{display:block;margin:8px auto 4px;padding:9px 16px;border-radius:999px;border:1px solid #8a4a44;background:transparent;color:#e39a92;font:inherit;font-size:14px}
-.sgrp{margin:0 0 14px;position:relative}
+.sgrp{margin:0 0 14px;position:relative}.mvbox{min-height:52px}.mvbox.sorting{overflow:visible}.sgrp:has(.irow.dragging){z-index:3}.mvbox.xto{box-shadow:0 var(--xh,0) 0 0 var(--card)}.mvbox.xto::before{content:'';position:absolute;inset:-2px -2px calc(-2px - var(--xh,0px)) -2px;border:2px solid var(--accent);border-radius:16px;pointer-events:none;z-index:1}
 .lsort{position:absolute;right:2px;top:0;z-index:2;height:36px;padding:0 8px;border:0;background:transparent;color:var(--accent);font:inherit;font-size:14px;font-weight:600}.lsbar{position:relative;height:34px}.lsbar .lsort{height:34px}
 
 .irow .pinck{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:transparent;color:var(--sub);font:inherit;font-size:10px;padding:0 2px;width:40px}.irow .pinck i{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;color:#fff}.irow .pinck.on i{background:var(--accent);border-color:var(--accent)}.irow .pinck.on{color:var(--accent)}
@@ -860,7 +860,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-30.545'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-30.546'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -3149,6 +3149,7 @@ const fmtDay = d => new Date(d).toLocaleDateString(LOCALE, {month:'long', day:'n
 
 function render(force){
   queueMicrotask(hsSync);   // .525
+  if (dragOn) { dragLate = true; return; }   // .546：品物を引っぱっている間は描き直さない（行が入れ替わって、指から離れる）。離したあとに描く
   if (!force && sw && sw.on && sw.k === tab && sw.row.isConnected && Date.now() - sw.at < 8000) { sw.late = true; return; }   // .386：行を横に引いている間は描き直さない（行が入れ替わって、引いた動きが消える）。離したあとに描く
   custRefresh(); drawBadge();
   const j = JSON.stringify(state) + '|' + Object.keys(photos).length + '|' + tab + '|' + view + '|' + [...collapsed].join(',') + '|' + me + '|' + (armed||'') + '|' + (store.get('kl_show')||'') + '|' + token + '|' + (shown().length > 1 ? JSON.stringify(others) : '') + '|' + (store.get('kl_outbox_' + token) || '') + (tab === 'sets' ? JSON.stringify(shown().map(setsOf)) : '');
@@ -3377,7 +3378,7 @@ const SUB_DATA = {"0":"りんご|バナナ|みかん|レモン|いちご|キウ�
 const SUB_IX = {}; for (const k in SUB_DATA) for (const n of SUB_DATA[k].split('|')) { for (const v of [n, kana(n), n.toLowerCase()]) if (!(v in SUB_IX)) SUB_IX[v] = +k; }
 const subOf = i => { const n = String(i.name || ''); const v = SUB_IX[n] ?? SUB_IX[kana(n)] ?? SUB_IX[n.toLowerCase()] ?? SUB_IX[canon(n)]; return v == null ? 50 : v; };   // 知らない物は分類の最後
 // .228：並べ替えと固定。固定した物がいちばん上、次に指で並べた順、まだ並べていない物はジャンル順
-let lSort = '';   // 並べ替えモードのグループ（token）
+let lSort = '';   // 並べ替えモード（押したグループの token。.546：入っている間は、出ているグループ全部が並べ替えになる）
 function itemSort(arr){
   const ci = catIx;
   return arr.slice().sort((x,y)=> ((y.pinned?1:0)-(x.pinned?1:0)) || ((x.pos!=null && y.pos!=null) ? x.pos-y.pos : x.pos!=null ? -1 : y.pos!=null ? 1 : 0) || (ci(catOf(x))-ci(catOf(y))) || (subOf(x)-subOf(y)) || (x.created_at < y.created_at ? -1 : 1));
@@ -3386,10 +3387,10 @@ function sortRowHtml(i, t){
   return `<div class="row irow" data-id="${i.id}" data-l="${t}"><button class="pinck${i.pinned?' on':''}" data-act="l_pin" data-id="${i.id}" data-t="${t}" aria-pressed="${!!i.pinned}" aria-label="${esc(i.name)}: pin to top"><i>${IC.pin}</i>Pin</button><span class="emo">${picHtml(i.name, emoOf(i))}</span><span class="nm">${esc(i.name)}</span><span class="drag idrag" aria-label="Drag to reorder">≡</span></div>`;
 }
 function sortBlock(t, items){
-  return `<div class="lsby"><span class="lsbyi" role="img" aria-label="Sort by">${IC_SORT}</span><button data-act="l_sortreset" data-t="${t}">By category</button><button data-act="l_sortby" data-m="abc" data-t="${t}">A–Z</button><button data-act="l_sortby" data-m="new" data-t="${t}">Newest</button></div><div class="sec flat">${itemSort(items).map(i => sortRowHtml(i, t)).join('')}</div>`;
+  return `<div class="lsby"><span class="lsbyi" role="img" aria-label="Sort by">${IC_SORT}</span><button data-act="l_sortreset" data-t="${t}">By category</button><button data-act="l_sortby" data-m="abc" data-t="${t}">A–Z</button><button data-act="l_sortby" data-m="new" data-t="${t}">Newest</button></div><div class="sec flat mvbox" data-l="${t}">${itemSort(items).map(i => sortRowHtml(i, t)).join('')}</div>`;
 }
 // .257：並べる物が1つ以下のときも消さず、グレーで同じ場所に残す（消えると「セット」が右へずれて、グループごとに位置がそろわない）。並べ替え中の「完了」はいつでも押せる
-function sortBtn(t, can){ return `<button class="lsort" data-act="l_sort" data-t="${t}"${can || lSort===t ? '' : ' disabled'} aria-pressed="${lSort===t}"${lSort===t ? '' : ' aria-label="Sort"'}>${lSort===t ? '<span>Done</span>' : IC_SORT}</button>`; }
+function sortBtn(t, can){ return `<button class="lsort" data-act="l_sort" data-t="${t}"${can || lSort ? '' : ' disabled'} aria-pressed="${!!lSort}"${lSort ? '' : ' aria-label="Sort"'}>${lSort ? '<span>Done</span>' : IC_SORT}</button>`; }
 const IC_SORT = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V4M2.5 7.5L6 4l3.5 3.5"/><path d="M18 4v16M14.5 16.5L18 20l3.5-3.5"/></svg>';   // 12/17 .335：並べ替えの印（上と下の矢印。阿部さん）
 function listBody(){
   const todo = state.items.filter(i=>!i.done), done = state.items.filter(i=>i.done);
@@ -3403,11 +3404,11 @@ function listBody(){
       for (const t of sh) {
         const st = stateOf(t);
         const nm = (st && st.household && st.household.name) || names.get(t) || tr('(no name)');
-        h += `<div class="sgrp"><div class="lhrow">` + lheadHtml(t, st ? st.items.filter(i=>!i.done).length : 0) + (lfold.has(t) || lSort === t ? '' : whoBtn(t)) + '</div>' + (lfold.has(t) ? '' : hdBtns(t, st && st.items.length > 1));
+        h += `<div class="sgrp"><div class="lhrow">` + lheadHtml(t, st ? st.items.filter(i=>!i.done).length : 0) + (lfold.has(t) || lSort ? '' : whoBtn(t)) + '</div>' + (lfold.has(t) ? '' : hdBtns(t, st && st.items.length > 1));
         if (lfold.has(t)) { h += `</div>`; continue; }
         if (!st) { h += `<p class="lempty">Loading…</p></div>`; continue; }
         rowStock = st.stock || []; rowList = t; picPhotos = phFor(t);
-        if (lSort === t) { h += sortBlock(t, st.items.filter(i => !i.q)) + `</div>`; continue; }
+        if (lSort) { h += sortBlock(t, st.items.filter(i => !i.q)) + `</div>`; continue; }
         const a = itemSort(st.items);
         h += (a.length ? `<div class="sec flat">${a.map(rowHtml).join('')}</div>` : '') + `<button class="sadd" data-act="l_addrow" data-t="${t}"><span class="pl">＋</span>Add</button></div>`;   // グループごとの「＋ Add」：そのグループに足す
       }
@@ -3418,8 +3419,8 @@ function listBody(){
   if (!GROUPED) {
     // 買ったものも場所は動かさない。その場で小さく・線つきになる（消すのは右下の Bought ボタン）
     const ci = catIx;
-    const bar = `<div class="lsbar">${SOLO ? '' : `<span class="lsnm lhn">${esc(listName(token))}</span>`}${lSort === token ? '' : whoBtn(token)}${hdBtns(token, state.items.length > 1)}</div>`; h = state.items.length ? h + bar : bar + h;   // .234：セットの入口も、グループ名の右   // .233：1グループだけのときも、グループ名を小さく出す
-    if (lSort === token) h += sortBlock(token, state.items.filter(i => !i.q));
+    const bar = `<div class="lsbar">${SOLO ? '' : `<span class="lsnm lhn">${esc(listName(token))}</span>`}${lSort ? '' : whoBtn(token)}${hdBtns(token, state.items.length > 1)}</div>`; h = state.items.length ? h + bar : bar + h;   // .234：セットの入口も、グループ名の右   // .233：1グループだけのときも、グループ名を小さく出す
+    if (lSort) h += sortBlock(token, state.items.filter(i => !i.q));
     else { const a = itemSort(state.items); if (a.length) h += `<div class="sec flat">${a.map(rowHtml).join('')}</div>`; }
   } else if (view === 'cat') {
     for (const c of catsAll(state)) { const a = todo.filter(i=>catOf(i)===c.k).sort(ord); if (a.length) h += secHtml('c:'+c.k, catName(c), a); }
@@ -4324,7 +4325,6 @@ function editSheet(id){
         <label class="elab" for="e_cat">Category</label><select id="e_cat">${catOpts(catOf(i))}</select>
       </div>
       <div class="line ecadd hide" id="e_catnew"><input type="text" id="e_catnm" maxlength="12" placeholder="New category name" aria-label="New category name" enterkeyhint="done" autocomplete="off"><button class="btn" data-act="e_catadd">Add</button></div><p class="ownp ecnp">${esc(tr('To rename or delete a category, open Settings → Categories.'))}</p>
-      ${(ls => ls.length ? `<div class="emv"><button class="btn ghost" data-act="e_mv" aria-expanded="false">Move to another group</button><div class="chips hide" id="e_to">${ls.map(l => `<button data-act="e_mvto" data-t="${l.t}">${esc(listName(l.t) || tr('(no name)'))}</button>`).join('')}</div></div>` : '')(getLists().filter(l => l.t !== token))}
     </div>`, true);
   $('sheet').classList.add('fit');
   editWas = {name: $('e_name').value, memo: $('e_note').value, cat: $('e_cat').value, pri: i.priority};   // .252：開いたときの中身。保存では変えた所だけ送る
@@ -4341,6 +4341,7 @@ window.addEventListener('click', ev => { if (!armGone || Date.now() - armGone.at
 document.addEventListener('pointerdown', ev => {
   const h = ev.target.closest && ev.target.closest('.lrow .drag, .srow .sdrag, .irow .idrag, .sirow .sdrag'); if (!h) return;
   const RS = h.closest('.sirow') ? '.sirow' : h.closest('.srow') ? '.srow' : h.closest('.irow') ? '.irow' : '.lrow';
+  if (RS === '.irow' && document.querySelectorAll('.mvbox').length > 1) { xdrag(ev, h); return; }   // .546：グループを並べている時は、ほかのグループの枠へも引っぱれる
   { const pnl = $('inv_card'); if (pnl) { invTo = ''; pnl.remove(); document.querySelectorAll('.linv.on').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); }); } }   // 並び替えの間は、開いている招待の枠を閉じる
   const row = h.closest(RS), box = row.parentNode, rows = [...box.querySelectorAll(RS)]; ev.preventDefault();
   const from = rows.indexOf(row), n = rows.length, H = row.getBoundingClientRect().height, y0 = ev.clientY;
@@ -4387,6 +4388,66 @@ document.addEventListener('pointerdown', ev => {
   };
   document.addEventListener('pointermove', move, {passive: false}); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
 });
+
+// .546：並べ替えモードで、品物をほかのグループの枠まで引っぱって移す（阿部さん「上も下もグループ全部が移動モードに入って、またいでグイッと移動」）。
+// 動かしている間は transform だけを変える（並びも高さも変えないので、指の位置がずれない）。離した時に、同じ枠なら並び順、別の枠なら move_item を送る
+let dragOn = 0, dragLate = false;
+function xdrag(ev, h){
+  const row = h.closest('.irow'), box = row.parentNode, main = $('main'), boxes = [...document.querySelectorAll('.mvbox')];
+  const rowsOf = b => [...b.querySelectorAll('.irow')].filter(r => r !== row);
+  const top = b => { const r = b.getBoundingClientRect(), cs = getComputedStyle(b); return r.top + (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.paddingTop) || 0); };
+  const from = [...box.querySelectorAll('.irow')].indexOf(row), H = row.getBoundingClientRect().height, y0 = ev.clientY, s0 = main.scrollTop;
+  let tb = box, ti = from, done = false, ly = y0, raf = 0;
+  ev.preventDefault(); boxes.forEach(b => b.classList.add('sorting')); row.classList.add('dragging'); dragOn = 1; dragLate = false;
+  try{ if (navigator.vibrate) navigator.vibrate(8); }catch(e){}
+  const place = () => {
+    row.style.transform = `translateY(${ly - y0 + (main.scrollTop - s0)}px)`;
+    let bd = 1e9; for (const b of boxes) { const r = b.getBoundingClientRect(), d = ly < r.top ? r.top - ly : ly > r.bottom ? ly - r.bottom : 0; if (d < bd) { bd = d; tb = b; } }   // 指にいちばん近い枠
+    const n = rowsOf(tb).length; ti = Math.max(0, Math.min(n, Math.floor((ly - top(tb)) / H)));
+    for (const b of boxes) { b.classList.toggle('xto', b === tb && b !== box); b.style.setProperty('--xh', H + 'px'); rowsOf(b).forEach((r, k) => { const nat = b === box && k >= from ? k + 1 : k, des = b === tb && k >= ti ? k + 1 : k; r.style.transform = des === nat ? '' : `translateY(${(des - nat) * H}px)`; }); }
+  };
+  const tick = () => {   // 画面の上と下の端に近づくと、リストが流れる（遠いグループまで運べる）
+    const r = main.getBoundingClientRect(), z = 76; let v = 0;
+    if (ly < r.top + z) v = -Math.min(16, Math.ceil((r.top + z - ly) / 5)); else if (ly > r.bottom - z) v = Math.min(16, Math.ceil((ly - (r.bottom - z)) / 5));
+    if (v && !done) { const was = main.scrollTop; main.scrollTop = was + v; if (main.scrollTop !== was) place(); }
+    if (!done) raf = requestAnimationFrame(tick);
+  };
+  const move = e => { if (done) return; ly = e.clientY; place(); e.preventDefault(); };
+  const up = () => {
+    if (done) return; done = true; cancelAnimationFrame(raf);
+    document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+    row.classList.add('dropping'); row.style.transform = `translateY(${top(tb) + ti * H - (top(box) + from * H)}px)`;   // 行き先にすっと収まる
+    setTimeout(() => {
+      const t = row.dataset.l || token, to = tb.dataset.l || token, id = row.dataset.id, want = rowsOf(tb).map(r => r.dataset.id);
+      boxes.forEach(b => { b.classList.remove('sorting', 'xto'); b.querySelectorAll('.irow').forEach(r => { r.style.transform = ''; }); }); row.classList.remove('dragging', 'dropping'); dragOn = 0;
+      if (tb !== box) { xmove(t, to, id, want, ti); return; }
+      if (ti === from) { if (dragLate) render(true); return; }
+      want.splice(ti, 0, id); const st = stateOf(t);
+      if (st && st.items) for (const x of st.items) { const i = want.indexOf(x.id); if (i >= 0) x.pos = i + 1; }
+      if (t === token) { try{ store.set('kl_cache_' + t, JSON.stringify(state)); }catch(e){} }
+      sendOrder(t, 'set_item_order', want); render(true);
+    }, 170);
+  };
+  document.addEventListener('pointermove', move, {passive: false}); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+  raf = requestAnimationFrame(tick);
+}
+// 入れると消すは、データベースの中で1回（move_item。途中で切れても片方だけにならない。2回目は何もしない）。その後に、落とした場所を行き先の並び順として送る
+async function xmove(t, to, id, want, ti){
+  const src = stateOf(t), had = src && src.items ? src.items.slice() : null;
+  if (had) src.items = had.filter(x => x.id !== id);   // 先に、元のグループから消して見せる。送れなかったら、下の取り直しで戻る
+  render(true); noteWrite();
+  try{
+    let r; try{ r = await rpc('move_item', {p_token: t, p_id: id, p_to: to, p_actor: me}); }catch(e){ if (String(e && e.message).includes('list_full')) throw {message: 'move_full', code: 'P0001'}; throw e; }
+    ping();
+    if (r && r.gone) toast('This item is no longer on the list');
+    else {
+      toast(tr('Moved to “%s”').replace('%s', () => listName(to) || tr('(no name)')));
+      if (r && r.id) { const ids = want.filter(x => x !== r.id); ids.splice(Math.min(ti, ids.length), 0, r.id); try{ await rpc('set_item_order', {p_token: to, p_ids: ids}); }catch(e){} }
+    }
+  }catch(e){ if (had && src) src.items = had; const m = errMsg(e); toast(m === NETERR ? 'Could not send. Try again where the signal is better' : m, false, 6000); }
+  try{ await refresh(); for (let i = 0; i < 20 && othersBusy; i++) await new Promise(f => setTimeout(f, 200)); await refreshOthers(); }catch(e){}
+  render(true);
+}
 
 // ---- 行を左にスワイプして削除 ----
 // 少し引く → 行に「Delete」ボタンが出る（押すと削除）。大きく引いて離す → そのまま削除。
@@ -4581,7 +4642,7 @@ document.addEventListener('click', async ev => {
   if (a === 'l_addrow') { const t = el.dataset.t; if (t && t !== token) activate(t); addSheet(); return; }
   if (a === 'add') { { const sh = shown(), to = sh.find(t => !lfoldBy.list.has(t)) || sh[0]; if (sh.length > 1 && to !== token) activate(to); }   // 下の＋は、いつも一番上の「開いている」グループから始める（.472：たたんだリストに入れてしまわない）
     if (tab !== 'list') { tab = 'list'; armed = null; render(); $('main').scrollTop = 0; } addSheet(); return; }   // ＋は List に足すボタン。ほかの画面で押したら、後ろも List に切り替える
-  if (a === 'l_sort') { const t = el.dataset.t; lSort = lSort === t ? '' : t; armed = null; render(true); return; }
+  if (a === 'l_sort') { const t = el.dataset.t; lSort = lSort ? '' : t; armed = null; render(true); return; }
   if (a === 'l_pin') { ev.stopPropagation(); const t = el.dataset.t, st = stateOf(t), it = st && st.items.find(x => x.id === el.dataset.id); if (!it) return;
     const pinIds = it.pinned ? null : itemSort(st.items.filter(x => !x.done && x.pinned && x.id !== it.id)).map(x => x.id).concat(it.id);   // .342：あとから固定したものは、前から固定していたものの下へ（阿部さん）
     it.pinned = !it.pinned; if (pinIds) pinIds.forEach((id, n) => { const x = st.items.find(y => y.id === id); if (x) x.pos = n + 1; });
@@ -4898,17 +4959,6 @@ document.addEventListener('click', async ev => {
     window.open('https://www.google.com/search?udm=2&q=' + encodeURIComponent(q), '_blank', 'noopener'); return;
   }
   if (a === 'e_photo_del') { const nm = photoNm(editName), tk = token, was = photos[nm]; delete photos[nm]; drawEditPhoto(); if (await act('delete_photo', {p_name: nm}, 'Photo removed') === null && tk === token) photoBack(nm, was); return; }
-  if (a === 'e_mv') { const c = $('e_to'), on = c.classList.toggle('hide'); el.setAttribute('aria-expanded', String(!on)); if (!on) c.scrollIntoView({block: 'nearest'}); return; }
-  if (a === 'e_mvto') {   // .542：ほかのグループのリストへ移す。入れると消すは、データベースの中で1回（途中で切れても、片方だけにならない）
-    if (editDirty()) { toast('Save your changes first'); return; }
-    const id = editId, to = el.dataset.t, bs = [...document.querySelectorAll('#e_to button')]; if (!id || !to || to === token) return;
-    bs.forEach(b => { b.disabled = true; });
-    const r = await act('move_item', {run: async () => { try{ return await rpc('move_item', {p_token: token, p_id: id, p_to: to, p_actor: me}); }catch(e){ if (String(e && e.message).includes('list_full')) throw {message: 'move_full', code: 'P0001'}; throw e; } }},
-      v => v && v.gone ? 'This item is no longer on the list' : tr('Moved to “%s”').replace('%s', () => listName(to) || tr('(no name)')));
-    bs.forEach(b => { b.disabled = false; });
-    if (r) { if (editId === id && $('e_name')) { editWas = null; closeSheet(); } if (shown().includes(to)) refreshOthers().then(() => render(true)).catch(() => {}); else delete others[to]; }
-    return;
-  }
   if (a === 'e_save') {
     const id = editId; const nm = $('e_name').value.trim();
     editFail = '';   // .376：保存できなかったら、次の ✕ は保存せずに閉じる
