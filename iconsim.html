@@ -130,8 +130,8 @@ const CAPS = [['maru','丸'], ['shikaku','四角'], ['sankaku','三角'], ['tair
 const DEF = {k:1, w:1, t:1, tl:0, tr:0, bl:0, br:0, ck:1, ckw:1, cky:0, ckx:0, c1l:1, c1w:1, c1a:0, c1x:0, c1y:0, c1e:'maru', c1i:'maru', c2l:1, c2w:1, c2a:0, c2x:0, c2y:0, c2e:'maru', c2i:'maru', c1et:.7, c1eo:0, c1it:.7, c1io:0, c2et:.7, c2eo:0, c2it:.7, c2io:0, wr:1, wg:1, wy:0, wx:0, h:1, hg:1, hw:1, hx:0, hy:0, dy:0, dx:0};
 // 前のアイコン（.245まで）：scale 1.02・translate(0 -3.5)。かごの中心(y=-5)はアイコンの 90+1.02×(-8.5)=81.3 → dy=-8.7
 const OLD = Object.assign({}, DEF, {dy:-8.7});
-// 今のアイコン（.413〜、2026-12-20 阿部さん。.246〜.400 と同じ形。tools/build_icons.py の ICON と同じ数字）
-const NOW = Object.assign({}, DEF, {dy:-2.5, w:1.08, t:1.16, ckw:1.15, wg:0.9, wy:-3.5, h:0.85, hg:0.8, hw:1.5});
+// 今のアイコン（.413〜、2026-12-20 阿部さん。.246〜.400 と同じ形。形は tools/build_icons.py の ICON と同じ）
+const NOW = Object.assign({}, DEF, {k:.86, wr:.86, dy:-2.15, w:1.08, t:1.16, ckw:1.15, wg:0.9, wy:-3.01, h:0.85, hg:0.8, hw:1.5});   // .554：build_icons.py の HOME（ICON の 0.86 倍）と同じ数字
 // 取っ手が短い形（.401〜.412）
 const SHORT = Object.assign({}, NOW, {h:0.55, hy:-1.25});
 const PS = o => Object.assign({}, DEF, {h:.55}, o);
@@ -193,7 +193,7 @@ function art(s) {          // アイコン 180×180 の中身（白い地なし�
     + `<circle cx="${f(-wx+wo,2)}" cy="${f(wy,2)}" r="${f(r,3)}" fill="${O}"/><circle cx="${f(wx+wo,2)}" cy="${f(wy,2)}" r="${f(r,3)}" fill="${O}"/></g>`;
 }
 // 丸は、同じカートを RD 倍に縮めて作る（build_icons.py の MASK）。どの端末でも欠けない範囲（真ん中の8割）から、取っ手・タイヤ・かごの角がどれだけ出ているか（アイコンの幅を 100 とした数）
-const RD = .75;
+const RD = .75 / .86;   // 丸は、元の形（ICON）の 0.75 倍。NOW はもう 0.86 倍なので割り戻す
 function over(s) {
   const sc = 1.02 * s.k, X = x => s.dx + sc * x, Y = y => s.dy + sc * (y + 5 * s.t), far = (x, y, r) => ((Math.hypot(X(x), Y(y)) + r * sc) * RD - 72) / 1.8;
   const hs = (-s.tl + s.hx) / sc, hv = s.hy / sc, ax = -50 * s.w, bx = ax - 10 * s.w * s.h, by = -30 * s.t - 16 * s.t * s.h, ex = bx - 12 * s.w * s.h * s.hg, wx = 25 * s.w * s.wg, wy = 47 * s.t + s.wy / sc, r = 11 * s.wr / s.k;

@@ -58,6 +58,7 @@ SHIFT_Y = -3.5
 WHEEL_OFFSET = 1.5
 # ホーム画面のアイコンとタブのアイコン（チェック）の形と置き方（.246、DESIGN_NOTES 163章の候補B）。
 # 管理画面の「アイコンを試す」（iconsim.html）の数字と同じ意味。最初の画面の Z のロゴはこれを使わない（上の定数のまま）。
+#   ホーム画面では、これを HOME_SCALE 倍にして使う。
 #   k 全体 / dy・dx 位置（180の中、かごの中心がアイコンの中心からどれだけずれるか）/ w・t かごの横・縦 /
 #   ck・ckw・cky チェックの大きさ・太さ・上下 / wr・wg・wy・wx タイヤの大きさ・間・上下・左右 /
 #   h・hg・hw 取っ手の長さ・持つ所の長さ・太さ（かごとのつなぎ目は動かない）
@@ -67,7 +68,16 @@ ICON = dict(k=1, dy=-2.5, dx=0, w=1.08, t=1.16, ck=1, ckw=1.15, cky=0,
 # -------------------------------------------------------------------------
 # Android の丸いアイコン（maskable）。形は ICON と同じ（四角と丸で共通）。丸く切られても欠けないよう、真ん中の8割の丸に入る大きさまで縮めるだけ（.413 から 0.75 倍）。
 # 大きさと、180 の中の位置の数字を 0.75 倍すると、同じ形のまま小さくなる
-MASK = dict(ICON, **{k: ICON.get(k, 0) * 0.75 for k in ("k", "wr", "dy", "dx", "wy", "wx", "cky", "ckx", "tl", "tr", "bl", "br", "hx", "hy", "c1x", "c1y", "c2x", "c2y")})
+def shrink(r):
+    """形を変えずに、カート全体を r 倍にする（左右の中心は動かない）。"""
+    return dict(ICON, **{k: ICON.get(k, 0) * r for k in ("k", "wr", "dy", "dx", "wy", "wx", "cky", "ckx", "tl", "tr", "bl", "br", "hx", "hy", "c1x", "c1y", "c2x", "c2y")})
+
+
+# ホーム画面の四角いアイコン（.554 から 0.86 倍。前は ICON そのまま＝1 で、ほかのアプリより大きく、左上の余白が少なかった）。
+# favicon とアプリの中のカートは ICON のまま。丸（MASK）は HOME ではなく ICON に掛ける（二重に縮めない）
+HOME_SCALE = 0.86
+HOME = shrink(HOME_SCALE)
+MASK = shrink(0.75)
 
 
 def glint_points(half_len, half_w):
@@ -177,7 +187,7 @@ def placed(inner):
     return f'<g transform="translate(90 90) scale({SCALE:g}) translate(0 {SHIFT_Y:g})">{inner}</g>'
 
 
-def icon_svg(color=ORANGE, p=ICON):
+def icon_svg(color=ORANGE, p=HOME):
     """ホーム画面用：白い地に置いたアイコン（角丸は iPhone が付ける）。"""
     body, sc, _ = icon_parts(color, p)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">'
