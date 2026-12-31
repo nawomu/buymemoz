@@ -545,21 +545,22 @@ html:not(.kbd) .smenu button:focus-visible,html:not(.kbd) nav .tab:focus-visible
 @keyframes wspin{to{transform:rotate(360deg)}}
 #party{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
 #pdim{position:fixed;inset:0;z-index:69;pointer-events:none;background:#000;opacity:0;animation:pdim 2.85s both}:is(body,#stage):has(> #pdim) #bought{z-index:70}   /* .516：購入の演出の間、画面全体を暗く。ボタンだけは暗くしない */
-@keyframes pdim{0%{opacity:var(--o0,0);animation-timing-function:ease-out}6.316%{opacity:.55;animation-timing-function:linear}84.211%{opacity:.55;animation-timing-function:ease-in-out}100%{opacity:0}}   /* 1つの動きで書く：2つに分けると、iPhone では暗くなる方が効かない */
+@keyframes pdim{0%{opacity:var(--o0,0);animation-timing-function:ease-out}6.316%{opacity:.8;animation-timing-function:linear}84.211%{opacity:.8;animation-timing-function:ease-in-out}100%{opacity:0}}   /* 1つの動きで書く：2つに分けると、iPhone では暗くなる方が効かない */
 #party > svg{position:absolute;width:220px;height:220px;margin:-110px 0 0 -110px;overflow:visible}
-#party .ck-g{animation:ck-grow .76s .36s both}   /* .265：白い丸はやめ、カートだけが大きくなる。.512：跳ねるのは1回だけ（ここの数字は tools/cartsim で決めた） */
-#party .ck-j{transform-box:fill-box;transform-origin:50% 100%;animation:ck-jmp .64s linear both}   /* .512：震える → しゃがんでためる → 伸びながら飛び出す（ボタンの中では跳ねない） */
-#bought.fxhold{pointer-events:none;animation:ck-btnout .18s .61s ease-out forwards}#bought.fxhold .cart{animation:none}#bought.fxhold .cart > *{visibility:hidden}   /* 購入ボタンの写し：チェックに変わる頃に消える（.512） */
-#party .ck-w{animation:ck-bye .24s 1.54s ease-in forwards}   /* .488：数字は阿部さんが試しの画面（reports_1222/bought_fx_sim.html）で決めた */
-#party .ck-t{position:absolute;transform:translate(-50%,-50%);padding:12px 20px;border-radius:16px;background:#222;color:#fff;font-size:16px;font-weight:600;white-space:nowrap;opacity:0;animation:ck-txt 1.415s 1.11s ease-out both}html:not(.light) #party .ck-t{background:#3a3734;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+#party .ck-g{animation:ck-grow .76s .53s both}   /* .265：白い丸はやめ、カートだけが大きくなる。.512：跳ねるのは1回だけ（ここの数字は tools/cartsim で決めた） */
+#party .ck-j{transform-box:fill-box;transform-origin:50% 100%;animation:ck-jmp .81s linear both}   /* .512：震える → しゃがんでためる → 伸びながら飛び出す（ボタンの中では跳ねない） */
+#bought.fxhold{pointer-events:none;animation:ck-btnout .35s .7s ease-out forwards}#bought.fxhold .cart{animation:none}#bought.fxhold .cart > *{visibility:hidden}   /* 購入ボタンの写し：カートが飛び出したら、ふわっと消える（.570） */
+#bought.jb{animation:jb .3s ease-out!important}#bought.fxhold.jb{animation:jb .3s ease-out,ck-btnout .35s .7s ease-out forwards!important}   /* .570：押した時の揺れは小さく。消える動きと一緒に動かす（前は揺れが消える動きを上書きして、パッと消えていた） */
+#party .ck-w{animation:ck-bye .24s 2.34s ease-in forwards}   /* .488：数字は阿部さんが試しの画面（reports_1222/bought_fx_sim.html）で決めた */
+#party .ck-t{position:absolute;transform:translate(-50%,-50%);padding:12px 20px;border-radius:16px;background:#222;color:#fff;font-size:27px;font-weight:600;white-space:nowrap;opacity:0;animation:ck-txt 1.939s 1.11s ease-out both}html:not(.light) #party .ck-t{background:#3a3734;box-shadow:0 2px 12px rgba(0,0,0,.5)}
 #party .ck-b{transform-box:fill-box;transform-origin:50% 50%}
-#party .ck-z{transform-box:fill-box;transform-origin:50% 50%;animation:ck-zout .12s .626s ease-in forwards}
-#party .ck-c{fill:none;stroke:#fff;stroke-width:9.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:56;stroke-dashoffset:56;animation:ck-draw .22s .726s cubic-bezier(.45,0,.3,1) forwards}
-#party .ck-s{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:ck-star .5s var(--d) ease-out both}
+#party .ck-z{transform-box:fill-box;transform-origin:50% 50%;animation:ck-zout .12s .796s ease-in forwards}
+#party .ck-c{fill:none;stroke:#fff;stroke-width:9.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:56;stroke-dashoffset:56;animation:ck-draw .22s .896s cubic-bezier(.45,0,.3,1) forwards}
+#party .ck-s{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:ck-star 1.5s var(--d) ease-out both}
 @keyframes ck-bye{0%{transform:scale(1);opacity:1}35%{transform:scale(1.08,.92);opacity:1}100%{transform:translateY(-14px) scale(.5);opacity:0}}
-@keyframes ck-txt{0%{opacity:0}15%,75%{opacity:.97}100%{opacity:0}}
+@keyframes ck-txt{0%{opacity:0}10.933%,81.743%{opacity:.97}100%{opacity:0}}
 @keyframes ck-grow{0%{transform:translate(var(--sx),var(--sy)) scale(var(--s0));animation-timing-function:cubic-bezier(.2,.7,.3,1)}42%{transform:translate(0,-16px) scale(1.042,1.14);animation-timing-function:ease-in-out}66%{transform:translate(0,0) scale(1.098,0.902);animation-timing-function:ease-in-out}83%{transform:translate(0,0) scale(0.965,1.042);animation-timing-function:ease-in-out}100%{transform:translate(0,0) scale(1)}}
-@keyframes ck-jmp{0%{transform:translate(0,0) rotate(0deg) scale(1,1)}7.813%{transform:translate(0,0) rotate(-9.46deg) scale(1,1)}15.625%{transform:translate(0,0) rotate(6.27deg) scale(1,1)}23.438%{transform:translate(0,0) rotate(-4.73deg) scale(1,1)}31.25%{transform:translate(0,0) rotate(0deg) scale(1,1)}46.25%{transform:translate(0,0) rotate(0deg) scale(1.248,0.69)}56.25%{transform:translate(0,0) rotate(0deg) scale(1.248,0.69)}70.313%{transform:translate(0,0) rotate(0deg) scale(0.876,1.186)}100%{transform:translate(0,0) rotate(0deg) scale(1,1)}}
+@keyframes ck-jmp{0%{transform:translate(0,0) rotate(0deg) scale(1,1)}5.075%{transform:translate(0,0) rotate(-15deg) scale(1,1)}10.151%{transform:translate(0,0) rotate(15deg) scale(1,1)}15.226%{transform:translate(0,0) rotate(-15deg) scale(1,1)}20.302%{transform:translate(0,0) rotate(15deg) scale(1,1)}25.377%{transform:translate(0,0) rotate(-12.9deg) scale(1,1)}30.453%{transform:translate(0,0) rotate(12.9deg) scale(1,1)}35.528%{transform:translate(0,0) rotate(-8.55deg) scale(1,1)}40.604%{transform:translate(0,0) rotate(6.45deg) scale(1,1)}45.679%{transform:translate(0,0) rotate(0deg) scale(1,1)}57.531%{transform:translate(0,0) rotate(0deg) scale(1.248,0.69)}65.432%{transform:translate(0,0) rotate(0deg) scale(1.248,0.69)}76.543%{transform:translate(0,0) rotate(0deg) scale(0.876,1.186)}100%{transform:translate(0,0) rotate(0deg) scale(1,1)}}
 @keyframes ck-btnout{to{opacity:0;transform:scale(.9)}}
 @keyframes ck-zout{to{opacity:0;transform:scale(.6)}}
 @keyframes ck-draw{to{stroke-dashoffset:0}}
@@ -614,6 +615,7 @@ html:not(.kbd) .smenu button:focus-visible,html:not(.kbd) nav .tab:focus-visible
 .sbox .jack{animation:b-jack 1.05s cubic-bezier(.2,.9,.3,1) .14s forwards}   /* .192：ぽーんと出て、さっと揺れて、早めに消える */
 @keyframes b-squash{0%{transform:none}18%{transform:scale(1.32,.68)}40%{transform:scale(.8,1.22)}60%{transform:scale(1.12,.9)}80%{transform:scale(.96,1.04)}100%{transform:none}}
 /* .453：押した手ごたえ「ぷるん」。scale を使うので、位置に使う transform とぶつからない（阿部さん） */
+@keyframes jb{0%{scale:1 1}20%{scale:1.055 0.89}42%{scale:0.96 1.08}62%{scale:1.02 0.965}82%{scale:0.992 1.015}100%{scale:1 1}}
 @keyframes jl{0%{scale:1}20%{scale:1.22 .78}42%{scale:.84 1.16}62%{scale:1.08 .93}82%{scale:.97 1.03}100%{scale:1}}
 @keyframes jr{0%{scale:1}22%{scale:1.025 .9}45%{scale:.99 1.05}68%{scale:1.006 .98}100%{scale:1}}
 @keyframes jn{0%{scale:1}28%{scale:1.7}52%{scale:.82}74%{scale:1.14}100%{scale:1}}
@@ -860,7 +862,7 @@ const SUPABASE_KEY = 'sb_publishable_ICPo7qxF8YfGN5xhS0fQrw_8FE07Iw_';
 const SOLO = new URLSearchParams(location.search).has('solo');
 const APP_NAME = SOLO ? 'BuyMemoZ Solo' : 'BuyMemoZ';
 if (SOLO) { document.title = APP_NAME; }
-const BUILD = '2026-12-31.569'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
+const BUILD = '2026-12-31.570'  /* .448：グループの画面の「＋自分用のリスト」はやめた。自分用は、はじめに開くリストだけ。あとから欲しければ「新しいグループ」で同じ（阿部さん） */; // 更新のたびに変える（自動更新の判定に使う）
 const lwc = n => /[A-Za-zÀ-ÿ]{11,}/.test(n) ? ' lw' : '';   // .244：11字以上の英語・ドイツ語の1語は、少し小さくして字の途中で切れないように
 // 最初の画面のロゴ。タイヤは本来の中心(±25,47)から1.5ずらして描き、本来の中心を軸に回す（回って見える）
 const LOGO_SVG0 = '<svg class="cart" viewBox="0 0 180 180" width="96" height="96" role="img" aria-label="BuyMemoZ" data-ck="M-19 -1.2L-6 12.8L19 -13.2" data-ckw="10.92"><g transform="translate(90 90) translate(0 -2.5) scale(1.0200)"><path d="M-51.84 -29L51.84 -29L41.04 29L-38.88 29Z" fill="#EE6C35" stroke="#EE6C35" stroke-width="10" stroke-linejoin="round"/><path d="M-71.99 -44.78L-63.18 -44.78L-54 -29" fill="none" stroke="#EE6C35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14.2 19.0L16.0 19.0L16.0 11.4L-3.0 11.4C-1.7 9.9 -0.4 8.4 0.9 6.9L15.8 -11.3L15.8 -18.1L-13.8 -18.1L-13.8 -10.5L4.9 -10.5C3.5 -9.0 2.2 -7.5 1.0 -6.0L-14.2 12.2Z" fill="#fff"/><polygon points="-13.8,-7.9 -0.3,2.8 15.8,8.9 2.3,-1.8" fill="#fff"/><circle class="wh" cx="-22.8" cy="56.89" r="11" fill="#EE6C35"/><circle class="wh w2" cx="25.8" cy="56.89" r="11" fill="#EE6C35"/></g></svg>';
@@ -1048,7 +1050,7 @@ async function logoFx(kind, swap){
 // .453：押した手ごたえ「ぷるん」。押した物が描き直されても、0.6秒のあいだは新しい方で続きを動かす（[デザイン 13]）
 let jlNow = [];
 function jlRun(){
-  if (!jlNow.length) return; const t = Date.now(); jlNow = jlNow.filter(j => t - j.t < 600);
+  if (!jlNow.length) return; const t = Date.now(); jlNow = jlNow.filter(j => t - j.t < (j.c === 'jb' ? 300 : 600));
   for (const j of jlNow) document.querySelectorAll(j.s).forEach(e => { if (e.classList.contains(j.c)) return; e.style.animationDelay = -(t - j.t) + 'ms'; e.classList.add(j.c); });
 }
 function jelly(s, c){
@@ -1056,7 +1058,7 @@ function jelly(s, c){
   document.querySelectorAll(s).forEach(e => { e.classList.remove(c); e.style.animationDelay = ''; void e.offsetWidth; e.classList.add(c); });
   jlNow = jlNow.filter(j => j.s !== s); jlNow.push({s, c, t: Date.now()});
 }
-addEventListener('animationend', e => { const n = e.animationName; if ((n === 'jl' || n === 'jn' || n === 'jr') && e.target.classList) { e.target.classList.remove(n); e.target.style.animationDelay = ''; } });
+addEventListener('animationend', e => { const n = e.animationName; if ((n === 'jl' || n === 'jn' || n === 'jr' || n === 'jb') && e.target.classList) { e.target.classList.remove(n); e.target.style.animationDelay = ''; } });
 // リストの行の右の「箱＋数」：ストックの数が変わったら ぷるん（だれが変えても）
 const stkSeen = new Map();
 function stkWatch(){
@@ -1068,7 +1070,7 @@ function jlTap(a, el){
   const q = v => '"' + CSS.escape(String(v || '')) + '"', d = el.dataset;
   if (a === 'add') jelly('nav button.add');                                   // 下の＋
   else if (a === 'toggle' && !el.classList.contains('done') && d.id) { jelly('[data-act=toggle][data-id=' + q(d.id) + ']', 'jr'); setTimeout(() => jelly('#bought'), 0); }   // 買った（線を引いた）：行と、下の購入ボタンが ぷるん
-  else if (a === 'clear_now') jelly('#bought');                               // 購入
+  else if (a === 'clear_now') jelly('#bought', 'jb');                          // 購入
   else if (a === 'tab') jelly('nav [data-t=' + q(d.t) + '] .ic');             // 下のタブの絵
   else if ((a === 'sa_pick' || el.closest('#a_grid')) && (d.n || d.id) && a !== 'own_open') jlCopy(el);   // 品物を選ぶ（リスト・ストック）。足すと絵の並びがすぐ変わるので、押した絵の写しを その場で ぷるん とさせて消す
   if (/^(st_inc|st_dec|sk_inc|sk_dec|e_sk_inc|e_sk_dec|sw_stk|to_stock|set_stk)$/.test(a)) setTimeout(() => { jelly('nav [data-t=stock] .ic'); if (!boxBusy) jelly('.sbox .bx'); }, 90);   // ストックの数が変わった：下のストックの絵と、ストックの画面の箱も ぷるん
@@ -3364,17 +3366,17 @@ function listHtml(){ const b = listBody(); return b + mascotHtml(b.includes('cla
 function party(x, y, col, d0, msg){   // 購入を押したとき（.177）：ボタンの中のカートがその場で震えて跳ね → カートだけがぷるんと飛び出す → Z が消えてチェック・小さなきらきら → すっと消える。画面の真ん中に「購入しました」がさらっと出る（.265。前は白い丸が大きく広がった）
   const old = $('party'); if (old) old.remove();
   const box = document.createElement('div'); box.id = 'party'; box.setAttribute('aria-hidden', 'true'); document.body.appendChild(box);
-  const R = 46, F = 112, UP = msg ? 36 : 4, q = box.getBoundingClientRect(), tx = q.left + q.width / 2, ty = q.top + q.height * .63 - UP;   // .516：カートと「購入しました」を1組にして、横は真ん中、縦は上から63%（調整画面の posY。阿部さんが決めた）。言葉・画面の幅・ボタンの場所では変わらない。UP＝字の分だけカートを上げる量。F はカートの大きさ（px）
+  const R = 46, F = 112, UP = msg ? 44 : 4, q = box.getBoundingClientRect(), tx = q.left + q.width / 2, ty = q.top + q.height * .63 - UP;   // .516：カートと「購入しました」を1組にして、横は真ん中、縦は上から63%（調整画面の posY。阿部さんが決めた）。言葉・画面の幅・ボタンの場所では変わらない。UP＝字の分だけカートを上げる量。F はカートの大きさ（px）
   const g = LOGO_SVG.match(/<g transform="[^"]*">(.*)<\/g>/)[1].match(/<(?:path|polygon|circle)[^>]*\/>/g).map(e => e.replace(/ class="[^"]*"/, '')), isZ = e => /fill="#fff"/i.test(e);
   // .247：カートの置き方とチェックは LOGO_SVG から（ホーム画面のアイコンと同じ形。tools/build_icons.py が書く）
   const LT = (LOGO_SVG.match(/<g transform="translate\(90 90\) ([^"]*)">/) || [])[1] || 'scale(1.02) translate(0 -3.5)', CK = (LOGO_SVG.match(/data-ck="([^"]*)"/) || [])[1] || 'M-19 -7L-6 7L19 -19', CKW = (LOGO_SVG.match(/data-ckw="([^"]*)"/) || [])[1] || '9.5';
   const ink = e => e.replace(/(fill|stroke)="#(?!fff)[0-9a-f]{6}"/gi, '$1="var(--pc)"'), star = 'M0 -10Q1.7 -1.7 10 0Q1.7 1.7 0 10Q-1.7 1.7 -10 0Q-1.7 -1.7 0 -10Z';
-  const sp = [[-170, 1, 2], [-130, .7, 1], [-90, 1, 0], [-50, .7, 1], [-10, 1, 2]].map(([deg, k, d]) => { const an = deg * Math.PI / 180; return `<g transform="translate(${(Math.cos(an) * (R + 27)).toFixed(1)} ${(Math.sin(an) * (R + 27)).toFixed(1)})"><path class="ck-s" d="${star}" fill="#ffc83d" style="--k:${k};--d:${(1.04 + d * .03).toFixed(2)}s"/></g>`; }).join('');   // .488：きらきらは5つ、上の半円に左右そろえる（前は3つで右寄り）
+  const sp = [[-170, 1.3, 2], [-130, .91, 1], [-90, 1.3, 0], [-50, .91, 1], [-10, 1.3, 2]].map(([deg, k, d]) => { const an = deg * Math.PI / 180; return `<g transform="translate(${(Math.cos(an) * (R + 27)).toFixed(1)} ${(Math.sin(an) * (R + 27)).toFixed(1)})"><path class="ck-s" d="${star}" fill="#ffc83d" style="--k:${k};--d:${(1.16 + d * .06).toFixed(2)}s"/></g>`; }).join('');   // .488：きらきらは5つ、上の半円に左右そろえる（前は3つで右寄り）
   box.innerHTML = `<svg viewBox="-110 -110 220 220" style="left:50%;top:calc(63% - ${UP}px);--pc:${col || '#EE6C35'};--sx:${(x - tx).toFixed(1)}px;--sy:${(y - ty).toFixed(1)}px;--s0:${((d0 || 36) * 30 / 36 / F).toFixed(3)}"><g class="ck-w"><g class="ck-g">
-    <g class="ck-j"><g transform="scale(${(F / 180).toFixed(3)})"><g transform="${LT}"><g class="ck-b">${g.filter(e => !isZ(e)).map(ink).join('')}<g class="ck-z">${g.filter(isZ).join('')}</g><path class="ck-c" d="${CK}" style="stroke-width:${CKW}"/></g></g></g></g></g></g>${sp}</svg>${msg ? `<div class="ck-t" style="left:50%;top:calc(63% + 43px)">${esc(msg)}</div>` : ''}`;
-  const bt = $('bought'); clearTimeout(boughtT); if (bt && !bt.classList.contains('hide')) { bt.classList.add('fxhold'); boughtT = setTimeout(() => { bt.classList.remove('fxhold'); if (!boughtN) bt.classList.add('hide'); }, 820); }   // .191：ボタンは残して、カートだけ跳ねる。チェックに変わる頃に消す
+    <g class="ck-j"><g transform="scale(${(F / 180).toFixed(3)})"><g transform="${LT}"><g class="ck-b">${g.filter(e => !isZ(e)).map(ink).join('')}<g class="ck-z">${g.filter(isZ).join('')}</g><path class="ck-c" d="${CK}" style="stroke-width:${CKW}"/></g></g></g></g></g></g>${sp}</svg>${msg ? `<div class="ck-t" style="left:50%;top:calc(63% + 51px)">${esc(msg)}</div>` : ''}`;
+  const bt = $('bought'); clearTimeout(boughtT); if (bt && !bt.classList.contains('hide')) { bt.classList.add('fxhold'); boughtT = setTimeout(() => { bt.classList.remove('fxhold'); if (!boughtN) bt.classList.add('hide'); }, 1060); }   // .191：ボタンは残して、カートだけ跳ねる。.570：ふわっと消え終わってから隠す
 const od = $('pdim'), dm = document.createElement('div'); dm.id = 'pdim'; dm.style.setProperty('--o0', od ? getComputedStyle(od).opacity : 0); if (od) od.remove(); box.before(dm); setTimeout(() => dm.remove(), 3000);   // .516：演出の間だけ、後ろの画面を透ける黒で暗くする（下のボタンは明るいまま）。続けて押した時は、今の暗さから
-  setTimeout(() => box.remove(), 2800);
+  setTimeout(() => box.remove(), 3100);
 }
 // Stock の下の段ボール：5秒に1回ガタガタ。押すと、びっくり箱・爆発・走り去る、のどれか（Settings でカートと一緒に隠せる）
 let boughtN = 0, boughtT = 0;   // 購入ボタンの数（演出のあとで隠すか決める）
