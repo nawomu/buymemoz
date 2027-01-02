@@ -44,7 +44,7 @@ label.f{display:block;font-size:12px;color:var(--sub);margin:0 0 3px}
 .cr .an b{display:block;font-size:15px;color:var(--ink)}
 .cr .an .rk{font-weight:700}
 .cr.best{background:var(--goodbg)}.cr.best .tg,.cr.best .an .rk{color:var(--good)}
-.cr .del{border:0;background:transparent;color:var(--sub);font-size:17px;padding:0;cursor:pointer}
+.cr .del{border:0;background:transparent;color:var(--sub);font-size:20px;line-height:20px;padding:0;cursor:pointer;position:relative}.cr .del::after{content:'';position:absolute;inset:-14px -18px -14px -3px}.cr .del:active{color:var(--accent)}   /* .588：✕ は16×20しか押せず、実機で当たらなかった */
 html:not([lang=ja]) .cr{grid-template-columns:16px minmax(0,1fr) minmax(0,1fr) 92px 40px minmax(96px,1.3fr) 16px}
 /* 日本語のスマホ：1行のまま、すき間をつめて数字を見せる */
 @media (max-width:430px){.cr{gap:3px}.cr input{padding-left:4px;padding-right:3px}}
@@ -117,7 +117,7 @@ if (new URLSearchParams(location.search).has('solo')) document.querySelector('.b
     <p class="sub" data-t="cmpSub">値段と量を入れると、100g（100ml）あたり・1個あたりの値段で比べます。税込か税抜かは、そろえて入れてください。</p>
     <div id="cmp_list"></div>
     <div id="cmp_warn" aria-live="polite" class="warn" hidden></div>
-    <div style="display:flex;gap:8px"><button class="btn ghost sm" id="cmp_add" type="button" data-t="cmpAdd">＋ 比べる物を足す</button><button class="btn ghost sm" id="cmp_clr" type="button" data-t="cmpClr">全部消す</button></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn ghost sm" id="cmp_add" type="button" data-t="cmpAdd">＋ 比べる物を足す</button><button class="btn ghost sm" id="cmp_sub" type="button" data-t="rSubBtn">− へらす</button><button class="btn ghost sm" id="cmp_clr" type="button" data-t="cmpClr">全部消す</button></div>
   </div>
 </section>
 <!-- 対比 -->
@@ -355,7 +355,7 @@ $('seg').onclick = e => { const b = e.target.closest('button'); if (b) show(b.da
 
 /* ---------- 値段を比べる ---------- */
 const CMP_N = 5, CMP_MAX = 20, blank = u => ({p:'', a:'', u:u || 'ml', n:''});
-let cmp = arr('calc_cmp', null) || []; while (cmp.length < CMP_N) cmp.push(blank((cmp[cmp.length - 1] || {}).u));   // .313：はじめから5行。足せば20行まで
+let cmp = arr('calc_cmp', null) || []; const CMP_0 = cmp.length ? 2 : CMP_N; while (cmp.length < CMP_0) cmp.push(blank((cmp[cmp.length - 1] || {}).u));   // .313：はじめから5行。足せば20行、減らせば2行まで（.588：減らした数は、次に開いても同じ）
 function drawCmp(){
   const head = `<div class="cr h"><span></span><span>${T.price}</span><span>${T.amt}</span><span>${T.unit}</span><span>${T.cnt}</span><span style="text-align:right">${T.perUnit}</span><span></span></div>`;
   $('cmp_list').innerHTML = `<div class="ct">${head}` + cmp.map((r, i) => `<div class="cr" data-i="${i}"><span class="tg">${i + 1}</span>
@@ -365,7 +365,7 @@ function drawCmp(){
     <input data-k="n" inputmode="numeric" value="${esc(r.n)}" placeholder="1" aria-label="${T.cnt} ${i + 1}">
     <span class="an" aria-live="polite"></span>
     ${cmp.length > 2 ? `<button class="del" data-del="${i}" type="button" aria-label="${T.del} ${i + 1}">×</button>` : '<span></span>'}</div>`).join('') + '</div>';
-  $('cmp_add').hidden = cmp.length >= CMP_MAX;
+  $('cmp_add').hidden = cmp.length >= CMP_MAX; $('cmp_sub').hidden = cmp.length <= 2;
   calcCmp();
 }
 const put = (el, h) => { if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; } };   // 変わった答えだけ書きかえる（読み上げが全部の行を読まないように）
@@ -382,9 +382,13 @@ function calcCmp(){
   LS.set('calc_cmp', cmp);
 }
 $('cmp_list').addEventListener('input', e => { const it = e.target.closest('.cr[data-i]'), k = e.target.dataset.k; if (!it || !k) return; cmp[+it.dataset.i][k] = e.target.value; calcCmp(); });
-$('cmp_list').addEventListener('change', e => { const it = e.target.closest('.cr[data-i]'), k = e.target.dataset.k; if (!it || !k) return; cmp[+it.dataset.i][k] = e.target.value; calcCmp(); });
+const bare = r => !r.p && !r.a && !r.n;   // まだ何も入れていない行
+$('cmp_list').addEventListener('change', e => { const it = e.target.closest('.cr[data-i]'), k = e.target.dataset.k; if (!it || !k) return; const i = +it.dataset.i; cmp[i][k] = e.target.value;
+  if (k === 'u') cmp.forEach((r, j) => { if (j > i && bare(r) && U[r.u]?.[3] !== U[e.target.value][3]) { r.u = {kg:'g', L:'ml'}[e.target.value] || e.target.value; document.querySelector(`#cmp_list .cr[data-i="${j}"] select`).value = r.u; } });   // .588：単位を変えたら、下の空いた行も同じ種類の単位に（「本」と「ml」が混ざっていた）。kg・L は移さない（「2 L」の次に 700 と入れて 700 L になる）
+  calcCmp(); });
 $('cmp_list').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; cmp.splice(+b.dataset.del, 1); drawCmp(); });
 $('cmp_add').onclick = () => { if (cmp.length < CMP_MAX) { cmp.push(blank((cmp[cmp.length - 1] || {}).u)); drawCmp(); } };
+$('cmp_sub').onclick = () => { if (cmp.length <= 2) return; const i = cmp.findLastIndex ? cmp.findLastIndex(bare) : -1; cmp.splice(i < 0 ? cmp.length - 1 : i, 1); drawCmp(); };   // 空いた行から減らす。無ければ一番下
 $('cmp_clr').onclick = () => { cmp = Array.from({length: CMP_N}, () => blank()); drawCmp(); };
 
 /* ---------- 対比 a：b ＝ c：X ---------- */
