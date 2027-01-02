@@ -31,6 +31,10 @@ label.f{display:block;font-size:12px;color:var(--sub);margin:0 0 3px}
 .btn{font:inherit;font-size:15px;font-weight:700;padding:10px 16px;border-radius:10px;border:0;background:var(--accent);color:#fff;cursor:pointer}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500}
 .btn.sm{font-size:13px;padding:7px 11px}
+/* .589：行を増やす・減らす・空にする。同じ幅で真ん中に。使えない時は消さずに薄く（並びが動かない） */
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px;margin:14px auto 0}.acts.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:277px;margin-bottom:14px}
+.acts .btn{min-height:46px;padding:4px 6px;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;background:var(--card);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--sub) 55%,transparent);border-radius:12px}.acts .btn.add{color:var(--accent);border-color:var(--accent)}.acts .btn:active{transform:scale(.97);background:var(--line)}.acts .btn:disabled{opacity:.35}
+@media (max-width:374px){.acts{gap:6px}.acts .btn{font-size:13px;padding:4px 2px}}
 .row{display:grid;gap:8px}
 /* 値段を比べる：表の形（見出しは上に1つ、1行に1つの品物、右に答え） */
 .ct{margin:6px 0 10px}
@@ -117,7 +121,7 @@ if (new URLSearchParams(location.search).has('solo')) document.querySelector('.b
     <p class="sub" data-t="cmpSub">値段と量を入れると、100g（100ml）あたり・1個あたりの値段で比べます。税込か税抜かは、そろえて入れてください。</p>
     <div id="cmp_list"></div>
     <div id="cmp_warn" aria-live="polite" class="warn" hidden></div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn ghost sm" id="cmp_add" type="button" data-t="cmpAdd">＋ 比べる物を足す</button><button class="btn ghost sm" id="cmp_sub" type="button" data-t="rSubBtn">− へらす</button><button class="btn ghost sm" id="cmp_clr" type="button" data-t="cmpClr">全部消す</button></div>
+    <div class="acts"><button class="btn add" id="cmp_add" type="button" data-t="cmpAdd">＋ 1行追加</button><button class="btn" id="cmp_sub" type="button" data-t="cmpCut">− 1行削除</button><button class="btn" id="cmp_clr" type="button" data-t="cmpClr">全部クリア</button></div>
   </div>
 </section>
 <!-- 対比 -->
@@ -130,7 +134,7 @@ if (new URLSearchParams(location.search).has('solo')) document.querySelector('.b
   <div class="card"><h2 data-t="rH">何対何対何</h2>
     <p class="sub" data-t="rSub">比を入れて、合計で分けるか、どれか1つの数を決めます。</p>
     <div class="rr" id="r_in"></div>
-    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost sm" id="r_add" type="button" data-t="rAdd">＋ 足す</button><button class="btn ghost sm" id="r_sub" type="button" data-t="rSubBtn">− へらす</button></div>
+    <div class="acts two"><button class="btn add" id="r_add" type="button" data-t="rAdd">＋ 追加</button><button class="btn" id="r_sub" type="button" data-t="rSubBtn">− 削除</button></div>
     <div class="mode" id="r_mode"><button data-m="sum" class="on" aria-pressed="true" type="button" data-t="rmSum">合計を分ける</button><button data-m="one" aria-pressed="false" type="button" data-t="rmOne">1つを決める</button></div>
     <div id="r_sumrow"><label class="f" for="r_sum" data-t="total">合計</label><input id="r_sum" inputmode="decimal" placeholder="例：1000" data-tp="ex1000"></div>
     <div id="r_onerow" hidden><div class="f2"><div><label class="f" for="r_which" data-t="which">どれを</label><select id="r_which"></select></div><div><label class="f" for="r_one" data-t="setTo">いくつにする</label><input id="r_one" inputmode="decimal" placeholder="例：150" data-tp="ex150"></div></div></div>
@@ -195,8 +199,9 @@ const W = {
   cmpSub: ['値段と量を入れると、100g（100ml）あたり・1個あたりの値段で比べます。税込か税抜かは、そろえて入れてください。',
     'Enter price and amount to compare the price per 100 g (100 ml) or per piece. Enter all prices either with tax or without tax.',
     'Gib Preis und Menge ein, um den Preis pro 100 g (100 ml) oder pro Stück zu vergleichen. Gib alle Preise entweder mit oder ohne Steuer ein.'],
-  cmpAdd: ['＋ 比べる物を足す', '+ Add item', '+ Artikel hinzufügen'],
-  cmpClr: ['全部消す', 'Clear all', 'Alle löschen'],
+  cmpAdd: ['＋ 1行追加', '+ Add', '+ Zeile'],
+  cmpCut: ['− 1行削除', '− Remove', '− Zeile'],
+  cmpClr: ['全部クリア', 'Clear all', 'Alle löschen'],
   del: ['消す', 'Delete', 'Löschen'],
   price: ['値段（円）', 'Price', 'Preis'],
   amt: ['1つの量', 'Amount', 'Menge'],
@@ -220,8 +225,8 @@ const W = {
   div0: ['0 で割れないので出せません', 'Cannot divide by 0', 'Division durch 0 nicht möglich'],
   rH: ['何対何対何', 'Split by ratio', 'Nach Verhältnis aufteilen'],
   rSub: ['比を入れて、合計で分けるか、どれか1つの数を決めます。', 'Enter a ratio, then split a total or set the value of one part.', 'Gib ein Verhältnis ein. Teile dann eine Summe auf oder lege den Wert eines Teils fest.'],
-  rAdd: ['＋ 足す', '+ Add', '+ Hinzufügen'],
-  rSubBtn: ['− へらす', '− Remove', '− Entfernen'],
+  rAdd: ['＋ 追加', '+ Add', '+ Hinzufügen'],
+  rSubBtn: ['− 削除', '− Remove', '− Entfernen'],
   rmSum: ['合計を分ける', 'Split a total', 'Summe aufteilen'],
   rmOne: ['1つを決める', 'Set one part', 'Einen Teil festlegen'],
   total: ['合計', 'Total', 'Summe'],
@@ -365,7 +370,7 @@ function drawCmp(){
     <input data-k="n" inputmode="numeric" value="${esc(r.n)}" placeholder="1" aria-label="${T.cnt} ${i + 1}">
     <span class="an" aria-live="polite"></span>
     ${cmp.length > 2 ? `<button class="del" data-del="${i}" type="button" aria-label="${T.del} ${i + 1}">×</button>` : '<span></span>'}</div>`).join('') + '</div>';
-  $('cmp_add').hidden = cmp.length >= CMP_MAX; $('cmp_sub').hidden = cmp.length <= 2;
+  $('cmp_add').disabled = cmp.length >= CMP_MAX; $('cmp_sub').disabled = cmp.length <= 2;
   calcCmp();
 }
 const put = (el, h) => { if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; } };   // 変わった答えだけ書きかえる（読み上げが全部の行を読まないように）
@@ -413,7 +418,7 @@ let rv = arr('calc_rv', ['2','3','5']), rmode = 'sum';
 function drawR(){
   $('r_in').innerHTML = rv.map((x, i) => (i ? `<span>${T.colon}</span>` : '') + `<input data-i="${i}" inputmode="decimal" value="${esc(x)}" aria-label="${L[i]}">`).join('');
   $('r_which').innerHTML = rv.map((x, i) => `<option value="${i}">${L[i]}${par(esc(x) || '―')}</option>`).join('');
-  $('r_add').hidden = rv.length >= 5; $('r_sub').hidden = rv.length <= 2;
+  $('r_add').disabled = rv.length >= 5; $('r_sub').disabled = rv.length <= 2;
   calcR();
 }
 function calcR(){
