@@ -14,10 +14,10 @@ html.light{color-scheme:light;--bg:#f5f3f0;--card:#fff;--ink:#1f1c19;--sub:#6d66
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Segoe UI",sans-serif;font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
 html:lang(zh-Hans) body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}html:lang(zh-Hant) body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}html:lang(ko) body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}   /* 漢字・ハングルを、その言葉の字の形で出す */
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
-.hd a{color:var(--ink);text-decoration:none;font-size:17px;font-weight:600;padding:6px 4px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.hd a svg{width:11px;height:19px}
-.hd h1{font-size:17px;font-weight:700;margin:0;flex:1;text-align:center;padding-right:64px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 14px + min(env(safe-area-inset-top), 16px)) 12px 8px;border-bottom:1px solid var(--line)}   /* .590：上の余白はアプリの帯と同じ。iPhone は時計の下約30pxを自動でぼかす */
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;max-width:640px;margin:0 auto}
+.hd a{color:var(--ink);text-decoration:none;font-size:17px;font-weight:600;padding:6px 4px;min-height:44px;margin:-4px 0;justify-self:start;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.hd a svg{width:11px;height:19px}
+.hd h1{font-size:17px;font-weight:700;margin:0;text-align:center}
 .seg{display:flex;gap:4px;max-width:640px;margin:8px auto 0;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:3px}
 .seg button{flex:1;min-width:0;overflow-wrap:anywhere;font:inherit;font-size:14px;font-weight:600;padding:8px 4px;border:0;border-radius:8px;background:transparent;color:var(--sub);cursor:pointer}
 .seg button.on{background:var(--accent);color:#fff}
