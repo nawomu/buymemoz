@@ -6,8 +6,8 @@
 if(!t&&document.referrer.indexOf(location.origin+'/')!==0)try{t=localStorage.getItem('kl_lang')||'';if(!t)for(i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('kl_')===0){t=navigator.language||'';break}}catch(e){}
 if(t&&!/^ja/i.test(t))location.replace((/^de/i.test(t)?A.de:A.en)+(location.hash==='#en'?'':location.hash))})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>かんたん計算の使い方 — BuyMemoZ</title>
-<meta name="description" content="BuyMemoZ の「かんたん計算」の使い方。お店で「どっちがお得？」をさっと計算。設定の「かんたん計算」から開きます。「どれがお得？」：値段と量を入れると、100g あたりなどの値段で比べられます。">
+<title>単価計算の使い方 — BuyMemoZ</title>
+<meta name="description" content="BuyMemoZ の「単価計算」の使い方。お店で「どっちがお得？」をさっと計算。買い物リストの一番下の「単価計算」から開きます（設定にもあります）。「どれがお得？」：値段と量を入れると、100g あたりなどの値段で比べられます。">
 <link rel="canonical" href="https://buymemoz.com/guide/calc.html">
 <link rel="alternate" hreflang="ja" href="https://buymemoz.com/guide/calc.html">
 <link rel="alternate" hreflang="en" href="https://buymemoz.com/en/guide/calc.html">
@@ -18,8 +18,8 @@ if(t&&!/^ja/i.test(t))location.replace((/^de/i.test(t)?A.de:A.en)+(location.hash
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BuyMemoZ">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="かんたん計算の使い方 — BuyMemoZ">
-<meta property="og:description" content="BuyMemoZ の「かんたん計算」の使い方。お店で「どっちがお得？」をさっと計算。設定の「かんたん計算」から開きます。「どれがお得？」：値段と量を入れると、100g あたりなどの値段で比べられます。">
+<meta property="og:title" content="単価計算の使い方 — BuyMemoZ">
+<meta property="og:description" content="BuyMemoZ の「単価計算」の使い方。お店で「どっちがお得？」をさっと計算。買い物リストの一番下の「単価計算」から開きます（設定にもあります）。「どれがお得？」：値段と量を入れると、100g あたりなどの値段で比べられます。">
 <meta property="og:url" content="https://buymemoz.com/guide/calc.html">
 <meta property="og:image" content="https://buymemoz.com/about/og.png">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@ if(t&&!/^ja/i.test(t))location.replace((/^de/i.test(t)?A.de:A.en)+(location.hash
 <meta name="theme-color" content="#f5f3f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)">
 <script>/* アプリで選んだ画面の色（kl_theme）に合わせる。無ければ端末に合わせる */(function(){try{var t=localStorage.getItem('kl_theme');if(t==='light'||t==='dark')document.documentElement.classList.add(t)}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyMemoZ", "item": "https://buymemoz.com/about.html"}, {"@type": "ListItem", "position": 2, "name": "使い方ガイド", "item": "https://buymemoz.com/guide/"}, {"@type": "ListItem", "position": 3, "name": "かんたん計算", "item": "https://buymemoz.com/guide/calc.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BuyMemoZ", "item": "https://buymemoz.com/about.html"}, {"@type": "ListItem", "position": 2, "name": "使い方ガイド", "item": "https://buymemoz.com/guide/"}, {"@type": "ListItem", "position": 3, "name": "単価計算", "item": "https://buymemoz.com/guide/calc.html"}]}</script>
 <style>
 :root{color-scheme:light;--bg:#f5f3f0;--card:#fff;--ink:#1f1d1b;--sub:#6b655f;--line:#e4dfd9;--accent:#d24a13;--fill:#d24a13}
 @media (prefers-color-scheme: dark){:root:not(.light){color-scheme:dark;--bg:#171615;--card:#211f1d;--ink:#f2efec;--sub:#a39d96;--line:#34302c;--accent:#ee7a48;--fill:#d24a13}}
@@ -76,10 +76,10 @@ h2{font-size:19px;margin:28px 0 8px}
 <header><a class="brand" href="../about.html"><img src="../icon-180.png?v=13" alt="" width="28" height="28">BuyMemoZ</a><nav class="site" aria-label="サイトの案内"><a href="../about.html">紹介</a><a href="./" aria-current="page">使い方</a><a href="faq.html">よくある質問</a><a class="app" href="../">アプリを開く</a></nav><nav class="langs" aria-label="言葉"><a href="calc.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="../en/guide/calc.html" lang="en" hreflang="en">English</a><a href="../de/guide/calc.html" lang="de" hreflang="de">Deutsch</a></nav></header>
 <main>
 <p class="crumb"><a href="./">使い方ガイド</a></p>
-<h1>かんたん計算</h1>
+<h1>単価計算</h1>
 <p class="lead">お店で「どっちがお得？」をさっと計算。</p>
-<div class="pg"><div class="pics"><img class="scr" src="img/ja_calc.jpg" alt="かんたん計算" width="780" height="1520" decoding="async"></div>
-<div class="txt"><ol><li>設定の「かんたん計算」から開きます。</li><li>「どれがお得？」：値段と量を入れると、100g あたりなどの値段で比べられます。</li><li>比の計算（a：b ＝ c：X）や割合、値段のメモもあります。</li><li>ここで入れたものは、この端末の中だけに残ります。</li></ol></div></div>
+<div class="pg"><div class="pics"><img class="scr" src="img/ja_calc.jpg" alt="単価計算" width="780" height="1520" decoding="async"></div>
+<div class="txt"><ol><li>買い物リストの一番下の「単価計算」から開きます（設定にもあります）。</li><li>「どれがお得？」：値段と量を入れると、100g あたりなどの値段で比べられます。</li><li>比の計算（a：b ＝ c：X）や割合、値段のメモもあります。</li><li>ここで入れたものは、この端末の中だけに残ります。</li></ol></div></div>
 <p class="end"><a class="go" href="../">BuyMemoZ を開く</a></p>
 <div class="step"><a href="settings.html">← 設定</a><a href="pc.html">パソコンとホーム画面 →</a></div>
 </main>

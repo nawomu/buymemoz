@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><link rel="icon" href="favicon.svg">
 <meta name="theme-color" content="#171615">
-<title data-t="title">BuyMemoZ かんたん計算</title>
+<title data-t="title">BuyMemoZ 単価計算</title>
 <script>/* 見た目はアプリと同じ（kl_theme）。描く前に決める */(function(){var t="";try{t=localStorage.getItem("kl_theme")||""}catch(e){}var l=t==="light"||(t!=="dark"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);if(l){document.documentElement.classList.add("light");document.querySelector("meta[name=theme-color]").content="#f5f3f0"}})();</script>
 <script>/* 日・英・独のほかの言葉は、その言葉の辞書（i18n/calc/xx.js）だけを先に読む。決め方は index.html と同じ。読めなければ英語 */(function(){var X=["ko","zh-Hant","zh-Hans","es","fr","pt"],v=null;try{v=localStorage.getItem("kl_lang")}catch(e){}var n=String(navigator.language||"").toLowerCase(),l=v||(/^zh-(tw|hk|mo|hant)/.test(n)?"zh-Hant":/^zh/.test(n)?"zh-Hans":n.slice(0,2));if(X.indexOf(l)>=0)document.write('<script src="i18n/calc/'+l+'.js"><\/script>')})();</script>
 <style>
@@ -106,7 +106,7 @@ html:not([lang=ja]) .g3 select{font-size:15px;padding:9px 4px 9px 7px}
 [hidden]{display:none!important}
 </style></head><body>
 <header>
-  <div class="hd"><a href="./" class="bk" onclick="try{sessionStorage.setItem('kl_backto','set')}catch(e){} if (window.fromApp) { location.replace(this.href); return false; }"><svg viewBox="0 0 12 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10.5L10 19"/></svg><span data-t="back">戻る</span></a><h1 data-t="h1">かんたん計算</h1></div><script>try{ window.fromApp = sessionStorage.getItem('kl_tocalc') === '1'; }catch(e){}   // アプリから来た時は、「戻る」で電卓を履歴に残さない
+  <div class="hd"><a href="./" class="bk" onclick="try{if(window.fromApp!=='list')sessionStorage.setItem('kl_backto','set')}catch(e){} if (window.fromApp) { location.replace(this.href); return false; }"><svg viewBox="0 0 12 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10.5L10 19"/></svg><span data-t="back">戻る</span></a><h1 data-t="h1">単価計算</h1></div><script>try{ window.fromApp = ({'1':'set','list':'list'})[sessionStorage.getItem('kl_tocalc')] || ''; }catch(e){}   // アプリから来た時は、「戻る」で電卓を履歴に残さない
 if (new URLSearchParams(location.search).has('solo')) document.querySelector('.bk').href = './?solo';</script>
   <div class="seg" id="seg"><button data-p="cmp" class="on" aria-pressed="true" type="button" data-t="tCmp">値段を比べる</button><button data-p="ratio" aria-pressed="false" type="button" data-t="tRatio">対比</button><button data-p="memo" aria-pressed="false" type="button" data-t="tMemo">価格メモ</button></div>
 </header>
@@ -185,9 +185,9 @@ const LOC = /^(es|fr|pt|de)$/.test(LANG) && NAV_LANG.startsWith(LANG + '-') && d
 const COMMA = decOf(LOC) === ',';
 // [日本語, English, Deutsch]
 const W = {
-  title: ['BuyMemoZ かんたん計算', 'BuyMemoZ Quick calculations', 'BuyMemoZ Schnell rechnen'],
+  title: ['BuyMemoZ 単価計算', 'BuyMemoZ Quick calculations', 'BuyMemoZ Schnell rechnen'],
   back: ['戻る', 'Back', 'Zurück'],
-  h1: ['かんたん計算', 'Quick calculations', 'Schnell rechnen'],
+  h1: ['単価計算', 'Quick calculations', 'Schnell rechnen'],
   tCmp: ['単価くらべ', 'Unit prices', 'Preisvergleich'],
   tRatio: ['対比', 'Ratios', 'Verhältnisse'],
   tMemo: ['価格メモ', 'Price memo', 'Preisnotizen'],
@@ -349,7 +349,7 @@ const L = 'ABCDEFGH';
 /* ---------- 切り替え ---------- */
 const pick = (id, hit) => document.querySelectorAll(`#${id} button`).forEach(b => { const on = hit(b); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });   // 見た目と読み上げの「選んでいる」をそろえる
 const arr = (k, d) => { const v = LS.get(k, null); return Array.isArray(v) ? v : d; };   // 控えが壊れていても開けるように
-let page = LS.get('calc_page', 'cmp'); if (!['cmp','ratio','memo'].includes(page)) page = 'cmp';
+let page = LS.get('calc_page', 'cmp'); if (!['cmp','ratio','memo'].includes(page) || window.fromApp === 'list') page = 'cmp';   // リストの「単価計算」からは、いつも値段の比べを開く
 function show(p){ page = p; LS.set('calc_page', p); pick('seg', b => b.dataset.p === p); document.querySelectorAll('main > section').forEach(s => s.hidden = s.dataset.p !== p); if (p === 'memo') drawMemo(); }
 $('seg').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.p); };
 
